@@ -243,6 +243,69 @@ class StudentControllerTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void listShowsWaitingForAStudentWithNoConsent() throws Exception {
+        add("asha@students.example");
+
+        mockMvc.perform(get("/api/admin/students").session(admin))
+                .andExpect(jsonPath("$[0].consentStatus").value("WAITING"))
+                .andExpect(jsonPath("$[0].consented").value(false))
+                .andExpect(jsonPath("$[0].consentedAt").doesNotExist());
+    }
+
+    @Test
+    void listShowsGivenWithTheDateWhenConsentIsActive() throws Exception {
+        long id = idOf(add("asha@students.example"));
+        insertConsent(id);
+
+        mockMvc.perform(get("/api/admin/students").session(admin))
+                .andExpect(jsonPath("$[0].consentStatus").value("GIVEN"))
+                .andExpect(jsonPath("$[0].consented").value(true))
+                .andExpect(jsonPath("$[0].consentedAt").isString());
+    }
+
+    @Test
+    void listShowsWithdrawnWhenTheLatestConsentIsWithdrawn() throws Exception {
+        long id = idOf(add("asha@students.example"));
+        insertConsent(id);
+        jdbc.update("update consents set withdrawn_at = now() where student_id = ?", id);
+
+        mockMvc.perform(get("/api/admin/students").session(admin))
+                .andExpect(jsonPath("$[0].consentStatus").value("WITHDRAWN"))
+                .andExpect(jsonPath("$[0].consented").value(false));
+    }
+
+    @Test
+    void studentSeesWhetherConsentIsGiven() throws Exception {
+        String response = add("asha@students.example");
+        MockHttpSession student = signIn("asha@students.example", com.jayway.jsonpath.JsonPath.read(response,
+                "$.temporaryPassword"));
+
+        mockMvc.perform(get("/api/me/consent").session(student))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.given").value(false));
+
+        insertConsent(idOf(response));
+        mockMvc.perform(get("/api/me/consent").session(student))
+                .andExpect(jsonPath("$.given").value(true));
+    }
+
+    @Test
+    void consentStatusRequiresSignIn() throws Exception {
+        mockMvc.perform(get("/api/me/consent")).andExpect(status().isUnauthorized());
+    }
+
+    private void insertConsent(long studentId) {
+        jdbc.update("insert into consents (student_id, parent_name, notice_version, method) "
+                + "select ?, 'Meena Rao', max(version), 'EMAIL_LINK' from consent_notices", studentId);
+    }
+
+    private MockHttpSession signIn(String email, String password) throws Exception {
+        return (MockHttpSession) mockMvc.perform(post("/api/auth/sign-in").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"" + email + "\",\"password\":\"" + password + "\"}"))
+                .andExpect(status().isOk()).andReturn().getRequest().getSession(false);
+    }
+
     private int count(String fromClause) {
         return jdbc.queryForObject("select count(*) from " + fromClause, Integer.class);
     }
