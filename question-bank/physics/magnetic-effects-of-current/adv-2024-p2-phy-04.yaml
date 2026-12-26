@@ -1,0 +1,55 @@
+id: adv-2024-p2-phy-04
+subject: Physics
+chapter: magnetic-effects-of-current
+topic: torque-on-current-loop
+type: single
+difficulty: medium
+difficulty_reason: The magnetic torque depends on the tilt through $\cos\theta$ and must be balanced against gravity about PQ.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 10
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A thin stiff insulated metal wire is bent into a circular loop with its two ends extending tangentially from the same point of the loop. The wire loop has mass $m$ and radius $r$ and it is in a uniform vertical magnetic field $B_0$, as shown in the figure. Initially, it hangs vertically downwards, because of acceleration due to gravity $g$, on two conducting supports at P and Q. When a current $I$ is passed through the loop, the loop turns about the line PQ by an angle $\theta$ given by
+media:
+- file: media/adv-2024-p2-phy-04/setup.svg
+  alt: A horizontal straight wire rests on two supports P and Q. A circular loop of radius r and mass m hangs vertically below the wire, touching it at its top point. The magnetic field B0 points vertically upwards and gravity g points downwards.
+options:
+- key: A
+  text: $\tan\theta=\pi rIB_0/(mg)$
+- key: B
+  text: $\tan\theta=2\pi rIB_0/(mg)$
+- key: C
+  text: $\tan\theta=\pi rIB_0/(2mg)$
+- key: D
+  text: $\tan\theta=mg/(\pi rIB_0)$
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: '(A)'
+  method: 'I pi r^2 B0 cos(theta) = m g r sin(theta).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  The magnetic moment $\mu=I\pi r^2$ is normal to the plane of the loop, which is horizontal when the loop hangs vertically. After the loop turns by $\theta$ about PQ, the moment makes angle $90^\circ-\theta$ with the vertical field, so the magnetic torque about PQ is $\mu B_0\sin(90^\circ-\theta)=I\pi r^2B_0\cos\theta$.
+  The centre of the loop is at distance $r$ from PQ, so gravity gives a restoring torque $mgr\sin\theta$.
+  $$I\pi r^2B_0\cos\theta=mgr\sin\theta\Rightarrow\tan\theta=\frac{\pi rIB_0}{mg}.$$
+  The answer is (A).
+original: null
+variant_of: null

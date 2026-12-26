@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" font-family="serif" font-size="15">
+  <title>Point charge at the centre of a cylinder; each end face subtends half-angle theta</title>
+  <ellipse cx="100" cy="45" rx="60" ry="12" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M40 215 A60 12 0 0 0 160 215" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M40 215 A60 12 0 0 1 160 215" fill="none" stroke="#000" stroke-dasharray="4,3"/>
+  <line x1="40" y1="45" x2="40" y2="215" stroke="#000" stroke-width="1.5"/>
+  <line x1="160" y1="45" x2="160" y2="215" stroke="#000" stroke-width="1.5"/>
+  <line x1="100" y1="10" x2="100" y2="250" stroke="#000" stroke-dasharray="5,4"/>
+  <line x1="40" y1="45" x2="160" y2="45" stroke="#000" stroke-dasharray="4,3"/>
+  <line x1="40" y1="45" x2="160" y2="215" stroke="#000" stroke-dasharray="4,3"/>
+  <line x1="160" y1="45" x2="40" y2="215" stroke="#000" stroke-dasharray="4,3"/>
+  <circle cx="100" cy="130" r="3" fill="#000"/><text x="84" y="135">P</text>
+  <path d="M100 105 A25 25 0 0 1 114 109" fill="none" stroke="#000"/><text x="106" y="100">θ</text>
+  <path d="M100 155 A25 25 0 0 1 86 151" fill="none" stroke="#000"/><text x="104" y="170">θ</text>
+</svg>

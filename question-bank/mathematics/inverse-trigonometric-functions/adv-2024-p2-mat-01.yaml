@@ -1,0 +1,57 @@
+id: adv-2024-p2-mat-01
+subject: Mathematics
+chapter: inverse-trigonometric-functions
+topic: principal-values
+type: single
+difficulty: easy
+difficulty_reason: Direct use of the double-angle and difference formulas for tangent.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Considering only the principal values of the inverse trigonometric functions, the value of
+  $$\tan\left(\sin^{-1}\left(\frac{3}{5}\right)-2\cos^{-1}\left(\frac{2}{\sqrt{5}}\right)\right)$$
+  is
+media: []
+options:
+- key: A
+  text: $\frac{7}{24}$
+- key: B
+  text: $\frac{-7}{24}$
+- key: C
+  text: $\frac{-5}{24}$
+- key: D
+  text: $\frac{5}{24}$
+answer:
+  key_text: (B)
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(B)'
+  method: 'tan a = 3/4, tan 2b = 4/3, tan(a - 2b) = -7/24.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Let $a=\sin^{-1}\frac{3}{5}$ and $b=\cos^{-1}\frac{2}{\sqrt5}$; both lie in $\left(0,\frac{\pi}{2}\right)$.
+  Then $\tan a=\frac{3}{4}$ and $\tan b=\frac{1}{2}$, so
+  $$\tan 2b=\frac{2\cdot\frac12}{1-\frac14}=\frac{4}{3}.$$
+  Hence
+  $$\tan(a-2b)=\frac{\frac34-\frac43}{1+\frac34\cdot\frac43}=\frac{-\frac{7}{12}}{2}=-\frac{7}{24}.$$
+  The answer is (B).
+original: null
+variant_of: null

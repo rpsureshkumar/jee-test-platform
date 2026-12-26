@@ -1,0 +1,45 @@
+id: adv-2024-p2-phy-11
+subject: Physics
+chapter: ray-optics
+topic: prism
+type: numerical
+difficulty: medium
+difficulty_reason: Minimum deviation in the second prism must be traced back through the parallel faces into the first.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Two equilateral-triangular prisms $P_1$ and $P_2$ are kept with their sides parallel to each other, in vacuum, as shown in the figure. A light ray enters prism $P_1$ at an angle of incidence $\theta$ such that the outgoing ray undergoes minimum deviation in prism $P_2$. If the respective refractive indices of $P_1$ and $P_2$ are $\sqrt{\frac{3}{2}}$ and $\sqrt{3}$, then $\theta=\sin^{-1}\left[\sqrt{\frac{3}{2}}\sin\left(\frac{\pi}{\beta}\right)\right]$, where the value of $\beta$ is ______.
+media:
+- file: media/adv-2024-p2-phy-11/setup.svg
+  alt: Prism P1 stands upright (apex up). Prism P2 is inverted (apex down) to its right, with its left face parallel to the right face of P1 and a small gap between them. A ray meets the left face of P1 at angle of incidence theta to the normal.
+answer:
+  key_text: '12'
+  status: ok
+  accepted:
+  - 12
+  range: null
+  integer: true
+checked_by:
+  answer: '12'
+  method: 'Min deviation in P2: incidence 60 deg; in P1 r2 = 45 deg, r1 = 15 deg = pi/12.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  At minimum deviation in $P_2$ the refraction angle inside is $\frac{60^\circ}{2}=30^\circ$, so the angle of incidence on $P_2$ satisfies $\sin i=\sqrt3\sin30^\circ=\frac{\sqrt3}{2}$, $i=60^\circ$.
+  The facing surfaces are parallel, so the ray leaves $P_1$ at $60^\circ$ to the normal: $\sqrt{\frac32}\sin r_2=\sin60^\circ\Rightarrow\sin r_2=\frac{1}{\sqrt2}$, $r_2=45^\circ$.
+  In $P_1$, $r_1=60^\circ-45^\circ=15^\circ$, so $\sin\theta=\sqrt{\frac32}\sin15^\circ=\sqrt{\frac32}\sin\frac{\pi}{12}$. Hence $\beta=12$.
+original: null
+variant_of: null

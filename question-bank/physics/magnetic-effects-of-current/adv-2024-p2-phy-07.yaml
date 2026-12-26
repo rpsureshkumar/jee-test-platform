@@ -1,0 +1,67 @@
+id: adv-2024-p2-phy-07
+subject: Physics
+chapter: magnetic-effects-of-current
+topic: charged-particle-in-magnetic-field
+type: multiple
+difficulty: medium
+difficulty_reason: Radius from the accelerating voltage, then reading the geometry of the semicircular path.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A positive, singly ionized atom of mass number $A_{\mathrm M}$ is accelerated from rest by the voltage $192\,\mathrm V$. Thereafter, it enters a rectangular region of width $w$ with magnetic field $\vec{B}_0=0.1\hat{k}$ Tesla, as shown in the figure. The ion finally hits a detector at the distance $x$ below its starting trajectory.
+
+  [Given: Mass of neutron/proton $=(5/3)\times10^{-27}\,\mathrm{kg}$, charge of the electron $=1.6\times10^{-19}\,\mathrm C$.]
+
+  Which of the following option(s) is(are) correct?
+media:
+- file: media/adv-2024-p2-phy-07/setup.svg
+  alt: The ion moves along +y and enters, at right angles, the left edge of a field region of width w with B0 out of the page (+z). The x axis points down the page. A detector stands just outside the left edge of the field, spanning from distance x0 to x1 below the incoming path; the ion comes back out of the field moving along -y and hits it at distance x below the incoming path.
+options:
+- key: A
+  text: The value of $x$ for $H^{+}$ ion is $4\,\mathrm{cm}$.
+- key: B
+  text: The value of $x$ for an ion with $A_{\mathrm M}=144$ is $48\,\mathrm{cm}$.
+- key: C
+  text: For detecting ions with $1\le A_{\mathrm M}\le196$, the minimum height $(x_1-x_0)$ of the detector is $55\,\mathrm{cm}$.
+- key: D
+  text: The minimum width $w$ of the region of the magnetic field for detecting ions with $A_{\mathrm M}=196$ is $56\,\mathrm{cm}$.
+answer:
+  key_text: (A), (B)
+  status: ok
+  accepted:
+  - - A
+    - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B)'
+  method: 'R = sqrt(2MV/q)/B = 2 sqrt(A) cm, x = 2R; detector 4 to 56 cm (52 cm), width needed R = 28 cm.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  After acceleration $\frac12Mv^2=qV$, and in the field the radius is $R=\frac{Mv}{qB_0}=\frac{1}{B_0}\sqrt{\frac{2MV}{q}}$. The ion turns through a semicircle and leaves the field moving along $-y$, so $x=2R$.
+
+  For $H^+$: $\frac{2MV}{q}=\frac{2\cdot\frac53\times10^{-27}\cdot192}{1.6\times10^{-19}}=4\times10^{-6}$, so $R=\frac{2\times10^{-3}}{0.1}=2\,\mathrm{cm}$ and $x=4\,\mathrm{cm}$. (A) true.
+
+  $R\propto\sqrt{A_{\mathrm M}}$: for $A_{\mathrm M}=144$, $x=4\cdot12=48\,\mathrm{cm}$. (B) true.
+
+  For $1\le A_{\mathrm M}\le196$, $x$ runs from $4\,\mathrm{cm}$ to $4\cdot14=56\,\mathrm{cm}$, so the detector needs height $52\,\mathrm{cm}$. (C) false.
+
+  The semicircle goes $R$ into the field, so for $A_{\mathrm M}=196$ the width must be at least $R=28\,\mathrm{cm}$. (D) false.
+
+  The answer is (A), (B).
+original: null
+variant_of: null

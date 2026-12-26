@@ -1,0 +1,59 @@
+id: adv-2024-p2-mat-04
+subject: Mathematics
+chapter: functions
+topic: equations-and-roots
+type: single
+difficulty: medium
+difficulty_reason: Needs the zeros $x=1/\sqrt{n}$ and a careful count over each interval.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 2
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Let $f:\mathbb{R}\to\mathbb{R}$ be a function defined by
+  $$f(x)=\begin{cases} x^2\sin\left(\dfrac{\pi}{x^2}\right), & \text{if } x\ne 0,\\ 0, & \text{if } x=0.\end{cases}$$
+  Then which of the following statements is TRUE?
+media: []
+options:
+- key: A
+  text: $f(x)=0$ has infinitely many solutions in the interval $\left[\frac{1}{10^{10}},\infty\right)$.
+- key: B
+  text: $f(x)=0$ has no solutions in the interval $\left[\frac{1}{\pi},\infty\right)$.
+- key: C
+  text: The set of solutions of $f(x)=0$ in the interval $\left(0,\frac{1}{10^{10}}\right)$ is finite.
+- key: D
+  text: $f(x)=0$ has more than $25$ solutions in the interval $\left(\frac{1}{\pi^2},\frac{1}{\pi}\right)$.
+answer:
+  key_text: (D)
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(D)'
+  method: 'Zeros x = 1/sqrt(n); pi^2 < n < pi^4 gives n = 10..97, 88 solutions.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  For $x>0$, $f(x)=0$ exactly when $\frac{\pi}{x^2}=n\pi$ for an integer $n\ge1$, i.e. $x=\frac{1}{\sqrt n}$.
+
+  - (A) $\frac{1}{\sqrt n}\ge 10^{-10}$ means $n\le 10^{20}$: finitely many. False.
+  - (B) $x=1$ ($n=1$) lies in $\left[\frac1\pi,\infty\right)$. False.
+  - (C) $\frac{1}{\sqrt n}<10^{-10}$ for every $n>10^{20}$: infinitely many. False.
+  - (D) $\frac{1}{\pi^2}<\frac{1}{\sqrt n}<\frac{1}{\pi}$ means $\pi^2<n<\pi^4$, i.e. $9.87<n<97.4$, so $n=10,\dots,97$: $88$ solutions, more than $25$. True.
+
+  The answer is (D).
+original: null
+variant_of: null

@@ -1,0 +1,59 @@
+id: adv-2024-p2-mat-06
+subject: Mathematics
+chapter: three-dimensional-geometry
+topic: lines-and-planes
+type: multiple
+difficulty: easy
+difficulty_reason: Two routine line-plane intersections followed by distances.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A straight line drawn from the point $P(1,3,2)$, parallel to the line $\dfrac{x-2}{1}=\dfrac{y-4}{2}=\dfrac{z-6}{1}$, intersects the plane $L_1: x-y+3z=6$ at the point $Q$. Another straight line which passes through $Q$ and is perpendicular to the plane $L_1$ intersects the plane $L_2: 2x-y+z=-4$ at the point $R$. Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: The length of the line segment $PQ$ is $\sqrt{6}$
+- key: B
+  text: The coordinates of $R$ are $(1,6,3)$
+- key: C
+  text: The centroid of the triangle $PQR$ is $\left(\frac{4}{3},\frac{14}{3},\frac{5}{3}\right)$
+- key: D
+  text: The perimeter of the triangle $PQR$ is $\sqrt{2}+\sqrt{6}+\sqrt{11}$
+answer:
+  key_text: (A), (C)
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Q = (2,5,3), R = (1,6,0); PQ = sqrt6, centroid (4/3, 14/3, 5/3), perimeter sqrt6 + sqrt11 + sqrt13.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Points on the first line: $(1+t,\,3+2t,\,2+t)$. In $L_1$: $(1+t)-(3+2t)+3(2+t)=6\Rightarrow 4+2t=6\Rightarrow t=1$, so $Q=(2,5,3)$ and $PQ=\sqrt{1+4+1}=\sqrt6$.
+
+  Points on the normal through $Q$: $(2+s,\,5-s,\,3+3s)$. In $L_2$: $2(2+s)-(5-s)+(3+3s)=-4\Rightarrow 2+6s=-4\Rightarrow s=-1$, so $R=(1,6,0)$, not $(1,6,3)$.
+
+  Centroid: $\left(\frac{1+2+1}{3},\frac{3+5+6}{3},\frac{2+3+0}{3}\right)=\left(\frac43,\frac{14}{3},\frac53\right)$.
+
+  $QR=\sqrt{1+1+9}=\sqrt{11}$ and $PR=\sqrt{0+9+4}=\sqrt{13}$, so the perimeter is $\sqrt6+\sqrt{11}+\sqrt{13}$.
+
+  The answer is (A), (C).
+original: null
+variant_of: null

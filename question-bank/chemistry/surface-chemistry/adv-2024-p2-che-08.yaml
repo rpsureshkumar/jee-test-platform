@@ -1,0 +1,44 @@
+id: adv-2024-p2-che-08
+subject: Chemistry
+chapter: surface-chemistry
+topic: adsorption
+type: numerical
+difficulty: easy
+difficulty_reason: Mole balance by back-titration, then area per molecule.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 8
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 23
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  To form a complete monolayer of acetic acid on $1\,\mathrm g$ of charcoal, $100\,\mathrm{mL}$ of $0.5\,\mathrm M$ acetic acid was used. Some of the acetic acid remained unadsorbed. To neutralize the unadsorbed acetic acid, $40\,\mathrm{mL}$ of $1\,\mathrm M$ NaOH solution was required. If each molecule of acetic acid occupies $\mathbf P\times10^{-23}\,\mathrm{m^2}$ surface area on charcoal, the value of $\mathbf P$ is ______.
+
+  [Use given data: Surface area of charcoal $=1.5\times10^{2}\,\mathrm{m^2\,g^{-1}}$; Avogadro's number $(N_{\mathrm A})=6.0\times10^{23}\,\mathrm{mol^{-1}}$]
+media: []
+answer:
+  key_text: '2500'
+  status: ok
+  accepted:
+  - 2500
+  range: null
+  integer: true
+checked_by:
+  answer: '2500'
+  method: '0.01 mol adsorbed = 6e21 molecules over 150 m^2.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Acetic acid taken: $0.100\times0.5=0.05\,\mathrm{mol}$. Unadsorbed: $0.040\times1=0.04\,\mathrm{mol}$. Adsorbed: $0.01\,\mathrm{mol}=6.0\times10^{21}$ molecules.
+  Area per molecule: $\frac{150\,\mathrm{m^2}}{6.0\times10^{21}}=2.5\times10^{-20}\,\mathrm{m^2}=2500\times10^{-23}\,\mathrm{m^2}$. So $\mathbf P=2500$.
+original: null
+variant_of: null

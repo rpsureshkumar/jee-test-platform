@@ -1,0 +1,48 @@
+id: adv-2024-p2-che-11
+subject: Chemistry
+chapter: nuclear-chemistry
+topic: radioactive-decay
+type: numerical
+difficulty: medium
+difficulty_reason: Converting a mass ratio to a number ratio before using the decay law.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 24
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A sample initially contains only U-238 isotope of uranium. With time, some of the U-238 radioactively decays into Pb-206 while the rest of it remains undisintegrated.
+
+  When the age of the sample is $\mathbf P\times10^{8}$ years, the ratio of mass of Pb-206 to that of U-238 in the sample is found to be $7$. The value of $\mathbf P$ is ______.
+
+  [Given: Half-life of U-238 is $4.5\times10^{9}$ years; $\log_e2=0.693$]
+media: []
+answer:
+  key_text: Question Dropped. MARKS TO ALL
+  status: dropped
+  accepted: []
+  range: null
+  integer: true
+checked_by:
+  answer: '143 (mass ratio) or 135 (atom ratio)'
+  method: 'Number ratio 7 * 238/206 = 8.09, t = t_half * log2(9.09); reading 7 as an atom ratio gives 3 half-lives. Dropped in the official key.'
+  minutes: 5
+  result: 'Question dropped by the official key; left at draft for the reviewer to decide whether it stays in the bank.'
+  date: 2026-12-26
+solution: |
+  The official final key drops this question and gives the marks to all candidates; no answer is recorded.
+
+  Working it through shows the difficulty. Each decayed U-238 nucleus gives one Pb-206 nucleus, so the number ratio is $\frac{N_{\mathrm{Pb}}}{N_{\mathrm U}}=7\times\frac{238}{206}\approx8.09$ and
+  $$t=\frac{t_{1/2}}{\ln2}\ln\left(1+\frac{N_{\mathrm{Pb}}}{N_{\mathrm U}}\right)=\frac{4.5\times10^9}{0.693}\ln 9.09\approx1.43\times10^{10}\ \text{years},$$
+  i.e. $\mathbf P\approx143$, which needs a logarithm the question does not supply and is not a whole number. Reading the ratio $7$ as a ratio of numbers of atoms gives $1+7=8=2^3$, three half-lives, $\mathbf P=135$.
+original: null
+variant_of: null
