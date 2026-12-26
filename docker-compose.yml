@@ -20,6 +20,7 @@ services:
       DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-jee}
       DATABASE_USERNAME: ${POSTGRES_USER:-jee}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      CONSENT_LINK_BASE_URL: http://localhost:8080/consent
     depends_on:
       db:
         condition: service_healthy
