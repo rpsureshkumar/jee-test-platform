@@ -1,0 +1,99 @@
+name: Deploy
+run-name: Deploy ${{ inputs.release || github.sha }} to ${{ inputs.environment || 'qa' }}
+
+# A push to main builds the images and deploys qa, then production once its reviewers approve.
+# A manual run deploys the chosen environment with the image built for that commit.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: qa or production
+        required: true
+        type: choice
+        options: [qa, production]
+      release:
+        description: Release ticket key
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-${{ inputs.environment || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      repo: ${{ steps.names.outputs.repo }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: names
+        run: echo "repo=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push images (once per commit)
+        env:
+          REPO: ${{ steps.names.outputs.repo }}
+        run: |
+          for part in backend frontend; do
+            image="ghcr.io/$REPO/$part:${{ github.sha }}"
+            if docker manifest inspect "$image" > /dev/null 2>&1; then
+              echo "$image already built"
+              continue
+            fi
+            docker build -t "$image" "$part"
+            docker push "$image"
+          done
+
+  qa:
+    needs: build
+    if: github.event_name == 'push' || inputs.environment == 'qa'
+    runs-on: ubuntu-latest
+    environment: qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deploy
+        with:
+          host: ${{ vars.DEPLOY_HOST }}
+          user: ${{ vars.DEPLOY_USER }}
+          ssh-key: ${{ secrets.DEPLOY_SSH_KEY }}
+          known-hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          domain: ${{ vars.APP_DOMAIN }}
+          acme-email: ${{ vars.ACME_EMAIL }}
+          postgres-password: ${{ secrets.POSTGRES_PASSWORD }}
+          backup-public-key: ${{ vars.BACKUP_AGE_PUBLIC_KEY }}
+          image-repo: ${{ needs.build.outputs.repo }}
+          image-tag: ${{ github.sha }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
+          registry-user: ${{ github.actor }}
+
+  production:
+    needs: [build, qa]
+    if: ${{ !failure() && !cancelled() && (github.event_name == 'push' || inputs.environment == 'production') }}
+    runs-on: ubuntu-latest
+    # Required reviewers on this environment are the manual approval.
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/deploy
+        with:
+          host: ${{ vars.DEPLOY_HOST }}
+          user: ${{ vars.DEPLOY_USER }}
+          ssh-key: ${{ secrets.DEPLOY_SSH_KEY }}
+          known-hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          domain: ${{ vars.APP_DOMAIN }}
+          acme-email: ${{ vars.ACME_EMAIL }}
+          postgres-password: ${{ secrets.POSTGRES_PASSWORD }}
+          backup-public-key: ${{ vars.BACKUP_AGE_PUBLIC_KEY }}
+          image-repo: ${{ needs.build.outputs.repo }}
+          image-tag: ${{ github.sha }}
+          registry-token: ${{ secrets.GITHUB_TOKEN }}
+          registry-user: ${{ github.actor }}

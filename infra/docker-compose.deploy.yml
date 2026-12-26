@@ -1,0 +1,75 @@
+# Runs on each deploy server (qa and production) in /opt/app.
+# Values come from /opt/app/.env (written by the deploy workflow from the GitHub environment) and .release.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?}
+      ACME_EMAIL: ${ACME_EMAIL:?}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+  frontend:
+    image: ghcr.io/${IMAGE_REPO:?}/frontend:${IMAGE_TAG:?}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    image: ghcr.io/${IMAGE_REPO:?}/backend:${IMAGE_TAG:?}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-jee}
+      DATABASE_USERNAME: ${POSTGRES_USER:-jee}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?}
+      CONSENT_LINK_BASE_URL: https://${APP_DOMAIN:?}/consent
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-jee}
+      POSTGRES_USER: ${POSTGRES_USER:-jee}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backup:
+    build: ./backup
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-jee}
+      PGUSER: ${POSTGRES_USER:-jee}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?}
+      AGE_PUBLIC_KEY: ${BACKUP_AGE_PUBLIC_KEY:?}
+      RETENTION_DAYS: "14"
+    volumes:
+      - backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  caddy-data:
+  caddy-config:
+  backups:

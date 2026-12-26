@@ -1,0 +1,76 @@
+name: Deploy to a Docker server
+description: Copies the deployment files to the server over SSH, starts the release and rolls back if the smoke test fails.
+
+inputs:
+  host: { description: Server address, required: true }
+  user: { description: SSH user, required: true }
+  ssh-key: { description: Private deploy key, required: true }
+  known-hosts: { description: Pinned host key line(s), required: true }
+  domain: { description: Public domain name, required: true }
+  acme-email: { description: Contact email for the certificate, required: true }
+  postgres-password: { description: Database password, required: true }
+  backup-public-key: { description: age public key for backups, required: true }
+  image-repo: { description: Lower-case owner/repo of the images, required: true }
+  image-tag: { description: Image tag (commit SHA), required: true }
+  registry-token: { description: Token that can pull the images, required: true }
+  registry-user: { description: Registry user, required: true }
+
+runs:
+  using: composite
+  steps:
+    - name: Prepare SSH
+      shell: bash
+      env:
+        SSH_KEY: ${{ inputs.ssh-key }}
+        KNOWN_HOSTS: ${{ inputs.known-hosts }}
+      run: |
+        install -d -m 700 ~/.ssh
+        printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+        chmod 600 ~/.ssh/id_deploy
+        printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+    - name: Copy files and release
+      shell: bash
+      env:
+        HOST: ${{ inputs.host }}
+        DEPLOY_USER: ${{ inputs.user }}
+        APP_DOMAIN: ${{ inputs.domain }}
+        ACME_EMAIL: ${{ inputs.acme-email }}
+        POSTGRES_PASSWORD: ${{ inputs.postgres-password }}
+        BACKUP_AGE_PUBLIC_KEY: ${{ inputs.backup-public-key }}
+        IMAGE_REPO: ${{ inputs.image-repo }}
+        IMAGE_TAG: ${{ inputs.image-tag }}
+        REGISTRY_TOKEN: ${{ inputs.registry-token }}
+        REGISTRY_USER: ${{ inputs.registry-user }}
+      run: |
+        ssh_opts=(-i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
+        target="$DEPLOY_USER@$HOST"
+        umask 077
+        {
+          echo "APP_DOMAIN=$APP_DOMAIN"
+          echo "ACME_EMAIL=$ACME_EMAIL"
+          echo "POSTGRES_PASSWORD=$POSTGRES_PASSWORD"
+          echo "BACKUP_AGE_PUBLIC_KEY=$BACKUP_AGE_PUBLIC_KEY"
+          echo "IMAGE_REPO=$IMAGE_REPO"
+        } > "$RUNNER_TEMP/app.env"
+        ssh "${ssh_opts[@]}" "$target" 'mkdir -p /opt/app/backup && chmod 700 /opt/app'
+        scp "${ssh_opts[@]}" infra/docker-compose.deploy.yml "$target:/opt/app/docker-compose.yml"
+        scp "${ssh_opts[@]}" infra/Caddyfile infra/remote-deploy.sh "$target:/opt/app/"
+        scp "${ssh_opts[@]}" infra/backup/Dockerfile infra/backup/backup.sh "$target:/opt/app/backup/"
+        scp "${ssh_opts[@]}" "$RUNNER_TEMP/app.env" "$target:/opt/app/.env"
+        rm -f "$RUNNER_TEMP/app.env"
+        printf '%s' "$REGISTRY_TOKEN" | ssh "${ssh_opts[@]}" "$target" "docker login ghcr.io -u '$REGISTRY_USER' --password-stdin"
+        ssh "${ssh_opts[@]}" "$target" "chmod +x /opt/app/remote-deploy.sh && /opt/app/remote-deploy.sh deploy '$IMAGE_TAG'"
+    - name: Smoke test
+      id: smoke
+      shell: bash
+      env:
+        APP_DOMAIN: ${{ inputs.domain }}
+      run: bash scripts/smoke-test.sh "https://$APP_DOMAIN"
+    - name: Roll back
+      if: failure() && steps.smoke.outcome == 'failure'
+      shell: bash
+      env:
+        HOST: ${{ inputs.host }}
+        DEPLOY_USER: ${{ inputs.user }}
+      run: |
+        ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes "$DEPLOY_USER@$HOST" '/opt/app/remote-deploy.sh rollback'
