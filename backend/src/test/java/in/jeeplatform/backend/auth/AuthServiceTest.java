@@ -97,6 +97,6 @@ class AuthServiceTest {
     private void givenAccount(String status) {
         String hash = new BCryptPasswordEncoder().encode("secret-password");
         when(accounts.findByEmail("asha@example.com"))
-                .thenReturn(Optional.of(new AccountRecord(1, "STUDENT", "asha@example.com", hash, "Asha", status)));
+                .thenReturn(Optional.of(new AccountRecord(1, "STUDENT", "asha@example.com", hash, "Asha", status, false)));
     }
 }

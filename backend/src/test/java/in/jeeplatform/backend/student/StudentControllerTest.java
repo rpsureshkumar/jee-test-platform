@@ -1,0 +1,223 @@
+package in.jeeplatform.backend.student;
+
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import in.jeeplatform.backend.PostgresTestConfiguration;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpSession;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@Import(PostgresTestConfiguration.class)
+class StudentControllerTest {
+
+    private static final String PASSWORD = "correct-horse-battery";
+    private static final String VALID_BODY = body("Asha Rao", "asha@students.example", "meena@parent.example");
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    private MockHttpSession admin;
+
+    @BeforeEach
+    void resetAccounts() throws Exception {
+        jdbc.update("delete from sign_in_failures");
+        jdbc.update("delete from accounts where email like '%@students.example' or email = 'admin@students.test'");
+        jdbc.update("delete from accounts where role = 'STUDENT'");
+        jdbc.update("insert into accounts (role, email, password_hash, display_name) values ('ADMIN', "
+                + "'admin@students.test', ?, 'Site Admin')", new BCryptPasswordEncoder().encode(PASSWORD));
+        admin = (MockHttpSession) mockMvc.perform(post("/api/auth/sign-in").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"admin@students.test\",\"password\":\"" + PASSWORD + "\"}"))
+                .andExpect(status().isOk()).andReturn().getRequest().getSession(false);
+    }
+
+    @Test
+    void withFourActiveStudentsTheFifthIsCreatedOnFreePlanWithTemporaryPassword() throws Exception {
+        addStudents(4);
+
+        mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_BODY))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.student.plan").value("free"))
+                .andExpect(jsonPath("$.student.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.student.mustChangePassword").value(true))
+                .andExpect(jsonPath("$.temporaryPassword").isString());
+    }
+
+    @Test
+    void withFiveActiveStudentsAnotherReturns409() throws Exception {
+        addStudents(5);
+
+        mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_BODY))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("You already have 5 active students"));
+    }
+
+    @Test
+    void disablingAStudentFreesASlot() throws Exception {
+        addStudents(5);
+        long firstId = jdbc.queryForObject("select min(id) from accounts where role = 'STUDENT'", Long.class);
+
+        mockMvc.perform(post("/api/admin/students/" + firstId + "/disable").session(admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("DISABLED"));
+        mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_BODY))
+                .andExpect(status().isCreated());
+    }
+
+    @Test
+    void missingParentEmailReturns400() throws Exception {
+        String missing = VALID_BODY.replace(",\"parentEmail\":\"meena@parent.example\"", "");
+
+        mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(missing))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Parent email is required"));
+    }
+
+    @Test
+    void displayNameLengthIsChecked() throws Exception {
+        mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(body("A", "a@students.example", "p@parent.example")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Display name must be 2 to 40 characters"));
+    }
+
+    @Test
+    void duplicateEmailReturns409() throws Exception {
+        add("asha@students.example");
+
+        mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(body("Other", "ASHA@students.example", "p@parent.example")))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void newStudentCanSignInWithTheTemporaryPasswordAndIsToldToChangeIt() throws Exception {
+        String response = add("asha@students.example");
+        String password = com.jayway.jsonpath.JsonPath.read(response, "$.temporaryPassword");
+
+        mockMvc.perform(post("/api/auth/sign-in").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"asha@students.example\",\"password\":\"" + password + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mustChangePassword").value(true));
+    }
+
+    @Test
+    void listReturnsStudentsWithoutPasswordData() throws Exception {
+        addStudents(2);
+
+        mockMvc.perform(get("/api/admin/students").session(admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(content().string(not(containsString("$2"))))
+                .andExpect(content().string(not(containsString("password"))));
+    }
+
+    @Test
+    void updateChangesFieldsAndKeepsPhoneOptional() throws Exception {
+        long id = idOf(add("asha@students.example"));
+
+        mockMvc.perform(put("/api/admin/students/" + id).session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(body("Asha R", "asha@students.example", "new@parent.example")
+                                .replace("\"targetYear\":2027", "\"targetYear\":2028")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.displayName").value("Asha R"))
+                .andExpect(jsonPath("$.targetYear").value(2028))
+                .andExpect(jsonPath("$.parentEmail").value("new@parent.example"))
+                .andExpect(jsonPath("$.parentPhone").doesNotExist());
+    }
+
+    @Test
+    void updateOfUnknownStudentReturns404() throws Exception {
+        mockMvc.perform(put("/api/admin/students/999999").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(VALID_BODY))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void resetPasswordReturnsANewPasswordThatWorks() throws Exception {
+        long id = idOf(add("asha@students.example"));
+
+        String response = mockMvc.perform(post("/api/admin/students/" + id + "/reset-password").session(admin))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        String password = com.jayway.jsonpath.JsonPath.read(response, "$.temporaryPassword");
+
+        mockMvc.perform(post("/api/auth/sign-in").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"asha@students.example\",\"password\":\"" + password + "\"}"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void disabledStudentCannotSignIn() throws Exception {
+        String response = add("asha@students.example");
+        String password = com.jayway.jsonpath.JsonPath.read(response, "$.temporaryPassword");
+        mockMvc.perform(post("/api/admin/students/" + idOf(response) + "/disable").session(admin))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/auth/sign-in").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"asha@students.example\",\"password\":\"" + password + "\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void studentRoleIsForbidden() throws Exception {
+        String response = add("asha@students.example");
+        String password = com.jayway.jsonpath.JsonPath.read(response, "$.temporaryPassword");
+        MockHttpSession student = (MockHttpSession) mockMvc.perform(post("/api/auth/sign-in")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"asha@students.example\",\"password\":\"" + password + "\"}"))
+                .andReturn().getRequest().getSession(false);
+
+        mockMvc.perform(get("/api/admin/students").session(student)).andExpect(status().isForbidden());
+        assertEquals(1, jdbc.queryForObject("select count(*) from students", Integer.class));
+    }
+
+    private void addStudents(int count) throws Exception {
+        for (int index = 0; index < count; index++) {
+            add("student" + index + "@students.example");
+        }
+    }
+
+    private String add(String email) throws Exception {
+        return mockMvc.perform(post("/api/admin/students").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(body("Student", email, "parent@parent.example")))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+    }
+
+    private static long idOf(String createdResponse) {
+        return ((Number) com.jayway.jsonpath.JsonPath.read(createdResponse, "$.student.id")).longValue();
+    }
+
+    private static String body(String displayName, String email, String parentEmail) {
+        return "{\"displayName\":\"" + displayName + "\",\"email\":\"" + email
+                + "\",\"targetExam\":\"MAIN\",\"targetYear\":2027,\"parentName\":\"Parent\""
+                + ",\"parentEmail\":\"" + parentEmail + "\"}";
+    }
+}

@@ -1,0 +1,53 @@
+package in.jeeplatform.backend.student;
+
+import java.util.List;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Admin-only; the role check is done for the whole /api/admin prefix by AdminAccessFilter. */
+@RestController
+@RequestMapping("/api/admin/students")
+public class StudentController {
+
+    private final StudentService studentService;
+
+    StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
+    @GetMapping
+    public List<StudentResponse> list() {
+        return studentService.findStudents();
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public StudentWithPasswordResponse add(@Valid @RequestBody StudentRequest request) {
+        return studentService.addStudent(request);
+    }
+
+    @PutMapping("/{id}")
+    public StudentResponse update(@PathVariable long id, @Valid @RequestBody StudentRequest request) {
+        return studentService.updateStudent(id, request);
+    }
+
+    @PostMapping("/{id}/reset-password")
+    public TemporaryPasswordResponse resetPassword(@PathVariable long id) {
+        return studentService.resetPassword(id);
+    }
+
+    @PostMapping("/{id}/disable")
+    public StudentResponse disable(@PathVariable long id) {
+        return studentService.disableStudent(id);
+    }
+}
