@@ -117,11 +117,6 @@ class StudentRepository {
         jdbc.update("delete from accounts where id = ?", id);
     }
 
-    void insertAuditEntry(long actorId, String action, String targetType, long targetId) {
-        jdbc.update("insert into audit_log (actor_id, action, target_type, target_id) values (?, ?, ?, ?)", actorId,
-                action, targetType, targetId);
-    }
-
     private static String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }

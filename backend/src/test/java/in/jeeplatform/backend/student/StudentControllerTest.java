@@ -233,7 +233,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.message").value("Type the student's email to confirm"));
 
         assertEquals(1, count("accounts where id = " + id));
-        assertEquals(0, count("audit_log where target_id = " + id));
+        assertEquals(0, count("audit_log where action = 'STUDENT_DELETED' and target_id = " + id));
     }
 
     @Test

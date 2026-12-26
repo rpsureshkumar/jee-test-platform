@@ -20,6 +20,7 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -88,6 +89,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(SignInLockedException.class)
     public ResponseEntity<ErrorResponse> handleSignInLocked(SignInLockedException exception) {
         return build(HttpStatus.TOO_MANY_REQUESTS, "SIGN_IN_LOCKED", exception.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleBadParameter(MethodArgumentTypeMismatchException exception) {
+        return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getName() + " is not valid");
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
