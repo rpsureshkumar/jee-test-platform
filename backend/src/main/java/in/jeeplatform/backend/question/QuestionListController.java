@@ -1,15 +1,16 @@
 package in.jeeplatform.backend.question;
 
 import jakarta.validation.constraints.Min;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Admin-only; the role check is done for the whole /api/admin prefix by AdminAccessFilter. */
-@Validated
+/**
+ * Admin-only; the role check is done for the whole /api/admin prefix by AdminAccessFilter. No class-level
+ * {@code @Validated}: that swaps Spring MVC's parameter validation for a proxy whose exception becomes a 500.
+ */
 @RestController
 @RequestMapping("/api/admin/questions")
 public class QuestionListController {
