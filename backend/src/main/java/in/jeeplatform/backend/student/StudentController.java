@@ -37,30 +37,34 @@ public class StudentController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public StudentWithPasswordResponse add(@Valid @RequestBody StudentRequest request) {
-        return studentService.addStudent(request);
+    public StudentWithPasswordResponse add(@Valid @RequestBody StudentRequest request, HttpServletRequest httpRequest) {
+        return studentService.addStudent(request, adminId(httpRequest));
     }
 
     @PutMapping("/{id}")
-    public StudentResponse update(@PathVariable long id, @Valid @RequestBody StudentRequest request) {
-        return studentService.updateStudent(id, request);
+    public StudentResponse update(@PathVariable long id, @Valid @RequestBody StudentRequest request,
+            HttpServletRequest httpRequest) {
+        return studentService.updateStudent(id, request, adminId(httpRequest));
     }
 
     @PostMapping("/{id}/reset-password")
-    public TemporaryPasswordResponse resetPassword(@PathVariable long id) {
-        return studentService.resetPassword(id);
+    public TemporaryPasswordResponse resetPassword(@PathVariable long id, HttpServletRequest httpRequest) {
+        return studentService.resetPassword(id, adminId(httpRequest));
     }
 
     @PostMapping("/{id}/disable")
-    public StudentResponse disable(@PathVariable long id) {
-        return studentService.disableStudent(id);
+    public StudentResponse disable(@PathVariable long id, HttpServletRequest httpRequest) {
+        return studentService.disableStudent(id, adminId(httpRequest));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable long id, @RequestBody(required = false) StudentDeleteRequest request,
             HttpServletRequest httpRequest) {
-        long adminId = SessionUserAccess.find(httpRequest).orElseThrow(NotSignedInException::new).id();
-        studentService.deleteStudent(id, request == null ? null : request.email(), adminId);
+        studentService.deleteStudent(id, request == null ? null : request.email(), adminId(httpRequest));
+    }
+
+    private static long adminId(HttpServletRequest httpRequest) {
+        return SessionUserAccess.find(httpRequest).orElseThrow(NotSignedInException::new).id();
     }
 }
