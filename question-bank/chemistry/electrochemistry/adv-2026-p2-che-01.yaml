@@ -1,0 +1,63 @@
+id: adv-2026-p2-che-01
+subject: Chemistry
+chapter: electrochemistry
+topic: kohlrausch-law
+type: single
+difficulty: medium
+difficulty_reason: 'Extrapolate each salt to infinite dilution with $\Lambda=\Lambda^\circ-A\sqrt c$ before combining by Kohlrausch''s law.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  At 300 K, the molar conductivities of the aqueous solutions of three salts at two different concentrations are given below:
+
+  | Salt | Concentration (M) | Molar conductivity ($\text{S cm}^2\text{mol}^{-1}$) |
+  |---|---|---|
+  | $\ce{NaNO3}$ | 0.01 | 111 |
+  | $\ce{NaNO3}$ | 0.04 | 101 |
+  | $\ce{NaCl}$ | 0.01 | 117 |
+  | $\ce{NaCl}$ | 0.04 | 107 |
+  | $\ce{AgNO3}$ | 0.01 | 125 |
+  | $\ce{AgNO3}$ | 0.04 | 116 |
+
+  The conductivity of a saturated aqueous solution of AgCl is $1.40\times10^{-6}\ \text{S cm}^{-1}$ at 300 K. If the solubility of AgCl in water at 300 K is $X\ \text{mol L}^{-1}$, then $\log_{10}(X^{-1})$ is
+
+  (Assume that AgCl dissolved in water ionizes completely and that the molar conductivity of saturated AgCl solution is equal to its limiting molar conductivity.)
+media: []
+options:
+- key: A
+  text: '3'
+- key: B
+  text: '4'
+- key: C
+  text: '5'
+- key: D
+  text: '6'
+answer:
+  key_text: 'C'
+  status: ok
+  accepted:
+  - [C]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  For strong electrolytes $\Lambda=\Lambda^\circ-A\sqrt c$; $\sqrt c$ is $0.1$ and $0.2$, so $\Lambda^\circ=2\Lambda(0.01)-\Lambda(0.04)$:
+  $\ce{NaNO3}$: $121$; $\ce{NaCl}$: $127$; $\ce{AgNO3}$: $134\ \text{S cm}^2\text{mol}^{-1}$.
+
+  $\Lambda^\circ(\ce{AgCl})=134+127-121=140\ \text{S cm}^2\text{mol}^{-1}$.
+
+  $X=\dfrac{\kappa}{\Lambda^\circ}=\dfrac{1.40\times10^{-6}}{140}=10^{-8}\ \text{mol cm}^{-3}=10^{-5}\ \text{mol L}^{-1}$, so $\log_{10}(X^{-1})=5$. The answer is (C).
+original: null
+variant_of: null

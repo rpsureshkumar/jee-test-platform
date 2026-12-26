@@ -1,0 +1,54 @@
+id: adv-2026-p2-mat-07
+subject: Mathematics
+chapter: three-dimensional-geometry
+topic: lines-and-planes
+type: multiple
+difficulty: medium
+difficulty_reason: 'Foot of a perpendicular, a section point, then the orthocentre as the intersection of two altitudes.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $L$ be the straight line joining the points $P(1,2,-1)$ and $Q(2,3,1)$. Let $S$ be the foot of the perpendicular drawn from the point $R(4,-1,5)$ to the line $L$. Another line passing through $R$ intersects $L$ at a point $T$ such that the point $S$ divides the line segment $PT$ internally in the ratio $|PS|:|ST|=1:2$, where $|PS|$ and $|ST|$ are the lengths of the line segments $PS$ and $ST$, respectively.
+
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: 'The orthocentre of the triangle $PRT$ is $\left(\dfrac{23}5,-4,\dfrac{31}5\right)$'
+- key: B
+  text: 'The orthocentre of the triangle $PRT$ is $(4,3,5)$'
+- key: C
+  text: 'The area of the triangle $PRT$ is $6\sqrt5$'
+- key: D
+  text: 'The area of the triangle $PRT$ is $18\sqrt5$'
+answer:
+  key_text: 'AD'
+  status: ok
+  accepted:
+  - [A, D]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $L$: $(1,2,-1)+t(1,1,2)$. $\vec{PR}=(3,-3,6)$, so $t_S=\frac{(3,-3,6)\cdot(1,1,2)}{6}=2$ and $S=(3,4,3)$. $|PS|:|ST|=1:2$ puts $T$ at $t=6$: $T=(7,8,11)$.
+
+  Area: base $|PT|=6\sqrt6$, height $|RS|=|(-1,5,-2)|=\sqrt{30}$. Area $=\frac12\cdot6\sqrt6\cdot\sqrt{30}=18\sqrt5$. So (D) is true and (C) false.
+
+  Orthocentre: the altitude from $R$ is the line $RS$: $H=(4-u,-1+5u,5-2u)$. It must also satisfy $\vec{PH}\perp\vec{RT}$, with $\vec{RT}=(3,9,6)\parallel(1,3,2)$:
+  $(3-u)+3(-3+5u)+2(6-2u)=6+10u=0$, so $u=-\frac35$ and $H=\left(\frac{23}5,-4,\frac{31}5\right)$. (A) true, (B) false.
+
+  The answer is (A), (D).
+original: null
+variant_of: null

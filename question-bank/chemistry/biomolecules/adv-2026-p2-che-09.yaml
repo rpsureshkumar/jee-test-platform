@@ -1,0 +1,52 @@
+id: adv-2026-p2-che-09
+subject: Chemistry
+chapter: biomolecules
+topic: carbohydrates
+type: multiple
+difficulty: medium
+difficulty_reason: 'Needs the rotations of the D-sugars from the given L values and the Lobry de Bruyn–van Ekenstein rearrangement.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 9
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  The correct statement(s) regarding sugars is(are)
+
+  **Given:** Specific rotations of L-($-$)-glucose and L-($+$)-fructose are $-52.5^\circ$ and $+92.5^\circ$, respectively.
+media: []
+options:
+- key: A
+  text: 'On treatment with $\ce{HNO3}$, gluconic acid is oxidized to saccharic acid, whereas glucose is not oxidized to saccharic acid.'
+- key: B
+  text: 'Fructose gives a positive Fehling''s test because it isomerises to glucose and another aldohexose in the presence of Fehling''s reagent.'
+- key: C
+  text: 'Invert sugar is an equimolar mixture of D-glucose and D-fructose formed after hydrolysis of the corresponding disaccharide.'
+- key: D
+  text: 'Specific rotation of invert sugar is $-40^\circ$.'
+answer:
+  key_text: 'BC'
+  status: ok
+  accepted:
+  - [B, C]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (A) Nitric acid oxidises glucose itself to saccharic (glucaric) acid. False.
+  (B) In alkali fructose enolises (Lobry de Bruyn–van Ekenstein) to glucose and mannose, aldohexoses that reduce Fehling's solution. True.
+  (C) Hydrolysis of sucrose gives equal amounts of D-glucose and D-fructose. True.
+  (D) The D-sugars are the enantiomers of the given L-sugars: $+52.5^\circ$ and $-92.5^\circ$. The equimolar mixture has $\frac{52.5-92.5}{2}=-20^\circ$, not $-40^\circ$. False.
+
+  The answer is (B), (C).
+original: null
+variant_of: null

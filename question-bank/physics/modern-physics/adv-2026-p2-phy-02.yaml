@@ -1,0 +1,47 @@
+id: adv-2026-p2-phy-02
+subject: Physics
+chapter: modern-physics
+topic: radioactive-decay
+type: single
+difficulty: easy
+difficulty_reason: 'Production at constant rate with decay: solve $dN/dt=\alpha-\lambda N$ and turn activity into heating power.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 10
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  A nuclear reactor starts producing a radioactive nuclide $X$ from $t=0$, at a constant rate of $\alpha$ per second. Each decay of $X$ produces energy $E_0$, which is utilized to heat a liquid of mass $m$ and specific heat $s$. Assuming no heat loss from the liquid and taking $\lambda$ as the decay constant of $X$, the rate of increase in the temperature of the liquid is:
+media: []
+options:
+- key: A
+  text: '$\dfrac{\alpha E_0}{ms}\left(1-e^{-\lambda t}\right)$'
+- key: B
+  text: '$\dfrac{\alpha E_0}{ms}\left(e^{\lambda t}-1\right)$'
+- key: C
+  text: '$\dfrac{\lambda E_0}{ms}\left(1-e^{-\lambda t}\right)$'
+- key: D
+  text: '$\dfrac{E_0}{ms}\left(\alpha-\lambda e^{-\lambda t}\right)$'
+answer:
+  key_text: 'A'
+  status: ok
+  accepted:
+  - [A]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\dfrac{dN}{dt}=\alpha-\lambda N$ with $N(0)=0$ gives $N=\dfrac\alpha\lambda\left(1-e^{-\lambda t}\right)$, so the activity is $\lambda N=\alpha\left(1-e^{-\lambda t}\right)$.
+
+  Heating power $=E_0\alpha\left(1-e^{-\lambda t}\right)=ms\dfrac{dT}{dt}$, so $\dfrac{dT}{dt}=\dfrac{\alpha E_0}{ms}\left(1-e^{-\lambda t}\right)$. The answer is (A).
+original: null
+variant_of: null

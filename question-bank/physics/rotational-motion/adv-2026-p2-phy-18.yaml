@@ -1,0 +1,44 @@
+id: adv-2026-p2-phy-18
+subject: Physics
+chapter: rotational-motion
+topic: conservation-of-angular-momentum
+type: numerical
+difficulty: medium
+difficulty_reason: 'Kinetic energy before and after, using the disk''s energy from the angular-momentum step.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 18
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  A uniform circular disk of radius $0.2$ m and mass $1$ kg is pivoted at its top point $C$ such that it can rotate freely around $C$ in the $XY$ plane, as shown in the figure. Initially, when the disk is at rest, a particle of mass $20$ g, travelling along negative $x$ direction in the $XY$ plane with speed $100\ \text{m s}^{-1}$, hits the circumference of the disk at a point $P$. After collision the particle moves along negative $y$ direction at a speed of $90\ \text{m s}^{-1}$.
+
+  [Given: the acceleration due to gravity $(\vec g)=-10\,\hat j\ \text{m s}^{-2}$]
+stem: |
+  Amount of energy loss (in J) in the collision is:
+media:
+- file: media/adv-2026-p2-phy-17/disk.svg
+  alt: 'A disk with centre O hangs from the pivot C at its top point. The radius OP makes 45 degrees with the downward vertical through O, with P on the lower right of the rim. A particle m approaches P moving in the negative x direction and leaves moving in the negative y direction. Axes: x to the right, y upward.'
+answer:
+  key_text: '[17 to 18]'
+  status: ok
+  accepted: []
+  range: {min: 17, max: 18}
+  integer: false
+checked_by: null
+solution: |
+  Particle kinetic energy: before $\frac12(0.02)(100)^2=100$ J, after $\frac12(0.02)(90)^2=81$ J.
+
+  From angular momentum about $C$ (see the previous question) the disk gets $L=0.428\ \text{kg m}^2\text{s}^{-1}$ with $I_C=0.06\ \text{kg m}^2$, so $K_{\text{disk}}=\frac{L^2}{2I_C}=1.53$ J.
+
+  Loss $=100-81-1.53=17.5$ J.
+original: null
+variant_of: null

@@ -1,0 +1,46 @@
+id: adv-2026-p2-phy-16
+subject: Physics
+chapter: capacitance
+topic: combination-of-capacitors
+type: numerical
+difficulty: medium
+difficulty_reason: 'Each chamber is a series dielectric stack, the two chambers are in parallel, and the region outside the container cancels in the difference.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  A container of height 2 m, length 2 m and breadth 1 m is made of insulating vertical walls and two large area horizontal metal plates ($\mathrm M_1$ and $\mathrm M_2$) which extend far beyond the vertical walls in all directions. The container is partitioned into two equal chambers with a thin insulating vertical wall. The partition wall contains a small hole of cross-sectional area $\sqrt{10}\ \text{cm}^2$ near its bottom edge. Initially the hole is closed and the left chamber of the container is completely filled with a liquid of dielectric constant $\epsilon_r=15$ and the right chamber is empty ($\epsilon_r=1$). At time $t=0$, the hole is opened and the liquid flows from the left chamber to the right chamber. In both the chambers, the space above the liquid has $\epsilon_r=1$ and is maintained at atmospheric pressure. The schematic of the container at a time $t>0$ is shown in the figure.
+
+  [Given: acceleration due to gravity is $10\ \text{m s}^{-2}$.]
+stem: |
+  The difference in the capacitance (in F) between the metal plates at $t=0$ and that at $t=500$ s is $(8-n)\epsilon_0$, where $\epsilon_0$ is the permittivity of free space. The value of $n$ is:
+media:
+- file: media/adv-2026-p2-phy-15/container.svg
+  alt: 'Two horizontal metal plates M1 (top) and M2 (bottom), 2 m apart, extending beyond the container. Between them a container 2 m long split by a thin vertical partition into two chambers 1 m long each, with a small hole at the bottom of the partition. The left chamber holds liquid with relative permittivity 15 to a high level; the right chamber has a shallow layer of the same liquid; the space above the liquid in both is marked relative permittivity 1.'
+answer:
+  key_text: '[1.90 to 2.10]'
+  status: ok
+  accepted: []
+  range: {min: 1.9, max: 2.1}
+  integer: false
+checked_by: null
+solution: |
+  The plates outside the container contribute the same capacitance at both times, so only the two $1\ \text{m}^2$ columns matter. A column with liquid height $h$ is a series stack: $C=\dfrac{\epsilon_0\cdot1}{h/15+(2-h)}$.
+
+  $t=0$: left $h=2$: $7.5\epsilon_0$; right $h=0$: $0.5\epsilon_0$. Total $8\epsilon_0$.
+
+  $t=500$ s: left $h=1.25$: $\dfrac{\epsilon_0}{0.0833+0.75}=1.2\epsilon_0$; right $h=0.75$: $\dfrac{\epsilon_0}{0.05+1.25}=0.769\epsilon_0$. Total $1.97\epsilon_0$.
+
+  Difference $=(8-1.97)\epsilon_0$, so $n\approx1.97$.
+original: null
+variant_of: null

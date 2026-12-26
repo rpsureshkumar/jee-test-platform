@@ -1,0 +1,49 @@
+id: adv-2026-p2-phy-04
+subject: Physics
+chapter: gravitation
+topic: orbital-motion
+type: single
+difficulty: hard
+difficulty_reason: 'Needs the effective potential and its curvature at the circular radius, not a standard formula.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  A particle of mass $m$, and angular momentum $\ell$ is moving in a circular orbit of radius $r_0$ under the influence of an attractive force $\vec F(r)=-\dfrac{k}{r^2}\hat r$. Keeping its angular momentum unchanged, the particle is displaced radially by a small distance $\delta r\ll r_0$, due to which its radial distance varies periodically. The corresponding time period is:
+media: []
+options:
+- key: A
+  text: '$\dfrac{2\pi\ell^3}{mk^2}$'
+- key: B
+  text: '$2\pi\sqrt{\dfrac mk}$'
+- key: C
+  text: '$\dfrac{2\pi\ell^3}{3mk^2}$'
+- key: D
+  text: '$\dfrac{2\pi\ell^3}{5mk^2}$'
+answer:
+  key_text: 'A'
+  status: ok
+  accepted:
+  - [A]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Radial motion is governed by $U_{\text{eff}}(r)=\dfrac{\ell^2}{2mr^2}-\dfrac kr$. The circular orbit has $U'_{\text{eff}}(r_0)=0$: $\dfrac{\ell^2}{mr_0^3}=\dfrac k{r_0^2}$, so $r_0=\dfrac{\ell^2}{mk}$.
+
+  $U''_{\text{eff}}(r_0)=\dfrac{3\ell^2}{mr_0^4}-\dfrac{2k}{r_0^3}=\dfrac{3k}{r_0^3}-\dfrac{2k}{r_0^3}=\dfrac k{r_0^3}$.
+
+  $\omega^2=\dfrac{U''}{m}=\dfrac{k}{mr_0^3}=\dfrac{m^2k^4}{\ell^6}$, so $T=\dfrac{2\pi}\omega=\dfrac{2\pi\ell^3}{mk^2}$. The answer is (A).
+original: null
+variant_of: null

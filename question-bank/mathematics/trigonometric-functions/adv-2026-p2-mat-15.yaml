@@ -1,0 +1,46 @@
+id: adv-2026-p2-mat-15
+subject: Mathematics
+chapter: trigonometric-functions
+topic: trigonometric-equations
+type: numerical
+difficulty: easy
+difficulty_reason: 'Cancel $e^{-x}$ and count solutions of $\sin x+\cos x=1$ over five periods, endpoints included.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Consider the curve $C_1$ given by
+  $$y=e^{-x}\qquad\text{for } x\in[0,10\pi],$$
+  and the curve $C_2$ given by
+  $$y=e^{-x}(\sin x+\cos x)\qquad\text{for } x\in[0,10\pi].$$
+  Let $n$ be the total number of points of intersection of the curves $C_1$ and $C_2$.
+
+  Suppose that $\alpha_1,\alpha_2,\dots,\alpha_n\in[0,10\pi]$ are the $x$-coordinates of the points of intersection of the curves $C_1$ and $C_2$ such that
+  $$\alpha_1<\alpha_2<\cdots<\alpha_n.$$
+stem: |
+  The value of $n$ is ______.
+media: []
+answer:
+  key_text: '[11]'
+  status: ok
+  accepted:
+  - 11
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $e^{-x}>0$, so the curves meet where $\sin x+\cos x=1$, i.e. $\sin\left(x+\frac\pi4\right)=\frac1{\sqrt2}$: $x=2k\pi$ or $x=\frac\pi2+2k\pi$.
+
+  In $[0,10\pi]$: $x=0,2\pi,\dots,10\pi$ (6 values) and $x=\frac\pi2,\frac{5\pi}2,\dots,\frac{17\pi}2$ (5 values). $n=11$.
+original: null
+variant_of: null

@@ -1,0 +1,55 @@
+id: adv-2026-p2-mat-08
+subject: Mathematics
+chapter: differential-equations
+topic: linear-differential-equations
+type: multiple
+difficulty: medium
+difficulty_reason: 'A one-line linear equation, then sign of $f''$ and a cubic with two positive roots.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $y=f(x)$ be the real valued function defined on the interval $(0,\infty)$, satisfying $y(1)=0$ and the differential equation
+  $$x\frac{dy}{dx}=y-x^3.$$
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: 'The function $f$ has a local minimum at $x=\dfrac1{\sqrt3}$'
+- key: B
+  text: 'The function $f$ has a local maximum at $x=\dfrac1{\sqrt3}$'
+- key: C
+  text: 'The function $f$ is increasing in the interval $(1,2)$'
+- key: D
+  text: 'If $g(x)=4x^3-5x^2+\dfrac32x$ for $x>0$, then the number of elements in the set $\{x\in(0,\infty):f(x)=g(x)\}$ is $2$'
+answer:
+  key_text: 'BD'
+  status: ok
+  accepted:
+  - [B, D]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\dfrac{d}{dx}\left(\dfrac yx\right)=\dfrac{xy'-y}{x^2}=-x$, so $\dfrac yx=-\dfrac{x^2}2+C$; $y(1)=0$ gives $C=\frac12$. Hence $f(x)=\dfrac{x-x^3}{2}$.
+
+  $f'(x)=\frac12(1-3x^2)$, zero at $x=\frac1{\sqrt3}$, and $f''=-3x<0$: a local maximum. (B) true, (A) false.
+
+  On $(1,2)$, $f'<0$, so $f$ decreases. (C) false.
+
+  $f=g$: $\frac x2-\frac{x^3}2=4x^3-5x^2+\frac32x\iff x\left(\frac92x^2-5x+1\right)=0$. For $x>0$: $9x^2-10x+2=0$, $x=\frac{5\pm\sqrt7}{9}$, both positive. Two elements. (D) true.
+
+  The answer is (B), (D).
+original: null
+variant_of: null

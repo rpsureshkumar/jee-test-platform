@@ -1,0 +1,53 @@
+id: adv-2026-p2-mat-03
+subject: Mathematics
+chapter: differential-equations
+topic: variable-separable
+type: single
+difficulty: medium
+difficulty_reason: 'The right side factorises into a function of $x$ times a function of $y$; after separating, a quadratic in $y^2$ remains.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $y:(-\infty,\infty)\to(0,\infty)$ be the solution of the differential equation
+  $$\frac{dy}{dx}=\frac{e^{5x}y^3+y^3}{e^x+e^xy^4},$$
+  satisfying $y(0)=\frac1{\sqrt2}$. Then the value of $y(\log_e 2)$ is
+media: []
+options:
+- key: A
+  text: '$\sqrt{\dfrac{5+\sqrt{35}}{2}}$'
+- key: B
+  text: '$\sqrt{\dfrac{7+\sqrt{53}}{2}}$'
+- key: C
+  text: '$\dfrac{7+\sqrt{53}}{2}$'
+- key: D
+  text: '$\dfrac{5+\sqrt{35}}{2}$'
+answer:
+  key_text: 'B'
+  status: ok
+  accepted:
+  - [B]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\dfrac{dy}{dx}=\dfrac{y^3(e^{5x}+1)}{e^x(1+y^4)}$, so $\left(y^{-3}+y\right)dy=\left(e^{4x}+e^{-x}\right)dx$.
+
+  Integrating: $-\dfrac1{2y^2}+\dfrac{y^2}2=\dfrac{e^{4x}}4-e^{-x}+C$. At $x=0$, $y^2=\frac12$: $-1+\frac14=\frac14-1+C$, so $C=0$.
+
+  At $x=\log_e2$: right side $=\frac{16}4-\frac12=\frac72$. With $u=y^2$: $\frac u2-\frac1{2u}=\frac72$, i.e. $u^2-7u-1=0$, so $u=\frac{7+\sqrt{53}}2$ (positive root).
+
+  $y=\sqrt{\dfrac{7+\sqrt{53}}2}$. The answer is (B).
+original: null
+variant_of: null

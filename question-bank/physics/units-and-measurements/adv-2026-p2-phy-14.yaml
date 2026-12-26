@@ -1,0 +1,38 @@
+id: adv-2026-p2-phy-14
+subject: Physics
+chapter: units-and-measurements
+topic: dimensional-analysis
+type: numerical
+difficulty: easy
+difficulty_reason: 'Recognise $\sqrt{\mu_0/\epsilon_0}$ as a resistance and scale the ohm.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 14
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  In a new system of units, the units of mass, length, time and current are $5$ kg, $5$ m, $5$ s and $5$ A, respectively. If $\mu_0$ and $\epsilon_0$ are the permeability and permittivity of free space, respectively, then in this new system of units, the magnitude of one SI unit of $\sqrt{\mu_0/\epsilon_0}$, is:
+media: []
+answer:
+  key_text: '[25]'
+  status: ok
+  accepted:
+  - 25
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\sqrt{\mu_0/\epsilon_0}$ is an impedance, unit ohm: $[\text{M}\,\text{L}^2\text{T}^{-3}\text{A}^{-2}]$.
+
+  The new unit of resistance is $\dfrac{5\cdot5^2}{5^3\cdot5^2}\ \Omega=\dfrac1{25}\ \Omega$, so one ohm is $25$ new units.
+original: null
+variant_of: null

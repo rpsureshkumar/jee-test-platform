@@ -1,0 +1,56 @@
+id: adv-2026-p2-che-06
+subject: Chemistry
+chapter: p-block-elements
+topic: xenon-compounds
+type: multiple
+difficulty: easy
+difficulty_reason: 'Recall of xenon fluoride preparations and VSEPR shapes.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 25
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Correct statement(s) about the compounds **P**, **Q** and **R** is(are)
+
+  $$\ce{Xe(g) + F2(g) ->[873\ K,\ 7\ bar] P}\qquad(1:5\ \text{ratio})$$
+  $$\ce{P + O2F2 ->[143\ K] Q + O2}$$
+  $$\ce{Q + H2O ->[\text{complete hydrolysis}] R + HF}$$
+media: []
+options:
+- key: A
+  text: '**P** has two lone pairs of electrons on the central atom.'
+- key: B
+  text: '**Q** has a perfect octahedral geometry.'
+- key: C
+  text: '**Q** can act as a fluorinating agent.'
+- key: D
+  text: 'The molecular structure of **R** is trigonal pyramidal.'
+answer:
+  key_text: 'ACD'
+  status: ok
+  accepted:
+  - [A, C, D]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\ce{Xe + 2F2 -> XeF4}$ (**P**) at 873 K, 7 bar. $\ce{XeF4 + O2F2 -> XeF6 + O2}$ (**Q**) at 143 K. $\ce{XeF6 + 3H2O -> XeO3 + 6HF}$ (**R** $=\ce{XeO3}$).
+
+  (A) $\ce{XeF4}$: 4 bond pairs and 2 lone pairs on Xe. True.
+  (B) $\ce{XeF6}$ has a lone pair as well as six bonds: distorted octahedral. False.
+  (C) $\ce{XeF6}$ is a strong fluorinating agent. True.
+  (D) $\ce{XeO3}$: three bonds and one lone pair, trigonal pyramidal. True.
+
+  The answer is (A), (C), (D).
+original: null
+variant_of: null

@@ -1,0 +1,45 @@
+id: adv-2026-p2-che-18
+subject: Chemistry
+chapter: organic-chemistry-basic-principles
+topic: quantitative-analysis
+type: numerical
+difficulty: medium
+difficulty_reason: 'Same sequence as the previous part; one sulphur per molecule of M.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 18
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 30
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Consider the following reaction sequence in which **J**, **K**, **L** and **M** are the major products.
+
+  m-Xylene is treated with (1) $\ce{ClCOCH2Cl}$, anhydrous $\ce{AlCl3}$; (2) $\ce{NaI}$, heat; (3) sodium 3-nitrophenoxide, to give **J**. **J** is treated with (1) $\ce{NaBH4}$; (2) $\ce{PBr3}$ to give **K** (molar mass: 350 g/mol). **K** with excess $\ce{NH3}$ gives **L** (nitrogen containing compound); **K** with $\ce{PhSNa}$ gives **M** (sulphur containing compound).
+
+  Given: Atomic mass (in amu): H : 1, C : 12, N : 14, O : 16, S : 32, Br : 80, Ba : 137
+stem: |
+  In sulphur estimation by Carius method, the amount of $\ce{BaSO4}$ formed from 3.79 g of **M** is ____ g.
+media:
+- file: media/adv-2026-p2-che-17/scheme.png
+  alt: 'Reaction scheme as printed: m-xylene; reagents 1. chloroacetyl chloride, anhydrous AlCl3; 2. NaI, heat; 3. sodium 3-nitrophenoxide; gives J. J with 1. NaBH4; 2. PBr3 gives K (molar mass 350 g/mol). K with excess NH3 gives L (nitrogen containing compound); K with PhSNa gives M (sulphur containing compound).'
+answer:
+  key_text: '[2.33]'
+  status: ok
+  accepted:
+  - 2.33
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  **K** $=\ce{ArCHBrCH2OAr'}$ (see the previous part). $\ce{PhS-}$ displaces bromide: **M** $=\ce{ArCH(SPh)CH2OAr'}$, $\ce{C22H21NO3S}$, $264+21+14+48+32=379$ g/mol.
+
+  $3.79$ g is $0.010$ mol of **M**, containing $0.010$ mol S, which gives $0.010$ mol $\ce{BaSO4}$ $=0.010\times233=2.33$ g.
+original: null
+variant_of: null

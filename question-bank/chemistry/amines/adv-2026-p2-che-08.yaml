@@ -1,0 +1,61 @@
+id: adv-2026-p2-che-08
+subject: Chemistry
+chapter: amines
+topic: diazonium-salts
+type: multiple
+difficulty: medium
+difficulty_reason: 'Two sequences (protected nitration and diazotisation; cumene process and Kolbe) meet in an azo coupling.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  In the following reaction sequence, **P**, **Q**, **S** and **T** are the major products.
+
+  Aniline is treated with (1) $\ce{(CH3CO)2O}$, pyridine; (2) conc. $\ce{HNO3}$, conc. $\ce{H2SO4}$, 288 K, to give **P**. **P** with (1) $\ce{H3O+}$; (2) $\ce{NaNO2}$/HCl, 273–278 K gives **Q**. Cumene is treated with (1) $\ce{O2}/\ce{H3O+}$; (2) $\ce{NaOH}/\ce{CO2}$; (3) $\ce{H3O+}$ to give **S**. **Q** with **S** in aqueous NaOH gives **T**.
+
+  The correct statement(s) about **P**, **Q**, **S** and **T** is(are)
+media:
+- file: media/adv-2026-p2-che-08/scheme.png
+  alt: 'Reaction scheme as printed: aniline with 1. acetic anhydride, pyridine; 2. conc. HNO3, conc. H2SO4, 288 K gives P; P with 1. H3O+; 2. NaNO2/HCl, 273-278 K gives Q. Cumene with 1. O2/H3O+; 2. NaOH/CO2; 3. H3O+ gives S; S with Q in aqueous NaOH gives T.'
+options:
+- key: A
+  text: '**Q** on treatment with ethanol generates an aromatic aldehyde.'
+- key: B
+  text: '**S** gives positive phthalein dye test.'
+- key: C
+  text: '**P** is a dinitro compound.'
+- key: D
+  text: '**T** is a coloured compound.'
+answer:
+  key_text: 'BD'
+  status: ok
+  accepted:
+  - [B, D]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Acetylation then nitration gives 4-nitroacetanilide (**P**, one nitro group). Hydrolysis gives 4-nitroaniline; diazotisation gives 4-nitrobenzenediazonium chloride (**Q**).
+
+  Cumene with $\ce{O2}$ then acid gives phenol (and acetone); Kolbe reaction with $\ce{NaOH/CO2}$ and acidification gives salicylic acid (**S**). **Q** couples with salicylate in alkali para to the OH, giving an azo dye (**T**).
+
+  (A) Ethanol reduces the diazonium group to H, giving nitrobenzene, not an aldehyde. False.
+  (B) **S** is a phenol with a free para position, so it condenses with phthalic anhydride: positive phthalein test. True.
+  (C) **P** is mononitro. False.
+  (D) **T** is an azo compound, coloured. True.
+
+  The answer is (B), (D).
+original: |
+  The reaction sequence is printed as a scheme; it is written out in words in the stem.
+variant_of: null

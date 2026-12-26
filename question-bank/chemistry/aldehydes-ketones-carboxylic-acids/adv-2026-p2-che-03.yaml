@@ -1,0 +1,49 @@
+id: adv-2026-p2-che-03
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: aldol-and-cannizzaro
+type: single
+difficulty: medium
+difficulty_reason: 'Ozonolysis of polyisoprene to 4-oxopentanal, then an intramolecular aldol into a five-membered ring.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 22
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Natural rubber on complete ozonolysis ($\ce{O3}$/Zn-$\ce{H2O}$) gives compound **X** as the major product. **X** gives positive iodoform and Tollen's tests. **X** on heating with aqueous NaOH gives **Y** as the major product. **Y** is
+media:
+- file: media/adv-2026-p2-che-03/options.png
+  alt: 'Four structures. A: cyclopent-2-en-1-one. B: a cyclopropane bearing OH on one carbon and an acetyl group on the adjacent carbon. C: a cyclohexa-1,4-diene bearing acetyl groups at C1 and C4. D: a bicyclic compound, a seven-membered ring with a C=C and a ketone fused to a five-membered cyclic hemiacetal (ring O, OH on the carbon next to it) with a methyl at the ring junction.'
+options:
+- key: A
+  text: 'Structure (A) in the figure'
+- key: B
+  text: 'Structure (B) in the figure'
+- key: C
+  text: 'Structure (C) in the figure'
+- key: D
+  text: 'Structure (D) in the figure'
+answer:
+  key_text: 'A'
+  status: ok
+  accepted:
+  - [A]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Natural rubber is cis-1,4-polyisoprene, $\ce{-[CH2-C(CH3)=CH-CH2]_n-}$. Cleaving every $\ce{C=C}$ gives $\ce{CH3COCH2CH2CHO}$ (4-oxopentanal), **X**: a methyl ketone (iodoform) and an aldehyde (Tollens').
+
+  With aqueous NaOH the enolate of the methyl group attacks the aldehyde intramolecularly, forming a five-membered ring (3-hydroxycyclopentanone), which dehydrates on heating to cyclopent-2-en-1-one, **Y**. The answer is (A).
+original: null
+variant_of: null

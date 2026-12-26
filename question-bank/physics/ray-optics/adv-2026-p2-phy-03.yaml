@@ -1,0 +1,49 @@
+id: adv-2026-p2-phy-03
+subject: Physics
+chapter: ray-optics
+topic: prism
+type: single
+difficulty: medium
+difficulty_reason: 'The smallest minimum deviation occurs at the smallest refractive index, found by minimising $n(\lambda)$.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 10
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  A beam of polychromatic light passes through a thin prism of prism angle $6^\circ$. The refractive index of the material of the prism varies with wavelength $(\lambda)$ as $n(\lambda)=\alpha\lambda+\dfrac{\beta}{\lambda^2}$, where $\alpha=3\ \mu\text{m}^{-1}$ and $\beta=0.096\ \mu\text{m}^2$. If $\lambda_{\min}$ is the wavelength at which the angle of minimum deviation $D_m$ is smallest, then the correct value of $D_m$ at $\lambda_{\min}$ is
+media: []
+options:
+- key: A
+  text: '$6.4^\circ$'
+- key: B
+  text: '$4.8^\circ$'
+- key: C
+  text: '$3.2^\circ$'
+- key: D
+  text: '$2.4^\circ$'
+answer:
+  key_text: 'B'
+  status: ok
+  accepted:
+  - [B]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  For a thin prism $D_m=(n-1)A$, smallest when $n$ is smallest.
+
+  $\dfrac{dn}{d\lambda}=\alpha-\dfrac{2\beta}{\lambda^3}=0\Rightarrow\lambda^3=\dfrac{2\times0.096}{3}=0.064$, so $\lambda_{\min}=0.4\ \mu$m.
+
+  $n=3\times0.4+\dfrac{0.096}{0.16}=1.2+0.6=1.8$ and $D_m=0.8\times6^\circ=4.8^\circ$. The answer is (B).
+original: null
+variant_of: null

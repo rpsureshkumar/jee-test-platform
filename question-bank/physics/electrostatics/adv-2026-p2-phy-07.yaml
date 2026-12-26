@@ -1,0 +1,55 @@
+id: adv-2026-p2-phy-07
+subject: Physics
+chapter: electrostatics
+topic: electric-potential
+type: multiple
+difficulty: medium
+difficulty_reason: 'Equal-magnitude potentials give an Apollonius circle (or a bisector for $|m|=1$); each option is a short algebra check.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Two charges $Q_1=q$ and $Q_2=mq$ are placed at the points $P_1(a,b)$ and $P_2(ma,mb)$, respectively, in the $XY$ plane, where $a,b\ne0$ and $m\ne0,1$. If $V_1$ is the potential at a point in the $XY$ plane due to charge $Q_1$ and $V_2$ is the potential at that point due to charge $Q_2$. Correct statement(s) for the points at which $|V_1|=|V_2|$ is/are:
+media: []
+options:
+- key: A
+  text: 'For $m=-1$, locus of these points is $ax+by=0$.'
+- key: B
+  text: 'For $m=2$, the locus of these points is a circle of radius $\dfrac23\sqrt{a^2+b^2}$ centered at $\left(\dfrac23a,\dfrac23b\right)$'
+- key: C
+  text: 'For $m=-2$, the locus of these points is a circle of radius $2\sqrt{a^2+b^2}$ centered at $(2a,2b)$'
+- key: D
+  text: 'For $m=-3$, locus of these points is $3bx+3ay=0$.'
+answer:
+  key_text: 'ABC'
+  status: ok
+  accepted:
+  - [A, B, C]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $|V_1|=|V_2|\iff\dfrac{|q|}{r_1}=\dfrac{|m||q|}{r_2}\iff r_2^2=m^2r_1^2$, where $r_1,r_2$ are distances to $P_1,P_2$.
+
+  (A) $m=-1$, $P_2=(-a,-b)$, $r_1=r_2$: the perpendicular bisector through the origin, $ax+by=0$. True.
+
+  (B) $m=2$: $(x-2a)^2+(y-2b)^2=4[(x-a)^2+(y-b)^2]\iff x^2+y^2-\frac43ax-\frac43by=0$: centre $\left(\frac23a,\frac23b\right)$, radius $\frac23\sqrt{a^2+b^2}$. True.
+
+  (C) $m=-2$: $(x+2a)^2+(y+2b)^2=4[(x-a)^2+(y-b)^2]\iff x^2+y^2-4ax-4by=0$: centre $(2a,2b)$, radius $2\sqrt{a^2+b^2}$. True.
+
+  (D) $m=-3$, $|m|\ne1$: the locus is a circle, not a line. False.
+
+  The answer is (A), (B), (C).
+original: null
+variant_of: null

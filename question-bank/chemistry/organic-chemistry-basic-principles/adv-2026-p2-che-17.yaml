@@ -1,0 +1,49 @@
+id: adv-2026-p2-che-17
+subject: Chemistry
+chapter: organic-chemistry-basic-principles
+topic: quantitative-analysis
+type: numerical
+difficulty: hard
+difficulty_reason: 'Five-step sequence checked by the given molar mass of K, and the trap that nitro nitrogen is not estimated by Kjeldahl''s method.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 30
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Consider the following reaction sequence in which **J**, **K**, **L** and **M** are the major products.
+
+  m-Xylene is treated with (1) $\ce{ClCOCH2Cl}$, anhydrous $\ce{AlCl3}$; (2) $\ce{NaI}$, heat; (3) sodium 3-nitrophenoxide, to give **J**. **J** is treated with (1) $\ce{NaBH4}$; (2) $\ce{PBr3}$ to give **K** (molar mass: 350 g/mol). **K** with excess $\ce{NH3}$ gives **L** (nitrogen containing compound); **K** with $\ce{PhSNa}$ gives **M** (sulphur containing compound).
+
+  Given: Atomic mass (in amu): H : 1, C : 12, N : 14, O : 16, S : 32, Br : 80, Ba : 137
+stem: |
+  The volume of 1 M aqueous $\ce{H2SO4}$ required to completely neutralize the ammonia evolved from 5.72 g of **L** in Kjeldahl's method of nitrogen estimation is ____ mL.
+media:
+- file: media/adv-2026-p2-che-17/scheme.png
+  alt: 'Reaction scheme as printed: m-xylene; reagents 1. chloroacetyl chloride, anhydrous AlCl3; 2. NaI, heat; 3. sodium 3-nitrophenoxide; gives J. J with 1. NaBH4; 2. PBr3 gives K (molar mass 350 g/mol). K with excess NH3 gives L (nitrogen containing compound); K with PhSNa gives M (sulphur containing compound).'
+answer:
+  key_text: '[10]'
+  status: ok
+  accepted:
+  - 10
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Friedel–Crafts acylation of m-xylene (at C4) gives 2,4-dimethylphenacyl chloride $\ce{ArCOCH2Cl}$; NaI exchanges Cl for I; 3-nitrophenoxide displaces I: **J** $=\ce{ArCOCH2OAr'}$ ($\ce{Ar}=$ 2,4-dimethylphenyl, $\ce{Ar'}=$ 3-nitrophenyl).
+
+  $\ce{NaBH4}$ reduces the ketone and $\ce{PBr3}$ replaces OH by Br: **K** $=\ce{ArCHBrCH2OAr'}$, $\ce{C16H16BrNO3}$, $192+16+80+14+48=350$ g/mol, as given.
+
+  **L** $=\ce{ArCH(NH2)CH2OAr'}$, $\ce{C16H18N2O3}$, $286$ g/mol. $5.72$ g is $0.020$ mol.
+
+  Kjeldahl's method converts amine nitrogen to ammonia but not nitro nitrogen, so $0.020$ mol $\ce{NH3}$ is evolved, needing $0.010$ mol $\ce{H2SO4}$: $10$ mL of 1 M acid.
+original: null
+variant_of: null

@@ -1,0 +1,55 @@
+id: adv-2026-p2-che-05
+subject: Chemistry
+chapter: chemical-kinetics
+topic: integrated-rate-laws
+type: multiple
+difficulty: easy
+difficulty_reason: 'Sketch $[\mathrm P]$, $d[\mathrm R]/dt$, $d[\mathrm P]/dt$ and $k$ from the first-order law and check signs and curvature.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 25
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  For a first-order reaction $\ce{R -> P}$ at a given temperature, $k$ is the rate constant. For this reaction, at the given temperature, the concentrations of **R** and **P** at a time $t$ are $[\mathbf R]$ and $[\mathbf P]$, respectively. The correct graphical representation(s) for this reaction is(are)
+media:
+- file: media/adv-2026-p2-che-05/options.png
+  alt: 'Four graphs. A: [P] against t, starting at zero and rising ever more steeply (concave up). B: d[R]/dt against [R], a straight line through the origin with positive slope. C: d[P]/dt against t, starting high and decaying towards zero. D: k against t, a horizontal line.'
+options:
+- key: A
+  text: '$[\mathbf P]$ against $t$ as in graph (A)'
+- key: B
+  text: '$\dfrac{d[\mathbf R]}{dt}$ against $[\mathbf R]$ as in graph (B)'
+- key: C
+  text: '$\dfrac{d[\mathbf P]}{dt}$ against $t$ as in graph (C)'
+- key: D
+  text: '$k$ against $t$ as in graph (D)'
+answer:
+  key_text: 'CD'
+  status: ok
+  accepted:
+  - [C, D]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $[\mathrm R]=[\mathrm R]_0e^{-kt}$ and $[\mathrm P]=[\mathrm R]_0(1-e^{-kt})$.
+
+  (A) $[\mathrm P]$ rises but levels off (concave down), not upward-curving. False.
+  (B) $\dfrac{d[\mathrm R]}{dt}=-k[\mathrm R]$ is negative, a line of negative slope. False.
+  (C) $\dfrac{d[\mathrm P]}{dt}=k[\mathrm R]_0e^{-kt}$ decays exponentially. True.
+  (D) $k$ is constant at a fixed temperature. True.
+
+  The answer is (C), (D).
+original: |
+  Options (A) to (D) are graphs only.
+variant_of: null

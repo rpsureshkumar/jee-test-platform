@@ -1,0 +1,51 @@
+id: adv-2026-p2-phy-01
+subject: Physics
+chapter: current-electricity
+topic: drift-velocity
+type: single
+difficulty: easy
+difficulty_reason: 'Wire resistance from conductivity, current from the circuit, electron density from density and atomic mass.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 10
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  A metal wire of cross-sectional area $0.5\ \text{mm}^2$ and length $100$ m is connected across a battery of e.m.f. $2$ V and internal resistance $1\ \Omega$. The density, atomic mass and electrical conductivity of the metal are $6.35\times10^3\ \text{kg m}^{-3}$, $63.5$ gm/mole and $2\times10^8\ \text{mho m}^{-1}$, respectively. Assuming one conduction electron per atom of the metal, the drift velocity (in $\text{mm s}^{-1}$) of the electrons in the wire is:
+
+  [Take Avogadro's number as $6\times10^{23}$ and charge of the electron as $1.6\times10^{-19}$ C.]
+media: []
+options:
+- key: A
+  text: '0.052'
+- key: B
+  text: '0.104'
+- key: C
+  text: '0.208'
+- key: D
+  text: '0.156'
+answer:
+  key_text: 'C'
+  status: ok
+  accepted:
+  - [C]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $R=\dfrac{L}{\sigma A}=\dfrac{100}{2\times10^8\times0.5\times10^{-6}}=1\ \Omega$, so $I=\dfrac{2}{1+1}=1$ A.
+
+  $n=\dfrac{\rho N_A}{M}=\dfrac{6.35\times10^3\times6\times10^{23}}{63.5\times10^{-3}}=6\times10^{28}\ \text{m}^{-3}$.
+
+  $v_d=\dfrac{I}{neA}=\dfrac{1}{6\times10^{28}\times1.6\times10^{-19}\times0.5\times10^{-6}}=2.08\times10^{-4}\ \text{m s}^{-1}=0.208\ \text{mm s}^{-1}$. The answer is (C).
+original: null
+variant_of: null

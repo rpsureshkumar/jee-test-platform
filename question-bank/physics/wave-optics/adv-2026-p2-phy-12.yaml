@@ -1,0 +1,40 @@
+id: adv-2026-p2-phy-12
+subject: Physics
+chapter: wave-optics
+topic: polarisation
+type: numerical
+difficulty: medium
+difficulty_reason: 'Brewster''s law at the water–medium interface, then Snell''s law through parallel layers back to water.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  As shown in the figure, a ray $AB$ of unpolarized light enters from water of refractive index $n_w=4/3$ into a medium of refractive index $n_p=4/\sqrt3$ after passing through a glass plate of refractive index $n_g=1.5$ and a layer of water. At a particular incident angle $i$ the reflected ray $CD$ is polarized in the direction as shown in the figure. The value of $i$ (in degrees) is:
+media:
+- file: media/adv-2026-p2-phy-12/layers.png
+  alt: 'Horizontal layers from bottom to top: water (n_w = 4/3), glass plate (n_g = 1.5), water layer (n_w = 4/3), medium (n_p = 4/root 3). Ray AB comes up through the bottom water at angle i to the normal, refracts through glass and water, reflects at the water to medium interface (part transmits), and returns down through water and glass, leaving at C as ray CD into the bottom water. CD is marked with dots only (polarised perpendicular to the plane of the figure).'
+answer:
+  key_text: '[60]'
+  status: ok
+  accepted:
+  - 60
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $CD$ is completely polarised, so reflection at the water–medium interface happens at Brewster's angle: $\tan\theta_B=\dfrac{n_p}{n_w}=\dfrac{4/\sqrt3}{4/3}=\sqrt3$, $\theta_B=60^\circ$.
+
+  For parallel layers $n\sin\theta$ is the same in every layer, and the ray starts and reaches the interface in water, so $n_w\sin i=n_w\sin\theta_B$ and $i=60^\circ$.
+original: null
+variant_of: null

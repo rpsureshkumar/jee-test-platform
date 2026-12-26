@@ -1,0 +1,41 @@
+id: adv-2026-p2-phy-11
+subject: Physics
+chapter: units-and-measurements
+topic: errors
+type: numerical
+difficulty: medium
+difficulty_reason: 'Error propagation through $\lambda=a\sin\theta$ with the angle error converted to radians.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  In a single slit diffraction experiment, a slit of width $(0.016\pm0.002)$ mm is used to measure the wavelength of a monochromatic light source. In the diffraction pattern, the angular distance between the central maximum and first minimum is measured to be $(2^\circ\pm40')$. The value of the fractional error in the measurement of wavelength is:
+
+  [Given: $\sin(2^\circ)=0.035$]
+media: []
+answer:
+  key_text: '[0.43 to 0.50]'
+  status: ok
+  accepted: []
+  range: {min: 0.43, max: 0.5}
+  integer: false
+checked_by: null
+solution: |
+  First minimum: $\lambda=a\sin\theta$, so $\dfrac{\Delta\lambda}\lambda=\dfrac{\Delta a}a+\cot\theta\,\Delta\theta$.
+
+  $\dfrac{\Delta a}a=\dfrac{0.002}{0.016}=0.125$. $\Delta\theta=40'=\frac23^\circ=0.01164$ rad and $\cot2^\circ\approx\dfrac1{0.035}=28.6$, so $\cot\theta\,\Delta\theta\approx0.333$.
+
+  $\dfrac{\Delta\lambda}\lambda\approx0.125+0.333=0.46$.
+original: null
+variant_of: null

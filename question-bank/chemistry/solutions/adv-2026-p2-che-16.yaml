@@ -1,0 +1,46 @@
+id: adv-2026-p2-che-16
+subject: Chemistry
+chapter: solutions
+topic: raoults-law
+type: numerical
+difficulty: easy
+difficulty_reason: 'Dalton''s law once $p^\circ_B$ is known.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 29
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Two volatile liquids A and B form an ideal solution. Consider a 5 molal solution of B in A inside a closed container having a total vapour pressure of 100 mm Hg at 300 K. The vapour pressure of pure A at 300 K is 105 mm Hg. Assume that A and B behave as ideal gases in the vapour phase.
+
+  Given:
+  The gas constant $R=0.08\ \text{L atm K}^{-1}\text{mol}^{-1}$
+  Molar mass of A is $50\ \text{g mol}^{-1}$
+  Molar mass of B is $57\ \text{g mol}^{-1}$
+  Density of liquid B at 300 K is $0.5$ g/mL
+  $1\ \text{atm}=760$ mm Hg
+stem: |
+  The mole fraction of B in vapour phase which is in equilibrium with this solution is ____.
+media: []
+answer:
+  key_text: '[0.16]'
+  status: ok
+  accepted:
+  - 0.16
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  From the previous part, $x_B=0.2$ and $p^\circ_B=80$ mm Hg (from $100=0.8\times105+0.2\,p^\circ_B$).
+
+  $y_B=\dfrac{x_Bp^\circ_B}{P}=\dfrac{0.2\times80}{100}=0.16$.
+original: null
+variant_of: null

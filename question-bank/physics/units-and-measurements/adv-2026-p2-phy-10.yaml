@@ -1,0 +1,45 @@
+id: adv-2026-p2-phy-10
+subject: Physics
+chapter: units-and-measurements
+topic: measuring-instruments
+type: numerical
+difficulty: easy
+difficulty_reason: 'Find the zero error from the known wire, then correct the second reading.'
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Two thin wires, Wire-1 of diameter $0.650$ mm and Wire-2 of unknown diameter $d$ are given. To obtain the value of $d$, the diameters of the two wires are measured with a screw gauge. The screw gauge has a pitch of $0.5$ mm and there are $100$ divisions on the circular scale (CS). The smallest division on the linear scale (LS) is $0.5$ mm. The table shows the readings of LS and CS for the measurements. The value of $d$ (in µm) is:
+
+  | | LS (mm) | CS |
+  |---|---|---|
+  | Wire-1 | 0.5 | 42 |
+  | Wire-2 | 1.5 | 95 |
+media: []
+answer:
+  key_text: '[1915]'
+  status: ok
+  accepted:
+  - 1915
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Least count $=\dfrac{0.5}{100}=0.005$ mm.
+
+  Wire-1 reads $0.5+42\times0.005=0.710$ mm against a true $0.650$ mm, so the zero error is $+0.060$ mm.
+
+  Wire-2 reads $1.5+95\times0.005=1.975$ mm; corrected $d=1.975-0.060=1.915$ mm $=1915\ \mu$m.
+original: null
+variant_of: null
