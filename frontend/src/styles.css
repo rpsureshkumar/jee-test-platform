@@ -1,0 +1,21 @@
+:root {
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --color-text: #1b1f24;
+  --color-bg: #ffffff;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --page-max: 60rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
