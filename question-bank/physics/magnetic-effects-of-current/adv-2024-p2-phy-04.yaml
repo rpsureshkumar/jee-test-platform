@@ -5,7 +5,7 @@ topic: torque-on-current-loop
 type: single
 difficulty: medium
 difficulty_reason: The magnetic torque depends on the tilt through $\cos\theta$ and must be balanced against gravity about PQ.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,6 +40,12 @@ answer:
   - - A
   range: null
   integer: false
+checked_by:
+  answer: '(A)'
+  method: 'I pi r^2 B0 cos(theta) = m g r sin(theta).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The magnetic moment $\mu=I\pi r^2$ is normal to the plane of the loop, which is horizontal when the loop hangs vertically. After the loop turns by $\theta$ about PQ, the moment makes angle $90^\circ-\theta$ with the vertical field, so the magnetic torque about PQ is $\mu B_0\sin(90^\circ-\theta)=I\pi r^2B_0\cos\theta$.
   The centre of the loop is at distance $r$ from PQ, so gravity gives a restoring torque $mgr\sin\theta$.

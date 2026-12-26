@@ -5,7 +5,7 @@ topic: phenols
 type: numerical
 difficulty: hard
 difficulty_reason: Identifying phloroglucinol from its tautomerism, then exhaustive C-methylation and a hindered Grignard reaction.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,6 +32,12 @@ answer:
   - 12
   range: null
   integer: true
+checked_by:
+  answer: '12'
+  method: 'Phloroglucinol (trione tautomer), hexamethylated trione, Grignard addition of three isobutyl groups: 6 + 6 methyls.'
+  minutes: 6
+  result: 'Mine is one of the two values the key accepts.'
+  date: 2026-12-26
 solution: |
   A phenol $\ce{C6H6O3}$ with no intramolecular hydrogen bond that forms a trioxime is phloroglucinol (benzene-1,3,5-triol), which reacts in its keto form, cyclohexane-1,3,5-trione.
   With excess $\ce{CH3I}$/KOH every ring $\ce{CH2}$ between two carbonyls is methylated twice: **R** is 2,2,4,4,6,6-hexamethylcyclohexane-1,3,5-trione, with $6$ methyl groups.

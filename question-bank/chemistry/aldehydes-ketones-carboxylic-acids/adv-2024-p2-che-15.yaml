@@ -5,7 +5,7 @@ topic: ozonolysis-and-iodoform
 type: numerical
 difficulty: medium
 difficulty_reason: Condensation polymer mass with the number of water molecules lost.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -34,6 +34,12 @@ answer:
   - 93018
   range: null
   integer: false
+checked_by:
+  answer: '93018'
+  method: '500 * 104 + 500 * 118 - 999 * 18.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Oxidative ozonolysis turns $\ce{-CH=CH-}$ into two $\ce{-COOH}$ groups, adding four O atoms in all, so
   $$M_{\mathbf Q}+M_{\mathbf R}=M_{\mathbf P}+64=158+64=222.$$

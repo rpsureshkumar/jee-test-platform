@@ -5,7 +5,7 @@ topic: counting-functions
 type: numerical
 difficulty: medium
 difficulty_reason: Needs per-element counts for both sets and the observation that $Y$ is empty.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,6 +39,12 @@ answer:
     min: 35.99
     max: 36.01
   integer: false
+checked_by:
+  answer: '36'
+  method: 'n(Y) = 0 (at most 4 a per b); n(Z) = 4*3*3*3*3*4 = 1296 = 36^2.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   For each $b\in S$, the number of $a$ with $|a-b|\ge2$ is $4,3,3,3,3,4$ for $b=1,\dots,6$.
 

@@ -5,7 +5,7 @@ topic: principal-values
 type: single
 difficulty: easy
 difficulty_reason: Direct use of the double-angle and difference formulas for tangent.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,6 +40,12 @@ answer:
   - - B
   range: null
   integer: false
+checked_by:
+  answer: '(B)'
+  method: 'tan a = 3/4, tan 2b = 4/3, tan(a - 2b) = -7/24.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Let $a=\sin^{-1}\frac{3}{5}$ and $b=\cos^{-1}\frac{2}{\sqrt5}$; both lie in $\left(0,\frac{\pi}{2}\right)$.
   Then $\tan a=\frac{3}{4}$ and $\tan b=\frac{1}{2}$, so

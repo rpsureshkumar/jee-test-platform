@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: multiple
 difficulty: easy
 difficulty_reason: Two routine line-plane intersections followed by distances.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,6 +39,12 @@ answer:
     - C
   range: null
   integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Q = (2,5,3), R = (1,6,0); PQ = sqrt6, centroid (4/3, 14/3, 5/3), perimeter sqrt6 + sqrt11 + sqrt13.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Points on the first line: $(1+t,\,3+2t,\,2+t)$. In $L_1$: $(1+t)-(3+2t)+3(2+t)=6\Rightarrow 4+2t=6\Rightarrow t=1$, so $Q=(2,5,3)$ and $PQ=\sqrt{1+4+1}=\sqrt6$.
 

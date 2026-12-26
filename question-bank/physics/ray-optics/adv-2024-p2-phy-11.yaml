@@ -5,7 +5,7 @@ topic: prism
 type: numerical
 difficulty: medium
 difficulty_reason: Minimum deviation in the second prism must be traced back through the parallel faces into the first.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,6 +31,12 @@ answer:
   - 12
   range: null
   integer: true
+checked_by:
+  answer: '12'
+  method: 'Min deviation in P2: incidence 60 deg; in P1 r2 = 45 deg, r1 = 15 deg = pi/12.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   At minimum deviation in $P_2$ the refraction angle inside is $\frac{60^\circ}{2}=30^\circ$, so the angle of incidence on $P_2$ satisfies $\sin i=\sqrt3\sin30^\circ=\frac{\sqrt3}{2}$, $i=60^\circ$.
   The facing surfaces are parallel, so the ray leaves $P_1$ at $60^\circ$ to the normal: $\sqrt{\frac32}\sin r_2=\sin60^\circ\Rightarrow\sin r_2=\frac{1}{\sqrt2}$, $r_2=45^\circ$.

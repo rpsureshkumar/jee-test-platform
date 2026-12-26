@@ -5,7 +5,7 @@ topic: parabola
 type: multiple
 difficulty: medium
 difficulty_reason: Tangents from an external point, then an altitude in a symmetric triangle.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,6 +39,12 @@ answer:
     - C
   range: null
   integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Tangents from (-4,0) touch at t = +-sqrt2: (4, +-4sqrt2); OA1 = 4sqrt3, A1B1 = 8sqrt2, altitude from A1 meets the axis at (0,0).'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   For $y^2=8x$ ($a=2$) the tangent at $(2t^2,4t)$ is $ty=x+2t^2$. It passes through $(-4,0)$ when $2t^2=4$, i.e. $t=\pm\sqrt2$.
   So $A_1=(4,4\sqrt2)$ and $B_1=(4,-4\sqrt2)$ (or the other way round).

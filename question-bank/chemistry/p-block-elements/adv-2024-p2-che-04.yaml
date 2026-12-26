@@ -5,7 +5,7 @@ topic: phosphorus-halides
 type: single
 difficulty: hard
 difficulty_reason: Needs the ionic forms of phosphorus halides in polar media; the official key accepts two options.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,6 +39,12 @@ answer:
   - - B
   range: null
   integer: false
+checked_by:
+  answer: '(B)'
+  method: 'Ionic products in a polar solvent with [PCl4]+ cations; recall. The key accepts (A) or (B).'
+  minutes: 3
+  result: 'Mine is one of the two options the key accepts.'
+  date: 2026-12-26
 solution: |
   In a polar solvent $\ce{PCl5}$ ionises, $\ce{2PCl5 <=> [PCl4]+ + [PCl6]-}$, so fluorination gives ionic products built from tetrahedral cations and octahedral anions, not neutral molecules. Fluoride replaces chloride on phosphorus, so mixed and fully fluorinated anions such as $\ce{[PCl4F2]-}$ and $\ce{[PF6]-}$ form with $\ce{[PCl4]+}$, and with further fluorination $\ce{[PF4]+}$ also appears.
   Options (C) and (D) are neutral molecules (and (D) wrongly reduces phosphorus to $+3$), so they are ruled out.

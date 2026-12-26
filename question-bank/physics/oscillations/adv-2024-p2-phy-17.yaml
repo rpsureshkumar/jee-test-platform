@@ -5,7 +5,7 @@ topic: spring-mass-system
 type: numerical
 difficulty: hard
 difficulty_reason: Needs the relative coordinate and its amplitude from both displacement and velocity after the collision.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -34,6 +34,12 @@ answer:
     min: 4.2
     max: 4.3
   integer: false
+checked_by:
+  answer: '4.25'
+  method: 'At rest at the extremes; after collision v_cm = a omega/4, each particle a from equilibrium with speed a omega/4 relative to the centre of mass: b^2 = 17a^2/16.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   At $t_0=\frac{\pi}{2\omega}$ both particles are at their extreme positions and at rest: $x_1-x_2=2d+2a$.
   After the collision particle 2 moves at $\frac{a\omega}{2}$ and particle 1 is at rest.

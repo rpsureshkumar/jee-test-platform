@@ -5,7 +5,7 @@ topic: equations-and-roots
 type: single
 difficulty: medium
 difficulty_reason: Needs the zeros $x=1/\sqrt{n}$ and a careful count over each interval.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,6 +40,12 @@ answer:
   - - D
   range: null
   integer: false
+checked_by:
+  answer: '(D)'
+  method: 'Zeros x = 1/sqrt(n); pi^2 < n < pi^4 gives n = 10..97, 88 solutions.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   For $x>0$, $f(x)=0$ exactly when $\frac{\pi}{x^2}=n\pi$ for an integer $n\ge1$, i.e. $x=\frac{1}{\sqrt n}$.
 

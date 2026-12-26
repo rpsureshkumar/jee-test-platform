@@ -5,7 +5,7 @@ topic: electric-potential
 type: numerical
 difficulty: medium
 difficulty_reason: Superposition of a line-charge potential difference and a shell potential inside and outside.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,6 +33,12 @@ answer:
   - 171
   range: null
   integer: true
+checked_by:
+  answer: '171'
+  method: 'Wire 2k lambda ln4 = 126 V plus shell 90 - 45 = 45 V.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Wire: $V_P-V_R=\frac{\lambda}{2\pi\epsilon_0}\ln\frac{r_R}{r_P}=2\cdot9\times10^9\cdot5\times10^{-9}\cdot\ln4=90\times1.4=126\,\mathrm V$.
   Shell ($Q=10\,\mathrm{nC}$, radius $1\,\mathrm m$): inside, $V=\frac{kQ}{1}=90\,\mathrm V$; at $2\,\mathrm m$ from the centre, $V=\frac{kQ}{2}=45\,\mathrm V$, so this contributes $45\,\mathrm V$.

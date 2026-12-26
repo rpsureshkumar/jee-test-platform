@@ -5,7 +5,7 @@ topic: properties-of-definite-integrals
 type: numerical
 difficulty: medium
 difficulty_reason: Uses the previous result and reads $\int g$ as the area of a semicircle.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,6 +32,12 @@ answer:
     min: 0.24
     max: 0.26
   integer: false
+checked_by:
+  answer: '0.25'
+  method: 'int g = semicircle area pi^3/32, int f g = pi^3/64.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   From the symmetry $g\left(\frac\pi2-x\right)=g(x)$, $\int_0^{\pi/2}f g\,dx=\frac12\int_0^{\pi/2}g\,dx$.
   $\frac{\pi x}{2}-x^2=\left(\frac\pi4\right)^2-\left(x-\frac\pi4\right)^2$, so $y=g(x)$ is the upper half of a circle of radius $\frac\pi4$ and

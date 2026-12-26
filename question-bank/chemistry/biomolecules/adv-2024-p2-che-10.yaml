@@ -5,7 +5,7 @@ topic: nucleic-acids
 type: numerical
 difficulty: easy
 difficulty_reason: Counting base pairs and hydrogen bonds per pair.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,6 +33,12 @@ answer:
   - 41
   range: null
   integer: true
+checked_by:
+  answer: '41'
+  method: '7 A-T pairs * 2 * 1.0 + 6 G-C pairs * 3 * 1.5.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The strand has $13$ bases: A $4$, T $3$, G $3$, C $3$. So there are $7$ A-T pairs and $6$ G-C pairs in the duplex.
   An A-T pair has $2$ hydrogen bonds and a G-C pair has $3$:

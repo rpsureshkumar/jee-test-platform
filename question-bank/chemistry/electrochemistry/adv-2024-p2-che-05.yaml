@@ -5,7 +5,7 @@ topic: fuel-cells
 type: multiple
 difficulty: easy
 difficulty_reason: Writing the two half-reactions of a hydrazine-oxygen cell in alkaline medium.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,6 +41,12 @@ answer:
     - C
   range: null
   integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Alkaline hydrazine cell half-reactions.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Anode (oxidation): $\ce{N2H4 + 4OH- -> N2 + 4H2O + 4e-}$.
   Cathode (reduction): $\ce{O2 + 2H2O + 4e- -> 4OH-}$.

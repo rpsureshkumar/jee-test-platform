@@ -5,7 +5,7 @@ topic: reagents-and-sequences
 type: multiple
 difficulty: hard
 difficulty_reason: Each reagent must touch only its intended group, and the order decides whether the aldehyde survives.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,6 +41,12 @@ answer:
     - D
   range: null
   integer: false
+checked_by:
+  answer: '(C), (D)'
+  method: 'NaBH4 must come before the Stephen reduction so the CHO survives; Lindlar can be first or last; H3O+ after the nitrile has become CHO.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Changes needed: two $\ce{C#C}$ to cis $\ce{C=C}$ (Lindlar, $\ce{H2}$); ketone to secondary alcohol ($\ce{NaBH4}$, which leaves the ester and nitrile alone); nitrile to aldehyde (Stephen reduction, $\ce{SnCl2}/\ce{HCl}$ then hydrolysis); ethyl ester to acid and acetate to alcohol ($\ce{H3O+}$, which also hydrolyses the iminium salt from the Stephen step).
 

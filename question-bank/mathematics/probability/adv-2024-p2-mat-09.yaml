@@ -5,7 +5,7 @@ topic: conditional-probability
 type: numerical
 difficulty: easy
 difficulty_reason: Sequential draws without replacement; the conditional probability alone fixes $N$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,6 +29,12 @@ answer:
   - 11
   range: null
   integer: true
+checked_by:
+  answer: '11'
+  method: '(N - 9)/(N - 2) = 2/9 gives N = 11; first probability checks.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   After a white and a green ball are drawn, $N-2$ balls remain, of which $N-9$ are blue:
   $$P(B_3\mid W_1\cap G_2)=\frac{N-9}{N-2}=\frac29\Rightarrow 9N-81=2N-4\Rightarrow N=11.$$

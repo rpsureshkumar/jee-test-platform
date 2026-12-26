@@ -5,7 +5,7 @@ topic: errors
 type: numerical
 difficulty: easy
 difficulty_reason: One application of relative error propagation.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,6 +29,12 @@ answer:
   - 3
   range: null
   integer: true
+checked_by:
+  answer: '3'
+  method: '2(0.2/20) + 0.2/20 = 3%.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $V=\frac{\pi}{12}D^2h$, so $\frac{\Delta V}{V}=2\frac{\Delta D}{D}+\frac{\Delta h}{h}$.
   With $\Delta D=\Delta h=0.2\,\mathrm{cm}$ and $D=h=20.0\,\mathrm{cm}$: $\frac{\Delta V}{V}=3\times\frac{0.2}{20}=0.03$, i.e. $3\%$.

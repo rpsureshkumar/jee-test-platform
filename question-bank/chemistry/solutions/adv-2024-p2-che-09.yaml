@@ -5,7 +5,7 @@ topic: colligative-properties
 type: numerical
 difficulty: easy
 difficulty_reason: Ratio of two boiling-point elevations with the same masses.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,6 +31,12 @@ answer:
   - 150
   range: null
   integer: true
+checked_by:
+  answer: '150'
+  method: '(i_X/i_Y)(M_Y/M_X) = 1.2/0.8.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\Delta T_b=iK_b\,\frac{w_2/M}{w_1/1000}$. With the same $w_1$, $w_2$ and $K_b$:
   $$\frac{\Delta T_{b,1}}{\Delta T_{b,2}}=\frac{i_X}{i_Y}\cdot\frac{M_Y}{M_X}=1.2\times\frac{1}{0.8}=1.5,$$

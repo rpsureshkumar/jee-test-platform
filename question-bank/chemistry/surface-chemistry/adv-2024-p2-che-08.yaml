@@ -5,7 +5,7 @@ topic: adsorption
 type: numerical
 difficulty: easy
 difficulty_reason: Mole balance by back-titration, then area per molecule.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,6 +31,12 @@ answer:
   - 2500
   range: null
   integer: true
+checked_by:
+  answer: '2500'
+  method: '0.01 mol adsorbed = 6e21 molecules over 150 m^2.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Acetic acid taken: $0.100\times0.5=0.05\,\mathrm{mol}$. Unadsorbed: $0.040\times1=0.04\,\mathrm{mol}$. Adsorbed: $0.01\,\mathrm{mol}=6.0\times10^{21}$ molecules.
   Area per molecule: $\frac{150\,\mathrm{m^2}}{6.0\times10^{21}}=2.5\times10^{-20}\,\mathrm{m^2}=2500\times10^{-23}\,\mathrm{m^2}$. So $\mathbf P=2500$.

@@ -5,7 +5,7 @@ topic: properties-of-definite-integrals
 type: numerical
 difficulty: easy
 difficulty_reason: One use of $\int_0^a h(x)\,dx=\int_0^a h(a-x)\,dx$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,6 +32,12 @@ answer:
     min: 0
     max: 0
   integer: false
+checked_by:
+  answer: '0'
+  method: 'g symmetric about pi/4, sin^2 + cos^2 = 1, so int f g = (1/2) int g.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $g(x)=\sqrt{x\left(\frac\pi2-x\right)}$, so $g\left(\frac\pi2-x\right)=g(x)$. With $I=\int_0^{\pi/2}\sin^2x\,g(x)\,dx$, replacing $x$ by $\frac\pi2-x$ gives $I=\int_0^{\pi/2}\cos^2x\,g(x)\,dx$.
   Adding, $2I=\int_0^{\pi/2}g(x)\,dx$, so the required value is $0$.

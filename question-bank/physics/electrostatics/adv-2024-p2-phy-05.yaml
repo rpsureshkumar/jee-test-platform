@@ -5,7 +5,7 @@ topic: dipole-in-field
 type: multiple
 difficulty: medium
 difficulty_reason: Combines the field of a charged shell inside and outside with small-angle oscillation of a dipole.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -45,6 +45,12 @@ answer:
     - D
   range: null
   integer: false
+checked_by:
+  answer: '(B), (D)'
+  method: 'E = 0 inside; outside omega^2 = sigma p0 R^2/(eps0 I r^2).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Inside the shell ($r<R$) the field is zero, so there is no torque and no oscillation; (A) is false.
   Outside, $E=\frac{\sigma\cdot4\pi R^2}{4\pi\epsilon_0r^2}=\frac{\sigma R^2}{\epsilon_0r^2}$, radial. The torque $p_0E\sin\theta\approx p_0E\,\theta$ is restoring, so the dipole oscillates for every $r>R$; (B) is true, with

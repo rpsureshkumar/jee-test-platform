@@ -5,7 +5,7 @@ topic: area-between-curves
 type: single
 difficulty: medium
 difficulty_reason: The boundary must be identified first; the line and both parabolas meet at one point.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,6 +38,12 @@ answer:
   - - B
   range: null
   integer: false
+checked_by:
+  answer: '(B)'
+  method: 'Parabolas and line all meet at (2, 2*sqrt2); area = int_0^2 2sqrt(x) dx + triangle under the line from x = 2 to 5 = 8sqrt2/3 + 3sqrt2 = 17sqrt2/3.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The parabolas $y^2=4x$ and $y^2=12-2x$ meet where $4x=12-2x$, i.e. at $(2,2\sqrt2)$.
   The line $3y+2\sqrt2\,x=10\sqrt2$ also passes through $(2,2\sqrt2)$ and meets $y=0$ at $x=5$, while $y^2=12-2x$ meets $y=0$ at $x=6$.

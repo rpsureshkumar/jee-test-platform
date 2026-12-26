@@ -5,7 +5,7 @@ topic: gauss-law
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the flux through a spherical cap expressed by its solid angle.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,6 +31,12 @@ answer:
   - 3
   range: null
   integer: true
+checked_by:
+  answer: '3'
+  method: 'Flux through curved surface = q cos(theta)/eps0; ratio 1/sqrt3.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Each flat face subtends a cone of half-angle $\theta$ at P, i.e. a solid angle $2\pi(1-\cos\theta)$, and receives flux $\frac{q}{4\pi\epsilon_0}\cdot2\pi(1-\cos\theta)=\frac{q}{2\epsilon_0}(1-\cos\theta)$.
   Curved surface: $\frac{q}{\epsilon_0}-2\cdot\frac{q}{2\epsilon_0}(1-\cos\theta)=\frac{q}{\epsilon_0}\cos\theta$.

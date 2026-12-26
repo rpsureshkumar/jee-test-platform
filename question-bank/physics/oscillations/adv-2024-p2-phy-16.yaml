@@ -5,7 +5,7 @@ topic: spring-mass-system
 type: numerical
 difficulty: medium
 difficulty_reason: Elastic collision of equal masses exchanges velocities; then the centre-of-mass velocity follows.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -34,6 +34,12 @@ answer:
     min: 0.74
     max: 0.76
   integer: false
+checked_by:
+  answer: '0.75'
+  method: 'At t = 0 particle 2 moves at -a omega; exchange of velocities gives v2 = a omega/2, v1 = a omega.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   At $t=0$: $\dot x_1=a\omega$ and $\dot x_2=-a\omega$. Particle 3 moves at $+\frac{a\omega}{2}$.
   An elastic collision between equal masses exchanges their velocities, so particle 2 leaves with $+\frac{a\omega}{2}$ while particle 1 still has $a\omega$.

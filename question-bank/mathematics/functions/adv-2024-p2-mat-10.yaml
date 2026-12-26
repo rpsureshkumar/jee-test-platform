@@ -5,7 +5,7 @@ topic: equations-and-roots
 type: numerical
 difficulty: medium
 difficulty_reason: The expression factors; then a monotonicity argument gives exactly one root.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,6 +31,12 @@ answer:
   - 1
   range: null
   integer: true
+checked_by:
+  answer: '1'
+  method: 'f = e^(-pi x)(sin x + 2) h(x)/(x^2 - x + 3) with h strictly increasing: one root.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $$f(x)=\frac{(\sin x+2)\left(x^{2023}+2024x+2025\right)}{e^{\pi x}\left(x^2-x+3\right)}.$$
   $\sin x+2\ge1$, $e^{\pi x}>0$ and $x^2-x+3>0$ (discriminant $-11$), so $f(x)=0$ exactly when $h(x)=x^{2023}+2024x+2025=0$.

@@ -31,6 +31,8 @@ answer:
   accepted: [[B]]                  # options: one list per accepted combination; numerical: accepted numbers
   range: null                      # numerical with a range: {min: 19.99, max: 20.01}
   integer: false                   # true when the section asks for a non-negative integer
+checked_by: null                   # set by the solution check, before reading the key:
+                                   #   {answer, method, minutes, result, date}
 solution: |
   Worked solution of our own.
 original: null                     # text as printed, when the stem had to be cleaned

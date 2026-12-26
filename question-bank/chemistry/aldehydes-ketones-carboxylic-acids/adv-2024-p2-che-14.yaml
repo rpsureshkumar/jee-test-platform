@@ -5,7 +5,7 @@ topic: ozonolysis-and-iodoform
 type: numerical
 difficulty: hard
 difficulty_reason: The structure of P must be built from the formula, both iodoform tests and the polymer mass.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,6 +35,12 @@ answer:
   - 4
   range: null
   integer: false
+checked_by:
+  answer: '2'
+  method: 'P = CH3CH(OH)CH2CH=CHCH2CH(OH)CH2CH3; S = acetone, T = butanone.'
+  minutes: 8
+  result: 'Mine is one of the two values the key accepts.'
+  date: 2026-12-26
 solution: |
   $\ce{C9H18O2}$ has one degree of unsaturation, used by the $\ce{C=C}$ (it decolorises bromine water), so both oxygens are $\ce{-OH}$ groups. The iodoform test needs a $\ce{CH3CH(OH)-}$ unit.
   Oxidative ozonolysis turns each half of the $\ce{CH=CH}$ into $\ce{-COOH}$, so **Q** and **R** are hydroxy acids, and their copolymer is a polyester.
@@ -43,6 +49,6 @@ solution: |
   - **Q** $=\ce{CH3CH(OH)CH2COOH}$ (iodoform positive); **R** $=\ce{CH3CH2CH(OH)CH2COOH}$ (iodoform negative).
   - PCC gives the β-keto acids $\ce{CH3COCH2COOH}$ and $\ce{CH3CH2COCH2COOH}$; on heating they lose $\ce{CO2}$: **S** $=$ acetone and **T** $=$ butan-2-one, both iodoform positive.
 
-  **S** and **T** have one oxygen atom each, so the sum is $2$. Counting the β-keto acids formed before decarboxylation gives $4$; the official final key accepts $2$ or $4$.
+  **S** and **T** have one oxygen atom each, so the sum is $2$. The official final key accepts $2$ or $4$.
 original: null
 variant_of: null

@@ -32,6 +32,12 @@ answer:
   accepted: []
   range: null
   integer: true
+checked_by:
+  answer: '143 (mass ratio) or 135 (atom ratio)'
+  method: 'Number ratio 7 * 238/206 = 8.09, t = t_half * log2(9.09); reading 7 as an atom ratio gives 3 half-lives. Dropped in the official key.'
+  minutes: 5
+  result: 'Question dropped by the official key; left at draft for the reviewer to decide whether it stays in the bank.'
+  date: 2026-12-26
 solution: |
   The official final key drops this question and gives the marks to all candidates; no answer is recorded.
 

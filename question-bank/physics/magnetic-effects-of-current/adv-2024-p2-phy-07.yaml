@@ -5,7 +5,7 @@ topic: charged-particle-in-magnetic-field
 type: multiple
 difficulty: medium
 difficulty_reason: Radius from the accelerating voltage, then reading the geometry of the semicircular path.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -45,6 +45,12 @@ answer:
     - B
   range: null
   integer: false
+checked_by:
+  answer: '(A), (B)'
+  method: 'R = sqrt(2MV/q)/B = 2 sqrt(A) cm, x = 2R; detector 4 to 56 cm (52 cm), width needed R = 28 cm.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   After acceleration $\frac12Mv^2=qV$, and in the field the radius is $R=\frac{Mv}{qB_0}=\frac{1}{B_0}\sqrt{\frac{2MV}{q}}$. The ion turns through a semicircle and leaves the field moving along $-y$, so $x=2R$.
 

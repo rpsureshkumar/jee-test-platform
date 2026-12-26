@@ -5,7 +5,7 @@ topic: projectile-motion
 type: numerical
 difficulty: medium
 difficulty_reason: Relative motion under the same gravity removes $g$; the vertical components must match.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,6 +29,12 @@ answer:
   - 2
   range: null
   integer: true
+checked_by:
+  answer: '2'
+  method: 'Equal vertical components, constant relative velocity; T1 = L/(sqrt2 v0), T2 = L/(2 v0).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Both bodies have the same acceleration $g$, so their relative velocity is constant. For a hit, the vertical velocity components must be equal: $v_0\sin\theta_0=u\sin\theta_1$, where $u$ is the stone's speed. Then they close the horizontal gap $L$ at speed $v_0\cos\theta_0+u\cos\theta_1$.
 

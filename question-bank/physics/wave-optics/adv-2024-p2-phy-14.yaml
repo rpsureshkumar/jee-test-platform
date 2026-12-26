@@ -5,7 +5,7 @@ topic: young-double-slit
 type: numerical
 difficulty: easy
 difficulty_reason: Fringe position at the two extreme slit separations.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -34,6 +34,12 @@ answer:
     min: 598.0
     max: 602.0
   integer: false
+checked_by:
+  answer: '601.5'
+  method: 'y8 = 4.8e-6/d with d from 0.76 to 0.84 mm.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $y_8=\frac{8\lambda D}{d}$ with $\lambda D=6\times10^{-7}\times1=6\times10^{-7}\,\mathrm{m^2}$, so $y_8=\frac{4.8\times10^{-6}}{d}$.
   $d$ ranges from $0.76\,\mathrm{mm}$ to $0.84\,\mathrm{mm}$:

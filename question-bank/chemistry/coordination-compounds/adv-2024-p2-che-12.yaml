@@ -5,7 +5,7 @@ topic: geometry
 type: numerical
 difficulty: medium
 difficulty_reason: Geometry of several complexes and molecules; one complex is borderline, and the official key accepts two answers.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,6 +30,12 @@ answer:
   - 5
   range: null
   integer: true
+checked_by:
+  answer: '5'
+  method: 'Tetrahedral: [Co(CN)4]4-, [Co(CO)3(NO)], [PCl4]+, [Cu(CN)4]3-, P4; the other three are square planar.'
+  minutes: 4
+  result: 'Mine is one of the two values the key accepts.'
+  date: 2026-12-26
 solution: |
   - $\ce{[Co(CO)3(NO)]}$: tetrahedral (isoelectronic with $\ce{Ni(CO)4}$).
   - $\ce{[PCl4]+}$: $sp^3$, tetrahedral.

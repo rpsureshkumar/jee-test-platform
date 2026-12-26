@@ -5,7 +5,7 @@ topic: carbohydrates
 type: single
 difficulty: easy
 difficulty_reason: Three standard reactions in a row (HI reduction, aromatisation, radical addition of chlorine).
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,6 +41,12 @@ answer:
   - - D
   range: null
   integer: false
+checked_by:
+  answer: '(D)'
+  method: 'HI gives n-hexane, Cr2O3 aromatises to benzene, excess Cl2/UV adds to give C6H6Cl6.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Heating glucose (either enantiomer) with HI reduces it completely to n-hexane, so the stereochemistry of L-glucose plays no part.
   $\ce{Cr2O3}$ at $775\,\mathrm K$ and $10$–$20\,\mathrm{atm}$ aromatises n-hexane to benzene: $\mathbf P$ is $\ce{C6H6}$.

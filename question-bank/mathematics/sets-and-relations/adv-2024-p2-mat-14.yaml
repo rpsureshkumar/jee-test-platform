@@ -5,7 +5,7 @@ topic: counting-relations
 type: numerical
 difficulty: easy
 difficulty_reason: Count the allowed ordered pairs, then choose six of them.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,6 +39,12 @@ answer:
     min: 19.99
     max: 20.01
   integer: false
+checked_by:
+  answer: '20'
+  method: '36 - 6 - 10 = 20 allowed pairs; choose 6.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   There are $36$ ordered pairs in $S\times S$. Pairs with $|a-b|=0$: $6$; with $|a-b|=1$: $2\cdot5=10$. So $36-16=20$ pairs satisfy $|a-b|\ge2$.
   A relation in $X$ is any $6$ of these $20$ pairs, so $n(X)={}^{20}C_6$ and $m=20$.

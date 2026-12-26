@@ -5,7 +5,7 @@ topic: bohr-model
 type: single
 difficulty: easy
 difficulty_reason: Direct comparison of $Z^2/n^2$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,6 +38,12 @@ answer:
   - - B
   range: null
   integer: false
+checked_by:
+  answer: '(B)'
+  method: 'KE proportional to Z^2/n^2: 1, 4, 1, 2.25.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   In Bohr's model $\mathrm{KE}=13.6\,\frac{Z^2}{n^2}\,\mathrm{eV}$.
   H, $n=1$: $13.6$; $\ce{He+}$, $n=1$: $54.4$; $\ce{He+}$, $n=2$: $13.6$; $\ce{Li^{2+}}$, $n=2$: $\frac{9}{4}\times13.6=30.6$.

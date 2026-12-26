@@ -5,7 +5,7 @@ topic: limits
 type: multiple
 difficulty: hard
 difficulty_reason: Needs the growth of logarithms against powers and the boundary case where the power of $x$ cancels.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,6 +41,12 @@ answer:
     - C
   range: null
   integer: false
+checked_by:
+  answer: '(B), (C)'
+  method: 'Expression ~ sin(x^2)(ln x)^(alpha-beta) x^-(2+alpha*beta); needs 2 + alpha*beta > 0, or = 0 with alpha < beta.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   As $x\to\infty$, $\sin\frac{1}{x^2}\sim\frac{1}{x^2}$ and $\log_e(1+x)\sim\log_e x$, so the expression behaves like
   $$\sin(x^2)\,(\log_e x)^{\alpha-\beta}\,x^{-(2+\alpha\beta)}.$$

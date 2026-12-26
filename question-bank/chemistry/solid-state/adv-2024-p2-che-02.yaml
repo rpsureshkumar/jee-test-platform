@@ -5,7 +5,7 @@ topic: defects
 type: single
 difficulty: easy
 difficulty_reason: One charge balance with a mixed oxidation state.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,6 +38,12 @@ answer:
   - - D
   range: null
   integer: false
+checked_by:
+  answer: '(D)'
+  method: 'Average charge on M 8/3; (8/3)X + 6 = 8.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Average charge on M: $\frac13(2)+\frac23(3)=\frac83$.
   Charge balance: $\frac83X+2(3)=4(2)\Rightarrow\frac83X=2\Rightarrow X=0.75$. Option (D).

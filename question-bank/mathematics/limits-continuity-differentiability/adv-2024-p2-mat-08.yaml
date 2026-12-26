@@ -5,7 +5,7 @@ topic: functional-equations
 type: numerical
 difficulty: easy
 difficulty_reason: Standard Cauchy and exponential functional equations with direct substitution.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,6 +29,12 @@ answer:
   - 51
   range: null
   integer: true
+checked_by:
+  answer: '51'
+  method: 'f(x) = -20x, g(x) = 2^(-3x): (-5 + 64 - 8) * 1 = 51.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Additivity gives $f(qx)=q\,f(x)$ for every rational $q$, so $f(q)=cq$ on the rationals with $c=\frac{12}{-3/5}=-20$. Hence $f\left(\frac14\right)=-5$.
 

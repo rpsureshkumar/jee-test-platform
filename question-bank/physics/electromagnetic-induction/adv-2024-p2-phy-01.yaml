@@ -5,7 +5,7 @@ topic: motional-emf
 type: single
 difficulty: hard
 difficulty_reason: The overlap area must be built piecewise and differentiated; the sign change and the factor 2 at $x=2L$ decide the graph.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,6 +44,12 @@ answer:
   - - A
   range: null
   integer: false
+checked_by:
+  answer: '(A)'
+  method: 'Overlap area x^2/(2sqrt3) up to L, then dA/dx = (2/sqrt3)(2L - 3x/2): emf linear to a minimum at L, zero at 4L/3, twice the size at 2L.'
+  minutes: 12
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Measure positions $u$ along $x$. The field region has half-width $\frac{u}{\sqrt3}$ for $0\le u\le L$. When P has moved to $x$, the loop occupies $x-L\le u\le x$ with half-width $\frac{x-u}{\sqrt3}$. The overlap area is
   $$A(x)=\frac{2}{\sqrt3}\int \min(u,\,x-u)\,du$$

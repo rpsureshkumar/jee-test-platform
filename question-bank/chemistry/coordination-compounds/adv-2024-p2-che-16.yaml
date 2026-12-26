@@ -5,7 +5,7 @@ topic: complexes-in-analysis
 type: numerical
 difficulty: easy
 difficulty_reason: Balancing a simple redox reaction between ferricyanide and iodide.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,6 +30,12 @@ answer:
   - 2
   range: null
   integer: false
+checked_by:
+  answer: '2'
+  method: '2K3[Fe(CN)6] + 2KI gives 2K4[Fe(CN)6] + I2.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Iodide reduces ferricyanide to ferrocyanide reversibly; in strong acid the equilibrium lies completely to the right:
   $$\ce{2K3[Fe(CN)6] + 2KI <=> 2K4[Fe(CN)6] + I2}$$
