@@ -5,6 +5,8 @@ import java.util.stream.Collectors;
 import in.jeeplatform.backend.auth.InvalidCredentialsException;
 import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.SignInLockedException;
+import in.jeeplatform.backend.student.StudentConflictException;
+import in.jeeplatform.backend.student.StudentNotFoundException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,10 +38,22 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException exception) {
         String message = exception.getBindingResult().getFieldErrors().stream()
-                .map(fieldError -> fieldError.getField() + " " + fieldError.getDefaultMessage())
+                .map(fieldError -> startsWithCapital(fieldError.getDefaultMessage())
+                        ? fieldError.getDefaultMessage()
+                        : fieldError.getField() + " " + fieldError.getDefaultMessage())
                 .sorted()
                 .collect(Collectors.joining("; "));
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", message);
+    }
+
+    @ExceptionHandler(StudentConflictException.class)
+    public ResponseEntity<ErrorResponse> handleStudentConflict(StudentConflictException exception) {
+        return build(HttpStatus.CONFLICT, "CONFLICT", exception.getMessage());
+    }
+
+    @ExceptionHandler(StudentNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleStudentNotFound(StudentNotFoundException exception) {
+        return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
     }
 
     @ExceptionHandler(InvalidCredentialsException.class)
@@ -67,6 +81,12 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception exception) {
         LOGGER.error("Unhandled exception", exception);
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR", "Something went wrong");
+    }
+
+    // A message that starts with a capital is already a full sentence for the user ("Parent email is required");
+    // the older lower-case messages ("is required") still need the field name in front.
+    private static boolean startsWithCapital(String message) {
+        return message != null && !message.isEmpty() && Character.isUpperCase(message.charAt(0));
     }
 
     private ResponseEntity<ErrorResponse> build(HttpStatus status, String code, String message) {

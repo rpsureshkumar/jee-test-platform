@@ -148,8 +148,8 @@ class AuthControllerTest {
     void adminSessionPassesTheRoleCheck() throws Exception {
         MockHttpSession session = signIn("admin@test.example", PASSWORD);
 
-        // No admin endpoint exists yet, so passing the check shows up as the ordinary 404.
-        mockMvc.perform(get("/api/admin/students").session(session)).andExpect(status().isNotFound());
+        // No handler exists at this path, so passing the check shows up as the ordinary 404.
+        mockMvc.perform(get("/api/admin/nothing-here").session(session)).andExpect(status().isNotFound());
     }
 
     private MockHttpSession signIn(String email, String password) throws Exception {
