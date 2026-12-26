@@ -11,9 +11,10 @@ function reply(status: number, body?: unknown) {
 }
 
 /** Fake backend: `me` is the answer to the session check, `signIn` to a sign-in attempt. */
-function mockApi(me: Response, signIn?: Response) {
+function mockApi(me: Response, signIn?: Response, consentGiven = true) {
   const fetchMock = vi.fn(async (url: string) => {
     if (url.endsWith("/auth/me")) return me;
+    if (url.endsWith("/me/consent")) return reply(200, { given: consentGiven });
     if (url.endsWith("/auth/sign-in") && signIn) return signIn;
     if (url.endsWith("/auth/sign-out")) return reply(204);
     return reply(404, { message: "Not found" });
@@ -54,6 +55,21 @@ it("lands a student on Home with their name in the top bar", async () => {
   expect(screen.getByRole("navigation", { name: "Student" })).toBeInTheDocument();
   expect(document.querySelector(".topbar")).toHaveTextContent("Asha Rao");
   expect(window.location.hash).toBe("#/student/home");
+});
+
+it("tells a student on Home that their parent's consent is pending", async () => {
+  mockApi(signedOut(), reply(200, student), false);
+  render(<App />);
+  await fillAndSubmit("correct-password");
+  expect(await screen.findByText("Waiting for your parent's consent")).toBeInTheDocument();
+});
+
+it("shows no consent notice on Home once consent is given", async () => {
+  mockApi(signedOut(), reply(200, student), true);
+  render(<App />);
+  await fillAndSubmit("correct-password");
+  await screen.findByRole("heading", { name: "JEE Test Platform" });
+  expect(screen.queryByText("Waiting for your parent's consent")).not.toBeInTheDocument();
 });
 
 it("lands the admin on Students", async () => {
@@ -106,6 +122,16 @@ it("tells a student who opens an admin page that they have no access, without lo
   expect(screen.getByRole("navigation", { name: "Student" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Go to Home" })).toHaveAttribute("href", "#/student/home");
   expect(fetchMock.mock.calls.some(([url]) => String(url).includes("/admin/"))).toBe(false);
+});
+
+it("tells a student who goes from Home to an admin page that they have no access", async () => {
+  window.location.hash = "#/student/home";
+  mockApi(reply(200, student));
+  render(<App />);
+  await screen.findByRole("heading", { name: "JEE Test Platform" });
+  window.location.hash = "#/admin/students";
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  expect(await screen.findByText("You do not have access to this page")).toBeInTheDocument();
 });
 
 it("tells an admin who opens a student page that they have no access", async () => {

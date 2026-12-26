@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ClipboardList, ShieldAlert } from "lucide-react";
 import { authApi } from "./api/auth";
 import type { SessionUser } from "./api/auth";
+import { consentApi } from "./api/students";
 import { AppShell, NAVIGATION } from "./components/AppShell";
 import type { Role } from "./components/AppShell";
 import { Card } from "./components/Card";
@@ -11,6 +12,7 @@ import { PageHeader } from "./components/PageHeader";
 import { Skeleton } from "./components/Skeleton";
 import { ToastProvider, useToast } from "./components/Toast";
 import { ChangePassword } from "./pages/ChangePassword";
+import { ConsentPage } from "./pages/ConsentPage";
 import { SignIn } from "./pages/SignIn";
 import { StudentsPage } from "./students/StudentsPage";
 
@@ -31,6 +33,22 @@ function pageFromHash(hash: string, role: Role): string {
 
 type Session = { state: "loading" } | { state: "signed-out" } | { state: "signed-in"; user: SessionUser };
 
+function useWaitingForConsent(enabled: boolean): boolean {
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    consentApi.mine().then(
+      (consent) => active && setWaiting(!consent.given),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [enabled]);
+  return waiting;
+}
+
 function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
   const role = roleOf(user);
   const [page, setPage] = useState(() => pageFromHash(window.location.hash, role));
@@ -40,6 +58,10 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, [role]);
+
+  const isHome = role === "student" && page === "home";
+  // Called before the access-denied return so the hook order stays the same on every render.
+  const waitingForConsent = useWaitingForConsent(isHome);
 
   if (page === DENIED) {
     const landing = NAVIGATION[role].find((i) => i.key === LANDING[role])!;
@@ -59,7 +81,6 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
   }
 
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
-  const isHome = role === "student" && page === "home";
 
   if (role === "admin" && page === "students") {
     return (
@@ -75,6 +96,11 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
         title={isHome ? "JEE Test Platform" : label}
         description={isHome ? "Practice timed tests in the same format as the real exam." : undefined}
       />
+      {isHome && waitingForConsent && (
+        <Card>
+          <p role="status">Waiting for your parent's consent</p>
+        </Card>
+      )}
       <Card>
         {isHome && (
           <p>
@@ -138,10 +164,13 @@ function Routes() {
   return <Workspace user={session.user} onSignOut={signOut} />;
 }
 
+const CONSENT_PATH = /^\/consent\/([^/]+)\/?$/;
+
 export function App() {
+  const consentToken = CONSENT_PATH.exec(window.location.pathname)?.[1];
   return (
     <ToastProvider>
-      <Routes />
+      {consentToken ? <ConsentPage token={decodeURIComponent(consentToken)} /> : <Routes />}
     </ToastProvider>
   );
 }

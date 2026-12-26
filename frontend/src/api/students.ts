@@ -14,7 +14,11 @@ export interface Student {
   status: string;
   plan: string;
   mustChangePassword: boolean;
+  consentStatus: ConsentStatus;
+  consentedAt: string | null;
 }
+
+export type ConsentStatus = "WAITING" | "GIVEN" | "WITHDRAWN";
 
 export interface StudentInput {
   displayName: string;
@@ -34,4 +38,10 @@ export const studentsApi = {
   resetPassword: (id: number) =>
     api.post<{ temporaryPassword: string }>(`/admin/students/${id}/reset-password`),
   disable: (id: number) => api.post<Student>(`/admin/students/${id}/disable`),
+  resendConsentLink: (id: number) => api.post<void>(`/admin/students/${id}/consent-link`),
+  withdrawConsent: (id: number) => api.post<void>(`/admin/students/${id}/consent/withdraw`),
+};
+
+export const consentApi = {
+  mine: () => api.get<{ given: boolean }>("/me/consent"),
 };

@@ -70,6 +70,10 @@ public class ConsentService {
         auditLog.recordStudentAction(adminId, AuditAction.CONSENT_LINK_RESENT, studentId);
     }
 
+    public boolean hasActiveConsent(long studentId) {
+        return consents.hasActiveConsent(studentId);
+    }
+
     public ConsentNoticeResponse getNotice(String token) {
         ConsentRepository.LinkRow link = requireUsableLink(hash(token));
         ConsentRepository.Notice notice = consents.latestNotice();
