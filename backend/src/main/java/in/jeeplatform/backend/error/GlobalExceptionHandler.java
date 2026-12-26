@@ -2,6 +2,10 @@ package in.jeeplatform.backend.error;
 
 import java.util.stream.Collectors;
 
+import in.jeeplatform.backend.auth.InvalidCredentialsException;
+import in.jeeplatform.backend.auth.NotSignedInException;
+import in.jeeplatform.backend.auth.SignInLockedException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -36,6 +40,21 @@ public class GlobalExceptionHandler {
                 .sorted()
                 .collect(Collectors.joining("; "));
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", message);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidCredentials(InvalidCredentialsException exception) {
+        return build(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", exception.getMessage());
+    }
+
+    @ExceptionHandler(NotSignedInException.class)
+    public ResponseEntity<ErrorResponse> handleNotSignedIn(NotSignedInException exception) {
+        return build(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", exception.getMessage());
+    }
+
+    @ExceptionHandler(SignInLockedException.class)
+    public ResponseEntity<ErrorResponse> handleSignInLocked(SignInLockedException exception) {
+        return build(HttpStatus.TOO_MANY_REQUESTS, "SIGN_IN_LOCKED", exception.getMessage());
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

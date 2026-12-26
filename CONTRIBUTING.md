@@ -62,7 +62,8 @@ Every error response is JSON, with no stack trace or exception text:
 {"code": "NOT_FOUND", "message": "Not found"}
 ```
 Codes in use: `NOT_FOUND` (404), `METHOD_NOT_ALLOWED` (405), `VALIDATION_ERROR` (400, message lists the
-fields), `BAD_REQUEST` (400), `INTERNAL_ERROR` (500). Add new codes in `GlobalExceptionHandler`.
+fields), `BAD_REQUEST` (400), `INVALID_CREDENTIALS` and `UNAUTHENTICATED` (401), `FORBIDDEN` (403),
+`SIGN_IN_LOCKED` (429), `INTERNAL_ERROR` (500). Add new codes in `GlobalExceptionHandler`.
 
 ## Tests
 - Every public service method has a unit test; every endpoint has a MockMvc test covering its acceptance criteria.
