@@ -13,11 +13,14 @@ class StudentRepository {
     private static final String SELECT_STUDENTS = """
             select a.id, a.display_name, a.email, a.status, a.must_change_password,
                    s.target_exam, s.target_year, s.parent_name, s.parent_email, s.parent_phone, p.code as plan,
-                   exists (select 1 from consents c where c.student_id = a.id and c.withdrawn_at is null) as consented
+                   exists (select 1 from consents c where c.student_id = a.id and c.withdrawn_at is null) as consented,
+                   lc.consented_at, lc.withdrawn_at
             from accounts a
             join students s on s.account_id = a.id
             left join account_plans ap on ap.account_id = a.id and ap.ends_at is null
             left join plans p on p.id = ap.plan_id
+            left join lateral (select c.consented_at, c.withdrawn_at from consents c where c.student_id = a.id
+                               order by c.consented_at desc, c.id desc limit 1) lc on true
             where a.role = 'STUDENT'
             """;
 
@@ -25,7 +28,15 @@ class StudentRepository {
             rs.getLong("id"), rs.getString("display_name"), rs.getString("email"),
             TargetExam.valueOf(rs.getString("target_exam")), rs.getInt("target_year"), rs.getString("parent_name"),
             rs.getString("parent_email"), rs.getString("parent_phone"), rs.getString("status"), rs.getString("plan"),
-            rs.getBoolean("must_change_password"), rs.getBoolean("consented"));
+            rs.getBoolean("must_change_password"), rs.getBoolean("consented"), consentStatus(rs),
+            rs.getTimestamp("consented_at") == null ? null : rs.getTimestamp("consented_at").toInstant());
+
+    private static String consentStatus(java.sql.ResultSet rs) throws java.sql.SQLException {
+        if (rs.getTimestamp("consented_at") == null) {
+            return "WAITING";
+        }
+        return rs.getTimestamp("withdrawn_at") == null ? "GIVEN" : "WITHDRAWN";
+    }
 
     private final JdbcTemplate jdbc;
 

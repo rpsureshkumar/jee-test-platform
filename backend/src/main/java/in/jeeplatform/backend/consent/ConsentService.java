@@ -65,6 +65,10 @@ public class ConsentService {
         sender.send(parent, issueLink(parent));
     }
 
+    public boolean hasActiveConsent(long studentId) {
+        return consents.hasActiveConsent(studentId);
+    }
+
     public ConsentNoticeResponse getNotice(String token) {
         ConsentRepository.LinkRow link = requireUsableLink(hash(token));
         ConsentRepository.Notice notice = consents.latestNotice();

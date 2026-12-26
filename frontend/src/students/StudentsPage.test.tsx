@@ -7,7 +7,7 @@ import { StudentsPage } from "./StudentsPage";
 const student = {
   id: 1, displayName: "Asha Rao", email: "asha@example.com", targetExam: "MAIN", targetYear: 2027,
   parentName: "Meera Rao", parentEmail: "meera@example.com", parentPhone: null, status: "ACTIVE",
-  plan: "FREE", mustChangePassword: true,
+  plan: "FREE", mustChangePassword: true, consentStatus: "WAITING", consentedAt: null,
 };
 
 function reply(status: number, body: unknown) {
@@ -79,6 +79,53 @@ it("shows an error state with a retry when the list cannot load", async () => {
   renderPage();
   expect(await screen.findByText("Students could not be loaded")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+});
+
+it("shows Waiting, Given with a date and Withdrawn in the consent column", async () => {
+  mockApi({
+    "GET /api/admin/students": () => reply(200, [
+      student,
+      { ...student, id: 2, displayName: "Ravi Iyer", consentStatus: "GIVEN", consentedAt: "2026-03-05T10:00:00Z" },
+      { ...student, id: 3, displayName: "Sana Khan", consentStatus: "WITHDRAWN", consentedAt: "2026-03-05T10:00:00Z" },
+    ]),
+  });
+  renderPage();
+  expect(await screen.findByText("Waiting")).toBeInTheDocument();
+  expect(screen.getByText(/^Given \(.*2026\)$/)).toBeInTheDocument();
+  expect(screen.getByText("Withdrawn")).toBeInTheDocument();
+});
+
+it("confirms with a toast when the consent link is resent", async () => {
+  mockApi({
+    "GET /api/admin/students": () => reply(200, [{ ...student, parentEmail: "parent@example.com" }]),
+    "POST /api/admin/students/1/consent-link": () => new Response(null, { status: 204 }),
+  });
+  renderPage();
+  await userEvent.click(await screen.findByRole("button", { name: "Resend consent link for Asha Rao" }));
+  expect(await screen.findByText("Consent link sent to parent@example.com")).toBeInTheDocument();
+});
+
+it("shows an error toast when the email service fails", async () => {
+  mockApi({
+    "GET /api/admin/students": () => reply(200, [student]),
+    "POST /api/admin/students/1/consent-link": () => reply(500, { code: "INTERNAL_ERROR", message: "Something went wrong" }),
+  });
+  renderPage();
+  await userEvent.click(await screen.findByRole("button", { name: "Resend consent link for Asha Rao" }));
+  expect(await screen.findByText("Could not send the email. Try again later.")).toBeInTheDocument();
+});
+
+it("withdraws consent after confirmation", async () => {
+  const given = { ...student, consentStatus: "GIVEN", consentedAt: "2026-03-05T10:00:00Z" };
+  const fetchMock = mockApi({
+    "GET /api/admin/students": () => reply(200, [given]),
+    "POST /api/admin/students/1/consent/withdraw": () => new Response(null, { status: 204 }),
+  });
+  renderPage();
+  await userEvent.click(await screen.findByRole("button", { name: "Withdraw consent for Asha Rao" }));
+  await userEvent.click(screen.getByRole("button", { name: "Withdraw" }));
+  expect(await screen.findByText("Consent withdrawn for Asha Rao")).toBeInTheDocument();
+  expect(fetchMock).toHaveBeenCalledWith("/api/admin/students/1/consent/withdraw", expect.anything());
 });
 
 it("shows the temporary password once after a reset", async () => {

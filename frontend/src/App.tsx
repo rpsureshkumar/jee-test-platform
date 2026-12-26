@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ClipboardList } from "lucide-react";
 import { authApi } from "./api/auth";
 import type { SessionUser } from "./api/auth";
+import { consentApi } from "./api/students";
 import { AppShell, NAVIGATION } from "./components/AppShell";
 import type { Role } from "./components/AppShell";
 import { Card } from "./components/Card";
@@ -28,6 +29,22 @@ function pageFromHash(hash: string, role: Role): string {
 
 type Session = { state: "loading" } | { state: "signed-out" } | { state: "signed-in"; user: SessionUser };
 
+function useWaitingForConsent(enabled: boolean): boolean {
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    consentApi.mine().then(
+      (consent) => active && setWaiting(!consent.given),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [enabled]);
+  return waiting;
+}
+
 function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
   const role = roleOf(user);
   const [page, setPage] = useState(() => pageFromHash(window.location.hash, role));
@@ -40,6 +57,8 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
 
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
   const isHome = role === "student" && page === "home";
+
+  const waitingForConsent = useWaitingForConsent(isHome);
 
   if (role === "admin" && page === "students") {
     return (
@@ -55,6 +74,11 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
         title={isHome ? "JEE Test Platform" : label}
         description={isHome ? "Practice timed tests in the same format as the real exam." : undefined}
       />
+      {isHome && waitingForConsent && (
+        <Card>
+          <p role="status">Waiting for your parent's consent</p>
+        </Card>
+      )}
       <Card>
         {isHome && (
           <p>
