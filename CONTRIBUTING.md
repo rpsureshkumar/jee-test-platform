@@ -43,6 +43,12 @@ The first admin account is created at start-up when no admin exists and `ADMIN_E
 - `npm --prefix frontend run build` type check and production build
 - `npm --prefix frontend run test:e2e` Playwright; builds and serves the app itself.
   First run on a machine: `npm --prefix frontend exec playwright install chromium`
+- `npm --prefix frontend run test:journeys` end-to-end journeys against the real backend (sign in, change
+  password, student management, access checks). Needs Docker and the backend jar
+  (`mvn -f backend/pom.xml package -DskipTests`); it starts PostgreSQL (`postgres:16-alpine`), the jar and the
+  built frontend itself, and fails if Docker is missing. The journeys run one at a time on `localhost`
+  (the session cookie is Secure, which Chromium accepts over http only on `localhost`). They run in CI from
+  `.github/workflows/journeys.yml`. `npm --prefix frontend run typecheck:e2e` type-checks the e2e files.
 
 ## Backend code rules
 - Layers: `controller` -> `service` -> `repository`. Controllers hold no business logic.

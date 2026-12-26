@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ClipboardList } from "lucide-react";
+import { ClipboardList, ShieldAlert } from "lucide-react";
 import { authApi } from "./api/auth";
 import type { SessionUser } from "./api/auth";
 import { AppShell, NAVIGATION } from "./components/AppShell";
@@ -16,12 +16,15 @@ import { StudentsPage } from "./students/StudentsPage";
 
 const LANDING: Record<Role, string> = { admin: "students", student: "home" };
 
+const DENIED = "denied";
+
 function roleOf(user: SessionUser): Role {
   return user.role === "ADMIN" ? "admin" : "student";
 }
 
 function pageFromHash(hash: string, role: Role): string {
   const [, hashRole, page] = hash.split("/");
+  if (hashRole && hashRole !== role && hashRole in LANDING) return DENIED;
   if (hashRole === role && NAVIGATION[role].some((i) => i.key === page)) return page;
   return LANDING[role];
 }
@@ -37,6 +40,23 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, [role]);
+
+  if (page === DENIED) {
+    const landing = NAVIGATION[role].find((i) => i.key === LANDING[role])!;
+    return (
+      <AppShell role={role} current={landing.key} userName={user.displayName} onSignOut={onSignOut}>
+        <PageHeader title="Access denied" />
+        <Card>
+          <EmptyState
+            icon={<ShieldAlert size={24} />}
+            title="You do not have access to this page"
+            description="This page is for another kind of account."
+            action={<a href={`#/${role}/${landing.key}`}>Go to {landing.label}</a>}
+          />
+        </Card>
+      </AppShell>
+    );
+  }
 
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
   const isHome = role === "student" && page === "home";
