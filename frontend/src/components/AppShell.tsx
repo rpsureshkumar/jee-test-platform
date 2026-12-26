@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
-import { BarChart3, BookOpen, ClipboardList, GraduationCap, Home, Menu, Radio, TrendingUp, Users, X } from "lucide-react";
+import { BarChart3, BookOpen, ClipboardList, GraduationCap, Home, LogOut, Menu, Radio, TrendingUp, Users, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type Role = "admin" | "student";
@@ -29,10 +29,12 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
 interface AppShellProps {
   role: Role;
   current: string;
+  userName: string;
+  onSignOut: () => void;
   children: ReactNode;
 }
 
-export function AppShell({ role, current, children }: AppShellProps) {
+export function AppShell({ role, current, userName, onSignOut, children }: AppShellProps) {
   const [open, setOpen] = useState(false);
   const navId = useId();
   const items = NAVIGATION[role];
@@ -67,9 +69,10 @@ export function AppShell({ role, current, children }: AppShellProps) {
           ))}
         </nav>
         <div className="sidebar-footer">
-          <a className="nav-link" href={role === "admin" ? "#/student/home" : "#/admin/students"} onClick={() => setOpen(false)}>
-            {role === "admin" ? "Switch to student view" : "Switch to admin view"}
-          </a>
+          <button type="button" className="nav-link nav-button" onClick={onSignOut}>
+            <LogOut size={18} aria-hidden="true" />
+            Sign out
+          </button>
         </div>
       </aside>
       {open && <div className="sidebar-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />}
@@ -86,6 +89,7 @@ export function AppShell({ role, current, children }: AppShellProps) {
             {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
           <span className="topbar-title">{currentLabel}</span>
+          <div className="topbar-user"><span>{userName}</span></div>
         </header>
         <main className="page">{children}</main>
       </div>
