@@ -11,6 +11,7 @@ import { PageHeader } from "./components/PageHeader";
 import { Skeleton } from "./components/Skeleton";
 import { ToastProvider, useToast } from "./components/Toast";
 import { SignIn } from "./pages/SignIn";
+import { StudentsPage } from "./students/StudentsPage";
 
 const LANDING: Record<Role, string> = { admin: "students", student: "home" };
 
@@ -38,6 +39,14 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
 
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
   const isHome = role === "student" && page === "home";
+
+  if (role === "admin" && page === "students") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <StudentsPage />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>

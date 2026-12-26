@@ -19,7 +19,7 @@ export function Table<T>({ caption, columns, rows, rowKey, empty }: TableProps<T
   if (rows.length === 0) return <EmptyState {...empty} />;
   return (
     <div className="table-wrap">
-      <table className="table">
+      <table className="table table-stacked">
         <caption className="visually-hidden-caption">{caption}</caption>
         <thead>
           <tr>
@@ -32,7 +32,7 @@ export function Table<T>({ caption, columns, rows, rowKey, empty }: TableProps<T
           {rows.map((row) => (
             <tr key={rowKey(row)}>
               {columns.map((c) => (
-                <td key={c.header} className={c.numeric ? "num" : undefined}>{c.cell(row)}</td>
+                <td key={c.header} data-label={c.header} className={c.numeric ? "num" : undefined}>{c.cell(row)}</td>
               ))}
             </tr>
           ))}
