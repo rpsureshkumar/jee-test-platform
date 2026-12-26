@@ -2,9 +2,14 @@ package in.jeeplatform.backend.student;
 
 import java.util.List;
 
+import in.jeeplatform.backend.auth.NotSignedInException;
+import in.jeeplatform.backend.auth.SessionUserAccess;
+
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -49,5 +54,13 @@ public class StudentController {
     @PostMapping("/{id}/disable")
     public StudentResponse disable(@PathVariable long id) {
         return studentService.disableStudent(id);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable long id, @RequestBody(required = false) StudentDeleteRequest request,
+            HttpServletRequest httpRequest) {
+        long adminId = SessionUserAccess.find(httpRequest).orElseThrow(NotSignedInException::new).id();
+        studentService.deleteStudent(id, request == null ? null : request.email(), adminId);
     }
 }

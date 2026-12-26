@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -196,6 +197,54 @@ class StudentControllerTest {
 
         mockMvc.perform(get("/api/admin/students").session(student)).andExpect(status().isForbidden());
         assertEquals(1, jdbc.queryForObject("select count(*) from students", Integer.class));
+    }
+
+    @Test
+    void deletingAStudentLeavesNoNameEmailOrParentContactAndKeepsAnonymousConsent() throws Exception {
+        String response = add("asha@students.example");
+        long id = idOf(response);
+        jdbc.update("insert into consents (student_id, parent_name, notice_version, method) "
+                + "select ?, 'Meena Rao', max(version), 'EMAIL_LINK' from consent_notices", id);
+        jdbc.update("insert into sign_in_failures (email) values ('asha@students.example')");
+
+        mockMvc.perform(delete("/api/admin/students/" + id).session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"Asha@Students.example\"}"))
+                .andExpect(status().isNoContent());
+
+        assertEquals(0, count("accounts where id = " + id));
+        assertEquals(0, count("students where account_id = " + id));
+        assertEquals(0, count("consent_requests where student_id = " + id));
+        assertEquals(0, count("account_plans where account_id = " + id));
+        assertEquals(0, count("sign_in_failures where email = 'asha@students.example'"));
+        assertEquals(1, count("consents where student_id = " + id + " and parent_name is null"));
+        assertEquals(1, count("audit_log where action = 'STUDENT_DELETED' and target_id = " + id));
+    }
+
+    @Test
+    void deleteWithWrongEmailReturns400AndKeepsTheStudent() throws Exception {
+        long id = idOf(add("asha@students.example"));
+
+        mockMvc.perform(delete("/api/admin/students/" + id).session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"other@students.example\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Type the student's email to confirm"));
+        mockMvc.perform(delete("/api/admin/students/" + id).session(admin))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Type the student's email to confirm"));
+
+        assertEquals(1, count("accounts where id = " + id));
+        assertEquals(0, count("audit_log where target_id = " + id));
+    }
+
+    @Test
+    void deleteOfUnknownStudentReturns404() throws Exception {
+        mockMvc.perform(delete("/api/admin/students/999999").session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"x@students.example\"}"))
+                .andExpect(status().isNotFound());
+    }
+
+    private int count(String fromClause) {
+        return jdbc.queryForObject("select count(*) from " + fromClause, Integer.class);
     }
 
     private void addStudents(int count) throws Exception {
