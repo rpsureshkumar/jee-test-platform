@@ -1,56 +1,114 @@
 import { useEffect, useState } from "react";
 import { ClipboardList } from "lucide-react";
+import { authApi } from "./api/auth";
+import type { SessionUser } from "./api/auth";
 import { AppShell, NAVIGATION } from "./components/AppShell";
 import type { Role } from "./components/AppShell";
 import { Card } from "./components/Card";
 import { EmptyState } from "./components/EmptyState";
 import { MathText } from "./components/MathText";
 import { PageHeader } from "./components/PageHeader";
-import { ToastProvider } from "./components/Toast";
+import { Skeleton } from "./components/Skeleton";
+import { ToastProvider, useToast } from "./components/Toast";
+import { SignIn } from "./pages/SignIn";
 
-function parseHash(hash: string): { role: Role; page: string } {
-  const [, role, page] = hash.split("/");
-  if ((role === "admin" || role === "student") && NAVIGATION[role].some((i) => i.key === page)) {
-    return { role, page };
-  }
-  return { role: "student", page: "home" };
+const LANDING: Record<Role, string> = { admin: "students", student: "home" };
+
+function roleOf(user: SessionUser): Role {
+  return user.role === "ADMIN" ? "admin" : "student";
 }
 
-export function App() {
-  const [route, setRoute] = useState(() => parseHash(window.location.hash));
+function pageFromHash(hash: string, role: Role): string {
+  const [, hashRole, page] = hash.split("/");
+  if (hashRole === role && NAVIGATION[role].some((i) => i.key === page)) return page;
+  return LANDING[role];
+}
+
+type Session = { state: "loading" } | { state: "signed-out" } | { state: "signed-in"; user: SessionUser };
+
+function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
+  const role = roleOf(user);
+  const [page, setPage] = useState(() => pageFromHash(window.location.hash, role));
 
   useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash));
+    const onChange = () => setPage(pageFromHash(window.location.hash, role));
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
-  }, []);
+  }, [role]);
 
-  const { role, page } = route;
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
   const isHome = role === "student" && page === "home";
 
   return (
+    <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+      <PageHeader
+        title={isHome ? "JEE Test Platform" : label}
+        description={isHome ? "Practice timed tests in the same format as the real exam." : undefined}
+      />
+      <Card>
+        {isHome && (
+          <p>
+            Example: <MathText tex="E = mc^2" />
+          </p>
+        )}
+        {!isHome && (
+          <EmptyState
+            icon={<ClipboardList size={24} />}
+            title={`${label} are not available yet`}
+            description="This section is being built. Check back soon."
+          />
+        )}
+      </Card>
+    </AppShell>
+  );
+}
+
+function Routes() {
+  const toast = useToast();
+  const [session, setSession] = useState<Session>({ state: "loading" });
+
+  useEffect(() => {
+    let active = true;
+    authApi.me().then(
+      (user) => active && setSession({ state: "signed-in", user }),
+      () => active && setSession({ state: "signed-out" }),
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function signedIn(user: SessionUser) {
+    window.location.hash = `#/${roleOf(user)}/${LANDING[roleOf(user)]}`;
+    setSession({ state: "signed-in", user });
+  }
+
+  async function signOut() {
+    try {
+      await authApi.signOut();
+    } catch {
+      toast("Could not sign out. Try again", "error");
+      return;
+    }
+    window.location.hash = "";
+    setSession({ state: "signed-out" });
+  }
+
+  if (session.state === "loading") {
+    return (
+      <main className="auth-page">
+        <div className="auth-card"><Skeleton /></div>
+      </main>
+    );
+  }
+  if (session.state === "signed-out") return <SignIn onSignedIn={signedIn} />;
+  return <Workspace user={session.user} onSignOut={signOut} />;
+}
+
+export function App() {
+  return (
     <ToastProvider>
-      <AppShell role={role} current={page}>
-        <PageHeader
-          title={isHome ? "JEE Test Platform" : label}
-          description={isHome ? "Practice timed tests in the same format as the real exam." : undefined}
-        />
-        <Card>
-          {isHome && (
-            <p>
-              Example: <MathText tex="E = mc^2" />
-            </p>
-          )}
-          {!isHome && (
-            <EmptyState
-              icon={<ClipboardList size={24} />}
-              title={`${label} are not available yet`}
-              description="This section is being built. Check back soon."
-            />
-          )}
-        </Card>
-      </AppShell>
+      <Routes />
     </ToastProvider>
   );
 }

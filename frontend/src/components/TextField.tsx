@@ -1,7 +1,7 @@
 import { useId } from "react";
-import type { InputHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 
-interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
+interface TextFieldProps extends Omit<ComponentProps<"input">, "id"> {
   label: string;
   help?: string;
   error?: string;
