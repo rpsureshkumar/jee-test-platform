@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import in.jeeplatform.backend.consent.ConsentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -21,12 +22,14 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 class StudentServiceTest {
 
     private StudentRepository repository;
+    private ConsentService consentService;
     private StudentService service;
 
     @BeforeEach
     void setUp() {
         repository = mock(StudentRepository.class);
-        service = new StudentService(repository, new TemporaryPasswordGenerator(), 5);
+        consentService = mock(ConsentService.class);
+        service = new StudentService(repository, new TemporaryPasswordGenerator(), consentService, 5);
     }
 
     @Test
@@ -40,6 +43,16 @@ class StudentServiceTest {
         assertEquals("free", created.student().plan());
         assertEquals(12, created.temporaryPassword().length());
         verify(repository).assignFreePlan(7L);
+    }
+
+    @Test
+    void sendsTheConsentLinkWhenAStudentIsAdded() {
+        when(repository.insertAccount(any(), anyString(), anyString())).thenReturn(7L);
+        when(repository.findById(7L)).thenReturn(Optional.of(student(7, "free")));
+
+        service.addStudent(request());
+
+        verify(consentService).sendLinkForNewStudent(7L);
     }
 
     @Test
@@ -116,6 +129,6 @@ class StudentServiceTest {
 
     private static StudentResponse student(long id, String plan) {
         return new StudentResponse(id, "Asha Rao", "asha@example.com", TargetExam.MAIN, 2027, "Meena Rao",
-                "meena@example.com", null, "ACTIVE", plan, true);
+                "meena@example.com", null, "ACTIVE", plan, true, false);
     }
 }
