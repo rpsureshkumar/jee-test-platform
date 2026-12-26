@@ -15,6 +15,8 @@ import static org.mockito.Mockito.when;
 import java.time.Instant;
 import java.util.Optional;
 
+import in.jeeplatform.backend.audit.AuditAction;
+import in.jeeplatform.backend.audit.AuditLogService;
 import in.jeeplatform.backend.student.StudentNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,13 +30,15 @@ class ConsentServiceTest {
 
     private ConsentRepository repository;
     private ConsentLinkSender sender;
+    private AuditLogService auditLog;
     private ConsentService service;
 
     @BeforeEach
     void setUp() {
         repository = mock(ConsentRepository.class);
         sender = mock(ConsentLinkSender.class);
-        service = new ConsentService(repository, sender, "https://app.example/consent");
+        auditLog = mock(AuditLogService.class);
+        service = new ConsentService(repository, sender, auditLog, "https://app.example/consent");
         when(repository.findParentContact(7)).thenReturn(Optional.of(PARENT));
         when(repository.insertRequest(anyLong(), anyString(), anyString())).thenReturn(1L);
         when(repository.latestNotice()).thenReturn(new ConsentRepository.Notice("1.0", "Notice"));
@@ -66,25 +70,27 @@ class ConsentServiceTest {
 
     @Test
     void resendRetiresEarlierLinks() {
-        service.resendLink(7);
+        service.resendLink(7, 1);
 
         verify(repository).invalidateOtherRequests(7, 1);
         verify(sender).send(any(), anyString());
+        verify(auditLog).recordStudentAction(1, AuditAction.CONSENT_LINK_RESENT, 7);
     }
 
     @Test
     void resendIsRefusedWhenConsentIsAlreadyGiven() {
         when(repository.hasActiveConsent(7)).thenReturn(true);
 
-        ConsentException error = assertThrows(ConsentException.class, () -> service.resendLink(7));
+        ConsentException error = assertThrows(ConsentException.class, () -> service.resendLink(7, 1));
 
         assertEquals(HttpStatus.CONFLICT, error.status());
         verify(sender, never()).send(any(), anyString());
+        verify(auditLog, never()).recordStudentAction(anyLong(), any(), anyLong());
     }
 
     @Test
     void resendForAnUnknownStudentIsNotFound() {
-        assertThrows(StudentNotFoundException.class, () -> service.resendLink(99));
+        assertThrows(StudentNotFoundException.class, () -> service.resendLink(99, 1));
     }
 
     @Test
@@ -146,18 +152,20 @@ class ConsentServiceTest {
     void withdrawRecordsTheWithdrawal() {
         when(repository.withdraw(7)).thenReturn(true);
 
-        service.withdraw(7);
+        service.withdraw(7, 1);
 
         verify(repository).withdraw(7);
+        verify(auditLog).recordStudentAction(1, AuditAction.CONSENT_WITHDRAWN, 7);
     }
 
     @Test
     void withdrawWithoutConsentIsAConflict() {
         when(repository.withdraw(7)).thenReturn(false);
 
-        ConsentException error = assertThrows(ConsentException.class, () -> service.withdraw(7));
+        ConsentException error = assertThrows(ConsentException.class, () -> service.withdraw(7, 1));
 
         assertEquals(HttpStatus.CONFLICT, error.status());
+        verify(auditLog, never()).recordStudentAction(anyLong(), any(), anyLong());
     }
 
     private static ConsentRepository.LinkRow link(Instant usedAt, boolean expired) {

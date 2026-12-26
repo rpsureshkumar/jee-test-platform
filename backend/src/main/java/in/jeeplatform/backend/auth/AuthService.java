@@ -19,13 +19,16 @@ public class AuthService {
     private final AccountLookupRepository accounts;
     private final SignInFailureRepository failures;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final PasswordRepository passwords;
     private final Clock clock;
     // Checked when the email is unknown so that response time does not reveal which emails exist.
     private final String decoyHash = passwordEncoder.encode("decoy-password");
 
-    AuthService(AccountLookupRepository accounts, SignInFailureRepository failures, Clock clock) {
+    AuthService(AccountLookupRepository accounts, SignInFailureRepository failures,
+            PasswordRepository passwords, Clock clock) {
         this.accounts = accounts;
         this.failures = failures;
+        this.passwords = passwords;
         this.clock = clock;
     }
 
@@ -45,6 +48,19 @@ public class AuthService {
         failures.clear(email);
         return new SessionUser(account.id(), account.role(), account.displayName(), account.email(),
                 account.mustChangePassword());
+    }
+
+    public SessionUser changePassword(SessionUser user, String currentPassword, String newPassword) {
+        String hash = passwords.findHash(user.id()).orElseThrow(NotSignedInException::new);
+        if (!passwordEncoder.matches(currentPassword, hash)) {
+            throw new PasswordChangeException("CURRENT_PASSWORD_WRONG", "Current password is wrong");
+        }
+        if (newPassword.equals(currentPassword)) {
+            throw new PasswordChangeException("PASSWORD_UNCHANGED",
+                    "Choose a password different from the current one");
+        }
+        passwords.update(user.id(), passwordEncoder.encode(newPassword));
+        return new SessionUser(user.id(), user.role(), user.displayName(), user.email(), false);
     }
 
     private boolean passwordMatches(String password, AccountRecord account) {

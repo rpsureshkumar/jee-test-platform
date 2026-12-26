@@ -4,8 +4,10 @@ import java.util.stream.Collectors;
 
 import in.jeeplatform.backend.auth.InvalidCredentialsException;
 import in.jeeplatform.backend.auth.NotSignedInException;
+import in.jeeplatform.backend.auth.PasswordChangeException;
 import in.jeeplatform.backend.auth.SignInLockedException;
 import in.jeeplatform.backend.consent.ConsentException;
+import in.jeeplatform.backend.student.StudentConfirmationException;
 import in.jeeplatform.backend.student.StudentConflictException;
 import in.jeeplatform.backend.student.StudentNotFoundException;
 
@@ -18,6 +20,7 @@ import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -58,6 +61,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, "CONFLICT", exception.getMessage());
     }
 
+    @ExceptionHandler(StudentConfirmationException.class)
+    public ResponseEntity<ErrorResponse> handleStudentConfirmation(StudentConfirmationException exception) {
+        return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getMessage());
+    }
+
     @ExceptionHandler(StudentNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleStudentNotFound(StudentNotFoundException exception) {
         return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
@@ -68,6 +76,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", exception.getMessage());
     }
 
+    @ExceptionHandler(PasswordChangeException.class)
+    public ResponseEntity<ErrorResponse> handlePasswordChange(PasswordChangeException exception) {
+        return build(HttpStatus.BAD_REQUEST, exception.code(), exception.getMessage());
+    }
+
     @ExceptionHandler(NotSignedInException.class)
     public ResponseEntity<ErrorResponse> handleNotSignedIn(NotSignedInException exception) {
         return build(HttpStatus.UNAUTHORIZED, "UNAUTHENTICATED", exception.getMessage());
@@ -76,6 +89,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(SignInLockedException.class)
     public ResponseEntity<ErrorResponse> handleSignInLocked(SignInLockedException exception) {
         return build(HttpStatus.TOO_MANY_REQUESTS, "SIGN_IN_LOCKED", exception.getMessage());
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleBadParameter(MethodArgumentTypeMismatchException exception) {
+        return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getName() + " is not valid");
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

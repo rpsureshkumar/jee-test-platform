@@ -1,5 +1,10 @@
 package in.jeeplatform.backend.consent;
 
+import in.jeeplatform.backend.auth.NotSignedInException;
+import in.jeeplatform.backend.auth.SessionUserAccess;
+
+import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,13 +25,17 @@ public class AdminConsentController {
 
     @PostMapping("/consent-link")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void resendLink(@PathVariable long id) {
-        consentService.resendLink(id);
+    public void resendLink(@PathVariable long id, HttpServletRequest request) {
+        consentService.resendLink(id, adminId(request));
     }
 
     @PostMapping("/consent/withdraw")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void withdraw(@PathVariable long id) {
-        consentService.withdraw(id);
+    public void withdraw(@PathVariable long id, HttpServletRequest request) {
+        consentService.withdraw(id, adminId(request));
+    }
+
+    private static long adminId(HttpServletRequest request) {
+        return SessionUserAccess.find(request).orElseThrow(NotSignedInException::new).id();
     }
 }
