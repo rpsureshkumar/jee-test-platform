@@ -35,6 +35,8 @@ Configuration comes from environment variables: `DATABASE_URL` (default `jdbc:po
 The first admin account is created at start-up when no admin exists and `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set
 (`ADMIN_DISPLAY_NAME` is optional).
 `CONSENT_LINK_BASE_URL` is the public page a parent's consent link points to (the token is appended).
+Consent emails go over SMTP when `MAIL_HOST` is set (`MAIL_PORT`, `MAIL_USERNAME` and `MAIL_PASSWORD` as the server needs);
+`CONSENT_MAIL_FROM` is the sender address. With no `MAIL_HOST` nothing is sent and resending reports `EMAIL_FAILED`.
 
 ## Frontend commands (run from the repository root)
 - `npm --prefix frontend ci` install
@@ -43,6 +45,8 @@ The first admin account is created at start-up when no admin exists and `ADMIN_E
 - `npm --prefix frontend run build` type check and production build
 - `npm --prefix frontend run test:e2e` Playwright; builds and serves the app itself.
   First run on a machine: `npm --prefix frontend exec playwright install chromium`
+- `npm --prefix frontend run test:e2e:consent` consent journeys in the browser against the real backend; needs Docker
+  (starts PostgreSQL and a GreenMail test mail server, then the backend) and port 8080 free.
 
 ## Backend code rules
 - Layers: `controller` -> `service` -> `repository`. Controllers hold no business logic.

@@ -5,6 +5,12 @@ spring:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/jee}
     username: ${DATABASE_USERNAME:jee}
     password: ${DATABASE_PASSWORD:}
+  mail:
+    # A blank host keeps the unconfigured sender active, so nothing is sent.
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
   jpa:
     open-in-view: false
     hibernate:
@@ -19,6 +25,7 @@ spring:
 app:
   consent:
     # Page the parent opens; the token is appended to this address.
+    mail-from: ${CONSENT_MAIL_FROM:}
     link-base-url: ${CONSENT_LINK_BASE_URL:http://localhost:5173/consent}
 
 server:

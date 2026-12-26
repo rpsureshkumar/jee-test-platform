@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:consent": "playwright test -c e2e/consent/consent.config.ts",
     "visual": "playwright test -c e2e/visual.config.ts"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^29.1.1",
+    "testcontainers": "^11.14.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
