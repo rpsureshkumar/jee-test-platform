@@ -12,7 +12,8 @@ class StudentRepository {
 
     private static final String SELECT_STUDENTS = """
             select a.id, a.display_name, a.email, a.status, a.must_change_password,
-                   s.target_exam, s.target_year, s.parent_name, s.parent_email, s.parent_phone, p.code as plan
+                   s.target_exam, s.target_year, s.parent_name, s.parent_email, s.parent_phone, p.code as plan,
+                   s.hidden_from_leaderboard
             from accounts a
             join students s on s.account_id = a.id
             left join account_plans ap on ap.account_id = a.id and ap.ends_at is null
@@ -24,7 +25,7 @@ class StudentRepository {
             rs.getLong("id"), rs.getString("display_name"), rs.getString("email"),
             TargetExam.valueOf(rs.getString("target_exam")), rs.getInt("target_year"), rs.getString("parent_name"),
             rs.getString("parent_email"), rs.getString("parent_phone"), rs.getString("status"), rs.getString("plan"),
-            rs.getBoolean("must_change_password"));
+            rs.getBoolean("must_change_password"), rs.getBoolean("hidden_from_leaderboard"));
 
     private final JdbcTemplate jdbc;
 
@@ -88,10 +89,11 @@ class StudentRepository {
     void updateStudent(long id, StudentRequest request) {
         jdbc.update("""
                 update students set target_exam = ?, target_year = ?, parent_name = ?, parent_email = ?,
-                       parent_phone = ?, updated_at = now()
+                       parent_phone = ?, hidden_from_leaderboard = coalesce(?, hidden_from_leaderboard),
+                       updated_at = now()
                 where account_id = ?
                 """, request.targetExam().name(), request.targetYear(), request.parentName().trim(),
-                request.parentEmail().trim(), blankToNull(request.parentPhone()), id);
+                request.parentEmail().trim(), blankToNull(request.parentPhone()), request.hiddenFromLeaderboard(), id);
     }
 
     void updatePassword(long id, String passwordHash) {

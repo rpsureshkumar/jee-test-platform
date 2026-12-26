@@ -24,5 +24,7 @@ public record StudentRequest(
         @NotBlank(message = "Parent email is required")
         @Email(message = "Parent email is not valid")
         @Size(max = 254, message = "Parent email is too long") String parentEmail,
-        @Pattern(regexp = "^\\+?[0-9 ]{7,15}$", message = "Parent phone is not valid") String parentPhone) {
+        @Pattern(regexp = "^\\+?[0-9 ]{7,15}$", message = "Parent phone is not valid") String parentPhone,
+        /** Left out (null) means keep the current setting. */
+        Boolean hiddenFromLeaderboard) {
 }
