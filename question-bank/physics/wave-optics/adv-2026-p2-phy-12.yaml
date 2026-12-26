@@ -5,7 +5,7 @@ topic: polarisation
 type: numerical
 difficulty: medium
 difficulty_reason: 'Brewster''s law at the water–medium interface, then Snell''s law through parallel layers back to water.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,7 +31,12 @@ answer:
   - 60
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '60'
+  method: 'Brewster angle at water to medium (tan = sqrt3); n sin theta constant across parallel layers.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $CD$ is completely polarised, so reflection at the water–medium interface happens at Brewster's angle: $\tan\theta_B=\dfrac{n_p}{n_w}=\dfrac{4/\sqrt3}{4/3}=\sqrt3$, $\theta_B=60^\circ$.
 

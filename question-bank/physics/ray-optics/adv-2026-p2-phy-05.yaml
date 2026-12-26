@@ -5,7 +5,7 @@ topic: prism
 type: multiple
 difficulty: hard
 difficulty_reason: 'Requires seeing that the mirror reflection makes $i_2=e_1$, then combining the two minimum-deviation conditions and the figure''s angle $\theta$.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -23,7 +23,7 @@ stem: |
   Consider two isosceles prisms 1 and 2 with prism angles $A_1$ and $A_2$ and refractive indices $n_1$ and $n_2$, respectively, as shown in the figure. The faces $a_1b_1$ and $a_2b_2$ are parallel to each other and perpendicular to the mirror $M$. If a ray of light is incident on the face $a_1c_1$ and emerges from the face $a_2c_2$, then the correct statement(s) is/are:
 media:
 - file: media/adv-2026-p2-phy-05/prisms.png
-  alt: 'Prism 1 (vertices a1, b1, c1, apex angle A1 at a1, index n1) and prism 2 (vertices a2, b2, c2, apex angle A2 at a2, index n2) stand on either side of a horizontal mirror M, with faces a1b1 and a2b2 vertical and facing each other. A horizontal ray enters face a1c1 at incidence angle i1, leaves face a1b1 at angle e1, reflects from M, enters face a2b2 at angle i2 and leaves face a2c2 at angle e2 as a horizontal ray. Dashed lines drawn upward from a1 and a2 meet above the mirror at angle theta.'
+  alt: 'Prism 1 (vertices a1, b1, c1, apex angle A1 at a1, index n1) and prism 2 (vertices a2, b2, c2, apex angle A2 at a2, index n2) stand on either side of a horizontal mirror M, with faces a1b1 and a2b2 vertical and facing each other. A horizontal ray enters face a1c1 at incidence angle i1, leaves face a1b1 at angle e1, reflects from M, enters face a2b2 at angle i2 and leaves face a2c2 at angle e2 as a horizontal ray. In each prism a dashed line from the apex meets the base c1b1 (c2b2) at a right angle, bisecting the prism angle; these two dashed lines are extended upward beyond a1 and a2 and meet above the mirror at angle theta.'
 options:
 - key: A
   text: 'If both the prisms are at minimum deviation condition, then $\dfrac{n_2}{n_1}=\sin\left(\dfrac{A_1}2\right)\Big/\sin\left(\dfrac{A_2}2\right)$.'
@@ -40,7 +40,12 @@ answer:
   - [A, C, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C), (D)'
+  method: 'Mirror reflection keeps i2 = e1; minimum deviation sin i = n sin(A/2). My first pass took the dashed lines as extensions of faces a1c1, a2c2 and marked (C) false; on re-reading the figure they are the apex bisectors, so theta = (A1 + A2)/2 and (C) is true.'
+  minutes: 10
+  result: 'Agrees with the official key after the second pass described in the method.'
+  date: 2026-12-26
 solution: |
   The faces $a_1b_1$ and $a_2b_2$ are vertical and the mirror is horizontal, so their normals are horizontal and reflection at $M$ keeps the ray's angle with the horizontal. Hence $i_2=e_1$.
 

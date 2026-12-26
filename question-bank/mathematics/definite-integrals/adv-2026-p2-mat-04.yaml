@@ -5,7 +5,7 @@ topic: properties-of-definite-integrals
 type: single
 difficulty: easy
 difficulty_reason: 'Writing $\frac1{3^x+3}=\frac13\left(1-\frac{3^x}{3^x+3}\right)$ turns it into a logarithm that cancels neatly.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [B]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Substitute u = 3^x and use partial fractions.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\dfrac1{3^x+3}=\dfrac13\left(1-\dfrac{3^x}{3^x+3}\right)$ and $\displaystyle\int\frac{3^x}{3^x+3}dx=\frac{\log_e(3^x+3)}{\log_e3}$.
 

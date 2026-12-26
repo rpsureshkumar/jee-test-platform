@@ -5,7 +5,7 @@ topic: mean-and-variance
 type: numerical
 difficulty: easy
 difficulty_reason: 'Sum and sum of squares of the last two observations give a quadratic.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 44
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '44'
+  method: 'Sums and sums of squares give x9 + x10 = 18, x9 x10 = 80.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   All ten: $\sum x=50$, $\sum x^2=10(7+25)=320$. First eight: $\sum x=32$, $\sum x^2=8(3.5+16)=156$.
 

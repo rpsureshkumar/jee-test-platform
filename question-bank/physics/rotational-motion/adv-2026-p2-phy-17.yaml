@@ -5,7 +5,7 @@ topic: conservation-of-angular-momentum
 type: numerical
 difficulty: hard
 difficulty_reason: 'Angular momentum about the pivot with the particle''s position worked out from the 45° geometry, then energy for the rise.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: []
   range: {min: 0.14, max: 0.16}
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.153'
+  method: 'Angular momentum about C: disk gets 0.428, I_C = 0.06, K = 1.53 J, h = K/Mg.'
+  minutes: 7
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Take $C$ as origin. $O=(0,-0.2)$ and $P=O+0.2(\sin45^\circ,-\cos45^\circ)=(0.1414,-0.3414)$ m.
 

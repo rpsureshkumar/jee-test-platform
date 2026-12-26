@@ -5,7 +5,7 @@ topic: charged-particle-in-magnetic-field
 type: multiple
 difficulty: medium
 difficulty_reason: 'Two stages; the key observation is that $\vec B\parallel\hat j$ leaves the vertical motion to gravity alone.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - [A, C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'Kinematics to t = 0.2 s (v = 1.2 i, y = 0.2 m); then circle r = mv/qB = 0.2 m in XZ with free fall along y.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $q/m=10^{-6}/10^{-6}=1$ C/kg.
 

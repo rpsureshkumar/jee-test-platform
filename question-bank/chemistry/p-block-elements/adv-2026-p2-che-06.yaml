@@ -5,7 +5,7 @@ topic: xenon-compounds
 type: multiple
 difficulty: easy
 difficulty_reason: 'Recall of xenon fluoride preparations and VSEPR shapes.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - [A, C, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C), (D)'
+  method: 'P = XeF4, Q = XeF6 (distorted octahedral), R = XeO3.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\ce{Xe + 2F2 -> XeF4}$ (**P**) at 873 K, 7 bar. $\ce{XeF4 + O2F2 -> XeF6 + O2}$ (**Q**) at 143 K. $\ce{XeF6 + 3H2O -> XeO3 + 6HF}$ (**R** $=\ce{XeO3}$).
 

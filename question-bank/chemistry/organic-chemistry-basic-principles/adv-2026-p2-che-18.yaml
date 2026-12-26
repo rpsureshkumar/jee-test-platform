@@ -5,7 +5,7 @@ topic: quantitative-analysis
 type: numerical
 difficulty: medium
 difficulty_reason: 'Same sequence as the previous part; one sulphur per molecule of M.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -36,7 +36,12 @@ answer:
   - 2.33
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '2.33'
+  method: 'M = ArCH(SPh)CH2OAr'' (379); 0.01 mol S to BaSO4.'
+  minutes: 2
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   **K** $=\ce{ArCHBrCH2OAr'}$ (see the previous part). $\ce{PhS-}$ displaces bromide: **M** $=\ce{ArCH(SPh)CH2OAr'}$, $\ce{C22H21NO3S}$, $264+21+14+48+32=379$ g/mol.
 

@@ -5,7 +5,7 @@ topic: counting-functions
 type: numerical
 difficulty: medium
 difficulty_reason: 'The key step is seeing that the existence of $g$ forces $f$ to be one-one; then inclusion-exclusion.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   - 1860
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '1860'
+  method: 'g exists exactly when f is one-one; inclusion-exclusion on injections.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   If $f(x_1)=f(x_2)$ then $2x_1=g(f(x_1))=g(f(x_2))=2x_2$, so $f$ must be one-one; conversely every one-one $f$ has such a $g$ (send $f(x)\mapsto2x$, anything elsewhere). So $T$ is the set of one-one $f$ with $f(2)\ne2$, $f(4)\ne4$.
 

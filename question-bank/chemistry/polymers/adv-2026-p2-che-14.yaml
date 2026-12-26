@@ -5,7 +5,7 @@ topic: condensation-polymers
 type: numerical
 difficulty: medium
 difficulty_reason: 'Identify glycine and 6-aminohexanoic acid, then count the water lost in one linear chain of 1000 units.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -34,7 +34,12 @@ answer:
   accepted: []
   range: {min: 85018, max: 85138.02}
   integer: false
-checked_by: null
+checked_by:
+  answer: '85018'
+  method: 'X = glycine, Y = 6-aminohexanoic acid; 1000 units, 999 water lost.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\ce{CH3I -> CH3CN -> CH3COOH}$; Hell–Volhard–Zelinsky gives $\ce{BrCH2COOH}$, and excess ammonia gives glycine $\ce{H2NCH2COOH}$ (**X**, 75 g/mol). Hydrolysis of caprolactam gives 6-aminohexanoic acid $\ce{H2N(CH2)5COOH}$ (**Y**, 131 g/mol).
 

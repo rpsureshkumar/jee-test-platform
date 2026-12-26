@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: multiple
 difficulty: medium
 difficulty_reason: 'Foot of a perpendicular, a section point, then the orthocentre as the intersection of two altitudes.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [A, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (D)'
+  method: 'Foot S = (3,4,3), T = (7,8,11); area from base PT and height RS; orthocentre on line RS with PH perpendicular to RT.'
+  minutes: 8
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $L$: $(1,2,-1)+t(1,1,2)$. $\vec{PR}=(3,-3,6)$, so $t_S=\frac{(3,-3,6)\cdot(1,1,2)}{6}=2$ and $S=(3,4,3)$. $|PS|:|ST|=1:2$ puts $T$ at $t=6$: $T=(7,8,11)$.
 

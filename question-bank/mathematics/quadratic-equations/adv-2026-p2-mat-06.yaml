@@ -5,7 +5,7 @@ topic: integer-roots
 type: multiple
 difficulty: medium
 difficulty_reason: 'Vieta plus the AP condition reduce to $(p-2)(q-2)=3$, which has one admissible solution.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - [A, B, C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Roots -p, -q with 2(p+q) = 1 + pq, so (p-2)(q-2) = 3 and the roots are -3, -5.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   All coefficients are positive, so both roots are negative integers; call them $-p,-q$ with $p,q\ge1$. Then $b=a(p+q)$ and $c=apq$.
 

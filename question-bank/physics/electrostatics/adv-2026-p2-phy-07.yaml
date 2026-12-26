@@ -5,7 +5,7 @@ topic: electric-potential
 type: multiple
 difficulty: medium
 difficulty_reason: 'Equal-magnitude potentials give an Apollonius circle (or a bisector for $|m|=1$); each option is a short algebra check.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - [A, B, C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Locus |m| r1 = r2 expanded for each m; m = -3 gives a circle, not a line.'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $|V_1|=|V_2|\iff\dfrac{|q|}{r_1}=\dfrac{|m||q|}{r_2}\iff r_2^2=m^2r_1^2$, where $r_1,r_2$ are distances to $P_1,P_2$.
 

@@ -5,7 +5,7 @@ topic: drift-velocity
 type: single
 difficulty: easy
 difficulty_reason: 'Wire resistance from conductivity, current from the circuit, electron density from density and atomic mass.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'R = 1 ohm, I = 1 A, n = 6e28 per m^3, v = I/(neA).'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $R=\dfrac{L}{\sigma A}=\dfrac{100}{2\times10^8\times0.5\times10^{-6}}=1\ \Omega$, so $I=\dfrac{2}{1+1}=1$ A.
 

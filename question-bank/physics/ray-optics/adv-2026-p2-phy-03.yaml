@@ -5,7 +5,7 @@ topic: prism
 type: single
 difficulty: medium
 difficulty_reason: 'The smallest minimum deviation occurs at the smallest refractive index, found by minimising $n(\lambda)$.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - [B]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Minimise n(lambda): lambda = 0.4 um, n = 1.8, D = (n - 1)A.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   For a thin prism $D_m=(n-1)A$, smallest when $n$ is smallest.
 

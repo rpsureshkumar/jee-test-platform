@@ -5,7 +5,7 @@ topic: linear-differential-equations
 type: multiple
 difficulty: medium
 difficulty_reason: 'A one-line linear equation, then sign of $f''$ and a cubic with two positive roots.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [B, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (D)'
+  method: 'Linear equation gives f = (x - x^3)/2; sign of f''; 9x^2 - 10x + 2 = 0 has two positive roots.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\dfrac{d}{dx}\left(\dfrac yx\right)=\dfrac{xy'-y}{x^2}=-x$, so $\dfrac yx=-\dfrac{x^2}2+C$; $y(1)=0$ gives $C=\frac12$. Hence $f(x)=\dfrac{x-x^3}{2}$.
 

@@ -5,7 +5,7 @@ topic: measuring-instruments
 type: numerical
 difficulty: easy
 difficulty_reason: 'Find the zero error from the known wire, then correct the second reading.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -34,7 +34,12 @@ answer:
   - 1915
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '1915'
+  method: 'Least count 0.005 mm; zero error +0.060 mm from wire 1.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Least count $=\dfrac{0.5}{100}=0.005$ mm.
 

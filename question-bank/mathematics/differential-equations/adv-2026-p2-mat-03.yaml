@@ -5,7 +5,7 @@ topic: variable-separable
 type: single
 difficulty: medium
 difficulty_reason: 'The right side factorises into a function of $x$ times a function of $y$; after separating, a quadratic in $y^2$ remains.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [B]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Separate variables, C = 0 from y(0), solve y^4 - 7y^2 - 1 = 0 at x = ln 2.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\dfrac{dy}{dx}=\dfrac{y^3(e^{5x}+1)}{e^x(1+y^4)}$, so $\left(y^{-3}+y\right)dy=\left(e^{4x}+e^{-x}\right)dx$.
 

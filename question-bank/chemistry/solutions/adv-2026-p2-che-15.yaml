@@ -5,7 +5,7 @@ topic: raoults-law
 type: numerical
 difficulty: medium
 difficulty_reason: 'Find $p^\circ_B$ from Raoult''s law first, then compare ideal-gas and liquid molar volumes.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -36,7 +36,12 @@ answer:
   accepted: []
   range: {min: 1991, max: 2053}
   integer: false
-checked_by: null
+checked_by:
+  answer: '2000'
+  method: 'x_B = 0.2, p_B = 80 mm Hg; RT/p = 228 L against 0.114 L.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   5 mol of B per 1000 g of A (20 mol): $x_B=\frac5{25}=0.2$, $x_A=0.8$.
 

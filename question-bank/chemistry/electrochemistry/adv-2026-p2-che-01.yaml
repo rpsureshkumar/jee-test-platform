@@ -5,7 +5,7 @@ topic: kohlrausch-law
 type: single
 difficulty: medium
 difficulty_reason: 'Extrapolate each salt to infinite dilution with $\Lambda=\Lambda^\circ-A\sqrt c$ before combining by Kohlrausch''s law.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - [C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Kohlrausch extrapolation for each salt, limiting value for AgCl = 140, X = kappa/Lambda = 1e-5 M.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   For strong electrolytes $\Lambda=\Lambda^\circ-A\sqrt c$; $\sqrt c$ is $0.1$ and $0.2$, so $\Lambda^\circ=2\Lambda(0.01)-\Lambda(0.04)$:
   $\ce{NaNO3}$: $121$; $\ce{NaCl}$: $127$; $\ce{AgNO3}$: $134\ \text{S cm}^2\text{mol}^{-1}$.

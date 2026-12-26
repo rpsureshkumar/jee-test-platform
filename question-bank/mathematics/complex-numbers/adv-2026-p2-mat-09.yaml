@@ -5,7 +5,7 @@ topic: mobius-transformations
 type: multiple
 difficulty: hard
 difficulty_reason: 'Needs the order of $ST$ as a matrix and the fact that a real Möbius map with positive determinant preserves the upper half-plane.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
   - [B, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (D)'
+  method: 'ST = [[0,-1],[1,1]]; checked each statement; order of ST is 6; Mobius map with ad - bc = 1 keeps the upper half plane.'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $ST=\begin{bmatrix}0&-1\\1&1\end{bmatrix}$: $a=0,\ b=-1,\ c=1,\ d=1$, and $ad-bc=1$.
 

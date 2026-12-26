@@ -5,7 +5,7 @@ topic: diazonium-salts
 type: multiple
 difficulty: medium
 difficulty_reason: 'Two sequences (protected nitration and diazotisation; cumene process and Kolbe) meet in an azo coupling.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
   - [B, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (D)'
+  method: 'P = 4-nitroacetanilide, Q = 4-nitrobenzenediazonium, S = salicylic acid, T = azo dye. First pass doubted the phthalein test for salicylic acid; on review it is a phenol with a free para position and condenses with phthalic anhydride.'
+  minutes: 6
+  result: 'Agrees with the official key after the second pass described in the method.'
+  date: 2026-12-26
 solution: |
   Acetylation then nitration gives 4-nitroacetanilide (**P**, one nitro group). Hydrolysis gives 4-nitroaniline; diazotisation gives 4-nitrobenzenediazonium chloride (**Q**).
 

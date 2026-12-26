@@ -5,7 +5,7 @@ topic: dimensional-analysis
 type: numerical
 difficulty: easy
 difficulty_reason: 'Recognise $\sqrt{\mu_0/\epsilon_0}$ as a resistance and scale the ohm.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 25
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '25'
+  method: 'Impedance unit kg m^2 s^-3 A^-2; new unit is 1/25 ohm.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\sqrt{\mu_0/\epsilon_0}$ is an impedance, unit ohm: $[\text{M}\,\text{L}^2\text{T}^{-3}\text{A}^{-2}]$.
 

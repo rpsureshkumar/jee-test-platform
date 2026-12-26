@@ -5,7 +5,7 @@ topic: raoults-law
 type: numerical
 difficulty: easy
 difficulty_reason: 'Dalton''s law once $p^\circ_B$ is known.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   - 0.16
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.16'
+  method: 'y_B = 0.2 x 80 / 100.'
+  minutes: 1
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   From the previous part, $x_B=0.2$ and $p^\circ_B=80$ mm Hg (from $100=0.8\times105+0.2\,p^\circ_B$).
 

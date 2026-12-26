@@ -5,7 +5,7 @@ topic: carbohydrates
 type: single
 difficulty: hard
 difficulty_reason: 'Four close drawings differ in C4 configuration and in which fructose carbon carries the glycosidic oxygen; both must be read from chair and Haworth forms.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
   - [A]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Sucralose: axial Cl at C4 of the galacto unit, alpha link directly to C2 of the fructofuranose.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   **X** is sucralose: the anomeric C1 of the galactose unit is joined through one oxygen directly to the anomeric C2 of the fructose unit (a 1,2-glycosidic link, as in sucrose).
 

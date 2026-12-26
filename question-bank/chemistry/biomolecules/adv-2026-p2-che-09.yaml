@@ -5,7 +5,7 @@ topic: carbohydrates
 type: multiple
 difficulty: medium
 difficulty_reason: 'Needs the rotations of the D-sugars from the given L values and the Lobry de Bruyn–van Ekenstein rearrangement.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [B, C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (C)'
+  method: 'HNO3 oxidises glucose to saccharic acid; Lobry de Bruyn isomerisation; invert sugar rotation -20, not -40.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   (A) Nitric acid oxidises glucose itself to saccharic (glucaric) acid. False.
   (B) In alkali fructose enolises (Lobry de Bruyn–van Ekenstein) to glucose and mannose, aldohexoses that reduce Fehling's solution. True.

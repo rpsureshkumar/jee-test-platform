@@ -5,7 +5,7 @@ topic: trigonometric-equations
 type: numerical
 difficulty: easy
 difficulty_reason: 'Cancel $e^{-x}$ and count solutions of $\sin x+\cos x=1$ over five periods, endpoints included.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   - 11
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '11'
+  method: 'sin x + cos x = 1 gives x = 2k pi and pi/2 + 2k pi in [0, 10 pi].'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $e^{-x}>0$, so the curves meet where $\sin x+\cos x=1$, i.e. $\sin\left(x+\frac\pi4\right)=\frac1{\sqrt2}$: $x=2k\pi$ or $x=\frac\pi2+2k\pi$.
 

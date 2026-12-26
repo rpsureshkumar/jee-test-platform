@@ -5,7 +5,7 @@ topic: integrated-rate-laws
 type: multiple
 difficulty: easy
 difficulty_reason: 'Sketch $[\mathrm P]$, $d[\mathrm R]/dt$, $d[\mathrm P]/dt$ and $k$ from the first-order law and check signs and curvature.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [C, D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C), (D)'
+  method: '[P] = [R]0(1 - e^{-kt}) is concave down; d[R]/dt = -k[R] has negative slope; d[P]/dt decays; k constant.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $[\mathrm R]=[\mathrm R]_0e^{-kt}$ and $[\mathrm P]=[\mathrm R]_0(1-e^{-kt})$.
 

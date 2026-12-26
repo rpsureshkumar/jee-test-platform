@@ -5,7 +5,7 @@ topic: galvanometer-and-meters
 type: numerical
 difficulty: hard
 difficulty_reason: 'The usual approximation $G=R_2$ does not hold; the exact half-deflection condition must be solved for $R_1$ first.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 690, max: 710}
   integer: false
-checked_by: null
+checked_by:
+  answer: '694.4'
+  method: 'Half deflection gives R1 = 12 ohm; current 10/(12 + 2.4) A.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Key open: $I_g=\dfrac{E}{R_1+G}$.
 

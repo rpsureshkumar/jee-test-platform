@@ -5,7 +5,7 @@ topic: orbital-motion
 type: single
 difficulty: hard
 difficulty_reason: 'Needs the effective potential and its curvature at the circular radius, not a standard formula.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - [A]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'For an inverse-square force the radial period equals the orbital period 2 pi r0/v with r0 = l^2/(mk).'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Radial motion is governed by $U_{\text{eff}}(r)=\dfrac{\ell^2}{2mr^2}-\dfrac kr$. The circular orbit has $U'_{\text{eff}}(r_0)=0$: $\dfrac{\ell^2}{mr_0^3}=\dfrac k{r_0^2}$, so $r_0=\dfrac{\ell^2}{mk}$.
 

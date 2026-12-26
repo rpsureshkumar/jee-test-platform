@@ -5,7 +5,7 @@ topic: ellipse
 type: numerical
 difficulty: easy
 difficulty_reason: 'Intersection point by symmetry, two implicit slopes, angle formula.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 7.4, max: 7.6}
   integer: false
-checked_by: null
+checked_by:
+  answer: '7.5'
+  method: 'P = (1/sqrt5, 1/sqrt5), slopes -1/4 and -4, tan theta = 15/8.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Subtracting the equations gives $x^2=y^2$, so $P=\left(\frac1{\sqrt5},\frac1{\sqrt5}\right)$.
 

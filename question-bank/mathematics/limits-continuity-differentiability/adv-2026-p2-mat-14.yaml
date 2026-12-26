@@ -5,7 +5,7 @@ topic: continuity
 type: numerical
 difficulty: hard
 difficulty_reason: 'Count the jumps of $[x^3]$ and of $\{x\}$, then remove the points where the other factor vanishes.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
   - 56
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '56'
+  method: '|A| = 53 - 5 = 48 (jumps of [x^3] off the integers), |B| = 4, A and B disjoint.'
+  minutes: 8
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $f$: $\sin^2(\pi(x-[x]))=\sin^2(\pi x)$, so $h(x)=\log_e(1+\sin^2\pi x)$ is continuous and vanishes exactly at integers. $[x^3]$ jumps where $x^3\in\{-26,\dots,26\}$: $53$ points. At such a point $f$ is discontinuous unless $h=0$ there, i.e. unless $x$ is an integer. The integers with $x^3$ an integer in range are $-2,-1,0,1,2$. So $|A|=53-5=48$.
 

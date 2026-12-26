@@ -5,7 +5,7 @@ topic: dipole-in-field
 type: multiple
 difficulty: hard
 difficulty_reason: 'Energy conservation for a rotating dipole, plus noticing that the same angular speed recurs at a second angle.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
   - [D]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(D); (B) holds only for the first pass through 30 degrees'
+  method: 'Zero net force; energy qEd sin theta with I = md^2/2; no torque after switch-off.'
+  minutes: 5
+  result: 'Matches the key BD or D.'
+  date: 2026-12-26
 solution: |
   (A) The net force in a uniform field is zero, so the centre of mass stays at rest. False.
 

@@ -5,7 +5,7 @@ topic: area-between-curves
 type: numerical
 difficulty: medium
 difficulty_reason: 'Eightfold symmetry and a polar-form integral give $\alpha=2\tan^{-1}\frac12$.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 0.74, max: 0.76}
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.75'
+  method: 'Polar area with the inner ellipse on 0 to pi/4 gives alpha = 2 arctan(1/2), tan alpha = 4/3.'
+  minutes: 7
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   The common region is symmetric about both axes and the lines $y=\pm x$; take the part with $0\le\theta\le\frac\pi4$. There the inner boundary is $4x^2+y^2=1$ (it meets the $x$-axis at $\frac12$), i.e. $r^2=\dfrac1{4\cos^2\theta+\sin^2\theta}$.
 

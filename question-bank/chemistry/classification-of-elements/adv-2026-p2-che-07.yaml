@@ -5,7 +5,7 @@ topic: periodic-trends
 type: multiple
 difficulty: medium
 difficulty_reason: 'Statement (A) needs the configurations of $\mathrm{B^+}$ and $\mathrm{C^+}$, not the usual first-ionisation trend.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - [A, B]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B)'
+  method: 'IE2(C) < IE2(B) from the 2s^2 core of B+; isoelectronic radii; K less dense than Na; H-H stronger than F-F.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   (A) $\ce{B+}$ is $1s^22s^2$: the second electron comes from a filled $2s$ subshell. $\ce{C+}$ is $1s^22s^22p^1$: a single $2p$ electron is easier to remove. So $\Delta_iH_2(\ce{C})<\Delta_iH_2(\ce{B})$. True.
   (B) Isoelectronic ions shrink with nuclear charge: $\ce{Al^3+ < Mg^2+ < Na+}$. True.

@@ -5,7 +5,7 @@ topic: aldol-and-cannizzaro
 type: single
 difficulty: medium
 difficulty_reason: 'Ozonolysis of polyisoprene to 4-oxopentanal, then an intramolecular aldol into a five-membered ring.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - [A]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Ozonolysis gives 4-oxopentanal; intramolecular aldol and dehydration give cyclopent-2-en-1-one.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Natural rubber is cis-1,4-polyisoprene, $\ce{-[CH2-C(CH3)=CH-CH2]_n-}$. Cleaving every $\ce{C=C}$ gives $\ce{CH3COCH2CH2CHO}$ (4-oxopentanal), **X**: a methyl ketone (iodoform) and an aldehyde (Tollens').
 

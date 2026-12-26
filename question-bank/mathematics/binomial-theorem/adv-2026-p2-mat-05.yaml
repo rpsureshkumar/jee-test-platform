@@ -5,7 +5,7 @@ topic: general-term
 type: multiple
 difficulty: medium
 difficulty_reason: 'Needs the binomial expansion differentiated term by term, and $f(\pm1)$ from Leibniz''s rule on $(x-1)^{10}(x+1)^{10}$.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - [A, B, C]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Differentiate the binomial expansion term by term; f(1) and f(-1) via Rodrigues (Legendre P10 = 1 at +1 and -1).'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $(x^2-1)^{10}=\sum_{k=0}^{10}\binom{10}{k}(-1)^kx^{20-2k}$, and $\frac{d^{10}}{dx^{10}}x^{m}=\frac{m!}{(m-10)!}x^{m-10}$ for $m\ge10$.
 

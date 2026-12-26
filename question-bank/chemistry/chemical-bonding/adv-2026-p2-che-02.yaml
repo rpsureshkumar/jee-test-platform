@@ -5,7 +5,7 @@ topic: vsepr-theory
 type: single
 difficulty: easy
 difficulty_reason: 'Standard VSEPR comparison: lone pair versus single electron versus none.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - [B]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'VSEPR: NO2- about 115, NO3- 120, NO2 about 134, NO2+ 180 degrees.'
+  minutes: 2
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   $\ce{NO2+}$ is linear ($180^\circ$). $\ce{NO3-}$ is trigonal planar ($120^\circ$). $\ce{NO2}$ has one unpaired electron on N, which repels less than a lone pair, so the angle opens to about $134^\circ$. $\ce{NO2-}$ has a full lone pair on N, about $115^\circ$.
 

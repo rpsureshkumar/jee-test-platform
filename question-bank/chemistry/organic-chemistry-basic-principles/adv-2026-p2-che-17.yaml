@@ -5,7 +5,7 @@ topic: quantitative-analysis
 type: numerical
 difficulty: hard
 difficulty_reason: 'Five-step sequence checked by the given molar mass of K, and the trap that nitro nitrogen is not estimated by Kjeldahl''s method.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -36,7 +36,12 @@ answer:
   - 10
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '10'
+  method: 'K = ArCHBrCH2OAr'' (350); L = amine (286), 0.02 mol; nitro N not estimated by Kjeldahl.'
+  minutes: 7
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Friedel–Crafts acylation of m-xylene (at C4) gives 2,4-dimethylphenacyl chloride $\ce{ArCOCH2Cl}$; NaI exchanges Cl for I; 3-nitrophenoxide displaces I: **J** $=\ce{ArCOCH2OAr'}$ ($\ce{Ar}=$ 2,4-dimethylphenyl, $\ce{Ar'}=$ 3-nitrophenyl).
 

@@ -5,7 +5,7 @@ topic: combination-of-capacitors
 type: numerical
 difficulty: medium
 difficulty_reason: 'Each chamber is a series dielectric stack, the two chambers are in parallel, and the region outside the container cancels in the difference.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: []
   range: {min: 1.9, max: 2.1}
   integer: false
-checked_by: null
+checked_by:
+  answer: '1.97'
+  method: 'Two 1 m^2 columns, each a series stack of liquid and air; the rest of the plates is unchanged.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   The plates outside the container contribute the same capacitance at both times, so only the two $1\ \text{m}^2$ columns matter. A column with liquid height $h$ is a series stack: $C=\dfrac{\epsilon_0\cdot1}{h/15+(2-h)}$.
 

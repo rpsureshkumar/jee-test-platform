@@ -5,7 +5,7 @@ topic: adsorption
 type: numerical
 difficulty: medium
 difficulty_reason: 'Equilibrium concentration comes from the pH through $K_a$; then a mass balance gives $x$.'
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   accepted: []
   range: {min: 1.45, max: 1.52}
   integer: false
-checked_by: null
+checked_by:
+  answer: '1.47'
+  method: 'C from pH and Ka (about 0.10 M); adsorbed 0.147 to 0.15 g; n = 1, k = (x/m)/C.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
 solution: |
   Slope 1 means $n=1$, so $\dfrac xm=kC$.
 
