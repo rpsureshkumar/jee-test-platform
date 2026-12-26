@@ -207,3 +207,13 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Sign-in page and the signed-in name in the top bar. */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-4); background: var(--gray-50); }
+.auth-card { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: var(--space-5); }
+.auth-brand { display: flex; align-items: center; justify-content: center; gap: var(--space-3); font-weight: 700; font-size: var(--text-md); }
+.auth-form { display: flex; flex-direction: column; gap: var(--space-4); }
+.auth-form h1 { font-size: var(--text-2xl); font-weight: 750; }
+.topbar-user { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); font-weight: 500; color: var(--gray-700); min-width: 0; }
+.topbar-user span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-button { width: 100%; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }

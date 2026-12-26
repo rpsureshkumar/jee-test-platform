@@ -16,9 +16,11 @@ class AccountLookupRepository {
 
     Optional<AccountRecord> findByEmail(String email) {
         return jdbc.query(
-                "select id, role, email, password_hash, display_name, status from accounts where lower(email) = lower(?)",
+                "select id, role, email, password_hash, display_name, status, must_change_password "
+                        + "from accounts where lower(email) = lower(?)",
                 (rs, rowNumber) -> new AccountRecord(rs.getLong("id"), rs.getString("role"), rs.getString("email"),
-                        rs.getString("password_hash"), rs.getString("display_name"), rs.getString("status")),
+                        rs.getString("password_hash"), rs.getString("display_name"), rs.getString("status"),
+                        rs.getBoolean("must_change_password")),
                 email).stream().findFirst();
     }
 }
