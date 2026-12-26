@@ -34,6 +34,7 @@ Configuration comes from environment variables: `DATABASE_URL` (default `jdbc:po
 `DATABASE_USERNAME`, `DATABASE_PASSWORD`. Never commit secrets.
 The first admin account is created at start-up when no admin exists and `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set
 (`ADMIN_DISPLAY_NAME` is optional).
+`CONSENT_LINK_BASE_URL` is the public page a parent's consent link points to (the token is appended).
 
 ## Frontend commands (run from the repository root)
 - `npm --prefix frontend ci` install
@@ -63,7 +64,8 @@ Every error response is JSON, with no stack trace or exception text:
 ```
 Codes in use: `NOT_FOUND` (404), `METHOD_NOT_ALLOWED` (405), `VALIDATION_ERROR` (400, message lists the
 fields), `BAD_REQUEST` (400), `INVALID_CREDENTIALS` and `UNAUTHENTICATED` (401), `FORBIDDEN` (403),
-`SIGN_IN_LOCKED` (429), `INTERNAL_ERROR` (500). Add new codes in `GlobalExceptionHandler`.
+`SIGN_IN_LOCKED` (429), `CONFLICT` (409), `GONE` (410, expired or used consent link), `EMAIL_FAILED` (502),
+`INTERNAL_ERROR` (500). Add new codes in `GlobalExceptionHandler`.
 
 ## Tests
 - Every public service method has a unit test; every endpoint has a MockMvc test covering its acceptance criteria.

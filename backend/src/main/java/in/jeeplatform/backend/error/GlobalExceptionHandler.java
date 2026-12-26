@@ -4,7 +4,9 @@ import java.util.stream.Collectors;
 
 import in.jeeplatform.backend.auth.InvalidCredentialsException;
 import in.jeeplatform.backend.auth.NotSignedInException;
+import in.jeeplatform.backend.auth.PasswordChangeException;
 import in.jeeplatform.backend.auth.SignInLockedException;
+import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.student.StudentConflictException;
 import in.jeeplatform.backend.student.StudentNotFoundException;
 
@@ -46,6 +48,12 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", message);
     }
 
+    @ExceptionHandler(ConsentException.class)
+    public ResponseEntity<ErrorResponse> handleConsent(ConsentException exception) {
+        return ResponseEntity.status(exception.status())
+                .body(new ErrorResponse(exception.code(), exception.getMessage()));
+    }
+
     @ExceptionHandler(StudentConflictException.class)
     public ResponseEntity<ErrorResponse> handleStudentConflict(StudentConflictException exception) {
         return build(HttpStatus.CONFLICT, "CONFLICT", exception.getMessage());
@@ -59,6 +67,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleInvalidCredentials(InvalidCredentialsException exception) {
         return build(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", exception.getMessage());
+    }
+
+    @ExceptionHandler(PasswordChangeException.class)
+    public ResponseEntity<ErrorResponse> handlePasswordChange(PasswordChangeException exception) {
+        return build(HttpStatus.BAD_REQUEST, exception.code(), exception.getMessage());
     }
 
     @ExceptionHandler(NotSignedInException.class)

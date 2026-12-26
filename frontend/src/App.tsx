@@ -10,7 +10,9 @@ import { MathText } from "./components/MathText";
 import { PageHeader } from "./components/PageHeader";
 import { Skeleton } from "./components/Skeleton";
 import { ToastProvider, useToast } from "./components/Toast";
+import { ChangePassword } from "./pages/ChangePassword";
 import { SignIn } from "./pages/SignIn";
+import { StudentsPage } from "./students/StudentsPage";
 
 const LANDING: Record<Role, string> = { admin: "students", student: "home" };
 
@@ -38,6 +40,14 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
 
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
   const isHome = role === "student" && page === "home";
+
+  if (role === "admin" && page === "students") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <StudentsPage />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
@@ -79,7 +89,7 @@ function Routes() {
   }, []);
 
   function signedIn(user: SessionUser) {
-    window.location.hash = `#/${roleOf(user)}/${LANDING[roleOf(user)]}`;
+    window.location.hash = user.mustChangePassword ? "" : `#/${roleOf(user)}/${LANDING[roleOf(user)]}`;
     setSession({ state: "signed-in", user });
   }
 
@@ -102,6 +112,9 @@ function Routes() {
     );
   }
   if (session.state === "signed-out") return <SignIn onSignedIn={signedIn} />;
+  if (session.user.mustChangePassword) {
+    return <ChangePassword onChanged={signedIn} onSignOut={signOut} />;
+  }
   return <Workspace user={session.user} onSignOut={signOut} />;
 }
 
