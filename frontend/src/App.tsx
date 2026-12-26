@@ -10,6 +10,7 @@ import { MathText } from "./components/MathText";
 import { PageHeader } from "./components/PageHeader";
 import { Skeleton } from "./components/Skeleton";
 import { ToastProvider, useToast } from "./components/Toast";
+import { ChangePassword } from "./pages/ChangePassword";
 import { SignIn } from "./pages/SignIn";
 import { StudentsPage } from "./students/StudentsPage";
 
@@ -88,7 +89,7 @@ function Routes() {
   }, []);
 
   function signedIn(user: SessionUser) {
-    window.location.hash = `#/${roleOf(user)}/${LANDING[roleOf(user)]}`;
+    window.location.hash = user.mustChangePassword ? "" : `#/${roleOf(user)}/${LANDING[roleOf(user)]}`;
     setSession({ state: "signed-in", user });
   }
 
@@ -111,6 +112,9 @@ function Routes() {
     );
   }
   if (session.state === "signed-out") return <SignIn onSignedIn={signedIn} />;
+  if (session.user.mustChangePassword) {
+    return <ChangePassword onChanged={signedIn} onSignOut={signOut} />;
+  }
   return <Workspace user={session.user} onSignOut={signOut} />;
 }
 

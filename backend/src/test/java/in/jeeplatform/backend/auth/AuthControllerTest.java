@@ -152,6 +152,57 @@ class AuthControllerTest {
         mockMvc.perform(get("/api/admin/nothing-here").session(session)).andExpect(status().isNotFound());
     }
 
+    @Test
+    void changePasswordReplacesTheTemporaryPasswordAndClearsTheFlag() throws Exception {
+        jdbc.update("update accounts set must_change_password = true where email = 'asha@test.example'");
+        MockHttpSession session = signIn("asha@test.example", PASSWORD);
+        mockMvc.perform(get("/api/auth/me").session(session))
+                .andExpect(jsonPath("$.mustChangePassword").value(true));
+
+        mockMvc.perform(changePasswordRequest(session, PASSWORD, "a-brand-new-secret"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mustChangePassword").value(false));
+
+        mockMvc.perform(get("/api/auth/me").session(session))
+                .andExpect(jsonPath("$.mustChangePassword").value(false));
+        mockMvc.perform(signInRequest("asha@test.example", PASSWORD)).andExpect(status().isUnauthorized());
+        mockMvc.perform(signInRequest("asha@test.example", "a-brand-new-secret")).andExpect(status().isOk());
+    }
+
+    @Test
+    void changePasswordRejectsAShortNewPassword() throws Exception {
+        MockHttpSession session = signIn("asha@test.example", PASSWORD);
+
+        mockMvc.perform(changePasswordRequest(session, PASSWORD, "short6"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Use at least 10 characters"));
+    }
+
+    @Test
+    void changePasswordRejectsTheSamePasswordAndAWrongCurrentPassword() throws Exception {
+        MockHttpSession session = signIn("asha@test.example", PASSWORD);
+
+        mockMvc.perform(changePasswordRequest(session, PASSWORD, PASSWORD))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("PASSWORD_UNCHANGED"));
+        mockMvc.perform(changePasswordRequest(session, "not-the-password", "a-brand-new-secret"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("CURRENT_PASSWORD_WRONG"));
+    }
+
+    @Test
+    void changePasswordWithoutSessionReturns401() throws Exception {
+        mockMvc.perform(post("/api/auth/change-password").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"currentPassword\":\"x\",\"newPassword\":\"a-brand-new-secret\"}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    private static org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder changePasswordRequest(
+            MockHttpSession session, String current, String next) {
+        return post("/api/auth/change-password").session(session).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"currentPassword\":\"" + current + "\",\"newPassword\":\"" + next + "\"}");
+    }
+
     private MockHttpSession signIn(String email, String password) throws Exception {
         return (MockHttpSession) mockMvc.perform(signInRequest(email, password))
                 .andExpect(status().isOk())

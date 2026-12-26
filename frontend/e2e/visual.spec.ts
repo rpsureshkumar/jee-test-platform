@@ -60,6 +60,27 @@ for (const size of sizes) {
       await page.screenshot({ path: `../.screenshots/sign-in-error-${size.suffix}.png`, fullPage: true });
     });
 
+    test(`change password ${size.suffix}`, async ({ page }) => {
+      await page.route("**/api/auth/me", (route) =>
+        route.fulfill({ json: { ...person("STUDENT"), mustChangePassword: true } }),
+      );
+      await page.goto("/");
+      await expect(page.getByRole("heading", { name: "Choose a new password" })).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/change-password-${size.suffix}.png`, fullPage: true });
+    });
+
+    test(`change password short ${size.suffix}`, async ({ page }) => {
+      await page.route("**/api/auth/me", (route) =>
+        route.fulfill({ json: { ...person("STUDENT"), mustChangePassword: true } }),
+      );
+      await page.goto("/");
+      await page.getByLabel("Temporary password").fill("Temp-pass-1");
+      await page.getByLabel("New password").fill("abc123");
+      await page.getByRole("button", { name: "Save password" }).click();
+      await expect(page.getByText("Use at least 10 characters").first()).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/change-password-error-${size.suffix}.png`, fullPage: true });
+    });
+
     test(`student home ${size.suffix}`, async ({ page }) => {
       await answerAuth(page, "STUDENT");
       await page.goto("/#/student/home");
