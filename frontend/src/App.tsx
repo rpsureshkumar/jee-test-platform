@@ -7,6 +7,7 @@ import { EmptyState } from "./components/EmptyState";
 import { MathText } from "./components/MathText";
 import { PageHeader } from "./components/PageHeader";
 import { ToastProvider } from "./components/Toast";
+import { StudentsPage } from "./students/StudentsPage";
 
 function parseHash(hash: string): { role: Role; page: string } {
   const [, role, page] = hash.split("/");
@@ -28,6 +29,16 @@ export function App() {
   const { role, page } = route;
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
   const isHome = role === "student" && page === "home";
+
+  if (role === "admin" && page === "students") {
+    return (
+      <ToastProvider>
+        <AppShell role={role} current={page}>
+          <StudentsPage />
+        </AppShell>
+      </ToastProvider>
+    );
+  }
 
   return (
     <ToastProvider>

@@ -207,3 +207,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Students screen. */
+.form-stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.secret { display: block; padding: var(--space-3) var(--space-4); background: var(--gray-50); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: var(--text-lg); overflow-wrap: anywhere; user-select: all; }
