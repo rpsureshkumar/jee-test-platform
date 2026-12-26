@@ -1,7 +1,7 @@
 #!/bin/sh
 # Daily encrypted database backup. One file per day, encrypted to the public key only,
 # so the server holds nothing that can read the dumps. Restart-safe: it checks for today's file.
-set -eu
+set -eu -o pipefail
 
 dir=/backups
 retention="${RETENTION_DAYS:-14}"
@@ -15,8 +15,9 @@ backup_once() {
   [ -e "$target" ] && return 0
   umask 077
   rm -f "$target.part"
-  pg_dump --no-owner | age -r "$AGE_PUBLIC_KEY" -o "$target.part"
-  mv "$target.part" "$target"
+  # set -e does not apply inside the caller's "if", so each step returns its failure itself.
+  pg_dump --no-owner | age -r "$AGE_PUBLIC_KEY" -o "$target.part" || return 1
+  mv "$target.part" "$target" || return 1
   find "$dir" -name '*.sql.age' -mtime "+$retention" -delete
   echo "backup written: $target"
 }

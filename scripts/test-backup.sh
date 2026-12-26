@@ -20,8 +20,9 @@ pub=$(grep -o 'age1[a-z0-9]*' "$work/key.txt" | head -1)
 
 docker network create "$name" >/dev/null
 docker run -d --name "$name-db" --network "$name" -e POSTGRES_PASSWORD=t -e POSTGRES_DB=jee postgres:16-alpine >/dev/null
+# Over TCP, because the image's first-start server listens on the socket only and then restarts.
 for _ in $(seq 1 60); do
-  docker exec "$name-db" psql -U postgres -d jee -c 'select 1' >/dev/null 2>&1 && break
+  docker exec "$name-db" psql -h 127.0.0.1 -U postgres -d jee -c 'select 1' >/dev/null 2>&1 && break
   sleep 1
 done
 docker exec "$name-db" psql -U postgres -d jee -c "create table marker(v text); insert into marker values ('backup-ok');" >/dev/null
@@ -44,5 +45,6 @@ if [ -z "$file" ]; then
 fi
 
 docker exec "$name-bk" cat "$file" > "$work/dump.age"
-docker run --rm --entrypoint age -v "$work:/w" backup-test -d -i /w/key.txt /w/dump.age | grep -q 'backup-ok'
+# As the calling user: the image runs as postgres, which cannot read the private temp directory.
+docker run --rm --user "$(id -u):$(id -g)" --entrypoint age -v "$work:/w" backup-test -d -i /w/key.txt /w/dump.age | grep -q 'backup-ok'
 echo "backup test passed"
