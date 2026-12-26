@@ -13,6 +13,9 @@ const students = names.map((displayName, i) => ({
   status: i === 5 ? "DISABLED" : "ACTIVE",
   plan: "FREE",
   mustChangePassword: i < 2,
+  consented: i === 2 || i === 3,
+  consentStatus: (["WAITING", "WAITING", "GIVEN", "GIVEN", "WITHDRAWN", "WAITING"] as const)[i],
+  consentedAt: i === 2 || i === 3 || i === 4 ? "2026-03-05T10:00:00Z" : null,
 }));
 
 const sizes = [
@@ -83,17 +86,24 @@ for (const size of sizes) {
 
     test(`student home ${size.suffix}`, async ({ page }) => {
       await answerAuth(page, "STUDENT");
+      await page.route("**/api/me/consent", (route) => route.fulfill({ json: { given: false } }));
       await page.goto("/#/student/home");
       await expect(page.getByText("Aarav Sharma").first()).toBeVisible();
+      await expect(page.getByText("Waiting for your parent's consent")).toBeVisible();
       await page.screenshot({ path: `../.screenshots/student-home-${size.suffix}.png`, fullPage: true });
     });
   });
 }
 
-async function open(page: Page, list: unknown[]) {
+async function open(page: Page, list: unknown[], failResend = false) {
   await page.route("**/api/**", async (route) => {
     const { pathname } = new URL(route.request().url());
     const method = route.request().method();
+    if (pathname.endsWith("/consent-link") && method === "POST") {
+      return failResend
+        ? route.fulfill({ status: 502, json: { status: 502, message: "We could not send the email. Try again later." } })
+        : route.fulfill({ status: 204 });
+    }
     if (pathname === "/api/auth/me") return route.fulfill({ json: person("ADMIN") });
     if (pathname === "/api/admin/students" && method === "GET") return route.fulfill({ json: list });
     if (pathname === "/api/admin/students" && method === "POST") {
@@ -114,6 +124,21 @@ for (const size of sizes) {
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.screenshot({ path: `../.screenshots/students-form-${size.suffix}.png` });
   });
+}
+
+for (const size of sizes) {
+  for (const failed of [false, true]) {
+    const kind = failed ? "error" : "sent";
+    test(`students resend ${kind} ${size.suffix}`, async ({ page }) => {
+      await page.setViewportSize({ width: size.width, height: size.height });
+      await open(page, students, failed);
+      await page.getByRole("button", { name: /Resend/ }).first().click();
+      await expect(
+        page.getByText(failed ? "Could not send the email. Try again later." : "Consent link sent to parent1@example.com"),
+      ).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/students-resend-${kind}-${size.suffix}.png`, fullPage: true });
+    });
+  }
 }
 
 test("students empty", async ({ page }) => {

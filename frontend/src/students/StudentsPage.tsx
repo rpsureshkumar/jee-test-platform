@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyRound, Pencil, Plus, UserX, Users } from "lucide-react";
+import { KeyRound, Mail, Pencil, Plus, ShieldOff, UserX, Users } from "lucide-react";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -11,6 +11,7 @@ import { Table } from "../components/Table";
 import { useToast } from "../components/Toast";
 import { studentsApi } from "../api/students";
 import type { Student } from "../api/students";
+import { ConsentBadge } from "./ConsentBadge";
 import { StudentDialog } from "./StudentDialog";
 import { TemporaryPasswordDialog } from "./TemporaryPasswordDialog";
 import { useStudents } from "./useStudents";
@@ -23,6 +24,8 @@ export function StudentsPage() {
   const [editing, setEditing] = useState<Student | "new" | null>(null);
   const [password, setPassword] = useState<{ name: string; value: string } | null>(null);
   const [disabling, setDisabling] = useState<Student | null>(null);
+  const [withdrawing, setWithdrawing] = useState<Student | null>(null);
+  const [resending, setResending] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
 
   async function resetPassword(student: Student) {
@@ -44,6 +47,33 @@ export function StudentsPage() {
       await reload();
     } catch {
       toast("Could not disable the student. Try again.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resendLink(student: Student) {
+    setResending(student.id);
+    try {
+      await studentsApi.resendConsentLink(student.id);
+      toast(`Consent link sent to ${student.parentEmail}`);
+    } catch {
+      toast("Could not send the email. Try again later.", "error");
+    } finally {
+      setResending(null);
+    }
+  }
+
+  async function confirmWithdraw() {
+    if (!withdrawing) return;
+    setBusy(true);
+    try {
+      await studentsApi.withdrawConsent(withdrawing.id);
+      toast(`Consent withdrawn for ${withdrawing.displayName}`);
+      setWithdrawing(null);
+      await reload();
+    } catch {
+      toast("Could not withdraw consent. Try again.", "error");
     } finally {
       setBusy(false);
     }
@@ -79,16 +109,22 @@ export function StudentsPage() {
           { header: "Email", cell: (s) => s.email },
           { header: "Target exam", cell: (s) => `${EXAM_LABEL[s.targetExam]} ${s.targetYear}` },
           { header: "Status", cell: (s) => <Badge tone={s.status === "ACTIVE" ? "success" : "neutral"}>{s.status === "ACTIVE" ? "Active" : "Disabled"}</Badge> },
-          { header: "Consent", cell: () => <Badge>Not recorded</Badge> },
+          { header: "Consent", cell: (s) => <ConsentBadge student={s} /> },
           {
             header: "Actions",
             cell: (s) => (
-              <div className="chips">
-                <Button variant="ghost" aria-label={`Edit ${s.displayName}`} icon={<Pencil size={16} aria-hidden="true" />} onClick={() => setEditing(s)} />
+              <div className="row-actions">
+                {s.consentStatus !== "GIVEN" && (
+                  <Button variant="ghost" aria-label={`Resend consent link for ${s.displayName}`} title="Resend link" disabled={resending === s.id} icon={<Mail size={16} aria-hidden="true" />} onClick={() => void resendLink(s)} />
+                )}
+                {s.consentStatus === "GIVEN" && (
+                  <Button variant="ghost" aria-label={`Withdraw consent for ${s.displayName}`} title="Withdraw consent" icon={<ShieldOff size={16} aria-hidden="true" />} onClick={() => setWithdrawing(s)} />
+                )}
+                <Button variant="ghost" aria-label={`Edit ${s.displayName}`} title="Edit" icon={<Pencil size={16} aria-hidden="true" />} onClick={() => setEditing(s)} />
                 {s.status === "ACTIVE" && (
                   <>
-                    <Button variant="ghost" aria-label={`Reset password for ${s.displayName}`} icon={<KeyRound size={16} aria-hidden="true" />} onClick={() => void resetPassword(s)} />
-                    <Button variant="ghost" aria-label={`Disable ${s.displayName}`} icon={<UserX size={16} aria-hidden="true" />} onClick={() => setDisabling(s)} />
+                    <Button variant="ghost" aria-label={`Reset password for ${s.displayName}`} title="Reset password" icon={<KeyRound size={16} aria-hidden="true" />} onClick={() => void resetPassword(s)} />
+                    <Button variant="ghost" aria-label={`Disable ${s.displayName}`} title="Disable" icon={<UserX size={16} aria-hidden="true" />} onClick={() => setDisabling(s)} />
                   </>
                 )}
               </div>
@@ -116,6 +152,21 @@ export function StudentsPage() {
         />
       )}
       {password && <TemporaryPasswordDialog studentName={password.name} password={password.value} onClose={() => setPassword(null)} />}
+      {withdrawing && (
+        <Dialog
+          open
+          title="Withdraw consent"
+          onClose={() => setWithdrawing(null)}
+          actions={
+            <>
+              <Button onClick={() => setWithdrawing(null)} disabled={busy}>Cancel</Button>
+              <Button variant="danger" loading={busy} onClick={() => void confirmWithdraw()}>Withdraw</Button>
+            </>
+          }
+        >
+          <p>{withdrawing.displayName} will be waiting for consent again until the parent agrees through a new link.</p>
+        </Dialog>
+      )}
       {disabling && (
         <Dialog
           open
