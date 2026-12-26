@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="250" viewBox="0 0 320 250" font-family="Times New Roman, serif" font-size="16">
+  <title>Beaker with plano-convex glass base, liquid up to QPR and object O on the axis</title>
+  <defs>
+    <pattern id="liquid" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 L6 0" stroke="#7aa6c2" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect x="60" y="175" width="200" height="25" fill="url(#liquid)"/>
+  <path d="M60 200 Q160 150 260 200 Z" fill="#777"/>
+  <line x1="60" y1="175" x2="260" y2="175" stroke="#2a5d84" stroke-width="1.2"/>
+  <line x1="60" y1="120" x2="60" y2="200" stroke="#000" stroke-width="1.5"/>
+  <line x1="260" y1="120" x2="260" y2="200" stroke="#000" stroke-width="1.5"/>
+  <line x1="60" y1="200" x2="260" y2="200" stroke="#000" stroke-width="1.5"/>
+  <line x1="160" y1="10" x2="160" y2="205" stroke="#000" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="160" cy="30" r="4" fill="#555"/>
+  <text x="170" y="35">O</text>
+  <text x="40" y="170">Q</text>
+  <text x="166" y="170">P</text>
+  <text x="268" y="170">R</text>
+  <text x="40" y="205">S</text>
+  <text x="268" y="210">U</text>
+  <text x="155" y="225">T</text>
+</svg>

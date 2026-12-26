@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="Arial, Helvetica, sans-serif" font-size="11">
+  <title>List-II graphs (1) to (5): conductance against volume of titrant</title>
+  <defs>
+    <marker id="ax" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#000"/></marker>
+    <g id="axes">
+      <line x1="20" y1="110" x2="160" y2="110" stroke="#000" marker-end="url(#ax)"/>
+      <line x1="20" y1="110" x2="20" y2="10" stroke="#000" marker-end="url(#ax)"/>
+      <text x="45" y="126">Volume of titrant →</text>
+      <text x="12" y="105" transform="rotate(-90 12 105)">Conductance →</text>
+    </g>
+  </defs>
+  <g transform="translate(0 0)">
+    <text x="0" y="12" font-size="14">(1)</text>
+    <use href="#axes"/>
+    <path d="M22 72 Q30 92 45 90 L120 75 L150 18" fill="none" stroke="#000" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(200 0)">
+    <text x="0" y="12" font-size="14">(2)</text>
+    <use href="#axes"/>
+    <path d="M22 25 L90 80 L125 30" fill="none" stroke="#000" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(400 0)">
+    <text x="0" y="12" font-size="14">(3)</text>
+    <use href="#axes"/>
+    <path d="M22 80 L105 88 L150 58" fill="none" stroke="#000" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(100 150)">
+    <text x="0" y="12" font-size="14">(4)</text>
+    <use href="#axes"/>
+    <path d="M22 80 L95 65 L128 15" fill="none" stroke="#000" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(300 150)">
+    <text x="0" y="12" font-size="14">(5)</text>
+    <use href="#axes"/>
+    <path d="M22 20 L80 70 L150 70" fill="none" stroke="#000" stroke-width="1.5"/>
+  </g>
+</svg>

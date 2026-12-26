@@ -1,0 +1,72 @@
+id: adv-2024-p1-mat-14
+subject: Mathematics
+chapter: matrices-and-determinants
+topic: special-matrices
+type: single
+difficulty: hard
+difficulty_reason: Needs the irrationality argument that a zero sum of three entries of $T$ uses each of $1,\alpha,\beta$ once, then Latin-square counting and a skew-symmetric consistency check.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 7
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $\alpha$ and $\beta$ be the distinct roots of the equation $x^2+x-1=0$. Consider the set $T=\{1,\alpha,\beta\}$. For a $3\times3$ matrix $M=(a_{ij})_{3\times3}$, define $R_i=a_{i1}+a_{i2}+a_{i3}$ and $C_j=a_{1j}+a_{2j}+a_{3j}$ for $i=1,2,3$ and $j=1,2,3$.
+
+  Match each entry in **List-I** to the correct entry in **List-II**.
+
+  **List-I**
+  - (P) The number of matrices $M=(a_{ij})_{3\times3}$ with all entries in $T$ such that $R_i=C_j=0$ for all $i,j$, is
+  - (Q) The number of symmetric matrices $M=(a_{ij})_{3\times3}$ with all entries in $T$ such that $C_j=0$ for all $j$, is
+  - (R) Let $M=(a_{ij})_{3\times3}$ be a skew symmetric matrix such that $a_{ij}\in T$ for $i>j$. Then the number of elements in the set $\left\{\begin{pmatrix}x\\y\\z\end{pmatrix}:x,y,z\in\mathbb R,\ M\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}a_{12}\\0\\-a_{23}\end{pmatrix}\right\}$ is
+  - (S) Let $M=(a_{ij})_{3\times3}$ be a matrix with all entries in $T$ such that $R_i=0$ for all $i$. Then the absolute value of the determinant of $M$ is
+
+  **List-II**
+  - (1) 1
+  - (2) 12
+  - (3) infinite
+  - (4) 6
+  - (5) 0
+
+  The correct option is
+media: []
+options:
+- key: A
+  text: (P) $\to$ (4), (Q) $\to$ (2), (R) $\to$ (5), (S) $\to$ (1)
+- key: B
+  text: (P) $\to$ (2), (Q) $\to$ (4), (R) $\to$ (1), (S) $\to$ (5)
+- key: C
+  text: (P) $\to$ (2), (Q) $\to$ (4), (R) $\to$ (3), (S) $\to$ (5)
+- key: D
+  text: (P) $\to$ (1), (Q) $\to$ (5), (R) $\to$ (3), (S) $\to$ (4)
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'A zero row or column uses 1, alpha, beta once each. Latin squares of order 3: 12; symmetric ones: 6; the skew system is consistent with rank 2, so infinitely many solutions; row sums zero give det 0.'
+  minutes: 10
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $\alpha,\beta=\frac{-1\pm\sqrt5}{2}$. If three entries of $T$ with counts $n_1,n_\alpha,n_\beta$ sum to $0$, the $\sqrt5$ part gives $n_\alpha=n_\beta$ and the rational part gives $n_1=\frac{n_\alpha+n_\beta}{2}=n_\alpha$. So a zero row or column contains $1,\alpha,\beta$ once each.
+  (P) Every row and column is a permutation of $1,\alpha,\beta$: a Latin square of order 3. There are $3!\cdot2=12$. (P) $\to$ (2).
+  (Q) A symmetric Latin square of order 3 has three different symbols on the diagonal ($3!=6$ ways), and the off-diagonal entries are then forced ($a_{12}$ is the symbol missing from $a_{11},a_{22}$, and so on). So 6. (Q) $\to$ (4).
+  (R) With $a_{12}=p$, $a_{13}=q$, $a_{23}=r$ (all non-zero), $M=\begin{pmatrix}0&p&q\\-p&0&r\\-q&-r&0\end{pmatrix}$ has determinant 0 and rank 2, with kernel spanned by $(r,-q,p)$. The column space is the orthogonal complement of the kernel (since $M^T=-M$), and $(p,0,-r)\cdot(r,-q,p)=0$. So the system is consistent with infinitely many solutions. (R) $\to$ (3).
+  (S) $R_i=0$ for all $i$ means $M(1,1,1)^T=0$, so $\det M=0$. (S) $\to$ (5).
+  The answer is (C).
+original: null
+variant_of: null

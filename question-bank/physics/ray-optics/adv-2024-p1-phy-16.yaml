@@ -1,0 +1,68 @@
+id: adv-2024-p1-phy-16
+subject: Physics
+chapter: ray-optics
+topic: refraction-through-sphere
+type: single
+difficulty: medium
+difficulty_reason: The deviation $\pi+2\theta_0-4\phi_0$ for one internal reflection must be derived, then $\alpha=180^\circ$ gives $\sin2\phi_0=n\sin\phi_0$ with the trivial root $0$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A light ray is incident on the surface of a sphere of refractive index $n$ at an angle of incidence $\theta_0$. The ray partially refracts into the sphere with angle of refraction $\phi_0$ and then partly reflects from the back surface. The reflected ray then emerges out of the sphere after a partial refraction. The total angle of deviation of the emergent ray with respect to the incident ray is $\alpha$. Match the quantities mentioned in List-I with their values in List-II and choose the correct option.
+
+  **List-I**
+  - (P) If $n=2$ and $\alpha=180^\circ$, then all the possible values of $\theta_0$ will be
+  - (Q) If $n=\sqrt3$ and $\alpha=180^\circ$, then all the possible values of $\theta_0$ will be
+  - (R) If $n=\sqrt3$ and $\alpha=180^\circ$, then all the possible values of $\phi_0$ will be
+  - (S) If $n=\sqrt2$ and $\theta_0=45^\circ$, then all the possible values of $\alpha$ will be
+
+  **List-II**
+  - (1) $30^\circ$ and $0^\circ$
+  - (2) $60^\circ$ and $0^\circ$
+  - (3) $45^\circ$ and $0^\circ$
+  - (4) $150^\circ$
+  - (5) $0^\circ$
+media: []
+options:
+- key: A
+  text: P $\to$ 5; Q $\to$ 2; R $\to$ 1; S $\to$ 4
+- key: B
+  text: P $\to$ 5; Q $\to$ 1; R $\to$ 2; S $\to$ 4
+- key: C
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 1; S $\to$ 4
+- key: D
+  text: P $\to$ 3; Q $\to$ 1; R $\to$ 2; S $\to$ 5
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: '(A)'
+  method: 'One internal reflection: alpha = 180 + 2 theta - 4 phi; alpha = 180 gives phi = 0 or cos phi = n/2. n = 2: 0 only; n = sqrt3: theta 60/0, phi 30/0; n = sqrt2, theta 45: phi 30, alpha 150.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Deviations: $\theta_0-\phi_0$ at entry, $180^\circ-2\phi_0$ at the reflection, $\theta_0-\phi_0$ at exit, so $\alpha=180^\circ+2\theta_0-4\phi_0$.
+  $\alpha=180^\circ$ means $\theta_0=2\phi_0$; with Snell's law, $\sin2\phi_0=n\sin\phi_0$, so $\phi_0=0$ or $\cos\phi_0=\frac n2$.
+  (P) $n=2$: $\cos\phi_0=1$, so only $\phi_0=\theta_0=0^\circ$ (5).
+  (Q), (R) $n=\sqrt3$: $\phi_0=30^\circ$ or $0^\circ$, so $\theta_0=60^\circ$ or $0^\circ$. Q (2), R (1).
+  (S) $n=\sqrt2$, $\theta_0=45^\circ$: $\sin\phi_0=\frac12$, $\phi_0=30^\circ$, $\alpha=180^\circ+90^\circ-120^\circ=150^\circ$ (4).
+  The answer is (A).
+original: null
+variant_of: null

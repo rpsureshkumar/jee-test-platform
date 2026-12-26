@@ -1,0 +1,72 @@
+id: adv-2024-p1-phy-17
+subject: Physics
+chapter: alternating-current
+topic: lc-oscillations
+type: single
+difficulty: easy
+difficulty_reason: Inductor current starts at zero, reaches $E/R_0$, and that current then drives an ideal LC loop whose energy fixes $V_0$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 18
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  The circuit shown in the figure contains an inductor $L$, a capacitor $C_0$, a resistor $R_0$ and an ideal battery. The circuit also contains two keys $\mathrm K_1$ and $\mathrm K_2$. Initially, both the keys are open and there is no charge on the capacitor. At an instant, key $\mathrm K_1$ is closed and immediately after this the current in $R_0$ is found to be $I_1$. After a long time, the current attains a steady state value $I_2$. Thereafter, $\mathrm K_2$ is closed and simultaneously $\mathrm K_1$ is opened and the voltage across $C_0$ oscillates with amplitude $V_0$ and angular frequency $\omega_0$.
+
+  Match the quantities mentioned in List-I with their values in List-II and choose the correct option.
+
+  **List-I**
+  - (P) The value of $I_1$ in Ampere is
+  - (Q) The value of $I_2$ in Ampere is
+  - (R) The value of $\omega_0$ in kilo-radians/s is
+  - (S) The value of $V_0$ in Volt is
+
+  **List-II**
+  - (1) 0
+  - (2) 2
+  - (3) 4
+  - (4) 20
+  - (5) 200
+media:
+- file: media/adv-2024-p1-phy-17/setup.svg
+  alt: Circuit. The inductor L = 25 mH is a horizontal branch between a left node and a right node. Above it, key K2 in series with capacitor C0 = 10 microfarad joins the same two nodes. Below it, the left node goes through resistor R0 = 5 ohm, the 20 V battery and key K1 back to the right node.
+options:
+- key: A
+  text: P $\to$ 1; Q $\to$ 3; R $\to$ 2; S $\to$ 5
+- key: B
+  text: P $\to$ 1; Q $\to$ 2; R $\to$ 3; S $\to$ 5
+- key: C
+  text: P $\to$ 1; Q $\to$ 3; R $\to$ 2; S $\to$ 4
+- key: D
+  text: P $\to$ 2; Q $\to$ 5; R $\to$ 3; S $\to$ 4
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: '(A)'
+  method: 'Inductor current starts at 0 and settles at 20/5 = 4 A; LC loop omega0 = 1/sqrt(25e-3 x 1e-5) = 2000 rad/s; V0 = I sqrt(L/C) = 200 V.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  With $\mathrm K_1$ closed and $\mathrm K_2$ open, the battery, $R_0$ and $L$ form a series loop.
+  (P) The inductor current cannot jump, so $I_1=0$ (1).
+  (Q) In steady state the inductor is a plain wire: $I_2=\frac{20}{5}=4$ A (3).
+  (R) Then $L$ and $C_0$ form an ideal LC loop: $\omega_0=\frac1{\sqrt{LC_0}}=\frac{1}{\sqrt{25\times10^{-3}\times10\times10^{-6}}}=2000$ rad/s $=2$ krad/s (2).
+  (S) Energy: $\frac12C_0V_0^2=\frac12LI_2^2\Rightarrow V_0=I_2\sqrt{L/C_0}=4\sqrt{2500}=200$ V (5).
+  The answer is (A).
+original: null
+variant_of: null

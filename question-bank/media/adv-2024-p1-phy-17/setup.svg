@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280" font-family="Times New Roman, serif" font-size="15">
+  <title>Circuit with inductor L, capacitor C0 behind key K2, resistor R0, 20 V battery and key K1</title>
+  <g stroke="#000" stroke-width="1.5" fill="none">
+    <!-- top branch: K2 and C0 -->
+    <path d="M90 140 L90 40 L120 40"/>
+    <path d="M120 40 L145 28"/>
+    <circle cx="120" cy="40" r="2"/>
+    <path d="M148 40 L183 40"/>
+    <path d="M183 28 L183 52 M191 28 L191 52"/>
+    <path d="M191 40 L270 40 L270 140"/>
+    <!-- middle branch: inductor -->
+    <path d="M90 140 L150 140"/>
+    <path d="M150 140 c3 -14 13 -14 13 0 c0 -14 13 -14 13 0 c0 -14 13 -14 13 0 c0 -14 13 -14 13 0 c0 -14 13 -14 13 0"/>
+    <path d="M215 140 L270 140"/>
+    <!-- left: R0 -->
+    <path d="M90 140 L90 165 l-8 5 l16 8 l-16 8 l16 8 l-16 8 l8 5 L90 235 L175 235"/>
+    <!-- battery -->
+    <path d="M175 222 L175 248 M183 228 L183 242"/>
+    <path d="M183 235 L270 235 L270 200"/>
+    <!-- K1 on right -->
+    <path d="M270 140 L270 170"/>
+    <path d="M270 170 L282 192"/>
+    <circle cx="270" cy="200" r="2"/>
+  </g>
+  <circle cx="90" cy="140" r="2.5" fill="#000"/>
+  <circle cx="270" cy="140" r="2.5" fill="#000"/>
+  <text x="112" y="24">K<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="200" y="26"><tspan font-style="italic">C</tspan><tspan font-size="11" dy="4">0</tspan><tspan dy="-4"> = 10 μF</tspan></text>
+  <text x="150" y="165"><tspan font-style="italic">L</tspan> = 25 mH</text>
+  <text x="20" y="203"><tspan font-style="italic">R</tspan><tspan font-size="11" dy="4">0</tspan><tspan dy="-4"> = 5 Ω</tspan></text>
+  <text x="165" y="270">20 V</text>
+  <text x="288" y="185">K<tspan font-size="11" dy="4">1</tspan></text>
+</svg>

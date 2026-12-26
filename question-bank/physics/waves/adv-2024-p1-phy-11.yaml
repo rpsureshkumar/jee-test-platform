@@ -1,0 +1,44 @@
+id: adv-2024-p1-phy-11
+subject: Physics
+chapter: waves
+topic: doppler-effect
+type: numerical
+difficulty: easy
+difficulty_reason: The approach case gives the ratio $(c+v)/(c-v)$, and the recession case is its reciprocal.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A source (S) of sound has frequency $240$ Hz. When the observer (O) and the source move towards each other at a speed $v$ with respect to the ground (as shown in Case 1 in the figure), the observer measures the frequency of the sound to be $288$ Hz. However, when the observer and the source move away from each other at the same speed $v$ with respect to the ground (as shown in Case 2 in the figure), the observer measures the frequency of sound to be $n$ Hz. The value of $n$ is ______.
+media:
+- file: media/adv-2024-p1-phy-11/setup.svg
+  alt: Case 1, source S on the left moving right at v and observer O on the right moving left at v. Case 2, S moving left at v and O moving right at v.
+answer:
+  key_text: '200'
+  status: ok
+  accepted:
+  - 200
+  range: null
+  integer: true
+checked_by:
+  answer: '200'
+  method: '(c + v)/(c - v) = 6/5 from Case 1; Case 2 is the reciprocal: 240 x 5/6.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  With sound speed $c$, Case 1: $240\cdot\frac{c+v}{c-v}=288$, so $\frac{c+v}{c-v}=\frac65$.
+  Case 2: $n=240\cdot\frac{c-v}{c+v}=240\cdot\frac56=200$.
+original: null
+variant_of: null

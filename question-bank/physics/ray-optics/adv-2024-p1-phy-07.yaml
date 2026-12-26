@@ -1,0 +1,58 @@
+id: adv-2024-p1-phy-07
+subject: Physics
+chapter: ray-optics
+topic: refraction-at-spherical-surfaces
+type: multiple
+difficulty: medium
+difficulty_reason: The image returns onto the object only when the rays fall normally on the plane mirror, i.e. are parallel after the curved liquid-glass surface; the flat liquid surface must be included.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A glass beaker has a solid, plano-convex base of refractive index $1.60$, as shown in the figure. The radius of curvature of the convex surface (SPU) is $9$ cm, while the planar surface (STU) acts as a mirror. This beaker is filled with a liquid of refractive index $n$ up to the level QPR. If the image of a point object O at a height of $h$ (OT in the figure) is formed onto itself, then, which of the following option(s) is(are) correct?
+media:
+- file: media/adv-2024-p1-phy-07/setup.svg
+  alt: A beaker with walls Q-S and R-U. Its solid glass base has a flat bottom STU and a convex top SPU bulging upwards, with apex P. Liquid fills the beaker up to the level QPR through P. A point object O lies on the vertical axis through P and T, at height h above T.
+options:
+- key: A
+  text: For $n=1.42$, $h=50$ cm.
+- key: B
+  text: For $n=1.35$, $h=36$ cm.
+- key: C
+  text: For $n=1.45$, $h=65$ cm.
+- key: D
+  text: For $n=1.48$, $h=85$ cm.
+answer:
+  key_text: (A), (B)
+  status: ok
+  accepted:
+  - - A
+    - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B)'
+  method: 'Object in air above the liquid level through P; flat surface then curved liquid-glass surface must send rays parallel onto the mirror: h = 9/(1.6 - n) cm, giving 50 and 36 cm.'
+  minutes: 10
+  result: 'Matches the official final key. Needs the base taken as thin, with O in air above the liquid level through P, as the solution states.'
+  date: 2026-12-26
+solution: |
+  The thickness PT of the base is taken as negligible, so $h$ is the distance of O above P. The image falls back on O when the rays reach the plane mirror STU normally, i.e. travel parallel to the axis inside the glass.
+  Flat surface air to liquid at P: object at distance $h$ gives a virtual image at $nh$ above P.
+  Curved surface liquid to glass (centre of curvature below, $R=+9$ cm in the direction of travel), image at infinity:
+  $$\frac{1.6}{\infty}-\frac{n}{-nh}=\frac{1.6-n}{9}\Rightarrow h=\frac{9}{1.6-n}\ \text{cm}.$$
+  $n=1.42$: $h=50$ cm (true). $n=1.35$: $h=36$ cm (true). $n=1.45$: $h=60$ cm, not 65 (false). $n=1.48$: $h=75$ cm, not 85 (false).
+  The answer is (A), (B).
+original: null
+variant_of: null
