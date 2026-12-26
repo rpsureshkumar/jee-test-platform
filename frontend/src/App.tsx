@@ -1,14 +1,155 @@
+import { useEffect, useState } from "react";
+import { ClipboardList } from "lucide-react";
+import { authApi } from "./api/auth";
+import type { SessionUser } from "./api/auth";
+import { consentApi } from "./api/students";
+import { AppShell, NAVIGATION } from "./components/AppShell";
+import type { Role } from "./components/AppShell";
+import { Card } from "./components/Card";
+import { EmptyState } from "./components/EmptyState";
 import { MathText } from "./components/MathText";
-import "./styles/tokens.css";
-import "./styles/base.css";
+import { PageHeader } from "./components/PageHeader";
+import { Skeleton } from "./components/Skeleton";
+import { ToastProvider, useToast } from "./components/Toast";
+import { ChangePassword } from "./pages/ChangePassword";
+import { ConsentPage } from "./pages/ConsentPage";
+import { SignIn } from "./pages/SignIn";
+import { StudentsPage } from "./students/StudentsPage";
+
+const LANDING: Record<Role, string> = { admin: "students", student: "home" };
+
+function roleOf(user: SessionUser): Role {
+  return user.role === "ADMIN" ? "admin" : "student";
+}
+
+function pageFromHash(hash: string, role: Role): string {
+  const [, hashRole, page] = hash.split("/");
+  if (hashRole === role && NAVIGATION[role].some((i) => i.key === page)) return page;
+  return LANDING[role];
+}
+
+type Session = { state: "loading" } | { state: "signed-out" } | { state: "signed-in"; user: SessionUser };
+
+function useWaitingForConsent(enabled: boolean): boolean {
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    consentApi.mine().then(
+      (consent) => active && setWaiting(!consent.given),
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [enabled]);
+  return waiting;
+}
+
+function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
+  const role = roleOf(user);
+  const [page, setPage] = useState(() => pageFromHash(window.location.hash, role));
+
+  useEffect(() => {
+    const onChange = () => setPage(pageFromHash(window.location.hash, role));
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, [role]);
+
+  const label = NAVIGATION[role].find((i) => i.key === page)!.label;
+  const isHome = role === "student" && page === "home";
+
+  const waitingForConsent = useWaitingForConsent(isHome);
+
+  if (role === "admin" && page === "students") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <StudentsPage />
+      </AppShell>
+    );
+  }
+
+  return (
+    <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+      <PageHeader
+        title={isHome ? "JEE Test Platform" : label}
+        description={isHome ? "Practice timed tests in the same format as the real exam." : undefined}
+      />
+      {isHome && waitingForConsent && (
+        <Card>
+          <p role="status">Waiting for your parent's consent</p>
+        </Card>
+      )}
+      <Card>
+        {isHome && (
+          <p>
+            Example: <MathText tex="E = mc^2" />
+          </p>
+        )}
+        {!isHome && (
+          <EmptyState
+            icon={<ClipboardList size={24} />}
+            title={`${label} are not available yet`}
+            description="This section is being built. Check back soon."
+          />
+        )}
+      </Card>
+    </AppShell>
+  );
+}
+
+function Routes() {
+  const toast = useToast();
+  const [session, setSession] = useState<Session>({ state: "loading" });
+
+  useEffect(() => {
+    let active = true;
+    authApi.me().then(
+      (user) => active && setSession({ state: "signed-in", user }),
+      () => active && setSession({ state: "signed-out" }),
+    );
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function signedIn(user: SessionUser) {
+    window.location.hash = user.mustChangePassword ? "" : `#/${roleOf(user)}/${LANDING[roleOf(user)]}`;
+    setSession({ state: "signed-in", user });
+  }
+
+  async function signOut() {
+    try {
+      await authApi.signOut();
+    } catch {
+      toast("Could not sign out. Try again", "error");
+      return;
+    }
+    window.location.hash = "";
+    setSession({ state: "signed-out" });
+  }
+
+  if (session.state === "loading") {
+    return (
+      <main className="auth-page">
+        <div className="auth-card"><Skeleton /></div>
+      </main>
+    );
+  }
+  if (session.state === "signed-out") return <SignIn onSignedIn={signedIn} />;
+  if (session.user.mustChangePassword) {
+    return <ChangePassword onChanged={signedIn} onSignOut={signOut} />;
+  }
+  return <Workspace user={session.user} onSignOut={signOut} />;
+}
+
+const CONSENT_PATH = /^\/consent\/([^/]+)\/?$/;
 
 export function App() {
+  const consentToken = CONSENT_PATH.exec(window.location.pathname)?.[1];
   return (
-    <main className="page">
-      <h1>JEE Test Platform</h1>
-      <p>
-        Practice timed tests. Example: <MathText tex="E = mc^2" />
-      </p>
-    </main>
+    <ToastProvider>
+      {consentToken ? <ConsentPage token={decodeURIComponent(consentToken)} /> : <Routes />}
+    </ToastProvider>
   );
 }

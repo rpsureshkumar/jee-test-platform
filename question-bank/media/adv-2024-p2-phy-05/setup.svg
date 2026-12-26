@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" font-family="serif" font-size="15">
+  <title>Small dipole above a charged spherical shell</title>
+  <circle cx="120" cy="180" r="70" fill="none" stroke="#000" stroke-width="1.5"/>
+  <line x1="120" y1="10" x2="120" y2="180" stroke="#000" stroke-dasharray="4,3"/>
+  <line x1="120" y1="180" x2="176" y2="140" stroke="#000"/><polygon points="170,138 180,137 175,146" fill="#000"/>
+  <text x="156" y="176">R</text>
+  <line x1="85" y1="40" x2="85" y2="180" stroke="#000"/>
+  <polygon points="81,48 85,38 89,48" fill="#000"/><polygon points="81,172 85,182 89,172" fill="#000"/>
+  <text x="70" y="115">r</text>
+  <line x1="108" y1="48" x2="132" y2="32" stroke="#000" stroke-width="3"/>
+  <polygon points="128,28 138,28 132,36" fill="#000"/>
+  <path d="M120 22 A 12 12 0 0 1 128 26" fill="none" stroke="#000"/>
+  <text x="124" y="16">θ</text><text x="138" y="48">p⃗₀</text>
+</svg>

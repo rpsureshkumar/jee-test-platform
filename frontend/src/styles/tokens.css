@@ -1,8 +1,132 @@
+/* Design tokens. Every colour, size, radius and shadow in the app comes from here. Change --brand-* for a client. */
 :root {
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --color-text: #1b1f24;
-  --color-bg: #ffffff;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --page-max: 60rem;
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+
+  --gray-0: #ffffff;
+  --gray-25: #fbfcfe;
+  --gray-50: #f6f7fb;
+  --gray-100: #eef0f5;
+  --gray-200: #e3e6ee;
+  --gray-300: #cfd4df;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  --green-50: #ecfdf3;
+  --green-600: #15803d;
+  --amber-50: #fffbeb;
+  --amber-600: #b45309;
+  --red-50: #fef2f2;
+  --red-600: #b91c1c;
+  --red-700: #991b1b;
+  --blue-50: #eff6ff;
+  --blue-600: #2563eb;
+
+  --bg: var(--gray-50);
+  --surface: var(--gray-0);
+  --surface-muted: var(--gray-25);
+  --border: var(--gray-200);
+  --text: var(--gray-900);
+  --text-muted: var(--gray-500);
+  --primary: var(--brand-600);
+  --primary-hover: var(--brand-700);
+  --primary-soft: var(--brand-50);
+
+  --font: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%);
+  --shadow-md: 0 4px 12px -2px rgb(16 24 40 / 8%), 0 2px 4px -2px rgb(16 24 40 / 4%);
+  --shadow-lg: 0 16px 32px -12px rgb(16 24 40 / 18%);
+  --focus-ring: 0 0 0 3px rgb(99 102 241 / 35%);
+
+  --chart-1: var(--brand-600);
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #06b6d4;
+  --chart-5: #ec4899;
+  --chart-6: #8b5cf6;
+
+  /* NTA question palette. Each state also differs by shape or mark, never by colour alone. */
+  --nta-not-visited: #e5e7eb;
+  --nta-not-visited-text: #374151;
+  --nta-not-answered: #dc2626;
+  --nta-answered: #16a34a;
+  --nta-marked: #7c3aed;
+  --nta-answered-marked: #7c3aed;
+  --nta-answered-marked-dot: #4ade80;
+
+  --sidebar-width: 256px;
+  --topbar-height: 64px;
+  --content-max: 1440px;
+  --ease: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
 }

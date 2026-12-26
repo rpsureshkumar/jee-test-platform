@@ -1,0 +1,60 @@
+id: adv-2024-p2-che-06
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: reagents-and-sequences
+type: multiple
+difficulty: hard
+difficulty_reason: Each reagent must touch only its intended group, and the order decides whether the aldehyde survives.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 22
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  The option(s) with correct sequence of reagents for the conversion of **P** to **Q** is(are)
+media:
+- file: media/adv-2024-p2-che-06/scheme.png
+  alt: P is a cyclopentanone ring carrying an acetate ester (OAc) on one ring carbon and two side chains, each containing a C≡C triple bond; one chain ends in CO2Et and the other in CN. Q has the same skeleton with the ketone and the acetate both turned into OH groups, both triple bonds turned into cis C=C double bonds, CO2Et turned into CO2H and CN turned into CHO.
+options:
+- key: A
+  text: i) Lindlar's catalyst, $\ce{H2}$; ii) $\ce{SnCl2}/\ce{HCl}$; iii) $\ce{NaBH4}$; iv) $\ce{H3O+}$
+- key: B
+  text: i) Lindlar's catalyst, $\ce{H2}$; ii) $\ce{H3O+}$; iii) $\ce{SnCl2}/\ce{HCl}$; iv) $\ce{NaBH4}$
+- key: C
+  text: i) $\ce{NaBH4}$; ii) $\ce{SnCl2}/\ce{HCl}$; iii) $\ce{H3O+}$; iv) Lindlar's catalyst, $\ce{H2}$
+- key: D
+  text: i) Lindlar's catalyst, $\ce{H2}$; ii) $\ce{NaBH4}$; iii) $\ce{SnCl2}/\ce{HCl}$; iv) $\ce{H3O+}$
+answer:
+  key_text: (C), (D)
+  status: ok
+  accepted:
+  - - C
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(C), (D)'
+  method: 'NaBH4 must come before the Stephen reduction so the CHO survives; Lindlar can be first or last; H3O+ after the nitrile has become CHO.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Changes needed: two $\ce{C#C}$ to cis $\ce{C=C}$ (Lindlar, $\ce{H2}$); ketone to secondary alcohol ($\ce{NaBH4}$, which leaves the ester and nitrile alone); nitrile to aldehyde (Stephen reduction, $\ce{SnCl2}/\ce{HCl}$ then hydrolysis); ethyl ester to acid and acetate to alcohol ($\ce{H3O+}$, which also hydrolyses the iminium salt from the Stephen step).
+
+  - (D) Lindlar → $\ce{NaBH4}$ → $\ce{SnCl2}/\ce{HCl}$ → $\ce{H3O+}$: every step acts only on its target, and the aldehyde appears last. Correct.
+  - (C) $\ce{NaBH4}$ → $\ce{SnCl2}/\ce{HCl}$ → $\ce{H3O+}$ → Lindlar: the same changes; Lindlar's catalyst at the end reduces only the triple bonds and leaves the CHO intact. Correct.
+  - (A) $\ce{NaBH4}$ after the Stephen step would reduce the iminium salt (and any aldehyde) before hydrolysis, so no CHO is left. Wrong.
+  - (B) $\ce{NaBH4}$ as the last step reduces the newly formed CHO to $\ce{CH2OH}$. Wrong.
+
+  The answer is (C), (D).
+original: null
+variant_of: null

@@ -32,6 +32,11 @@ docker-compose, CI configuration and .gitignore.
 
 Configuration comes from environment variables: `DATABASE_URL` (default `jdbc:postgresql://localhost:5432/jee`),
 `DATABASE_USERNAME`, `DATABASE_PASSWORD`. Never commit secrets.
+The first admin account is created at start-up when no admin exists and `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set
+(`ADMIN_DISPLAY_NAME` is optional).
+`CONSENT_LINK_BASE_URL` is the public page a parent's consent link points to (the token is appended).
+Consent emails go over SMTP when `MAIL_HOST` is set (`MAIL_PORT`, `MAIL_USERNAME` and `MAIL_PASSWORD` as the server needs);
+`CONSENT_MAIL_FROM` is the sender address. With no `MAIL_HOST` nothing is sent and resending reports `EMAIL_FAILED`.
 
 ## Frontend commands (run from the repository root)
 - `npm --prefix frontend ci` install
@@ -40,6 +45,8 @@ Configuration comes from environment variables: `DATABASE_URL` (default `jdbc:po
 - `npm --prefix frontend run build` type check and production build
 - `npm --prefix frontend run test:e2e` Playwright; builds and serves the app itself.
   First run on a machine: `npm --prefix frontend exec playwright install chromium`
+- `npm --prefix frontend run test:e2e:consent` consent journeys in the browser against the real backend; needs Docker
+  (starts PostgreSQL and a GreenMail test mail server, then the backend) and port 8080 free.
 
 ## Backend code rules
 - Layers: `controller` -> `service` -> `repository`. Controllers hold no business logic.
@@ -60,7 +67,9 @@ Every error response is JSON, with no stack trace or exception text:
 {"code": "NOT_FOUND", "message": "Not found"}
 ```
 Codes in use: `NOT_FOUND` (404), `METHOD_NOT_ALLOWED` (405), `VALIDATION_ERROR` (400, message lists the
-fields), `BAD_REQUEST` (400), `INTERNAL_ERROR` (500). Add new codes in `GlobalExceptionHandler`.
+fields), `BAD_REQUEST` (400), `INVALID_CREDENTIALS` and `UNAUTHENTICATED` (401), `FORBIDDEN` (403),
+`SIGN_IN_LOCKED` (429), `CONFLICT` (409), `GONE` (410, expired or used consent link), `EMAIL_FAILED` (502),
+`INTERNAL_ERROR` (500). Add new codes in `GlobalExceptionHandler`.
 
 ## Tests
 - Every public service method has a unit test; every endpoint has a MockMvc test covering its acceptance criteria.

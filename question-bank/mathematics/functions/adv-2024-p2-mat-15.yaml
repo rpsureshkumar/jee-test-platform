@@ -1,0 +1,57 @@
+id: adv-2024-p2-mat-15
+subject: Mathematics
+chapter: functions
+topic: counting-functions
+type: numerical
+difficulty: medium
+difficulty_reason: Needs per-element counts for both sets and the observation that $Y$ is empty.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  Let $S=\{1,2,3,4,5,6\}$ and $X$ be the set of all relations $R$ from $S$ to $S$ that satisfy both the following properties:
+
+  1. $R$ has exactly $6$ elements.
+  2. For each $(a,b)\in R$, we have $|a-b|\ge 2$.
+
+  Let $Y=\{R\in X : \text{the range of } R \text{ has exactly one element}\}$ and $Z=\{R\in X : R \text{ is a function from } S \text{ to } S\}$.
+
+  Let $n(A)$ denote the number of elements in a set $A$.
+stem: |
+  If the value of $n(Y)+n(Z)$ is $k^2$, then $|k|$ is ______.
+media: []
+answer:
+  key_text: '[35.99 to 36.01]'
+  status: ok
+  accepted:
+  - 36
+  range:
+    min: 35.99
+    max: 36.01
+  integer: false
+checked_by:
+  answer: '36'
+  method: 'n(Y) = 0 (at most 4 a per b); n(Z) = 4*3*3*3*3*4 = 1296 = 36^2.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  For each $b\in S$, the number of $a$ with $|a-b|\ge2$ is $4,3,3,3,3,4$ for $b=1,\dots,6$.
+
+  $Y$: all six pairs share the same second element $b$, so we need six different $a$ with $|a-b|\ge2$. At most $4$ exist, so $n(Y)=0$.
+
+  $Z$: a function from $S$ to $S$ with six pairs uses every $a\in S$ once, and $f(a)$ can be any of the allowed values: $n(Z)=4\cdot3\cdot3\cdot3\cdot3\cdot4=1296$.
+
+  $n(Y)+n(Z)=1296=36^2$, so $|k|=36$.
+original: null
+variant_of: null

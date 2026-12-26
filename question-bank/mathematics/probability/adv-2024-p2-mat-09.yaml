@@ -1,0 +1,43 @@
+id: adv-2024-p2-mat-09
+subject: Mathematics
+chapter: probability
+topic: conditional-probability
+type: numerical
+difficulty: easy
+difficulty_reason: Sequential draws without replacement; the conditional probability alone fixes $N$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A bag contains $N$ balls out of which $3$ balls are white, $6$ balls are green, and the remaining balls are blue. Assume that the balls are identical otherwise. Three balls are drawn randomly one after the other without replacement. For $i=1,2,3$, let $W_i$, $G_i$, and $B_i$ denote the events that the ball drawn in the $i^{\text{th}}$ draw is a white ball, green ball, and blue ball, respectively. If the probability $P(W_1\cap G_2\cap B_3)=\dfrac{2}{5N}$ and the conditional probability $P(B_3\mid W_1\cap G_2)=\dfrac{2}{9}$, then $N$ equals ______.
+media: []
+answer:
+  key_text: '11'
+  status: ok
+  accepted:
+  - 11
+  range: null
+  integer: true
+checked_by:
+  answer: '11'
+  method: '(N - 9)/(N - 2) = 2/9 gives N = 11; first probability checks.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  After a white and a green ball are drawn, $N-2$ balls remain, of which $N-9$ are blue:
+  $$P(B_3\mid W_1\cap G_2)=\frac{N-9}{N-2}=\frac29\Rightarrow 9N-81=2N-4\Rightarrow N=11.$$
+  Check: $P(W_1\cap G_2\cap B_3)=\frac{3}{11}\cdot\frac{6}{10}\cdot\frac{2}{9}=\frac{2}{55}=\frac{2}{5\cdot11}$. So $N=11$.
+original: null
+variant_of: null

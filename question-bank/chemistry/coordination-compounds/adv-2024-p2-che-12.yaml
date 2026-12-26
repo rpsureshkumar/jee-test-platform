@@ -1,0 +1,50 @@
+id: adv-2024-p2-che-12
+subject: Chemistry
+chapter: coordination-compounds
+topic: geometry
+type: numerical
+difficulty: medium
+difficulty_reason: Geometry of several complexes and molecules; one complex is borderline, and the official key accepts two answers.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 24
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Among $\ce{[Co(CN)4]^{4-}}$, $\ce{[Co(CO)3(NO)]}$, $\ce{XeF4}$, $\ce{[PCl4]+}$, $\ce{[PdCl4]^{2-}}$, $\ce{[ICl4]-}$, $\ce{[Cu(CN)4]^{3-}}$ and $\ce{P4}$ the total number of species with tetrahedral geometry is ______.
+media: []
+answer:
+  key_text: 4 OR 5
+  status: more_than_one_accepted
+  accepted:
+  - 4
+  - 5
+  range: null
+  integer: true
+checked_by:
+  answer: '5'
+  method: 'Tetrahedral: [Co(CN)4]4-, [Co(CO)3(NO)], [PCl4]+, [Cu(CN)4]3-, P4; the other three are square planar.'
+  minutes: 4
+  result: 'Mine is one of the two values the key accepts.'
+  date: 2026-12-26
+solution: |
+  - $\ce{[Co(CO)3(NO)]}$: tetrahedral (isoelectronic with $\ce{Ni(CO)4}$).
+  - $\ce{[PCl4]+}$: $sp^3$, tetrahedral.
+  - $\ce{[Cu(CN)4]^{3-}}$: $\ce{Cu+}$, $d^{10}$, tetrahedral.
+  - $\ce{P4}$: four P atoms at the corners of a tetrahedron.
+  - $\ce{XeF4}$ and $\ce{[ICl4]-}$: $sp^3d^2$ with two lone pairs, square planar.
+  - $\ce{[PdCl4]^{2-}}$: $d^8$ with a strong ligand field, square planar.
+  - $\ce{[Co(CN)4]^{4-}}$: $\ce{Co^0}$, $d^9$; its geometry is not settled at this level (tetrahedral by simple electron counting, distorted or square planar by other arguments).
+
+  So $4$ species are clearly tetrahedral, or $5$ if $\ce{[Co(CN)4]^{4-}}$ is counted. The official final key accepts $4$ or $5$.
+original: null
+variant_of: null

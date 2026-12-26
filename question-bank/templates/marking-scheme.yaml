@@ -1,0 +1,14 @@
+# Marking scheme of one paper, copied from its instructions, stored next to the paper as marking-scheme.yaml.
+paper: adv-2024-p2
+exam: JEE Advanced
+year: 2024
+source: sources/jee-advanced/2024/2024_2_English.pdf
+sections:
+  - section: 1
+    type: single                   # question type, as in the question files
+    questions: 4                   # per subject
+    full: 3
+    wrong: -1
+    unattempted: 0
+    partial: []                    # multiple: list of {correct_options, chosen_correct, marks}
+    numerical: null                # numerical: {integer: true} or {decimals: 2, rounding: truncate_or_round}

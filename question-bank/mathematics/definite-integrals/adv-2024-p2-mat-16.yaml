@@ -1,0 +1,45 @@
+id: adv-2024-p2-mat-16
+subject: Mathematics
+chapter: definite-integrals
+topic: properties-of-definite-integrals
+type: numerical
+difficulty: easy
+difficulty_reason: One use of $\int_0^a h(x)\,dx=\int_0^a h(a-x)\,dx$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  Let $f:\left[0,\frac{\pi}{2}\right]\to[0,1]$ be the function defined by $f(x)=\sin^2 x$ and let $g:\left[0,\frac{\pi}{2}\right]\to[0,\infty)$ be the function defined by $g(x)=\sqrt{\dfrac{\pi x}{2}-x^2}$.
+stem: |
+  The value of $\displaystyle 2\int_0^{\frac{\pi}{2}} f(x)g(x)\,dx-\int_0^{\frac{\pi}{2}} g(x)\,dx$ is ______.
+media: []
+answer:
+  key_text: '[0 to 0]'
+  status: ok
+  accepted:
+  - 0
+  range:
+    min: 0
+    max: 0
+  integer: false
+checked_by:
+  answer: '0'
+  method: 'g symmetric about pi/4, sin^2 + cos^2 = 1, so int f g = (1/2) int g.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $g(x)=\sqrt{x\left(\frac\pi2-x\right)}$, so $g\left(\frac\pi2-x\right)=g(x)$. With $I=\int_0^{\pi/2}\sin^2x\,g(x)\,dx$, replacing $x$ by $\frac\pi2-x$ gives $I=\int_0^{\pi/2}\cos^2x\,g(x)\,dx$.
+  Adding, $2I=\int_0^{\pi/2}g(x)\,dx$, so the required value is $0$.
+original: null
+variant_of: null

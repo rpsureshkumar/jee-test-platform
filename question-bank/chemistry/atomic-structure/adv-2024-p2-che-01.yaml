@@ -1,0 +1,52 @@
+id: adv-2024-p2-che-01
+subject: Chemistry
+chapter: atomic-structure
+topic: bohr-model
+type: single
+difficulty: easy
+difficulty_reason: Direct comparison of $Z^2/n^2$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  According to Bohr's model, the highest kinetic energy is associated with the electron in the
+media: []
+options:
+- key: A
+  text: first orbit of H atom
+- key: B
+  text: first orbit of $\ce{He+}$
+- key: C
+  text: second orbit of $\ce{He+}$
+- key: D
+  text: second orbit of $\ce{Li^{2+}}$
+answer:
+  key_text: (B)
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(B)'
+  method: 'KE proportional to Z^2/n^2: 1, 4, 1, 2.25.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  In Bohr's model $\mathrm{KE}=13.6\,\frac{Z^2}{n^2}\,\mathrm{eV}$.
+  H, $n=1$: $13.6$; $\ce{He+}$, $n=1$: $54.4$; $\ce{He+}$, $n=2$: $13.6$; $\ce{Li^{2+}}$, $n=2$: $\frac{9}{4}\times13.6=30.6$.
+  The largest is the first orbit of $\ce{He+}$, option (B).
+original: null
+variant_of: null

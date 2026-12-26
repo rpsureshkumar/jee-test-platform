@@ -1,0 +1,57 @@
+id: adv-2024-p2-che-05
+subject: Chemistry
+chapter: electrochemistry
+topic: fuel-cells
+type: multiple
+difficulty: easy
+difficulty_reason: Writing the two half-reactions of a hydrazine-oxygen cell in alkaline medium.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  An aqueous solution of hydrazine ($\ce{N2H4}$) is electrochemically oxidized by $\ce{O2}$, thereby releasing chemical energy in the form of electrical energy. One of the products generated from the electrochemical reaction is $\ce{N2}(g)$.
+
+  Choose the correct statement(s) about the above process
+media: []
+options:
+- key: A
+  text: $\ce{OH-}$ ions react with $\ce{N2H4}$ at the anode to form $\ce{N2}(g)$ and water, releasing $4$ electrons to the anode.
+- key: B
+  text: At the cathode, $\ce{N2H4}$ breaks to $\ce{N2}(g)$ and nascent hydrogen released at the electrode reacts with oxygen to form water.
+- key: C
+  text: At the cathode, molecular oxygen gets converted to $\ce{OH-}$.
+- key: D
+  text: Oxides of nitrogen are major by-products of the electrochemical process.
+answer:
+  key_text: (A), (C)
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Alkaline hydrazine cell half-reactions.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Anode (oxidation): $\ce{N2H4 + 4OH- -> N2 + 4H2O + 4e-}$.
+  Cathode (reduction): $\ce{O2 + 2H2O + 4e- -> 4OH-}$.
+  Overall: $\ce{N2H4 + O2 -> N2 + 2H2O}$.
+  (A) and (C) match these. Hydrazine is oxidised at the anode, not the cathode, so (B) is wrong, and the nitrogen product is $\ce{N2}$, not oxides, so (D) is wrong.
+  The answer is (A), (C).
+original: null
+variant_of: null

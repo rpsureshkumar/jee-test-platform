@@ -1,0 +1,54 @@
+id: adv-2024-p2-mat-02
+subject: Mathematics
+chapter: area-under-curves
+topic: area-between-curves
+type: single
+difficulty: medium
+difficulty_reason: The boundary must be identified first; the line and both parabolas meet at one point.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Let $S=\left\{(x,y)\in\mathbb{R}\times\mathbb{R} : x\ge 0,\ y\ge 0,\ y^2\le 4x,\ y^2\le 12-2x \text{ and } 3y+\sqrt{8}\,x\le 5\sqrt{8}\right\}$. If the area of the region $S$ is $\alpha\sqrt{2}$, then $\alpha$ is equal to
+media: []
+options:
+- key: A
+  text: $\frac{17}{2}$
+- key: B
+  text: $\frac{17}{3}$
+- key: C
+  text: $\frac{17}{4}$
+- key: D
+  text: $\frac{17}{5}$
+answer:
+  key_text: (B)
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(B)'
+  method: 'Parabolas and line all meet at (2, 2*sqrt2); area = int_0^2 2sqrt(x) dx + triangle under the line from x = 2 to 5 = 8sqrt2/3 + 3sqrt2 = 17sqrt2/3.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  The parabolas $y^2=4x$ and $y^2=12-2x$ meet where $4x=12-2x$, i.e. at $(2,2\sqrt2)$.
+  The line $3y+2\sqrt2\,x=10\sqrt2$ also passes through $(2,2\sqrt2)$ and meets $y=0$ at $x=5$, while $y^2=12-2x$ meets $y=0$ at $x=6$.
+  Writing everything as $x$ in terms of $y$ for $0\le y\le 2\sqrt2$: the left boundary is $x=\frac{y^2}{4}$; on the right, the line $x=5-\frac{3y}{2\sqrt2}$ is to the left of $x=6-\frac{y^2}{2}$ (their difference is $\frac12\left(y-2\sqrt2\right)\left(y+\frac{1}{\sqrt2}\right)\le 0$), so the line is the right boundary.
+  $$\text{Area}=\int_0^{2\sqrt2}\left(5-\frac{3y}{2\sqrt2}-\frac{y^2}{4}\right)dy=10\sqrt2-\frac{3}{2\sqrt2}\cdot 4-\frac{16\sqrt2}{12}=10\sqrt2-3\sqrt2-\frac{4\sqrt2}{3}=\frac{17}{3}\sqrt2.$$
+  So $\alpha=\frac{17}{3}$, option (B).
+original: null
+variant_of: null

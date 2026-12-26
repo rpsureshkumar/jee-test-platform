@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 
@@ -9,12 +9,26 @@ interface MathTextProps {
 
 export function MathText({ tex, display = false }: MathTextProps) {
   const ref = useRef<HTMLSpanElement>(null);
+  const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
-    if (ref.current) {
-      katex.render(tex, ref.current, { displayMode: display, throwOnError: false });
+  // katex.render builds DOM nodes, which the page's style-src 'self' policy allows; an HTML string would not be.
+  useLayoutEffect(() => {
+    if (!ref.current) return;
+    try {
+      katex.render(tex, ref.current, { displayMode: display, throwOnError: true });
+      setFailed(false);
+    } catch {
+      setFailed(true);
     }
   }, [tex, display]);
 
-  return <span ref={ref} aria-label={tex} role="math" />;
+  if (failed) {
+    return (
+      <span className="math-error">
+        <code>{tex}</code>
+        <small>Could not show this formula</small>
+      </span>
+    );
+  }
+  return <span ref={ref} className="math-text" role="math" aria-label={tex} />;
 }

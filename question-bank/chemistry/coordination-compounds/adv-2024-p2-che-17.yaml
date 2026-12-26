@@ -1,0 +1,45 @@
+id: adv-2024-p2-che-17
+subject: Chemistry
+chapter: coordination-compounds
+topic: complexes-in-analysis
+type: numerical
+difficulty: medium
+difficulty_reason: The composition of the zinc ferrocyanide precipitate depends on conditions; the official key accepts two answers.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  When potassium iodide is added to an aqueous solution of potassium ferricyanide, a reversible reaction is observed in which a complex **P** is formed. In a strong acidic medium, the equilibrium shifts completely towards **P**. Addition of zinc chloride to **P** in a slightly acidic medium results in a sparingly soluble complex **Q**.
+stem: |
+  The number of zinc ions present in the molecular formula of **Q** is ______.
+media: []
+answer:
+  key_text: 2 OR 3
+  status: more_than_one_accepted
+  accepted:
+  - 2
+  - 3
+  range: null
+  integer: false
+checked_by:
+  answer: '3'
+  method: 'K2Zn3[Fe(CN)6]2.'
+  minutes: 2
+  result: 'Mine is one of the two values the key accepts.'
+  date: 2026-12-26
+solution: |
+  $\ce{Zn^{2+}}$ precipitates ferrocyanide. With potassium ions present the sparingly soluble product is $\ce{K2Zn3[Fe(CN)6]2}$, with $3$ zinc ions:
+  $$\ce{3ZnCl2 + 2K4[Fe(CN)6] -> K2Zn3[Fe(CN)6]2 v + 6KCl}$$
+  The simple salt $\ce{Zn2[Fe(CN)6]}$, with $2$ zinc ions, can also form. The official final key accepts $2$ or $3$.
+original: null
+variant_of: null

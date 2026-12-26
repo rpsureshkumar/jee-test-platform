@@ -1,0 +1,57 @@
+id: adv-2024-p2-che-03
+subject: Chemistry
+chapter: biomolecules
+topic: carbohydrates
+type: single
+difficulty: easy
+difficulty_reason: Three standard reactions in a row (HI reduction, aromatisation, radical addition of chlorine).
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  In the following reaction sequence, the major product **Q** is
+  $$\text{L-Glucose}\xrightarrow[\text{ii) }\ce{Cr2O3},\ 775\,\mathrm K,\ 10\text{–}20\,\mathrm{atm}]{\text{i) }\ce{HI},\ \Delta}\mathbf P\xrightarrow[\text{UV}]{\ce{Cl2}\ \text{(excess)}}\mathbf Q$$
+media:
+- file: media/adv-2024-p2-che-03/options.svg
+  alt: Four structures. (A) a benzene ring with six Cl atoms (hexachlorobenzene). (B) a benzene ring with Cl at positions 1, 2, 3 and 5 (1,2,3,5-tetrachlorobenzene). (C) a benzene ring with Cl at positions 1 and 4 (1,4-dichlorobenzene). (D) a saturated cyclohexane ring with one Cl on each carbon (1,2,3,4,5,6-hexachlorocyclohexane).
+options:
+- key: A
+  text: 'Structure (A): hexachlorobenzene, $\ce{C6Cl6}$'
+- key: B
+  text: 'Structure (B): 1,2,3,5-tetrachlorobenzene'
+- key: C
+  text: 'Structure (C): 1,4-dichlorobenzene'
+- key: D
+  text: 'Structure (D): 1,2,3,4,5,6-hexachlorocyclohexane, $\ce{C6H6Cl6}$'
+answer:
+  key_text: (D)
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(D)'
+  method: 'HI gives n-hexane, Cr2O3 aromatises to benzene, excess Cl2/UV adds to give C6H6Cl6.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Heating glucose (either enantiomer) with HI reduces it completely to n-hexane, so the stereochemistry of L-glucose plays no part.
+  $\ce{Cr2O3}$ at $775\,\mathrm K$ and $10$–$20\,\mathrm{atm}$ aromatises n-hexane to benzene: $\mathbf P$ is $\ce{C6H6}$.
+  With excess $\ce{Cl2}$ under UV light, benzene adds three molecules of chlorine by a radical mechanism, giving 1,2,3,4,5,6-hexachlorocyclohexane ($\ce{C6H6Cl6}$, BHC).
+  The answer is (D).
+original: |
+  The options are printed only as structures; the names in the options are added to identify them.
+variant_of: null
