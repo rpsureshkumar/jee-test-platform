@@ -137,7 +137,7 @@
 .btn { text-decoration: none; justify-content: center; min-height: 36px; }
 .btn:hover { text-decoration: none; }
 .btn-primary:hover, .btn-danger:hover { color: var(--gray-0); }
-.btn-danger:hover { background: #b91c1c; }
+.btn-danger:hover { background: var(--red-700); }
 .btn-secondary { color: var(--gray-700); }
 .field-help, .field-error { margin: 0; }
 .select { padding-right: var(--space-8); }
