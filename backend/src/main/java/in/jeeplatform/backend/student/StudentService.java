@@ -3,6 +3,8 @@ package in.jeeplatform.backend.student;
 import java.util.List;
 import java.util.Locale;
 
+import in.jeeplatform.backend.consent.ConsentService;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -17,12 +19,14 @@ public class StudentService {
     private final StudentRepository students;
     private final TemporaryPasswordGenerator passwordGenerator;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final ConsentService consentService;
     private final int maxActiveStudents;
 
     StudentService(StudentRepository students, TemporaryPasswordGenerator passwordGenerator,
-            @Value("${app.students.max-active:5}") int maxActiveStudents) {
+            ConsentService consentService, @Value("${app.students.max-active:5}") int maxActiveStudents) {
         this.students = students;
         this.passwordGenerator = passwordGenerator;
+        this.consentService = consentService;
         this.maxActiveStudents = maxActiveStudents;
     }
 
@@ -48,6 +52,7 @@ public class StudentService {
         }
         students.insertStudent(accountId, request);
         students.assignFreePlan(accountId);
+        consentService.sendLinkForNewStudent(accountId);
         return new StudentWithPasswordResponse(requireStudent(accountId), temporaryPassword);
     }
 

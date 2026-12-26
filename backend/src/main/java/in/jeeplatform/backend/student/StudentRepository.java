@@ -12,7 +12,8 @@ class StudentRepository {
 
     private static final String SELECT_STUDENTS = """
             select a.id, a.display_name, a.email, a.status, a.must_change_password,
-                   s.target_exam, s.target_year, s.parent_name, s.parent_email, s.parent_phone, p.code as plan
+                   s.target_exam, s.target_year, s.parent_name, s.parent_email, s.parent_phone, p.code as plan,
+                   exists (select 1 from consents c where c.student_id = a.id and c.withdrawn_at is null) as consented
             from accounts a
             join students s on s.account_id = a.id
             left join account_plans ap on ap.account_id = a.id and ap.ends_at is null
@@ -24,7 +25,7 @@ class StudentRepository {
             rs.getLong("id"), rs.getString("display_name"), rs.getString("email"),
             TargetExam.valueOf(rs.getString("target_exam")), rs.getInt("target_year"), rs.getString("parent_name"),
             rs.getString("parent_email"), rs.getString("parent_phone"), rs.getString("status"), rs.getString("plan"),
-            rs.getBoolean("must_change_password"));
+            rs.getBoolean("must_change_password"), rs.getBoolean("consented"));
 
     private final JdbcTemplate jdbc;
 

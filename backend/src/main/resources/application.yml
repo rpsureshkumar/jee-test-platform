@@ -16,6 +16,11 @@ spring:
     resources:
       add-mappings: false
 
+app:
+  consent:
+    # Page the parent opens; the token is appended to this address.
+    link-base-url: ${CONSENT_LINK_BASE_URL:http://localhost:5173/consent}
+
 server:
   servlet:
     session:
