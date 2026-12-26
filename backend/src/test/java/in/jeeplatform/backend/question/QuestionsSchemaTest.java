@@ -1,4 +1,4 @@
-package in.jeeplatform.backend.account;
+package in.jeeplatform.backend.question;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
