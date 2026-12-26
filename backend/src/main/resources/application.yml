@@ -23,6 +23,10 @@ spring:
       add-mappings: false
 
 app:
+  question-bank:
+    # Folder with the question YAML files; a missing folder is logged at startup, not fatal.
+    path: ${QUESTION_BANK_PATH:question-bank}
+    import-on-startup: ${QUESTION_BANK_IMPORT_ON_STARTUP:true}
   consent:
     # Page the parent opens; the token is appended to this address.
     mail-from: ${CONSENT_MAIL_FROM:}
