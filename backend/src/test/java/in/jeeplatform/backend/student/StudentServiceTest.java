@@ -163,11 +163,11 @@ class StudentServiceTest {
 
     private static StudentRequest request() {
         return new StudentRequest("Asha Rao", "Asha@Example.com", TargetExam.MAIN, 2027, "Meena Rao",
-                "meena@example.com", null);
+                "meena@example.com", null, null);
     }
 
     private static StudentResponse student(long id, String plan) {
         return new StudentResponse(id, "Asha Rao", "asha@example.com", TargetExam.MAIN, 2027, "Meena Rao",
-                "meena@example.com", null, "ACTIVE", plan, true, false);
+                "meena@example.com", null, "ACTIVE", plan, true, false, false);
     }
 }
