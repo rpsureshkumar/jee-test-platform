@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyRound, Mail, Pencil, Plus, UserX, Users } from "lucide-react";
+import { KeyRound, Mail, Pencil, Plus, ShieldOff, UserX, Users } from "lucide-react";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -113,22 +113,18 @@ export function StudentsPage() {
           {
             header: "Actions",
             cell: (s) => (
-              <div className="chips">
+              <div className="row-actions">
                 {s.consentStatus !== "GIVEN" && (
-                  <Button variant="ghost" aria-label={`Resend consent link for ${s.displayName}`} disabled={resending === s.id} icon={<Mail size={16} aria-hidden="true" />} onClick={() => void resendLink(s)}>
-                    Resend link
-                  </Button>
+                  <Button variant="ghost" aria-label={`Resend consent link for ${s.displayName}`} title="Resend link" disabled={resending === s.id} icon={<Mail size={16} aria-hidden="true" />} onClick={() => void resendLink(s)} />
                 )}
                 {s.consentStatus === "GIVEN" && (
-                  <Button variant="ghost" aria-label={`Withdraw consent for ${s.displayName}`} onClick={() => setWithdrawing(s)}>
-                    Withdraw
-                  </Button>
+                  <Button variant="ghost" aria-label={`Withdraw consent for ${s.displayName}`} title="Withdraw consent" icon={<ShieldOff size={16} aria-hidden="true" />} onClick={() => setWithdrawing(s)} />
                 )}
-                <Button variant="ghost" aria-label={`Edit ${s.displayName}`} icon={<Pencil size={16} aria-hidden="true" />} onClick={() => setEditing(s)} />
+                <Button variant="ghost" aria-label={`Edit ${s.displayName}`} title="Edit" icon={<Pencil size={16} aria-hidden="true" />} onClick={() => setEditing(s)} />
                 {s.status === "ACTIVE" && (
                   <>
-                    <Button variant="ghost" aria-label={`Reset password for ${s.displayName}`} icon={<KeyRound size={16} aria-hidden="true" />} onClick={() => void resetPassword(s)} />
-                    <Button variant="ghost" aria-label={`Disable ${s.displayName}`} icon={<UserX size={16} aria-hidden="true" />} onClick={() => setDisabling(s)} />
+                    <Button variant="ghost" aria-label={`Reset password for ${s.displayName}`} title="Reset password" icon={<KeyRound size={16} aria-hidden="true" />} onClick={() => void resetPassword(s)} />
+                    <Button variant="ghost" aria-label={`Disable ${s.displayName}`} title="Disable" icon={<UserX size={16} aria-hidden="true" />} onClick={() => setDisabling(s)} />
                   </>
                 )}
               </div>
