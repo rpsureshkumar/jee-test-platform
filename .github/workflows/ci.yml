@@ -53,6 +53,13 @@ jobs:
       - name: Build frontend image
         run: docker build frontend
 
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backup writes an encrypted dump that decrypts
+        run: bash scripts/test-backup.sh
+
   security:
     runs-on: ubuntu-latest
     steps:

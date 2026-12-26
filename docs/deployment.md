@@ -51,7 +51,9 @@ Images are pulled with the run's own `GITHUB_TOKEN`; no registry secret is store
 
 ## Backups
 The `backup` service runs `pg_dump` once a day (after 02:00 UTC), encrypts it with `age` and keeps 14 days in the
-`backups` volume, in `/var/lib/docker/volumes/app_backups/_data`. Restore:
+`backups` volume, in `/var/lib/docker/volumes/app_backups/_data`. A failed backup marks the container unhealthy
+(`docker compose ps`); the log says why. CI runs `scripts/test-backup.sh`, which checks that a dump is written and
+decrypts. Restore:
 ```
 age -d -i backup.key jee-YYYYMMDD.sql.age | docker compose -f /opt/app/docker-compose.yml exec -T db psql -U jee jee
 ```

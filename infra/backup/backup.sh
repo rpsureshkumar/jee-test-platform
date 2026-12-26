@@ -5,12 +5,16 @@ set -eu
 
 dir=/backups
 retention="${RETENTION_DAYS:-14}"
+# The start hour and poll interval can be changed so a test can run a backup at any time of day.
+start_hour="${BACKUP_START_HOUR:-2}"
+poll="${BACKUP_POLL_SECONDS:-600}"
 
 backup_once() {
   today=$(date -u +%Y%m%d)
   target="$dir/${PGDATABASE}-$today.sql.age"
   [ -e "$target" ] && return 0
   umask 077
+  rm -f "$target.part"
   pg_dump --no-owner | age -r "$AGE_PUBLIC_KEY" -o "$target.part"
   mv "$target.part" "$target"
   find "$dir" -name '*.sql.age' -mtime "+$retention" -delete
@@ -18,9 +22,14 @@ backup_once() {
 }
 
 while true; do
-  # From 02:00 UTC, once per day.
-  if [ "$(date -u +%H)" -ge 2 ]; then
-    backup_once || echo "backup failed" >&2
+  if [ "$(date -u +%H)" -ge "$start_hour" ]; then
+    # A failure leaves a marker that the container healthcheck reports as unhealthy.
+    if backup_once; then
+      rm -f /tmp/backup.failed
+    else
+      touch /tmp/backup.failed
+      echo "backup failed" >&2
+    fi
   fi
-  sleep 600
+  sleep "$poll"
 done
