@@ -42,6 +42,15 @@ public class AuthController {
         }
     }
 
+    @PostMapping("/change-password")
+    public SessionUser changePassword(@Valid @RequestBody ChangePasswordRequest request,
+            HttpServletRequest httpRequest) {
+        SessionUser current = SessionUserAccess.find(httpRequest).orElseThrow(NotSignedInException::new);
+        SessionUser updated = authService.changePassword(current, request.currentPassword(), request.newPassword());
+        httpRequest.getSession(false).setAttribute(SessionUserAccess.ATTRIBUTE, updated);
+        return updated;
+    }
+
     @GetMapping("/me")
     public SessionUser me(HttpServletRequest httpRequest) {
         return SessionUserAccess.find(httpRequest).orElseThrow(NotSignedInException::new);

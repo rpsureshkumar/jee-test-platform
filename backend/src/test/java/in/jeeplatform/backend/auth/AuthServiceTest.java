@@ -30,7 +30,7 @@ class AuthServiceTest {
     void setUp() {
         accounts = mock(AccountLookupRepository.class);
         failures = mock(SignInFailureRepository.class);
-        service = new AuthService(accounts, failures, Clock.fixed(NOW, ZoneOffset.UTC));
+        service = new AuthService(accounts, failures, mock(PasswordRepository.class), Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     @Test

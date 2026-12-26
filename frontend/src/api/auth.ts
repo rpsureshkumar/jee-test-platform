@@ -5,11 +5,14 @@ export interface SessionUser {
   role: "ADMIN" | "STUDENT";
   displayName: string;
   email: string;
+  mustChangePassword?: boolean;
 }
 
 export const authApi = {
   me: () => api.get<SessionUser>("/auth/me"),
   signIn: (email: string, password: string) => api.post<SessionUser>("/auth/sign-in", { email, password }),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    api.post<SessionUser>("/auth/change-password", { currentPassword, newPassword }),
   signOut: () => api.post<void>("/auth/sign-out"),
 };
 
