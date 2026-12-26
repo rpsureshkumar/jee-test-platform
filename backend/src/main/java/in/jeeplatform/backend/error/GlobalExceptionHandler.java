@@ -7,6 +7,7 @@ import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.PasswordChangeException;
 import in.jeeplatform.backend.auth.SignInLockedException;
 import in.jeeplatform.backend.consent.ConsentException;
+import in.jeeplatform.backend.student.StudentConfirmationException;
 import in.jeeplatform.backend.student.StudentConflictException;
 import in.jeeplatform.backend.student.StudentNotFoundException;
 
@@ -57,6 +58,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(StudentConflictException.class)
     public ResponseEntity<ErrorResponse> handleStudentConflict(StudentConflictException exception) {
         return build(HttpStatus.CONFLICT, "CONFLICT", exception.getMessage());
+    }
+
+    @ExceptionHandler(StudentConfirmationException.class)
+    public ResponseEntity<ErrorResponse> handleStudentConfirmation(StudentConfirmationException exception) {
+        return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getMessage());
     }
 
     @ExceptionHandler(StudentNotFoundException.class)

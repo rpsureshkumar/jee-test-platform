@@ -104,6 +104,24 @@ class StudentRepository {
         jdbc.update("update accounts set status = 'DISABLED', updated_at = now() where id = ?", id);
     }
 
+    void removeNameFromConsents(long studentId) {
+        jdbc.update("update consents set parent_name = null, updated_at = now() where student_id = ?", studentId);
+    }
+
+    void deleteSignInFailures(String email) {
+        jdbc.update("delete from sign_in_failures where lower(email) = lower(?)", email);
+    }
+
+    /** Student, parent contact, consent links and plan rows go with the account through their foreign keys. */
+    void deleteAccount(long id) {
+        jdbc.update("delete from accounts where id = ?", id);
+    }
+
+    void insertAuditEntry(long actorId, String action, String targetType, long targetId) {
+        jdbc.update("insert into audit_log (actor_id, action, target_type, target_id) values (?, ?, ?, ?)", actorId,
+                action, targetType, targetId);
+    }
+
     private static String blankToNull(String value) {
         return value == null || value.isBlank() ? null : value.trim();
     }

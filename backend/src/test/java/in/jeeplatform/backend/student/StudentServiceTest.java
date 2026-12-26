@@ -122,6 +122,35 @@ class StudentServiceTest {
         verify(repository).disable(7L);
     }
 
+    @Test
+    void deleteErasesTheStudentAndWritesTheAuditEntry() {
+        when(repository.findById(7L)).thenReturn(Optional.of(student(7, "free")));
+
+        service.deleteStudent(7, " Asha@Example.com ", 1);
+
+        verify(repository).removeNameFromConsents(7L);
+        verify(repository).deleteSignInFailures("asha@example.com");
+        verify(repository).deleteAccount(7L);
+        verify(repository).insertAuditEntry(1L, "STUDENT_DELETED", "STUDENT", 7L);
+    }
+
+    @Test
+    void deleteWithWrongOrMissingEmailChangesNothing() {
+        when(repository.findById(7L)).thenReturn(Optional.of(student(7, "free")));
+
+        assertThrows(StudentConfirmationException.class, () -> service.deleteStudent(7, "other@example.com", 1));
+        assertThrows(StudentConfirmationException.class, () -> service.deleteStudent(7, null, 1));
+
+        verify(repository, never()).deleteAccount(anyLong());
+    }
+
+    @Test
+    void deleteOfUnknownStudentIsNotFound() {
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(StudentNotFoundException.class, () -> service.deleteStudent(99, "a@example.com", 1));
+    }
+
     private static StudentRequest request() {
         return new StudentRequest("Asha Rao", "Asha@Example.com", TargetExam.MAIN, 2027, "Meena Rao",
                 "meena@example.com", null);

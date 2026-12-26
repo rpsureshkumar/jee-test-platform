@@ -81,6 +81,22 @@ public class StudentService {
         return requireStudent(id);
     }
 
+    /**
+     * Erases the student's personal data. The consent record stays, without the parent's name, as proof that
+     * consent was given.
+     */
+    @Transactional
+    public void deleteStudent(long id, String confirmationEmail, long adminId) {
+        StudentResponse student = requireStudent(id);
+        if (confirmationEmail == null || !student.email().equalsIgnoreCase(confirmationEmail.trim())) {
+            throw new StudentConfirmationException();
+        }
+        students.removeNameFromConsents(id);
+        students.deleteSignInFailures(student.email());
+        students.deleteAccount(id);
+        students.insertAuditEntry(adminId, "STUDENT_DELETED", "STUDENT", id);
+    }
+
     private StudentResponse requireStudent(long id) {
         return students.findById(id).orElseThrow(StudentNotFoundException::new);
     }
