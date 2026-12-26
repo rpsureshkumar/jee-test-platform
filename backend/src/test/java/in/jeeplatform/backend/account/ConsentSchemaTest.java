@@ -75,6 +75,26 @@ class ConsentSchemaTest {
     }
 
     @Test
+    void otherConsentColumnsCannotBeChanged() {
+        assertThatThrownBy(() -> jdbc.update("update consents set parent_name = 'Other' where student_id = ?", studentId))
+                .hasMessageContaining("append only");
+    }
+
+    @Test
+    void publishedNoticeCannotBeEdited() {
+        assertThatThrownBy(() -> jdbc.update("update consent_notices set text = 'Changed' where version = 'v1'"))
+                .hasMessageContaining("publish a new version");
+    }
+
+    @Test
+    void consentRequestMustExpireAfterItIsSent() {
+        assertThatThrownBy(() -> jdbc.update("""
+                insert into consent_requests (student_id, token_hash, sent_to, sent_at, expires_at)
+                values (?, 'h2', 'p@example.com', now(), now() - interval '1 day')""", studentId))
+                .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
     void consentRequestExpiresSevenDaysAfterSending() {
         jdbc.update("insert into consent_requests (student_id, token_hash, sent_to) values (?, 'h1', 'p@example.com')", studentId);
         Boolean sevenDays = jdbc.queryForObject(
