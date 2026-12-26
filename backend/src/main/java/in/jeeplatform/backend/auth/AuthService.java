@@ -43,7 +43,8 @@ public class AuthService {
             throw new InvalidCredentialsException();
         }
         failures.clear(email);
-        return new SessionUser(account.id(), account.role(), account.displayName(), account.email());
+        return new SessionUser(account.id(), account.role(), account.displayName(), account.email(),
+                account.mustChangePassword());
     }
 
     private boolean passwordMatches(String password, AccountRecord account) {
