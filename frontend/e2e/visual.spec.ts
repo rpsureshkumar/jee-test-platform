@@ -123,6 +123,43 @@ test("students empty", async ({ page }) => {
   await page.screenshot({ path: "../.screenshots/students-empty-desktop.png", fullPage: true });
 });
 
+const consentNotice = {
+  studentName: "Asha Rao",
+  noticeVersion: "1",
+  noticeText:
+    "We store your child's test answers, scores and time spent so that we can show progress. We do not track or show advertising to students. You can withdraw consent at any time by writing to us.",
+  expiresAt: "2027-01-01T00:00:00Z",
+};
+
+for (const size of sizes) {
+  test(`consent ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.route("**/api/consent/good", (route) =>
+      route.request().method() === "POST"
+        ? route.fulfill({ json: { noticeVersion: "1" } })
+        : route.fulfill({ json: consentNotice }),
+    );
+    await page.goto("/consent/good");
+    await expect(page.getByRole("button", { name: "I agree" })).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/consent-${size.suffix}.png`, fullPage: true });
+    await page.getByLabel("Your name").fill("Meera Rao");
+    await page.getByRole("button", { name: "I agree" }).click();
+    await expect(page.getByText("Thank you. Your consent is recorded.")).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/consent-done-${size.suffix}.png`, fullPage: true });
+  });
+
+  test(`consent expired ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await page.route("**/api/consent/old", (route) =>
+      route.fulfill({ status: 410, json: { status: 410, code: "GONE", message: "This link has expired. Ask for a new one." } }),
+    );
+    await page.goto("/consent/old");
+    await expect(page.getByText("This link has expired. Ask for a new one.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "I agree" })).toHaveCount(0);
+    await page.screenshot({ path: `../.screenshots/consent-expired-${size.suffix}.png`, fullPage: true });
+  });
+}
+
 test("students temporary password", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await open(page, students);

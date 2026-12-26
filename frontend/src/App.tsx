@@ -11,6 +11,7 @@ import { PageHeader } from "./components/PageHeader";
 import { Skeleton } from "./components/Skeleton";
 import { ToastProvider, useToast } from "./components/Toast";
 import { ChangePassword } from "./pages/ChangePassword";
+import { ConsentPage } from "./pages/ConsentPage";
 import { SignIn } from "./pages/SignIn";
 import { StudentsPage } from "./students/StudentsPage";
 
@@ -118,10 +119,13 @@ function Routes() {
   return <Workspace user={session.user} onSignOut={signOut} />;
 }
 
+const CONSENT_PATH = /^\/consent\/([^/]+)\/?$/;
+
 export function App() {
+  const consentToken = CONSENT_PATH.exec(window.location.pathname)?.[1];
   return (
     <ToastProvider>
-      <Routes />
+      {consentToken ? <ConsentPage token={decodeURIComponent(consentToken)} /> : <Routes />}
     </ToastProvider>
   );
 }
