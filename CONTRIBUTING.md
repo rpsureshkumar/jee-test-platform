@@ -7,7 +7,8 @@ backend/            Spring Boot service (Maven)
   src/main/java/in/jeeplatform/backend/error/       shared error handling
   src/main/resources/db/migration/                  Flyway migrations (V<n>__<what>.sql)
   src/test/java/                                    tests, mirroring the main packages
-question-bank/      question content
+frontend/           web app (React, TypeScript strict, Vite); source in src/, browser tests in e2e/
+question-bank/      question content and source papers
 ```
 Each deployable part gets its own top-level folder. Nothing else at the root except README, CONTRIBUTING,
 docker-compose, CI configuration and .gitignore.
@@ -20,9 +21,11 @@ docker-compose, CI configuration and .gitignore.
 | Build | Maven 3.9+ |
 | Database | PostgreSQL 16 |
 | Migrations | Flyway |
-| Tests | JUnit 5, MockMvc, Testcontainers (`postgres:16-alpine`) |
+| Backend tests | JUnit 5, MockMvc, Testcontainers (`postgres:16-alpine`) |
+| Node | 22 LTS |
+| Frontend tests | Vitest, Testing Library, Playwright |
 
-## Commands (run from the repository root)
+## Backend commands (run from the repository root)
 - Build and test: `mvn -f backend/pom.xml verify`
 - Run: `mvn -f backend/pom.xml spring-boot:run`
 - Docker must be running for tests; Testcontainers starts PostgreSQL itself.
@@ -30,12 +33,26 @@ docker-compose, CI configuration and .gitignore.
 Configuration comes from environment variables: `DATABASE_URL` (default `jdbc:postgresql://localhost:5432/jee`),
 `DATABASE_USERNAME`, `DATABASE_PASSWORD`. Never commit secrets.
 
-## Code rules
+## Frontend commands (run from the repository root)
+- `npm --prefix frontend ci` install
+- `npm --prefix frontend run dev` dev server, `/api` proxied to `localhost:8080`
+- `npm --prefix frontend test` unit and component tests (Vitest, Testing Library)
+- `npm --prefix frontend run build` type check and production build
+- `npm --prefix frontend run test:e2e` Playwright; builds and serves the app itself.
+  First run on a machine: `npm --prefix frontend exec playwright install chromium`
+
+## Backend code rules
 - Layers: `controller` -> `service` -> `repository`. Controllers hold no business logic.
 - Request and response DTOs are Java records; validate input with Jakarta Validation.
 - Classes are nouns, methods are verbs, variables are full words; methods stay under about 30 lines.
 - Comments explain why, not what.
 - Database changes only through new Flyway migrations; never edit one that has been merged.
+
+## Frontend code rules
+- React function components; one component per file, named like the file.
+- All API calls go through `src/api/client.ts`, base path `/api`.
+- No third-party scripts, fonts, styles or analytics. The Content-Security-Policy allows `self` only
+  (set in `index.html` and in `vite.config.ts` headers). Maths uses KaTeX bundled from npm.
 
 ## Error format
 Every error response is JSON, with no stack trace or exception text:
