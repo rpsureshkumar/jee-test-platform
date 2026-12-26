@@ -45,6 +45,8 @@ Consent emails go over SMTP when `MAIL_HOST` is set (`MAIL_PORT`, `MAIL_USERNAME
 - `npm --prefix frontend run build` type check and production build
 - `npm --prefix frontend run test:e2e` Playwright; builds and serves the app itself.
   First run on a machine: `npm --prefix frontend exec playwright install chromium`
+- `npm --prefix frontend run test:e2e:consent` consent journeys in the browser against the real backend; needs Docker
+  (starts PostgreSQL and a GreenMail test mail server, then the backend) and port 8080 free.
 
 ## Backend code rules
 - Layers: `controller` -> `service` -> `repository`. Controllers hold no business logic.
