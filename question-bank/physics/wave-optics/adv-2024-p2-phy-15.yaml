@@ -1,0 +1,43 @@
+id: adv-2024-p2-phy-15
+subject: Physics
+chapter: wave-optics
+topic: young-double-slit
+type: numerical
+difficulty: medium
+difficulty_reason: Differentiating the fringe position in time and finding where the speed is largest.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of $0.8\,\mathrm{mm}$. The distance between the slits at time $t$ is given by $d=(0.8+0.04\sin\omega t)\,\mathrm{mm}$, where $\omega=0.08\,\mathrm{rad\,s^{-1}}$. The distance of the screen from the slits is $1\,\mathrm{m}$ and the wavelength of the light used to illuminate the slits is $6000\,\text{Å}$. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point O.
+stem: |
+  The maximum speed in $\mu\mathrm m/\mathrm s$ at which the $8^{\text{th}}$ bright fringe will move is ______.
+media:
+- file: media/adv-2024-p2-phy-15/setup.svg
+  alt: Parallel light falls from the left on two slits A and B separated by d. A screen is 1 m to the right; O is the point on the screen opposite the centre of the slits.
+answer:
+  key_text: '[23.50 to 24.50]'
+  status: ok
+  accepted:
+  - 24
+  range:
+    min: 23.5
+    max: 24.5
+  integer: false
+solution: |
+  $y_8=\frac{8\lambda D}{d}$, so $\left|\frac{dy_8}{dt}\right|=\frac{8\lambda D}{d^2}\left|\frac{dd}{dt}\right|$ with $\frac{dd}{dt}=0.04\times10^{-3}\,\omega\cos\omega t$.
+  Since $0.04\ll0.8$, the speed is largest, to a good approximation, when $\cos\omega t=\pm1$, i.e. $d=0.8\,\mathrm{mm}$:
+  $$v_{\max}\approx\frac{4.8\times10^{-6}\times0.04\times10^{-3}\times0.08}{(0.8\times10^{-3})^2}=2.4\times10^{-5}\,\mathrm{m/s}=24\,\mu\mathrm m/\mathrm s.$$
+  (Maximising $\frac{\cos\phi}{(1+0.05\sin\phi)^2}$ exactly changes this by well under $1\%$.)
+original: null
+variant_of: null

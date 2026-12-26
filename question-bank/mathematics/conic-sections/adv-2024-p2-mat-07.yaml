@@ -1,0 +1,52 @@
+id: adv-2024-p2-mat-07
+subject: Mathematics
+chapter: conic-sections
+topic: parabola
+type: multiple
+difficulty: medium
+difficulty_reason: Tangents from an external point, then an altitude in a symmetric triangle.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Let $A_1, B_1, C_1$ be three points in the $xy$-plane. Suppose that the lines $A_1C_1$ and $B_1C_1$ are tangents to the curve $y^2=8x$ at $A_1$ and $B_1$, respectively. If $O=(0,0)$ and $C_1=(-4,0)$, then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: The length of the line segment $OA_1$ is $4\sqrt{3}$
+- key: B
+  text: The length of the line segment $A_1B_1$ is $16$
+- key: C
+  text: The orthocenter of the triangle $A_1B_1C_1$ is $(0,0)$
+- key: D
+  text: The orthocenter of the triangle $A_1B_1C_1$ is $(1,0)$
+answer:
+  key_text: (A), (C)
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+solution: |
+  For $y^2=8x$ ($a=2$) the tangent at $(2t^2,4t)$ is $ty=x+2t^2$. It passes through $(-4,0)$ when $2t^2=4$, i.e. $t=\pm\sqrt2$.
+  So $A_1=(4,4\sqrt2)$ and $B_1=(4,-4\sqrt2)$ (or the other way round).
+
+  $OA_1=\sqrt{16+32}=4\sqrt3$, and $A_1B_1=8\sqrt2\ne16$.
+
+  The triangle is symmetric about the $x$-axis, so the orthocenter is $(h,0)$. The slope of $B_1C_1$ is $\frac{-4\sqrt2}{8}=-\frac{1}{\sqrt2}$, so the altitude from $A_1$ has slope $\sqrt2$: $y-4\sqrt2=\sqrt2(x-4)$. At $y=0$, $x=0$. The orthocenter is $(0,0)$.
+
+  The answer is (A), (C).
+original: null
+variant_of: null

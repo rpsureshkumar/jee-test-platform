@@ -1,0 +1,60 @@
+id: adv-2024-p2-phy-01
+subject: Physics
+chapter: electromagnetic-induction
+topic: motional-emf
+type: single
+difficulty: hard
+difficulty_reason: The overlap area must be built piecewise and differentiated; the sign change and the factor 2 at $x=2L$ decide the graph.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 9
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A region in the form of an equilateral triangle (in $x$-$y$ plane) of height $L$ has a uniform magnetic field $\vec{B}$ pointing in the $+z$-direction. A conducting loop PQR, in the form of an equilateral triangle of the same height $L$, is placed in the $x$-$y$ plane with its vertex P at $x=0$ in the orientation shown in the figure. At $t=0$, the loop starts entering the region of the magnetic field with a uniform velocity $\vec{v}$ along the $+x$-direction. The plane of the loop and its orientation remain unchanged throughout its motion.
+
+  Which of the following graph best depicts the variation of the induced emf ($E$) in the loop as a function of the distance ($x$) starting from $x=0$?
+media:
+- file: media/adv-2024-p2-phy-01/setup.svg
+  alt: Loop PQR is an equilateral triangle of height L with vertex P at x = 0 pointing in the +x direction (downwards in the figure) and side QR at x = -L. The field region is an equilateral triangle of height L with its apex at x = 0 and its base at x = L, field along +z. The loop moves with velocity v along +x.
+- file: media/adv-2024-p2-phy-01/options.svg
+  alt: Four graphs of E against x from 0 to 2L. (A) E falls linearly from 0 to a negative minimum at x = L, then rises linearly, crossing zero between L and 3L/2, to a positive value at 2L twice the size of the minimum, then drops to zero. (B) Same shape up to L, but the positive value at 2L is about equal in size to the minimum. (C) E falls linearly to a minimum at L and rises linearly back to zero at 2L, staying negative. (D) E falls linearly to a minimum at L, jumps to zero, rises linearly to a positive maximum at 2L, then drops to zero.
+options:
+- key: A
+  text: Graph (A)
+- key: B
+  text: Graph (B)
+- key: C
+  text: Graph (C)
+- key: D
+  text: Graph (D)
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+solution: |
+  Measure positions $u$ along $x$. The field region has half-width $\frac{u}{\sqrt3}$ for $0\le u\le L$. When P has moved to $x$, the loop occupies $x-L\le u\le x$ with half-width $\frac{x-u}{\sqrt3}$. The overlap area is
+  $$A(x)=\frac{2}{\sqrt3}\int \min(u,\,x-u)\,du$$
+  over the common range, and $|E|=Bv\,\frac{dA}{dx}$.
+
+  For $0\le x\le L$: the overlap is a rhombus, $A=\frac{x^2}{2\sqrt3}$, so $\frac{dA}{dx}=\frac{x}{\sqrt3}$. The emf grows linearly to $\frac{BvL}{\sqrt3}$ at $x=L$ (negative with the sign used in the graphs, as flux increases).
+
+  For $L\le x\le 2L$: $A=\frac{2}{\sqrt3}\left[\int_{x-L}^{x/2}u\,du+\int_{x/2}^{L}(x-u)\,du\right]$, and by differentiation
+  $$\frac{dA}{dx}=\frac{2}{\sqrt3}\left(2L-\frac{3x}{2}\right).$$
+  This is $\frac{L}{\sqrt3}$ at $x=L$ (continuous), zero at $x=\frac{4L}{3}$ (between $L$ and $\frac{3L}{2}$), and $-\frac{2L}{\sqrt3}$ at $x=2L$: the flux now decreases, so the emf changes sign and reaches twice the earlier peak magnitude. Beyond $x=2L$ there is no overlap and $E=0$.
+
+  Only graph (A) has the linear fall to $L$, the zero crossing between $L$ and $\frac{3L}{2}$ and a final value twice the minimum in size. The answer is (A).
+original: null
+variant_of: null

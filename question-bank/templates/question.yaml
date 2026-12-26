@@ -1,0 +1,37 @@
+# One question per file: question-bank/<subject>/<chapter>/<id>.yaml
+# Text fields hold Markdown with LaTeX ($...$ inline, $$...$$ display, \ce{} for chemistry).
+id: adv-2024-p2-mat-01             # <source>-<year>-<paper>-<subject>-<number>, or new-<subject>-<chapter>-<5 digits>
+subject: Mathematics               # Physics | Chemistry | Mathematics
+chapter: inverse-trigonometric-functions   # from templates/syllabus-chapters.yaml
+topic: principal-values                    # from templates/syllabus-chapters.yaml
+type: single                       # single | multiple | numerical
+difficulty: easy                   # easy | medium | hard
+difficulty_reason: One line on why.
+status: draft                      # draft | checked | approved | published | rejected
+source:
+  kind: past_paper                 # past_paper | new
+  exam: JEE Advanced
+  year: 2024
+  date: 2024-05-26
+  shift: null                      # JEE Main shift; null for JEE Advanced
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 1
+paragraph: null                    # shared passage for paragraph-based questions
+stem: |
+  Question text.
+media: []                          # - {file: media/<id>/<name>.svg, alt: what matters in the figure}
+options:                           # single and multiple only
+  - {key: A, text: '...'}
+answer:
+  key_text: (B)                    # exactly as printed in the official final key
+  status: ok                       # ok | more_than_one_accepted | dropped
+  accepted: [[B]]                  # options: one list per accepted combination; numerical: accepted numbers
+  range: null                      # numerical with a range: {min: 19.99, max: 20.01}
+  integer: false                   # true when the section asks for a non-negative integer
+solution: |
+  Worked solution of our own.
+original: null                     # text as printed, when the stem had to be cleaned
+variant_of: null

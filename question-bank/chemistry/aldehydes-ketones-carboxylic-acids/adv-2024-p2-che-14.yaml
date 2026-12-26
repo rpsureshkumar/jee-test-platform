@@ -1,0 +1,48 @@
+id: adv-2024-p2-che-14
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: ozonolysis-and-iodoform
+type: numerical
+difficulty: hard
+difficulty_reason: The structure of P must be built from the formula, both iodoform tests and the polymer mass.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 25
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  An organic compound **P** with molecular formula $\ce{C9H18O2}$ decolorizes bromine water and also shows positive iodoform test. **P** on ozonolysis followed by treatment with $\ce{H2O2}$ gives **Q** and **R**. While compound **Q** shows positive iodoform test, compound **R** does not give positive iodoform test. **Q** and **R** on oxidation with pyridinium chlorochromate (PCC) followed by heating give **S** and **T**, respectively. Both **S** and **T** show positive iodoform test.
+
+  Complete copolymerization of $500$ moles of **Q** and $500$ moles of **R** gives one mole of a single acyclic copolymer **U**.
+
+  [Given, atomic mass: H $=1$, C $=12$, O $=16$]
+stem: |
+  Sum of number of oxygen atoms in **S** and **T** is ______.
+media: []
+answer:
+  key_text: 2 OR 4
+  status: more_than_one_accepted
+  accepted:
+  - 2
+  - 4
+  range: null
+  integer: false
+solution: |
+  $\ce{C9H18O2}$ has one degree of unsaturation, used by the $\ce{C=C}$ (it decolorises bromine water), so both oxygens are $\ce{-OH}$ groups. The iodoform test needs a $\ce{CH3CH(OH)-}$ unit.
+  Oxidative ozonolysis turns each half of the $\ce{CH=CH}$ into $\ce{-COOH}$, so **Q** and **R** are hydroxy acids, and their copolymer is a polyester.
+  A structure that fits every observation is
+  $$\mathbf P=\ce{CH3CH(OH)CH2CH=CHCH2CH(OH)CH2CH3}.$$
+  - **Q** $=\ce{CH3CH(OH)CH2COOH}$ (iodoform positive); **R** $=\ce{CH3CH2CH(OH)CH2COOH}$ (iodoform negative).
+  - PCC gives the β-keto acids $\ce{CH3COCH2COOH}$ and $\ce{CH3CH2COCH2COOH}$; on heating they lose $\ce{CO2}$: **S** $=$ acetone and **T** $=$ butan-2-one, both iodoform positive.
+
+  **S** and **T** have one oxygen atom each, so the sum is $2$. Counting the β-keto acids formed before decarboxylation gives $4$; the official final key accepts $2$ or $4$.
+original: null
+variant_of: null

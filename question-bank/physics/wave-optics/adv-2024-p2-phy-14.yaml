@@ -1,0 +1,43 @@
+id: adv-2024-p2-phy-14
+subject: Physics
+chapter: wave-optics
+topic: young-double-slit
+type: numerical
+difficulty: easy
+difficulty_reason: Fringe position at the two extreme slit separations.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of $0.8\,\mathrm{mm}$. The distance between the slits at time $t$ is given by $d=(0.8+0.04\sin\omega t)\,\mathrm{mm}$, where $\omega=0.08\,\mathrm{rad\,s^{-1}}$. The distance of the screen from the slits is $1\,\mathrm{m}$ and the wavelength of the light used to illuminate the slits is $6000\,\text{Å}$. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point O.
+stem: |
+  The $8^{\text{th}}$ bright fringe above the point O oscillates with time between two extreme positions. The separation between these two extreme positions, in micrometer ($\mu\mathrm m$), is ______.
+media:
+- file: media/adv-2024-p2-phy-14/setup.svg
+  alt: Parallel light falls from the left on two slits A and B separated by d. A screen is 1 m to the right; O is the point on the screen opposite the centre of the slits.
+answer:
+  key_text: '[598.00 to 602.00]'
+  status: ok
+  accepted:
+  - 601.5
+  range:
+    min: 598.0
+    max: 602.0
+  integer: false
+solution: |
+  $y_8=\frac{8\lambda D}{d}$ with $\lambda D=6\times10^{-7}\times1=6\times10^{-7}\,\mathrm{m^2}$, so $y_8=\frac{4.8\times10^{-6}}{d}$.
+  $d$ ranges from $0.76\,\mathrm{mm}$ to $0.84\,\mathrm{mm}$:
+  $$y_{\max}-y_{\min}=4.8\times10^{-6}\left(\frac{1}{0.76\times10^{-3}}-\frac{1}{0.84\times10^{-3}}\right)=6.316\times10^{-3}-5.714\times10^{-3}\approx6.015\times10^{-4}\,\mathrm m,$$
+  i.e. about $601.5\,\mu\mathrm m$.
+original: null
+variant_of: null

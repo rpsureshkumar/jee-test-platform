@@ -1,0 +1,56 @@
+id: adv-2024-p2-mat-05
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: limits
+type: multiple
+difficulty: hard
+difficulty_reason: Needs the growth of logarithms against powers and the boundary case where the power of $x$ cancels.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 3
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Let $S$ be the set of all $(\alpha,\beta)\in\mathbb{R}\times\mathbb{R}$ such that
+  $$\lim_{x\to\infty}\frac{\sin(x^2)\,(\log_e x)^{\alpha}\,\sin\left(\frac{1}{x^2}\right)}{x^{\alpha\beta}\,(\log_e(1+x))^{\beta}}=0.$$
+  Then which of the following is (are) correct?
+media: []
+options:
+- key: A
+  text: $(-1,3)\in S$
+- key: B
+  text: $(-1,1)\in S$
+- key: C
+  text: $(1,-1)\in S$
+- key: D
+  text: $(1,-2)\in S$
+answer:
+  key_text: (B), (C)
+  status: ok
+  accepted:
+  - - B
+    - C
+  range: null
+  integer: false
+solution: |
+  As $x\to\infty$, $\sin\frac{1}{x^2}\sim\frac{1}{x^2}$ and $\log_e(1+x)\sim\log_e x$, so the expression behaves like
+  $$\sin(x^2)\,(\log_e x)^{\alpha-\beta}\,x^{-(2+\alpha\beta)}.$$
+  $\sin(x^2)$ keeps oscillating between $-1$ and $1$, so the limit is $0$ exactly when $(\log_e x)^{\alpha-\beta}x^{-(2+\alpha\beta)}\to0$: either $2+\alpha\beta>0$, or $2+\alpha\beta=0$ and $\alpha-\beta<0$.
+
+  - (A) $\alpha\beta=-3$: $2+\alpha\beta=-1<0$, the expression is unbounded. Not in $S$.
+  - (B) $\alpha\beta=-1$: $2+\alpha\beta=1>0$. In $S$.
+  - (C) $\alpha\beta=-1$: In $S$.
+  - (D) $\alpha\beta=-2$ and $\alpha-\beta=3>0$: the expression is $\sin(x^2)(\log_e x)^3$, which has no limit. Not in $S$.
+
+  The answer is (B), (C).
+original: null
+variant_of: null

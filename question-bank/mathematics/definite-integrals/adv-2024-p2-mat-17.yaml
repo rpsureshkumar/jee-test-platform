@@ -1,0 +1,41 @@
+id: adv-2024-p2-mat-17
+subject: Mathematics
+chapter: definite-integrals
+topic: properties-of-definite-integrals
+type: numerical
+difficulty: medium
+difficulty_reason: Uses the previous result and reads $\int g$ as the area of a semicircle.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  Let $f:\left[0,\frac{\pi}{2}\right]\to[0,1]$ be the function defined by $f(x)=\sin^2 x$ and let $g:\left[0,\frac{\pi}{2}\right]\to[0,\infty)$ be the function defined by $g(x)=\sqrt{\dfrac{\pi x}{2}-x^2}$.
+stem: |
+  The value of $\displaystyle\frac{16}{\pi^3}\int_0^{\frac{\pi}{2}} f(x)g(x)\,dx$ is ______.
+media: []
+answer:
+  key_text: '[0.24 to 0.26]'
+  status: ok
+  accepted:
+  - 0.25
+  range:
+    min: 0.24
+    max: 0.26
+  integer: false
+solution: |
+  From the symmetry $g\left(\frac\pi2-x\right)=g(x)$, $\int_0^{\pi/2}f g\,dx=\frac12\int_0^{\pi/2}g\,dx$.
+  $\frac{\pi x}{2}-x^2=\left(\frac\pi4\right)^2-\left(x-\frac\pi4\right)^2$, so $y=g(x)$ is the upper half of a circle of radius $\frac\pi4$ and
+  $$\int_0^{\pi/2}g\,dx=\frac12\pi\left(\frac\pi4\right)^2=\frac{\pi^3}{32}.$$
+  Hence $\frac{16}{\pi^3}\cdot\frac12\cdot\frac{\pi^3}{32}=\frac14=0.25$.
+original: null
+variant_of: null

@@ -1,0 +1,55 @@
+id: adv-2024-p2-phy-05
+subject: Physics
+chapter: electrostatics
+topic: dipole-in-field
+type: multiple
+difficulty: medium
+difficulty_reason: Combines the field of a charged shell inside and outside with small-angle oscillation of a dipole.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 12
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A small electric dipole $\vec{p}_0$, having a moment of inertia $I$ about its center, is kept at a distance $r$ from the center of a spherical shell of radius $R$. The surface charge density $\sigma$ is uniformly distributed on the spherical shell. The dipole is initially oriented at a small angle $\theta$ as shown in the figure. While staying at a distance $r$, the dipole is free to rotate about its center.
+
+  If released from rest, then which of the following statement(s) is(are) correct?
+
+  [$\epsilon_0$ is the permittivity of free space.]
+media:
+- file: media/adv-2024-p2-phy-05/setup.svg
+  alt: A spherical shell of radius R. A small dipole p0 sits on the vertical line through the centre at distance r from the centre, outside the shell, tilted by a small angle theta from the radial (vertical) direction.
+options:
+- key: A
+  text: The dipole will undergo small oscillations at any finite value of $r$.
+- key: B
+  text: The dipole will undergo small oscillations at any finite value of $r>R$.
+- key: C
+  text: The dipole will undergo small oscillations with an angular frequency of $\sqrt{\dfrac{2\sigma p_0}{\epsilon_0 I}}$ at $r=2R$.
+- key: D
+  text: The dipole will undergo small oscillations with an angular frequency of $\sqrt{\dfrac{\sigma p_0}{100\,\epsilon_0 I}}$ at $r=10R$.
+answer:
+  key_text: (B), (D)
+  status: ok
+  accepted:
+  - - B
+    - D
+  range: null
+  integer: false
+solution: |
+  Inside the shell ($r<R$) the field is zero, so there is no torque and no oscillation; (A) is false.
+  Outside, $E=\frac{\sigma\cdot4\pi R^2}{4\pi\epsilon_0r^2}=\frac{\sigma R^2}{\epsilon_0r^2}$, radial. The torque $p_0E\sin\theta\approx p_0E\,\theta$ is restoring, so the dipole oscillates for every $r>R$; (B) is true, with
+  $$\omega=\sqrt{\frac{p_0E}{I}}=\sqrt{\frac{\sigma p_0R^2}{\epsilon_0Ir^2}}.$$
+  At $r=2R$: $\omega=\sqrt{\frac{\sigma p_0}{4\epsilon_0I}}$, so (C) is false. At $r=10R$: $\omega=\sqrt{\frac{\sigma p_0}{100\epsilon_0I}}$, so (D) is true.
+  The answer is (B), (D).
+original: null
+variant_of: null

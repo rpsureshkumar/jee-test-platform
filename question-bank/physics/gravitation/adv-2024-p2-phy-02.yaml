@@ -1,0 +1,50 @@
+id: adv-2024-p2-phy-02
+subject: Physics
+chapter: gravitation
+topic: orbital-motion
+type: single
+difficulty: medium
+difficulty_reason: Force from a potential, then a ratio of periods for the same radius.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 10
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A particle of mass $m$ is under the influence of the gravitational field of a body of mass $M\,(\gg m)$. The particle is moving in a circular orbit of radius $r_0$ with time period $T_0$ around the mass $M$. Then, the particle is subjected to an additional central force, corresponding to the potential energy $V_{\mathrm{c}}(r)=m\alpha/r^3$, where $\alpha$ is a positive constant of suitable dimensions and $r$ is the distance from the center of the orbit. If the particle moves in the same circular orbit of radius $r_0$ in the combined gravitational potential due to $M$ and $V_{\mathrm{c}}(r)$, but with a new time period $T_1$, then $\left(T_1^2-T_0^2\right)/T_1^2$ is given by
+
+  [$G$ is the gravitational constant.]
+media: []
+options:
+- key: A
+  text: $\frac{3\alpha}{GMr_0^2}$
+- key: B
+  text: $\frac{\alpha}{2GMr_0^2}$
+- key: C
+  text: $\frac{\alpha}{GMr_0^2}$
+- key: D
+  text: $\frac{2\alpha}{GMr_0^2}$
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+solution: |
+  The extra force is $F=-\frac{dV_{\mathrm c}}{dr}=\frac{3m\alpha}{r^4}$, directed outward.
+  Without it: $m\omega_0^2r_0=\frac{GMm}{r_0^2}$, so $\omega_0^2=\frac{GM}{r_0^3}$.
+  With it: $m\omega_1^2r_0=\frac{GMm}{r_0^2}-\frac{3m\alpha}{r_0^4}$, so $\omega_1^2=\frac{GM}{r_0^3}-\frac{3\alpha}{r_0^5}$.
+  $$\frac{T_1^2-T_0^2}{T_1^2}=1-\frac{\omega_1^2}{\omega_0^2}=\frac{3\alpha/r_0^5}{GM/r_0^3}=\frac{3\alpha}{GMr_0^2}.$$
+  The answer is (A).
+original: null
+variant_of: null

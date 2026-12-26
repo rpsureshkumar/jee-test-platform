@@ -1,0 +1,39 @@
+id: adv-2024-p2-mat-12
+subject: Mathematics
+chapter: conic-sections
+topic: parabola
+type: numerical
+difficulty: medium
+difficulty_reason: Parametric normal of a downward parabola, then a chord length ratio.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A normal with slope $\dfrac{1}{\sqrt{6}}$ is drawn from the point $(0,-\alpha)$ to the parabola $x^2=-4ay$, where $a>0$. Let $L$ be the line passing through $(0,-\alpha)$ and parallel to the directrix of the parabola. Suppose that $L$ intersects the parabola at two points $A$ and $B$. Let $r$ denote the length of the latus rectum and $s$ denote the square of the length of the line segment $AB$. If $r:s=1:16$, then the value of $24a$ is ______.
+media: []
+answer:
+  key_text: '12'
+  status: ok
+  accepted:
+  - 12
+  range: null
+  integer: true
+solution: |
+  Take the point $(2at,-at^2)$ on $x^2=-4ay$. There $\frac{dy}{dx}=-\frac{x}{2a}=-t$, so the normal has slope $\frac1t$. Slope $\frac{1}{\sqrt6}$ gives $t=\sqrt6$.
+  The normal is $y+at^2=\frac1t(x-2at)$. At $x=0$: $y=-at^2-2a=-8a$, so $\alpha=8a$.
+
+  The directrix is $y=a$, so $L$ is $y=-8a$. Then $x^2=32a^2$, $x=\pm4\sqrt2\,a$, $AB=8\sqrt2\,a$ and $s=128a^2$.
+  With $r=4a$: $\frac{4a}{128a^2}=\frac{1}{16}\Rightarrow a=\frac12$, so $24a=12$.
+original: null
+variant_of: null

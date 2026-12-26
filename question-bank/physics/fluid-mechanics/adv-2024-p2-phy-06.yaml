@@ -1,0 +1,59 @@
+id: adv-2024-p2-phy-06
+subject: Physics
+chapter: fluid-mechanics
+topic: buoyancy-and-viscosity
+type: multiple
+difficulty: medium
+difficulty_reason: Several short calculations (net force, energy, Stokes' law) on the same data.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 12
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A table tennis ball has radius $(3/2)\times10^{-2}\,\mathrm{m}$ and mass $(22/7)\times10^{-3}\,\mathrm{kg}$. It is slowly pushed down into a swimming pool to a depth of $d=0.7\,\mathrm{m}$ below the water surface and then released from rest. It emerges from the water surface at speed $v$, without getting wet, and rises up to a height $H$. Which of the following option(s) is(are) correct?
+
+  [Given: $\pi=22/7$, $g=10\,\mathrm{m\,s^{-2}}$, density of water $=1\times10^{3}\,\mathrm{kg\,m^{-3}}$, viscosity of water $=1\times10^{-3}\,\mathrm{Pa\,s}$.]
+media: []
+options:
+- key: A
+  text: The work done in pushing the ball to the depth $d$ is $0.077\,\mathrm{J}$.
+- key: B
+  text: If we neglect the viscous force in water, then the speed $v=7\,\mathrm{m/s}$.
+- key: C
+  text: If we neglect the viscous force in water, then the height $H=1.4\,\mathrm{m}$.
+- key: D
+  text: The ratio of the magnitudes of the net force excluding the viscous force to the maximum viscous force in water is $500/9$.
+answer:
+  key_text: (A), (B), (D)
+  status: ok
+  accepted:
+  - - A
+    - B
+    - D
+  range: null
+  integer: false
+solution: |
+  Volume $V=\frac43\cdot\frac{22}{7}\cdot\left(1.5\times10^{-2}\right)^3=\frac{99}{7}\times10^{-6}\,\mathrm{m^3}$.
+  Buoyant force $\rho Vg=\frac{0.99}{7}\,\mathrm N$; weight $mg=\frac{0.22}{7}\,\mathrm N$; net upward force $F=\frac{0.77}{7}=0.11\,\mathrm N$.
+
+  (A) Pushing slowly against $F$ through $0.7\,\mathrm m$: $W=0.11\times0.7=0.077\,\mathrm J$. True.
+
+  (B) Without viscosity this work becomes kinetic energy at the surface: $\frac12\cdot\frac{22}{7}\times10^{-3}\,v^2=0.077\Rightarrow v^2=49$, $v=7\,\mathrm{m/s}$. True.
+
+  (C) $H=\frac{v^2}{2g}=\frac{49}{20}=2.45\,\mathrm m$, not $1.4\,\mathrm m$. False.
+
+  (D) The largest speed in water is at most $7\,\mathrm{m/s}$, so the maximum viscous force is $6\pi\eta rv=6\cdot\frac{22}{7}\cdot10^{-3}\cdot1.5\times10^{-2}\cdot7=1.98\times10^{-3}\,\mathrm N$. Ratio $\frac{0.11}{1.98\times10^{-3}}=\frac{500}{9}$. True.
+
+  The answer is (A), (B), (D).
+original: null
+variant_of: null

@@ -1,0 +1,42 @@
+id: adv-2024-p2-phy-16
+subject: Physics
+chapter: oscillations
+topic: spring-mass-system
+type: numerical
+difficulty: medium
+difficulty_reason: Elastic collision of equal masses exchanges velocities; then the centre-of-mass velocity follows.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  Two particles, 1 and 2, each of mass $m$, are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at $x_0$, are oscillating with amplitude $a$ and angular frequency $\omega$. Thus, their positions at time $t$ are given by $x_1(t)=(x_0+d)+a\sin\omega t$ and $x_2(t)=(x_0-d)-a\sin\omega t$, respectively, where $d>2a$. Particle 3 of mass $m$ moves towards this system with speed $u_0=a\omega/2$, and undergoes instantaneous elastic collision with particle 2, at time $t_0$. Finally, particles 1 and 2 acquire a center of mass speed $v_{\mathrm{cm}}$ and oscillate with amplitude $b$ and the same angular frequency $\omega$.
+stem: |
+  If the collision occurs at time $t_0=0$, the value of $v_{\mathrm{cm}}/(a\omega)$ will be ______.
+media:
+- file: media/adv-2024-p2-phy-16/setup.svg
+  alt: On a horizontal frictionless floor, particle 3 on the left moves right with speed u0 towards particle 2. Particles 2 and 1 are joined by a spring, with their centre of mass at x0; particle 1 is on the right.
+answer:
+  key_text: '[0.74 to 0.76]'
+  status: ok
+  accepted:
+  - 0.75
+  range:
+    min: 0.74
+    max: 0.76
+  integer: false
+solution: |
+  At $t=0$: $\dot x_1=a\omega$ and $\dot x_2=-a\omega$. Particle 3 moves at $+\frac{a\omega}{2}$.
+  An elastic collision between equal masses exchanges their velocities, so particle 2 leaves with $+\frac{a\omega}{2}$ while particle 1 still has $a\omega$.
+  $$v_{\mathrm{cm}}=\frac{a\omega+\frac{a\omega}{2}}{2}=\frac34a\omega\Rightarrow\frac{v_{\mathrm{cm}}}{a\omega}=0.75.$$
+original: null
+variant_of: null

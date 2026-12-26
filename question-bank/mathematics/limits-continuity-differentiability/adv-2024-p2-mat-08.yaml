@@ -1,0 +1,39 @@
+id: adv-2024-p2-mat-08
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: functional-equations
+type: numerical
+difficulty: easy
+difficulty_reason: Standard Cauchy and exponential functional equations with direct substitution.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 8
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Let $f:\mathbb{R}\to\mathbb{R}$ be a function such that $f(x+y)=f(x)+f(y)$ for all $x,y\in\mathbb{R}$, and $g:\mathbb{R}\to(0,\infty)$ be a function such that $g(x+y)=g(x)g(y)$ for all $x,y\in\mathbb{R}$. If $f\left(\frac{-3}{5}\right)=12$ and $g\left(\frac{-1}{3}\right)=2$, then the value of $\left(f\left(\frac{1}{4}\right)+g(-2)-8\right)g(0)$ is ______.
+media: []
+answer:
+  key_text: '51'
+  status: ok
+  accepted:
+  - 51
+  range: null
+  integer: true
+solution: |
+  Additivity gives $f(qx)=q\,f(x)$ for every rational $q$, so $f(q)=cq$ on the rationals with $c=\frac{12}{-3/5}=-20$. Hence $f\left(\frac14\right)=-5$.
+
+  $g(0)=g(0)^2$ with $g(0)>0$ gives $g(0)=1$. Also $g(nx)=g(x)^n$, so $g(-2)=g\left(-\frac13\right)^6=2^6=64$.
+
+  Value $=(-5+64-8)\cdot1=51$.
+original: null
+variant_of: null

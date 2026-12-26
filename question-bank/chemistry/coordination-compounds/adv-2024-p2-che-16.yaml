@@ -1,0 +1,38 @@
+id: adv-2024-p2-che-16
+subject: Chemistry
+chapter: coordination-compounds
+topic: complexes-in-analysis
+type: numerical
+difficulty: easy
+difficulty_reason: Balancing a simple redox reaction between ferricyanide and iodide.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: |
+  When potassium iodide is added to an aqueous solution of potassium ferricyanide, a reversible reaction is observed in which a complex **P** is formed. In a strong acidic medium, the equilibrium shifts completely towards **P**. Addition of zinc chloride to **P** in a slightly acidic medium results in a sparingly soluble complex **Q**.
+stem: |
+  The number of moles of potassium iodide required to produce two moles of **P** is ______.
+media: []
+answer:
+  key_text: '2'
+  status: ok
+  accepted:
+  - 2
+  range: null
+  integer: false
+solution: |
+  Iodide reduces ferricyanide to ferrocyanide reversibly; in strong acid the equilibrium lies completely to the right:
+  $$\ce{2K3[Fe(CN)6] + 2KI <=> 2K4[Fe(CN)6] + I2}$$
+  **P** is $\ce{K4[Fe(CN)6]}$, and two moles of it need $2$ moles of KI.
+original: null
+variant_of: null

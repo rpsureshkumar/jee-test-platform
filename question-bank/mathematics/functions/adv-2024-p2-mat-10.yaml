@@ -1,0 +1,39 @@
+id: adv-2024-p2-mat-10
+subject: Mathematics
+chapter: functions
+topic: equations-and-roots
+type: numerical
+difficulty: medium
+difficulty_reason: The expression factors; then a monotonicity argument gives exactly one root.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Let the function $f:\mathbb{R}\to\mathbb{R}$ be defined by
+  $$f(x)=\frac{\sin x}{e^{\pi x}}\,\frac{\left(x^{2023}+2024x+2025\right)}{\left(x^2-x+3\right)}+\frac{2}{e^{\pi x}}\,\frac{\left(x^{2023}+2024x+2025\right)}{\left(x^2-x+3\right)}.$$
+  Then the number of solutions of $f(x)=0$ in $\mathbb{R}$ is ______.
+media: []
+answer:
+  key_text: '1'
+  status: ok
+  accepted:
+  - 1
+  range: null
+  integer: true
+solution: |
+  $$f(x)=\frac{(\sin x+2)\left(x^{2023}+2024x+2025\right)}{e^{\pi x}\left(x^2-x+3\right)}.$$
+  $\sin x+2\ge1$, $e^{\pi x}>0$ and $x^2-x+3>0$ (discriminant $-11$), so $f(x)=0$ exactly when $h(x)=x^{2023}+2024x+2025=0$.
+  $h'(x)=2023x^{2022}+2024>0$, so $h$ is strictly increasing, and $h(x)\to\pm\infty$ as $x\to\pm\infty$. It has exactly one real root ($x=-1$). The number of solutions is $1$.
+original: null
+variant_of: null

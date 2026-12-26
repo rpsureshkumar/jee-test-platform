@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 110" font-family="serif" font-size="14">
+  <title>Particle 3 moving towards particles 2 and 1 joined by a spring</title>
+  <line x1="10" y1="90" x2="390" y2="90" stroke="#000" stroke-width="1.5"/>
+  <path d="M10 98 l8 -8 M30 98 l8 -8 M50 98 l8 -8 M70 98 l8 -8 M90 98 l8 -8 M110 98 l8 -8 M130 98 l8 -8 M150 98 l8 -8 M170 98 l8 -8 M190 98 l8 -8 M210 98 l8 -8 M230 98 l8 -8 M250 98 l8 -8 M270 98 l8 -8 M290 98 l8 -8 M310 98 l8 -8 M330 98 l8 -8 M350 98 l8 -8 M370 98 l8 -8" stroke="#000"/>
+  <circle cx="60" cy="76" r="13" fill="#000"/><text x="54" y="54">3</text>
+  <line x1="76" y1="76" x2="102" y2="76" stroke="#000"/><polygon points="100,72 108,76 100,80" fill="#000"/>
+  <text x="82" y="68">u₀</text>
+  <circle cx="220" cy="76" r="13" fill="#000"/><text x="214" y="54">2</text>
+  <circle cx="320" cy="76" r="13" fill="#000"/><text x="314" y="54">1</text>
+  <path d="M233 76 h12 l5 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l5 -8 h12" fill="none" stroke="#000"/>
+  <line x1="270" y1="30" x2="270" y2="64" stroke="#000" stroke-dasharray="3,3"/><text x="262" y="24">x₀</text>
+</svg>

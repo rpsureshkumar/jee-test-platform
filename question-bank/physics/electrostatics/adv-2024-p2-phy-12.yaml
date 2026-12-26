@@ -1,0 +1,41 @@
+id: adv-2024-p2-phy-12
+subject: Physics
+chapter: electrostatics
+topic: electric-potential
+type: numerical
+difficulty: medium
+difficulty_reason: Superposition of a line-charge potential difference and a shell potential inside and outside.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  An infinitely long thin wire, having a uniform charge density per unit length of $5\,\mathrm{nC/m}$, is passing through a spherical shell of radius $1\,\mathrm m$, as shown in the figure. A $10\,\mathrm{nC}$ charge is distributed uniformly over the spherical shell. If the configuration of the charges remains static, the magnitude of the potential difference between points P and R, in Volt, is ______.
+
+  [Given: In SI units $\frac{1}{4\pi\epsilon_0}=9\times10^{9}$, $\ln2=0.7$. Ignore the area pierced by the wire.]
+media:
+- file: media/adv-2024-p2-phy-12/setup.svg
+  alt: A vertical infinite wire passes through the centre of a sphere of radius 1 m. On a horizontal line through the centre, P is 0.5 m from the wire (inside the sphere) and R is 2 m from the wire (outside the sphere).
+answer:
+  key_text: '171'
+  status: ok
+  accepted:
+  - 171
+  range: null
+  integer: true
+solution: |
+  Wire: $V_P-V_R=\frac{\lambda}{2\pi\epsilon_0}\ln\frac{r_R}{r_P}=2\cdot9\times10^9\cdot5\times10^{-9}\cdot\ln4=90\times1.4=126\,\mathrm V$.
+  Shell ($Q=10\,\mathrm{nC}$, radius $1\,\mathrm m$): inside, $V=\frac{kQ}{1}=90\,\mathrm V$; at $2\,\mathrm m$ from the centre, $V=\frac{kQ}{2}=45\,\mathrm V$, so this contributes $45\,\mathrm V$.
+  Both contributions make P the higher potential: $|V_P-V_R|=126+45=171\,\mathrm V$.
+original: null
+variant_of: null

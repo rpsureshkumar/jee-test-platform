@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" font-family="serif" font-size="15">
+  <title>Upright prism P1 beside an inverted prism P2 with parallel facing sides</title>
+  <polygon points="40,135 160,135 100,31" fill="#ddd" stroke="#000"/>
+  <polygon points="130,25 250,25 190,129" fill="#aaa" stroke="#000"/>
+  <text x="90" y="120">P₁</text><text x="180" y="48">P₂</text>
+  <line x1="10" y1="95" x2="70" y2="83" stroke="#000" stroke-width="1.5"/>
+  <polygon points="62,81 72,83 63,89" fill="#000"/>
+  <line x1="18" y1="48" x2="110" y2="101" stroke="#000" stroke-dasharray="4,3"/>
+  <path d="M48 77 A24 24 0 0 0 50 89" fill="none" stroke="#000"/>
+  <text x="30" y="80">θ</text>
+</svg>

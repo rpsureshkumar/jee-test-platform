@@ -1,0 +1,41 @@
+id: adv-2024-p2-phy-09
+subject: Physics
+chapter: kinematics
+topic: projectile-motion
+type: numerical
+difficulty: medium
+difficulty_reason: Relative motion under the same gravity removes $g$; the vertical components must match.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  A ball is thrown from the location $(x_0,y_0)=(0,0)$ of a horizontal playground with an initial speed $v_0$ at an angle $\theta_0$ from the $+x$-direction. The ball is to be hit by a stone, which is thrown at the same time from the location $(x_1,y_1)=(L,0)$. The stone is thrown at an angle $(180^\circ-\theta_1)$ from the $+x$-direction with a suitable initial speed. For a fixed $v_0$, when $(\theta_0,\theta_1)=(45^\circ,45^\circ)$, the stone hits the ball after time $T_1$, and when $(\theta_0,\theta_1)=(60^\circ,30^\circ)$, it hits the ball after time $T_2$. In such a case, $(T_1/T_2)^2$ is ______.
+media: []
+answer:
+  key_text: '2'
+  status: ok
+  accepted:
+  - 2
+  range: null
+  integer: true
+solution: |
+  Both bodies have the same acceleration $g$, so their relative velocity is constant. For a hit, the vertical velocity components must be equal: $v_0\sin\theta_0=u\sin\theta_1$, where $u$ is the stone's speed. Then they close the horizontal gap $L$ at speed $v_0\cos\theta_0+u\cos\theta_1$.
+
+  Case 1: $u=v_0$, $T_1=\frac{L}{v_0\cos45^\circ+v_0\cos45^\circ}=\frac{L}{\sqrt2\,v_0}$.
+
+  Case 2: $u=\frac{v_0\sin60^\circ}{\sin30^\circ}=\sqrt3\,v_0$, $T_2=\frac{L}{\frac{v_0}{2}+\sqrt3v_0\cdot\frac{\sqrt3}{2}}=\frac{L}{2v_0}$.
+
+  $\left(\frac{T_1}{T_2}\right)^2=\left(\frac{2}{\sqrt2}\right)^2=2$.
+original: null
+variant_of: null

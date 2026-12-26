@@ -1,0 +1,42 @@
+id: adv-2024-p2-che-13
+subject: Chemistry
+chapter: alcohols-phenols-ethers
+topic: phenols
+type: numerical
+difficulty: hard
+difficulty_reason: Identifying phloroglucinol from its tautomerism, then exhaustive C-methylation and a hindered Grignard reaction.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 24
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  An organic compound **P** having molecular formula $\ce{C6H6O3}$ gives ferric chloride test and does not have intramolecular hydrogen bond. The compound **P** reacts with $3$ equivalents of $\ce{NH2OH}$ to produce oxime **Q**. Treatment of **P** with excess methyl iodide in the presence of KOH produces compound **R** as the major product. Reaction of **R** with excess *iso*-butylmagnesium bromide followed by treatment with $\ce{H3O+}$ gives compound **S** as the major product.
+
+  The total number of methyl ($\ce{-CH3}$) group(s) in compound **S** is ______.
+media: []
+answer:
+  key_text: 6 OR 12
+  status: more_than_one_accepted
+  accepted:
+  - 6
+  - 12
+  range: null
+  integer: true
+solution: |
+  A phenol $\ce{C6H6O3}$ with no intramolecular hydrogen bond that forms a trioxime is phloroglucinol (benzene-1,3,5-triol), which reacts in its keto form, cyclohexane-1,3,5-trione.
+  With excess $\ce{CH3I}$/KOH every ring $\ce{CH2}$ between two carbonyls is methylated twice: **R** is 2,2,4,4,6,6-hexamethylcyclohexane-1,3,5-trione, with $6$ methyl groups.
+  Each carbonyl in **R** is flanked by two quaternary carbons and is strongly hindered. *iso*-Butylmagnesium bromide has a β-hydrogen, so it mainly reduces each $\ce{C=O}$ to $\ce{CH-OH}$: **S** is the hexamethylcyclohexane-1,3,5-triol with $6$ methyl groups.
+  If the Grignard reagent added instead, each carbonyl would gain an isobutyl group with two more methyls, giving $6+3\times2=12$.
+  The official final key accepts $6$ or $12$.
+original: null
+variant_of: null

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" font-family="serif" font-size="14">
+  <title>Young's double slit with oscillating slits A and B and a screen 1 m away</title>
+  <g stroke="#000">
+    <line x1="10" y1="62" x2="60" y2="62"/><line x1="10" y1="74" x2="60" y2="74"/><line x1="10" y1="86" x2="60" y2="86"/>
+    <line x1="10" y1="98" x2="60" y2="98"/><line x1="10" y1="110" x2="60" y2="110"/>
+  </g>
+  <g fill="#000">
+    <polygon points="56,59 64,62 56,65"/><polygon points="56,71 64,74 56,77"/><polygon points="56,83 64,86 56,89"/>
+    <polygon points="56,95 64,98 56,101"/><polygon points="56,107 64,110 56,113"/>
+  </g>
+  <line x1="90" y1="10" x2="90" y2="80" stroke="#000" stroke-width="3"/>
+  <line x1="90" y1="84" x2="90" y2="96" stroke="#000" stroke-width="3"/>
+  <line x1="90" y1="100" x2="90" y2="180" stroke="#000" stroke-width="3"/>
+  <text x="70" y="76">B</text><text x="70" y="112">A</text>
+  <line x1="98" y1="80" x2="98" y2="100" stroke="#000"/><text x="102" y="80">d</text>
+  <line x1="90" y1="90" x2="270" y2="90" stroke="#000" stroke-dasharray="4,3"/>
+  <line x1="270" y1="10" x2="270" y2="180" stroke="#000" stroke-width="2"/>
+  <text x="278" y="95">O</text>
+  <line x1="90" y1="165" x2="270" y2="165" stroke="#000"/>
+  <polygon points="98,161 90,165 98,169" fill="#000"/><polygon points="262,161 270,165 262,169" fill="#000"/>
+  <text x="168" y="160">1 m</text>
+</svg>

@@ -1,0 +1,47 @@
+id: adv-2024-p2-che-04
+subject: Chemistry
+chapter: p-block-elements
+topic: phosphorus-halides
+type: single
+difficulty: hard
+difficulty_reason: Needs the ionic forms of phosphorus halides in polar media; the official key accepts two options.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  The species formed on fluorination of phosphorus pentachloride in a polar organic solvent are
+media: []
+options:
+- key: A
+  text: $\ce{[PF4]+[PF6]-}$ and $\ce{[PCl4]+[PF6]-}$
+- key: B
+  text: $\ce{[PCl4]+[PCl4F2]-}$ and $\ce{[PCl4]+[PF6]-}$
+- key: C
+  text: $\ce{PF3}$ and $\ce{PCl3}$
+- key: D
+  text: $\ce{PF5}$ and $\ce{PCl3}$
+answer:
+  key_text: (A) or (B)
+  status: more_than_one_accepted
+  accepted:
+  - - A
+  - - B
+  range: null
+  integer: false
+solution: |
+  In a polar solvent $\ce{PCl5}$ ionises, $\ce{2PCl5 <=> [PCl4]+ + [PCl6]-}$, so fluorination gives ionic products built from tetrahedral cations and octahedral anions, not neutral molecules. Fluoride replaces chloride on phosphorus, so mixed and fully fluorinated anions such as $\ce{[PCl4F2]-}$ and $\ce{[PF6]-}$ form with $\ce{[PCl4]+}$, and with further fluorination $\ce{[PF4]+}$ also appears.
+  Options (C) and (D) are neutral molecules (and (D) wrongly reduces phosphorus to $+3$), so they are ruled out.
+  The official final key accepts either (A) or (B).
+original: null
+variant_of: null

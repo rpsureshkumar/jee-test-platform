@@ -1,0 +1,39 @@
+id: adv-2024-p2-che-09
+subject: Chemistry
+chapter: solutions
+topic: colligative-properties
+type: numerical
+difficulty: easy
+difficulty_reason: Ratio of two boiling-point elevations with the same masses.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2024/2024_2_English.pdf
+  page: 23
+  answer_key_file: sources/jee-advanced/2024/2024_2_English_Key.pdf
+paragraph: null
+stem: |
+  Vessel-1 contains $w_2$ g of a non-volatile solute $\mathbf X$ dissolved in $w_1$ g of water. Vessel-2 contains $w_2$ g of another non-volatile solute $\mathbf Y$ dissolved in $w_1$ g of water. Both the vessels are at the same temperature and pressure. The molar mass of $\mathbf X$ is $80\%$ of that of $\mathbf Y$. The van't Hoff factor for $\mathbf X$ is $1.2$ times of that of $\mathbf Y$ for their respective concentrations.
+
+  The elevation of boiling point for solution in Vessel-1 is ______ % of the solution in Vessel-2.
+media: []
+answer:
+  key_text: '150'
+  status: ok
+  accepted:
+  - 150
+  range: null
+  integer: true
+solution: |
+  $\Delta T_b=iK_b\,\frac{w_2/M}{w_1/1000}$. With the same $w_1$, $w_2$ and $K_b$:
+  $$\frac{\Delta T_{b,1}}{\Delta T_{b,2}}=\frac{i_X}{i_Y}\cdot\frac{M_Y}{M_X}=1.2\times\frac{1}{0.8}=1.5,$$
+  i.e. $150\%$.
+original: null
+variant_of: null

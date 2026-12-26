@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150" font-family="serif" font-size="15">
+  <title>Circular wire loop hanging from a straight wire on supports P and Q in a vertical field</title>
+  <line x1="40" y1="20" x2="350" y2="20" stroke="#000" stroke-width="2.5"/>
+  <line x1="60" y1="20" x2="60" y2="130" stroke="#000" stroke-width="1.5"/>
+  <line x1="320" y1="20" x2="320" y2="130" stroke="#000" stroke-width="1.5"/>
+  <path d="M45 130 H85 M300 130 H340" stroke="#000" stroke-width="2"/>
+  <text x="44" y="40">P</text><text x="326" y="40">Q</text>
+  <circle cx="190" cy="55" r="35" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="190" y1="20" x2="190" y2="95" stroke="#000" stroke-dasharray="4,3"/>
+  <line x1="190" y1="55" x2="212" y2="30" stroke="#000"/><polygon points="208,28 216,26 213,34" fill="#000"/>
+  <text x="206" y="56">r</text><text x="230" y="90">m</text>
+  <g stroke="#000"><line x1="110" y1="110" x2="110" y2="60"/><line x1="120" y1="110" x2="120" y2="60"/></g>
+  <polygon points="106,62 110,52 114,62" fill="#000"/><polygon points="116,62 120,52 124,62" fill="#000"/>
+  <text x="126" y="62">B₀</text>
+  <line x1="190" y1="105" x2="190" y2="130" stroke="#000"/><polygon points="186,128 190,138 194,128" fill="#000"/>
+  <text x="198" y="130">g</text>
+</svg>
