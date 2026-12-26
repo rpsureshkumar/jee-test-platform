@@ -8,6 +8,8 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
 
+import in.jeeplatform.backend.audit.AuditAction;
+import in.jeeplatform.backend.audit.AuditLogService;
 import in.jeeplatform.backend.student.StudentNotFoundException;
 
 import org.slf4j.Logger;
@@ -30,13 +32,15 @@ public class ConsentService {
 
     private final ConsentRepository consents;
     private final ConsentLinkSender sender;
+    private final AuditLogService auditLog;
     private final String linkBaseUrl;
     private final SecureRandom random = new SecureRandom();
 
-    ConsentService(ConsentRepository consents, ConsentLinkSender sender,
+    ConsentService(ConsentRepository consents, ConsentLinkSender sender, AuditLogService auditLog,
             @Value("${app.consent.link-base-url:http://localhost:5173/consent}") String linkBaseUrl) {
         this.consents = consents;
         this.sender = sender;
+        this.auditLog = auditLog;
         this.linkBaseUrl = linkBaseUrl.endsWith("/") ? linkBaseUrl : linkBaseUrl + "/";
     }
 
@@ -57,12 +61,13 @@ public class ConsentService {
         });
     }
 
-    public void resendLink(long studentId) {
+    public void resendLink(long studentId, long adminId) {
         ParentContact parent = requireParent(studentId);
         if (consents.hasActiveConsent(studentId)) {
             throw new ConsentException(HttpStatus.CONFLICT, "CONFLICT", "Consent has already been given");
         }
         sender.send(parent, issueLink(parent));
+        auditLog.recordStudentAction(adminId, AuditAction.CONSENT_LINK_RESENT, studentId);
     }
 
     public boolean hasActiveConsent(long studentId) {
@@ -95,12 +100,13 @@ public class ConsentService {
     }
 
     @Transactional
-    public void withdraw(long studentId) {
+    public void withdraw(long studentId, long adminId) {
         requireParent(studentId);
         consents.lockStudent(studentId);
         if (!consents.withdraw(studentId)) {
             throw new ConsentException(HttpStatus.CONFLICT, "CONFLICT", "There is no consent to withdraw");
         }
+        auditLog.recordStudentAction(adminId, AuditAction.CONSENT_WITHDRAWN, studentId);
     }
 
     // Only the hash is stored, so a copy of the database cannot be used to open anyone's link.

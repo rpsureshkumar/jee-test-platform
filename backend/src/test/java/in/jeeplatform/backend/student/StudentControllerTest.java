@@ -154,7 +154,24 @@ class StudentControllerTest {
     }
 
     @Test
-    void updateOfUnknownStudentReturns404() throws Exception {
+    void updateCanHideAStudentAndLaterEditsKeepTheFlag() throws Exception {
+        long id = idOf(add("asha@students.example"));
+        String hidden = body("Asha R", "asha@students.example", "new@parent.example")
+                .replaceFirst("\\}$", ",\"hiddenFromLeaderboard\":true}");
+
+        mockMvc.perform(put("/api/admin/students/" + id).session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(hidden))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hiddenFromLeaderboard").value(true));
+
+        mockMvc.perform(put("/api/admin/students/" + id).session(admin).contentType(MediaType.APPLICATION_JSON)
+                        .content(body("Asha R", "asha@students.example", "new@parent.example")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.hiddenFromLeaderboard").value(true));
+    }
+
+    @Test
+    void updateOfUnknownStudentReturns404()throws Exception {
         mockMvc.perform(put("/api/admin/students/999999").session(admin).contentType(MediaType.APPLICATION_JSON)
                         .content(VALID_BODY))
                 .andExpect(status().isNotFound());
@@ -233,7 +250,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.message").value("Type the student's email to confirm"));
 
         assertEquals(1, count("accounts where id = " + id));
-        assertEquals(0, count("audit_log where target_id = " + id));
+        assertEquals(0, count("audit_log where action = 'STUDENT_DELETED' and target_id = " + id));
     }
 
     @Test

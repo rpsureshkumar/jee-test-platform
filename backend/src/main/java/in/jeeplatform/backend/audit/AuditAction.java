@@ -1,0 +1,13 @@
+package in.jeeplatform.backend.audit;
+
+public enum AuditAction {
+    STUDENT_ADDED,
+    STUDENT_EDITED,
+    STUDENT_DISABLED,
+    STUDENT_DELETED,
+    PASSWORD_RESET,
+    CONSENT_LINK_RESENT,
+    CONSENT_WITHDRAWN,
+    LIVE_TEST_CHANGED,
+    QUESTIONS_IMPORTED
+}

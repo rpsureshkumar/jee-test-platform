@@ -3,6 +3,8 @@ package in.jeeplatform.backend.student;
 import java.util.List;
 import java.util.Locale;
 
+import in.jeeplatform.backend.audit.AuditAction;
+import in.jeeplatform.backend.audit.AuditLogService;
 import in.jeeplatform.backend.consent.ConsentService;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -20,13 +22,16 @@ public class StudentService {
     private final TemporaryPasswordGenerator passwordGenerator;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final ConsentService consentService;
+    private final AuditLogService auditLog;
     private final int maxActiveStudents;
 
     StudentService(StudentRepository students, TemporaryPasswordGenerator passwordGenerator,
-            ConsentService consentService, @Value("${app.students.max-active:5}") int maxActiveStudents) {
+            ConsentService consentService, AuditLogService auditLog,
+            @Value("${app.students.max-active:5}") int maxActiveStudents) {
         this.students = students;
         this.passwordGenerator = passwordGenerator;
         this.consentService = consentService;
+        this.auditLog = auditLog;
         this.maxActiveStudents = maxActiveStudents;
     }
 
@@ -35,7 +40,7 @@ public class StudentService {
     }
 
     @Transactional
-    public StudentWithPasswordResponse addStudent(StudentRequest request) {
+    public StudentWithPasswordResponse addStudent(StudentRequest request, long adminId) {
         students.lockStudentCount();
         if (students.countActive() >= maxActiveStudents) {
             throw new StudentConflictException("You already have " + maxActiveStudents + " active students");
@@ -53,31 +58,36 @@ public class StudentService {
         students.insertStudent(accountId, request);
         students.assignFreePlan(accountId);
         consentService.sendLinkForNewStudent(accountId);
+        auditLog.recordStudentAction(adminId, AuditAction.STUDENT_ADDED, accountId);
         return new StudentWithPasswordResponse(requireStudent(accountId), temporaryPassword);
     }
 
     @Transactional
-    public StudentResponse updateStudent(long id, StudentRequest request) {
+    public StudentResponse updateStudent(long id, StudentRequest request, long adminId) {
         requireStudent(id);
         String email = normaliseEmail(request.email());
         requireFreeEmail(email, id);
         students.updateAccount(id, email, request.displayName());
         students.updateStudent(id, request);
+        auditLog.recordStudentAction(adminId, AuditAction.STUDENT_EDITED, id);
         return requireStudent(id);
     }
 
     @Transactional
-    public TemporaryPasswordResponse resetPassword(long id) {
+    public TemporaryPasswordResponse resetPassword(long id, long adminId) {
         requireStudent(id);
         String temporaryPassword = passwordGenerator.generate();
         students.updatePassword(id, passwordEncoder.encode(temporaryPassword));
+        // Only the action and student id are logged, never the password.
+        auditLog.recordStudentAction(adminId, AuditAction.PASSWORD_RESET, id);
         return new TemporaryPasswordResponse(temporaryPassword);
     }
 
     @Transactional
-    public StudentResponse disableStudent(long id) {
+    public StudentResponse disableStudent(long id, long adminId) {
         requireStudent(id);
         students.disable(id);
+        auditLog.recordStudentAction(adminId, AuditAction.STUDENT_DISABLED, id);
         return requireStudent(id);
     }
 
@@ -94,7 +104,7 @@ public class StudentService {
         students.removeNameFromConsents(id);
         students.deleteSignInFailures(student.email());
         students.deleteAccount(id);
-        students.insertAuditEntry(adminId, "STUDENT_DELETED", "STUDENT", id);
+        auditLog.recordStudentAction(adminId, AuditAction.STUDENT_DELETED, id);
     }
 
     private StudentResponse requireStudent(long id) {
