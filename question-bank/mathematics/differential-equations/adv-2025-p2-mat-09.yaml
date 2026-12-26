@@ -5,7 +5,7 @@ topic: homogeneous-differential-equations
 type: numerical
 difficulty: medium
 difficulty_reason: A homogeneous equation; y = vx leads to a perfect square that separates cleanly.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 0.7, max: 0.8}
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.75'
+  method: 'y = vx gives x v'' = (1-v)^2, 1/(1-v) = ln x + 1, y = x ln x/(1 + ln x); y(e) = e/2, y(e^2) = 2e^2/3.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Put $y=vx$: $x^2(v+xv')+vx^2=x^2+v^2x^2$, so $xv'=(v-1)^2$.
 

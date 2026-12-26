@@ -5,7 +5,7 @@ topic: ideal-gas-equilibrium
 type: numerical
 difficulty: medium
 difficulty_reason: Combines the common temperature set by the conducting piston with a force balance that includes the spring.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: [0.2]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.2'
+  method: 'Common T and equal volumes: P_left = 1.5P; spring stretched L/10 pulls the piston left: 1.5PA = PA + kL/10.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The piston conducts heat, so both gases share one temperature $T$, and both volumes are $\frac{AL}{2}$. Hence $P_{\text{left}}=\frac32P$.
 

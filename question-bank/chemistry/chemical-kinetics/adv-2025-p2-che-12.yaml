@@ -5,7 +5,7 @@ topic: pseudo-first-order
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the remaining concentration of the excess reactant at 40 % conversion and a clear reference for the relative error.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 4, max: 4.25}
   integer: false
-checked_by: null
+checked_by:
+  answer: '4.17'
+  method: 'At 40 %: [A] = 0.6[A]0, [R] = 9.6[A]0; assumed rate uses 10[A]0; error (10 - 9.6)/9.6 = 4.17 % (4 % if referred to the assumed rate).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   At 40 % completion (of the limiting reactant $A$): $[A]=0.6[A]_0$ and $[R]=10[A]_0-0.4[A]_0=9.6[A]_0$.
 

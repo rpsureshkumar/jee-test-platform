@@ -5,7 +5,7 @@ topic: heat-engines-and-heat-pumps
 type: multiple
 difficulty: easy
 difficulty_reason: Direct Carnot efficiency and heat-pump coefficient of performance relations.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[A, B, C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'W = 0.4 x 150 = 60 J, Tc = 600 K; reversible pump 300/(300 - Tc) = 10 gives 270 K; heat delivered 10 x 60 = 600 J.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   - (A) $W=\eta Q_H=0.4\times150=60$ J. True.
   - (B) $1-\frac{T_C}{1000}=0.4\Rightarrow T_C=600$ K. True.

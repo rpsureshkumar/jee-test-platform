@@ -5,7 +5,7 @@ topic: intermolecular-forces
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the distance and temperature dependence of each interaction, not just their names.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[C, D]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C), (D)'
+  method: 'Ion-ion 1/r falls off slower than ion-dipole 1/r^2; Keesom energy goes as 1/r^6; Debye energy is temperature independent; London forces act between nonpolar molecules.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   - (A) Charge–charge energy goes as $1/r$ and charge–dipole as $1/r^2$, so the charge–charge energy falls off more slowly. False.
   - (B) Freely rotating dipoles (Keesom) average to an energy proportional to $1/r^6$. False.

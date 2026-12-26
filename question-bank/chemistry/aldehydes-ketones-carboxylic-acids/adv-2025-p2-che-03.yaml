@@ -5,7 +5,7 @@ topic: reagents-and-sequences
 type: single
 difficulty: hard
 difficulty_reason: Four separate sequences, the last a ring-opening ozonolysis followed by double Grignard addition and double dehydration.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   accepted: [[D]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(D)'
+  method: 'Unsaturated C: P PhCH2CHBrCOOH 7; Q cinnamaldehyde 9; R PhCOCH2CH2CH=CH2 9; S o-CH2=CH-C6H4-CH=C(CH3)2 10 (ozonolysis of 2-methylindene, double Grignard, double dehydration).'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Count the $sp^2$ and $sp$ carbons in each product.
 

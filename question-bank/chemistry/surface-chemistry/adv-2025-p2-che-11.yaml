@@ -5,7 +5,7 @@ topic: adsorption
 type: numerical
 difficulty: easy
 difficulty_reason: Two data points fix the Freundlich exponent, and the given log value makes the arithmetic exact.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 15.5, max: 16.5}
   integer: false
-checked_by: null
+checked_by:
+  answer: '16'
+  method: '2.5 = 1.6^{1/n}, log 2.5 = 0.4, log 1.6 = 0.2, so 1/n = 2; doubling C from 10 multiplies 4 mg/g by 4.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Freundlich: $\frac xm=kC^{1/n}$. Dividing the two data points: $\frac{10}{4}=\left(\frac{16}{10}\right)^{1/n}$.
 

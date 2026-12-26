@@ -5,7 +5,7 @@ topic: small-oscillations
 type: single
 difficulty: easy
 difficulty_reason: The restoring torque of a spring at height h is kh^2 θ; the rest is a ratio.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Restoring torque sum k h^2 theta: (5/4)kl^2 in Fig. 1, (1/2)kl^2 in Fig. 2, same I; f1/f2 = sqrt(5/2).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   For a small angle $\theta$ the point at height $h$ moves $h\theta$ and the spring there gives a restoring torque $kh^2\theta$. The moment of inertia $I=\frac{ml^2}{3}$ is the same in both cases, so $f\propto\sqrt{\sum kh^2}$.
 

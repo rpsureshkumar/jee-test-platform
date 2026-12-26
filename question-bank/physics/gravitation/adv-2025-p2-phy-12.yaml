@@ -5,7 +5,7 @@ topic: orbital-motion
 type: numerical
 difficulty: medium
 difficulty_reason: Kepler's third law plus the relative angular velocity of counter-rotating orbits.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -28,7 +28,12 @@ answer:
   accepted: []
   range: {min: 2.3, max: 2.4}
   integer: false
-checked_by: null
+checked_by:
+  answer: '2.33'
+  method: 'T2 = 24/1.21^{1.5} = 24/1.331 h; opposite senses add angular speeds: relative period 24/2.331 h.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $T\propto r^{3/2}$: $T_2=\frac{24}{(1.21)^{3/2}}=\frac{24}{1.331}$ h.
 

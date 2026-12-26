@@ -5,7 +5,7 @@ topic: parabola
 type: multiple
 difficulty: hard
 difficulty_reason: Combines the parabolic-segment area |t1 - t2|^3/6 with a locus and then an area between two curves.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[A, C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'Segment area |t2 - t1|^3/6 = 4/3 gives |t2 - t1| = 2, locus x = y^2 + 1. Area = int_1^4 (sqrt x - sqrt(x-1)) dx = 14/3 - 2 sqrt3.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Take the chord ends $(t_1^2,t_1)$ and $(t_2^2,t_2)$. Integrating in $y$, the area between chord and parabola is $\frac{|t_2-t_1|^3}{6}=\frac43$, so $|t_2-t_1|=2$.
 

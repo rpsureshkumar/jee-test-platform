@@ -5,7 +5,7 @@ topic: greatest-term
 type: numerical
 difficulty: easy
 difficulty_reason: Standard ratio test on consecutive binomial coefficients.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   accepted: [6]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '6'
+  method: 'a_{k+1}/a_k = (2/5)(23-k)/(k+1) >= 1 for k <= 41/7, so the terms rise up to a_6.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $a_i=\binom{23}{i}\left(\frac25\right)^i$, so $\dfrac{a_{i+1}}{a_i}=\dfrac{23-i}{i+1}\cdot\dfrac25$.
 

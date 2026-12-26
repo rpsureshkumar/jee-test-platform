@@ -5,7 +5,7 @@ topic: interhalogen-compounds
 type: single
 difficulty: easy
 difficulty_reason: The central halogen keeps its oxidation state on hydrolysis, so the answer is read off the formula.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[A]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Hydrolysis keeps the oxidation state of the central halogen: I(+1) to IO-, Cl(+3) to ClO2-, Br(+5) to BrO3-.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Hydrolysis is not a redox change: the less electronegative halogen keeps its oxidation state and ends up in an oxoanion, and the more electronegative one becomes halide.
 

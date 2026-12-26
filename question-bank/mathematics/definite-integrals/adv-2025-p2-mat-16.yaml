@@ -5,7 +5,7 @@ topic: properties-of-definite-integrals
 type: numerical
 difficulty: medium
 difficulty_reason: The substitution x -> 1/x is suggested only by the limits 1/2 and 2 and the palindromic quadratic.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   accepted: [21]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '21'
+  method: 'x -> 1/x keeps dx/(2x^2-3x+2) and turns arctan x into pi/2 - arctan x; 2 alpha = (pi/2)(2/sqrt7)(arctan(5/sqrt7) + arctan(1/sqrt7)) = (pi/sqrt7) arctan(3 sqrt7).'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Substitute $x=\frac1t$: $dx=-\frac{dt}{t^2}$ and $2x^2-3x+2=\frac{2-3t+2t^2}{t^2}$, so
   $\alpha=\int_{1/2}^{2}\frac{\tan^{-1}(1/t)}{2t^2-3t+2}\,dt$. Adding, and using $\tan^{-1}x+\tan^{-1}\frac1x=\frac{\pi}{2}$ for $x>0$:

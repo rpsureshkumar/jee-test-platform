@@ -5,7 +5,7 @@ topic: inverse-trigonometric-equations
 type: single
 difficulty: hard
 difficulty_reason: The identity for sin^{-1}(2u/(1+u^2)) changes form at |u| = 1, so |tan θ| ≤ 3 and |tan θ| > 3 must be handled separately.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   accepted: [[C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 't = tan(theta). For |t| <= 3, RHS = arctan 2t - arctan(t/3), tangent gives t = 5t/(3+2t^2): t = 0, +-1. For |t| > 3 the equation reduces to 5t^2 = -3. Three solutions.'
+  minutes: 9
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Let $t=\tan\theta$ and $u=t/3$, so $\frac{6t}{9+t^2}=\frac{2u}{1+u^2}$.
 

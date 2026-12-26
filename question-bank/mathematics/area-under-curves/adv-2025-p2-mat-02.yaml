@@ -5,7 +5,7 @@ topic: area-between-curves
 type: single
 difficulty: medium
 difficulty_reason: Four boundaries; the corner points must be found before splitting the integral.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[B]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Vertices x = 1, 2, 4; area = int_1^2 (5x-1)/4 + int_2^4 (17-4x)/4 - int_1^4 dx/x = 13/8 + 5/2 - ln 4.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The region lies above $y=\frac1x$ and below both lines $y=\frac{5x-1}{4}$ and $y=\frac{17-4x}{4}$.
 

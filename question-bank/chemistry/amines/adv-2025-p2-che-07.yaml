@@ -5,7 +5,7 @@ topic: preparation-of-amines
 type: multiple
 difficulty: medium
 difficulty_reason: The Gabriel synthesis is hidden behind the oxidation of tetralin to phthalic acid.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[A, C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'Tetralin to phthalic acid to phthalimide (X); K salt and R-Br give N-alkylphthalimide (Y); NaOH gives phthalate and R-NH2 (Z), an aliphatic primary amine.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   - Hot acidic permanganate oxidises the saturated ring at both benzylic positions to phthalic acid. With ammonia and heat (loss of 2 $\ce{H2O}$) it gives phthalimide = **X**.
   - Ethanolic KOH gives potassium phthalimide, and R–Br alkylates it: N-alkylphthalimide = **Y**.

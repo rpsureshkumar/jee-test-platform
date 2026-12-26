@@ -5,7 +5,7 @@ topic: ellipse
 type: multiple
 difficulty: medium
 difficulty_reason: Recognising R and S as the auxiliary-circle points of P and Q turns the given angles into eccentric angles.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
   accepted: [[A, C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'Eccentric angles pi/6 and pi/3: P(3sqrt3/2, 1), Q(3/2, sqrt3); slope -2/3 gives 2x + 3y = 3(1+sqrt3). N2Q = sqrt3, N2S = 3sqrt3/2; N1P = 1, N1R = 3/2.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $C$ is the auxiliary circle, so the eccentric angles of $P$ and $Q$ are $\frac{\pi}{6}$ and $\frac{\pi}{3}$:
   $P=\left(\frac{3\sqrt3}{2},1\right)$, $R=\left(\frac{3\sqrt3}{2},\frac32\right)$, $Q=\left(\frac32,\sqrt3\right)$, $S=\left(\frac32,\frac{3\sqrt3}{2}\right)$.

@@ -5,7 +5,7 @@ topic: carbohydrates
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the water added on hydrolysis (7 glycosidic links) before the mass balance.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: [2]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '2'
+  method: 'Monosaccharide mass 1024 + 7(18) = 1150 g; deoxyribose 0.5826 x 1150 = 670 g = 5 units; 150r + 180(3 - r) = 480 gives r = 2.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   A linear octasaccharide has 7 glycosidic links, so hydrolysis adds $7\times18=126$ g per mole: the monosaccharides weigh $1024+126=1150$ g.
 

@@ -5,7 +5,7 @@ topic: colligative-properties
 type: numerical
 difficulty: easy
 difficulty_reason: Osmotic pressure from a liquid column, then the van 't Hoff equation with careful SI units.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 2.4, max: 2.55}
   integer: false
-checked_by: null
+checked_by:
+  answer: '2.49'
+  method: 'pi = h rho g = 200 Pa; M = cRT/pi = 2000(8.3)(300)/200 = 24900 g/mol.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\pi=h\rho g=0.02\times1000\times10=200$ Pa. Concentration $c=2.00$ g dm$^{-3}=2000$ g m$^{-3}$.
 

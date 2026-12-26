@@ -33,7 +33,12 @@ answer:
   accepted: []
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: 'None of the options (separation grows)'
+  method: 'Conservative transfer: M and L = (m1 m2/M) sqrt(GMr) constant give (1/r) dr/dt = 2 gamma (1/m2 - 1/m1) ~ +2 gamma/m2. Every option is negative.'
+  minutes: 6
+  result: 'Agrees with the official key, which gives marks to all. Left at draft for the reviewer to decide whether a dropped question stays in the bank.'
+  date: 2026-12-26
 solution: |
   The official final key gives marks to all for this question.
 

@@ -5,7 +5,7 @@ topic: maxima-and-minima
 type: multiple
 difficulty: hard
 difficulty_reason: Needs the reduction to sin x / x and locating the roots of tan x = x interval by interval.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[B, C, D]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (C), (D)'
+  method: 'f'' = 4(sin x - x cos x)/(2x + sin x)^2; near 0 the numerator ~ x^3/3, so a minimum at 0. Roots of tan x = x in (n pi, n pi + pi/2): maxima for odd n, minima for even n; n = 1, 3, 5 in [pi, 6pi], n = 2 in [2pi, 4pi].'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   With $u(x)=\frac{\sin x}{x}$ ($u(0)=1$), $f=1+\frac{4}{2+u}$, which is continuous and a decreasing function of $u$ (note $2+u>0$). So $f$ has a local maximum where $u$ has a local minimum and vice versa.
 

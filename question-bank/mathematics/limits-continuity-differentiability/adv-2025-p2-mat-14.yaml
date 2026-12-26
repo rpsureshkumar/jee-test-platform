@@ -5,7 +5,7 @@ topic: derivative-of-inverse-function
 type: numerical
 difficulty: easy
 difficulty_reason: Chain rule with the derivative of an inverse function at one point.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   accepted: []
   range: {min: 0.2, max: 0.3}
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.25'
+  method: 'g^{-1}(2) = 0, g''(0) = 2, f''(0) = 1/2; derivative = f''(0)/g''(0).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $g(0)=2$, so $g^{-1}(2)=0$ and $(f\circ g^{-1})'(2)=\dfrac{f'(0)}{g'(0)}$.
 

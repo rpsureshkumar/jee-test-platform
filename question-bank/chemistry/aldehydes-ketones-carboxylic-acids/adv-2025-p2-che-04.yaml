@@ -5,7 +5,7 @@ topic: reagents-and-sequences
 type: single
 difficulty: medium
 difficulty_reason: Each option must be followed to its product; only one oxidises to two carboxyl groups.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Cyclohexene from E2, then hot KMnO4/H+ cleaves it to adipic acid. A gives a hydroxy acid, B gluconic acid, D a keto acid.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   - (A) $\ce{HOCH2CH2Cl -> HOCH2CH2CN -> HOCH2CH2COOH}$: a hydroxy monoacid.
   - (B) Bromine water oxidises only the aldehyde group: gluconic acid, a monoacid.

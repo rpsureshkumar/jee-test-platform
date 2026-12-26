@@ -5,7 +5,7 @@ topic: limits
 type: single
 difficulty: medium
 difficulty_reason: The limit is a derivative in disguise; one must notice that g(x0) = x0 = -e^{x0}.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   accepted: [[C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'g(x) = x - (alpha/3)(e^x+x)/(e^x+1), so g(x0) = x0 = -e^{x0} and the limit is |g''(x0)| = |1 - alpha/3|: 1/3 for alpha = 2, 0 for alpha = 3.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Write $g(x)=x-\dfrac{\alpha}{3}\cdot\dfrac{e^x+x}{e^x+1}$. At $x_0$ the fraction vanishes, so $g(x_0)=x_0=-e^{x_0}$.
   Hence $g(x)+e^{x_0}=g(x)-g(x_0)$ and the limit equals $|g'(x_0)|$.

@@ -5,7 +5,7 @@ topic: conductors-and-induced-charges
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the potential at the centre of a conducting sphere at each stage, and care with the direction of charge flow.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[A, B, C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Potential at the centre: neutral sphere kq/d = 450 V; grounded, kQs/0.1 + kq/0.2 = 0 gives Qs = -5e-9 C; finally 9e9(-5e-9/0.1 + 1e-8/0.3) = -150 V.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The potential of the conductor equals the potential at its centre, where the surface charge $Q_s$ contributes $kQ_s/R$.
 

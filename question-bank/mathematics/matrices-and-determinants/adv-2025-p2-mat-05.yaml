@@ -5,7 +5,7 @@ topic: determinants
 type: multiple
 difficulty: medium
 difficulty_reason: Reading QR = RP column by column shows that Q must have characteristic roots 2 and 3.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[A, B]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B)'
+  method: 'Columns of R are eigenvectors of Q for 2 and 3, so x + 4 = 5 and 4x - yz = 6: x = 1, yz = -2. det(Q-2I) = 0, det(Q-6I) = (-4)(-3) = 12, det(Q-3I) = 0.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Let $r_1,r_2$ be the columns of $R$. $QR=RP$ means $Qr_1=2r_1$ and $Qr_2=3r_2$ with non-zero vectors, so $\det(Q-2I)=\det(Q-3I)=0$ and the characteristic polynomial of $Q$ is $(\lambda-2)(\lambda-3)$.
 

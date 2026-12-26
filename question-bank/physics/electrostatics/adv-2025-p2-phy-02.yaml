@@ -5,7 +5,7 @@ topic: gauss-law
 type: single
 difficulty: medium
 difficulty_reason: The flux of a radial field through a plane strip is fixed by the angle the strip subtends at the axis.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   accepted: [[C]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Radial field only in the dielectric; flux through a strip is (Q/(kappa eps0)) times the angle it subtends over 2pi. The plane at distance R sees the annulus between 45 and 60 degrees on each side: 30 degrees in total, Q/(60 eps0).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The field is non-zero only in the dielectric, $\sqrt2R<r<2R$, where it is radial: $E=\dfrac{Q}{2\pi\kappa\epsilon_0\ell r}$ (inside the inner conductor and outside the grounded outer one it is zero).
 

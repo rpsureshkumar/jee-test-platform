@@ -5,7 +5,7 @@ topic: complexes-in-analysis
 type: single
 difficulty: easy
 difficulty_reason: Recall of the product of the nitroprusside test.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[A]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: '[Fe(CN)5NO]2- + S2- gives violet [Fe(CN)5NOS]4-: the nitrosyl becomes NOS-.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\ce{[Fe(CN)5NO]^{2-} + S^{2-} -> [Fe(CN)5NOS]^{4-}}$ (violet). Sulphide adds to the nitrosyl ligand, which becomes $\ce{NOS-}$ bound through N; the cyanide ligands are unchanged.
 original: null

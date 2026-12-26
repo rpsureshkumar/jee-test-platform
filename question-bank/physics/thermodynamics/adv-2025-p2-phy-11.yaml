@@ -5,7 +5,7 @@ topic: cyclic-processes
 type: numerical
 difficulty: medium
 difficulty_reason: The process types must be read from a V-T graph, where isobars are lines through the origin.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: [1.6]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '1.6'
+  method: 'Lines through the origin in V-T are isobars. T V^{2/3} constant on WX: T_X = (16/25)T_W; XY doubles V so T_Y = 2T_X; Q = (5/2) n R T_X = 1.6 J.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   On a $V$-$T$ diagram an isobar is a straight line through the origin, so $XY$ and $ZW$ are isobaric and $WX$, $YZ$ are adiabatic.
 

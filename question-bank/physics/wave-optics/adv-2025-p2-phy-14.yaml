@@ -5,7 +5,7 @@ topic: young-double-slit
 type: numerical
 difficulty: medium
 difficulty_reason: The thickness of each wedge in front of each slit must be read from the geometry before the usual fringe-shift formula.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: [1.2]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '1.2'
+  method: 'Block height d + 2l = 4 mm with A thinning linearly from t at the top; slits 1 mm and 3 mm from the top. Optical paths 1.65t and 1.55t, difference 1.2 um; shift D(1.2 um)/d = 1.2 mm.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The block is $d+2l=4$ mm tall, and the thickness of $A$ falls linearly from $t$ at the top to 0 at the bottom. The upper slit is 1 mm below the top edge and the lower slit 3 mm below it.
 

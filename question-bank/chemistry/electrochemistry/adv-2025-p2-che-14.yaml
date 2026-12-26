@@ -5,7 +5,7 @@ topic: fuel-cells
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the 26-electron count for butane oxidation as well as the Gibbs energy of combustion.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 105.4, max: 105.6}
   integer: false
-checked_by: null
+checked_by:
+  answer: '105.5'
+  method: 'Delta G = 4(-394) + 5(-237) + 18 = -2743 kJ; 26 electrons per butane; E = 2743e3/(26F) = (105.5/F) x 10^3 V.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\ce{C4H10 + 13/2 O2 -> 4CO2 + 5H2O}$
 

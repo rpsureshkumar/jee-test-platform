@@ -5,7 +5,7 @@ topic: dimensional-analysis
 type: single
 difficulty: easy
 difficulty_reason: Straight dimensional bookkeeping once the dimensions of the two conductivities are written out.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[B]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: '[S] = ML^2T^-3I^-1K^-1, [sigma] = M^-1L^-3T^3I^2, [kappa] = MLT^-3K^-1; S^2 sigma/kappa = K^-1 (the thermoelectric figure of merit, ZT dimensionless).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   - $[S]=\dfrac{[\text{e.m.f.}]}{K}=ML^2T^{-3}I^{-1}K^{-1}$, so $[S^2]=M^2L^4T^{-6}I^{-2}K^{-2}$.
   - $[\sigma]=\dfrac{1}{[\text{resistivity}]}=M^{-1}L^{-3}T^3I^2$.

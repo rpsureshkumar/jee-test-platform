@@ -5,7 +5,7 @@ topic: gauss-law
 type: multiple
 difficulty: medium
 difficulty_reason: Superposition over six sheets; the field in each gap follows from the net charge on one side.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   accepted: [[A]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Field in a gap = (charge to the left - charge to the right)/(2 eps0); sigma0/eps0 = 1e6 V/m, 1 V per micrometre. Config I: sigma0/eps0, 0, sigma0/eps0, 0, sigma0/eps0, PD 3 V. Config II: alternating +-sigma0/(2 eps0), PD 0.5 V.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The total charge is zero in both configurations, so in a gap with net charge $\Sigma$ to its left (and $-\Sigma$ to its right) the field is $E=\frac{\Sigma}{\epsilon_0}$, pointing right. Here $\frac{\sigma_0}{\epsilon_0}=10^6$ V/m, and $10^6\ \text{V/m}\times1\ \mu\text{m}=1$ V.
 

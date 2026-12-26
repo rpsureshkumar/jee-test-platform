@@ -5,7 +5,7 @@ topic: crystal-field-theory
 type: numerical
 difficulty: easy
 difficulty_reason: Spin state of d4 Mn(III) with a weak-field and a strong-field ligand.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -28,7 +28,12 @@ answer:
   accepted: []
   range: {min: 7.5, max: 7.8}
   integer: false
-checked_by: null
+checked_by:
+  answer: '7.73'
+  method: 'Mn3+ d4: Br- high spin, 4 unpaired, 4.90 BM; CN- low spin, 2 unpaired, 2.83 BM.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Both contain $\ce{Mn^{3+}}$, $d^4$.
 

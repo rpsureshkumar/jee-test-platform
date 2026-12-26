@@ -5,7 +5,7 @@ topic: unit-cell-and-density
 type: numerical
 difficulty: easy
 difficulty_reason: One-line density formula with Z = 4.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 10.85, max: 11.1}
   integer: false
-checked_by: null
+checked_by:
+  answer: '11.0'
+  method: 'rho = 4(105.6)/(6e23 x 6.4e-23) = 422.4/38.4.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   For ccp, $Z=4$; $a=400$ pm $=4\times10^{-8}$ cm, so $a^3=6.4\times10^{-23}$ cm$^3$.
   $$\rho=\frac{ZM}{N_Aa^3}=\frac{4\times105.6}{6\times10^{23}\times6.4\times10^{-23}}=\frac{422.4}{38.4}=11.0\ \text{g cm}^{-3}.$$

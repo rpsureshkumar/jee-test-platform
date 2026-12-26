@@ -5,7 +5,7 @@ topic: motion-with-drag
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the exponential solution of the horizontal equation of motion under linear drag.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -28,7 +28,12 @@ answer:
   accepted: []
   range: {min: 167, max: 171}
   integer: false
-checked_by: null
+checked_by:
+  answer: '170'
+  method: 'Horizontal motion under drag only: x = (m v0x/c)(1 - e^{-ct/m}) = 2(135)(1 - 1/2.7).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Horizontally only the drag acts: $m\dot v_x=-cv_x$, so $v_x=v_{0x}e^{-ct/m}$ and
   $$x=\frac{mv_{0x}}{c}\left(1-e^{-ct/m}\right).$$

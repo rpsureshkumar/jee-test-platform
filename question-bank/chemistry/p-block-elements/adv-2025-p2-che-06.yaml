@@ -5,7 +5,7 @@ topic: oxoacids-of-phosphorus
 type: multiple
 difficulty: easy
 difficulty_reason: Recall of the structures of the phosphorus oxoacids.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: [[B, D]]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (D)'
+  method: 'H3PO3 = HP(O)(OH)2 has one P-H, H3PO2 = H2P(O)OH has two; H3PO4 and H4P2O7 have none.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   - $\ce{H3PO4}$: three P–OH and one P=O; no P–H.
   - $\ce{H3PO3}$: $\ce{HP(O)(OH)2}$, one P–H (hence dibasic).

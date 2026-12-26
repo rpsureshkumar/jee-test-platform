@@ -5,7 +5,7 @@ topic: bayes-theorem
 type: numerical
 difficulty: easy
 difficulty_reason: Direct use of total probability and Bayes theorem with three sources.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 0.27, max: 0.33}
   integer: false
-checked_by: null
+checked_by:
+  answer: '0.30'
+  method: '0.2 = 0.4(0.15) + 0.4 p2 + 0.2 p3 and 0.4 p2/0.2 = 2/5 give p2 = 0.2, p3 = 0.3.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $P(M_1)=P(M_2)=\frac25$, $P(M_3)=\frac15$, $P(D)=0.2$.
 

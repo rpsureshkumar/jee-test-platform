@@ -5,7 +5,7 @@ topic: cube-roots-of-unity
 type: numerical
 difficulty: easy
 difficulty_reason: -ω is a primitive sixth root of unity, so the sum reduces to three terms.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: [-2]
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '-2'
+  method: '-omega = e^{-i pi/3} has period 6; 2025 = 6(337) + 3, sum = q + q^2 + q^3 = -1 - i sqrt3, arg = -2pi/3.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\omega=e^{2\pi i/3}$, so $r=-\omega=e^{-i\pi/3}$ and $r^6=1$; any six consecutive powers sum to 0.
 
