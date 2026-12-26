@@ -20,10 +20,60 @@ const sizes = [
   { suffix: "mobile", width: 375, height: 812 },
 ];
 
+const person = (role: "ADMIN" | "STUDENT") => ({
+  id: 1,
+  role,
+  displayName: role === "ADMIN" ? "Meera Iyer" : "Aarav Sharma",
+  email: "person@example.com",
+});
+
+async function answerAuth(page: Page, role: "ADMIN" | "STUDENT" | null) {
+  await page.route("**/api/auth/me", (route) =>
+    role
+      ? route.fulfill({ json: person(role) })
+      : route.fulfill({ status: 401, json: { status: 401, message: "Not signed in" } }),
+  );
+}
+
+for (const size of sizes) {
+  test.describe(size.suffix, () => {
+    test.use({ viewport: { width: size.width, height: size.height } });
+
+    test(`sign-in ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, null);
+      await page.goto("/");
+      await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/sign-in-${size.suffix}.png`, fullPage: true });
+    });
+
+    test(`sign-in wrong password ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, null);
+      await page.route("**/api/auth/sign-in", (route) =>
+        route.fulfill({ status: 401, json: { status: 401, message: "Bad credentials" } }),
+      );
+      await page.goto("/");
+      await page.getByLabel("Email").fill("aarav@example.com");
+      await page.getByLabel("Password").fill("wrong-password");
+      await page.getByRole("button", { name: "Sign in" }).click();
+      await expect(page.getByText("Email or password is wrong")).toBeVisible();
+      await expect(page.getByLabel("Password")).toHaveValue("");
+      await page.screenshot({ path: `../.screenshots/sign-in-error-${size.suffix}.png`, fullPage: true });
+    });
+
+    test(`student home ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      await page.goto("/#/student/home");
+      await expect(page.getByText("Aarav Sharma").first()).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/student-home-${size.suffix}.png`, fullPage: true });
+    });
+  });
+}
+
 async function open(page: Page, list: unknown[]) {
   await page.route("**/api/**", async (route) => {
     const { pathname } = new URL(route.request().url());
     const method = route.request().method();
+    if (pathname === "/api/auth/me") return route.fulfill({ json: person("ADMIN") });
     if (pathname === "/api/admin/students" && method === "GET") return route.fulfill({ json: list });
     if (pathname === "/api/admin/students" && method === "POST") {
       return route.fulfill({ json: { student: students[0], temporaryPassword: "Temp-Pass-123" } });
