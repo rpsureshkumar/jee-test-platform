@@ -1,0 +1,47 @@
+id: adv-2024-p1-phy-01
+subject: Physics
+chapter: units-and-measurements
+topic: dimensional-analysis
+type: single
+difficulty: easy
+difficulty_reason: The fine-structure combination $e^2/(\varepsilon_0hc)$ is dimensionless, and every power of it is too.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A dimensionless quantity is constructed in terms of electronic charge $e$, permittivity of free space $\varepsilon_0$, Planck's constant $h$, and speed of light $c$. If the dimensionless quantity is written as $e^\alpha\varepsilon_0^\beta h^\gamma c^\delta$ and $n$ is a non-zero integer, then $(\alpha,\beta,\gamma,\delta)$ is given by
+media: []
+options:
+- key: A
+  text: $(2n,-n,-n,-n)$
+- key: B
+  text: $(n,-n,-2n,-n)$
+- key: C
+  text: $(n,-n,-n,-2n)$
+- key: D
+  text: $(2n,-n,-2n,-2n)$
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\frac{e^2}{4\pi\varepsilon_0 r}$ is an energy and $\frac{hc}{\lambda}$ is an energy, so $\frac{e^2}{\varepsilon_0}$ and $hc$ both have dimensions of energy times length. Hence $\frac{e^2}{\varepsilon_0hc}$ is dimensionless, and so is its $n$-th power $e^{2n}\varepsilon_0^{-n}h^{-n}c^{-n}$.
+  Check of uniqueness in $M,L,T,A$: $[e]=AT$, $[\varepsilon_0]=M^{-1}L^{-3}T^4A^2$, $[h]=ML^2T^{-1}$, $[c]=LT^{-1}$. Matching $A$: $\alpha+2\beta=0$; $M$: $-\beta+\gamma=0$; $L$: $-3\beta+2\gamma+\delta=0$. So $\beta=\gamma=\delta=-\alpha/2$, giving $(2n,-n,-n,-n)$.
+  The answer is (A).
+original: null
+variant_of: null

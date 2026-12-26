@@ -1,0 +1,52 @@
+id: adv-2024-p1-che-03
+subject: Chemistry
+chapter: biomolecules
+topic: peptides
+type: single
+difficulty: medium
+difficulty_reason: The name fixes which carboxyl of aspartic acid forms the amide (the alpha one), which residue is N-terminal, and which carboxyl is the methyl ester.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Aspartame, an artificial sweetener, is a dipeptide aspartyl phenylalanine methyl ester. The structure of aspartame is
+
+  (Structures of phenylalanine and aspartic acid are given in the first figure.)
+media:
+- file: media/adv-2024-p1-che-03/given.png
+  alt: Skeletal structures of phenylalanine (PhCH2 side chain on the alpha carbon, with NH2 and COOH) and aspartic acid (CH2COOH side chain, with NH2 and COOH), drawn with the natural L configuration.
+- file: media/adv-2024-p1-che-03/options.png
+  alt: Four dipeptide structures labelled A to D. A, the side-chain carboxyl of aspartic acid forms the amide with phenylalanine methyl ester and the alpha carboxyl is free. B, the alpha carboxyl of aspartic acid forms the amide with the nitrogen of phenylalanine methyl ester and the side-chain CH2COOH is free. C, phenylalanine is N-terminal, joined to aspartic acid whose alpha carboxyl is the methyl ester. D, as B but the aspartyl side chain is the methyl ester and phenylalanine carries a free COOH.
+options:
+- key: A
+  text: Structure (A) in the figure
+- key: B
+  text: Structure (B) in the figure
+- key: C
+  text: Structure (C) in the figure
+- key: D
+  text: Structure (D) in the figure
+answer:
+  key_text: (B)
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  "Aspartyl phenylalanine" means aspartic acid is the N-terminal residue: its free $\ce{NH2}$ stays, and its $\alpha$-carboxyl forms the peptide bond with the $\ce{NH2}$ of phenylalanine. "Methyl ester" refers to the C-terminal carboxyl, the one on phenylalanine, so it is $\ce{CO2Me}$. The side-chain $\ce{CH2COOH}$ of aspartic acid stays free.
+  (A) uses the side-chain carboxyl for the amide; (C) has the residues reversed; (D) esterifies the aspartyl side chain and leaves phenylalanine as a free acid. Only (B) fits. The answer is (B).
+original: null
+variant_of: null

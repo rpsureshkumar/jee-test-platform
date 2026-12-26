@@ -1,0 +1,50 @@
+id: adv-2024-p1-phy-02
+subject: Physics
+chapter: magnetic-effects-of-current
+topic: amperes-law
+type: single
+difficulty: medium
+difficulty_reason: The line integral of the field of a long wire depends only on the angle swept about the wire, which must be read from the two end points.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  An infinitely long wire, located on the $z$-axis, carries a current $I$ along the $+z$-direction and produces the magnetic field $\vec B$. The magnitude of the line integral $\int\vec B\cdot\vec{dl}$ along a straight line from the point $(-\sqrt3a,a,0)$ to $(a,a,0)$ is given by
+
+  [$\mu_0$ is the magnetic permeability of free space.]
+media: []
+options:
+- key: A
+  text: $7\mu_0I/24$
+- key: B
+  text: $7\mu_0I/12$
+- key: C
+  text: $\mu_0I/8$
+- key: D
+  text: $\mu_0I/6$
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\vec B=\frac{\mu_0I}{2\pi\rho}\hat\phi$ and $\vec{dl}\cdot\hat\phi=\rho\,d\phi$, so $\int\vec B\cdot\vec{dl}=\frac{\mu_0I}{2\pi}\Delta\phi$ for any path that does not wind round the wire.
+  The start point $(-\sqrt3a,a)$ is at azimuth $150^\circ$, the end point $(a,a)$ at $45^\circ$. The straight segment (at $y=a$) sweeps $|\Delta\phi|=105^\circ=\frac{7\pi}{12}$.
+  $$\left|\int\vec B\cdot\vec{dl}\right|=\frac{\mu_0I}{2\pi}\cdot\frac{7\pi}{12}=\frac{7\mu_0I}{24}.$$
+  The answer is (A).
+original: null
+variant_of: null

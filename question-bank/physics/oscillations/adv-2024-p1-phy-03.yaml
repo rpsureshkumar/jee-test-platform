@@ -1,0 +1,51 @@
+id: adv-2024-p1-phy-03
+subject: Physics
+chapter: oscillations
+topic: small-oscillations
+type: single
+difficulty: medium
+difficulty_reason: The equilibrium is diametrically opposite the fixed bead; the potential must be expanded to second order in the angular displacement.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Two beads, each with charge $q$ and mass $m$, are on a horizontal, frictionless, non-conducting, circular hoop of radius $R$. One of the beads is glued to the hoop at some point, while the other one performs small oscillations about its equilibrium position along the hoop. The square of the angular frequency of the small oscillations is given by
+
+  [$\varepsilon_0$ is the permittivity of free space.]
+media: []
+options:
+- key: A
+  text: $q^2/(4\pi\varepsilon_0R^3m)$
+- key: B
+  text: $q^2/(32\pi\varepsilon_0R^3m)$
+- key: C
+  text: $q^2/(8\pi\varepsilon_0R^3m)$
+- key: D
+  text: $q^2/(16\pi\varepsilon_0R^3m)$
+answer:
+  key_text: (B)
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Let the free bead be at angle $\theta$ from the fixed one, measured at the centre. Their separation is $2R\sin\frac\theta2$, so $U=\frac{kq^2}{2R\sin(\theta/2)}$ with $k=\frac1{4\pi\varepsilon_0}$. The equilibrium is $\theta=\pi$.
+  With $\theta=\pi+\varphi$: $\sin\frac\theta2=\cos\frac\varphi2\approx1-\frac{\varphi^2}{8}$, so $U\approx\frac{kq^2}{2R}\left(1+\frac{\varphi^2}{8}\right)$.
+  Kinetic energy $\frac12mR^2\dot\varphi^2$, so
+  $$\omega^2=\frac{kq^2/(8R)}{mR^2}=\frac{q^2}{32\pi\varepsilon_0R^3m}.$$
+  The answer is (B).
+original: null
+variant_of: null

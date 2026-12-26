@@ -1,0 +1,47 @@
+id: adv-2024-p1-che-02
+subject: Chemistry
+chapter: p-block-elements
+topic: oxoacids-of-nitrogen
+type: single
+difficulty: easy
+difficulty_reason: Recall of the disproportionation of nitrous acid, checked by balancing oxidation states.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  At room temperature, disproportionation of an aqueous solution of *in situ* generated nitrous acid ($\ce{HNO2}$) gives the species
+media: []
+options:
+- key: A
+  text: $\ce{H3O+}$, $\ce{NO3-}$ and $\ce{NO}$
+- key: B
+  text: $\ce{H3O+}$, $\ce{NO3-}$ and $\ce{NO2}$
+- key: C
+  text: $\ce{H3O+}$, $\ce{NO-}$ and $\ce{NO2}$
+- key: D
+  text: $\ce{H3O+}$, $\ce{NO3-}$ and $\ce{N2O}$
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Nitrogen in $\ce{HNO2}$ is $+3$. It disproportionates to $+5$ (nitrate) and $+2$ (nitric oxide):
+  $$\ce{3HNO2 + H2O -> H3O+ + NO3- + 2NO}$$
+  One N rises by 2 and two N fall by 1 each, so the electrons balance. The answer is (A).
+original: null
+variant_of: null

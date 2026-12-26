@@ -1,0 +1,41 @@
+id: adv-2024-p1-mat-10
+subject: Mathematics
+chapter: matrices-and-determinants
+topic: determinants
+type: numerical
+difficulty: medium
+difficulty_reason: Short expansion, but the count must be split by the value of $c(b-a)$ without missing cases.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $S=\left\{A=\begin{pmatrix}0&1&c\\1&a&d\\1&b&e\end{pmatrix}:a,b,c,d,e\in\{0,1\}\text{ and }|A|\in\{-1,1\}\right\}$, where $|A|$ denotes the determinant of $A$. Then the number of elements in $S$ is ______.
+media: []
+answer:
+  key_text: '16'
+  status: ok
+  accepted:
+  - 16
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  Expanding along the first row: $|A|=-(e-d)+c(b-a)=(d-e)+c(b-a)$.
+  - $c=0$ (4 choices of $a,b$): need $d\neq e$, 2 ways: $8$.
+  - $c=1$, $a=b$ (2 ways): need $d\neq e$, 2 ways: $4$.
+  - $c=1$, $b-a=1$: $|A|=d-e+1\in\{\pm1\}$ needs $d=e$, 2 ways: $2$.
+  - $c=1$, $b-a=-1$: $|A|=d-e-1$ needs $d=e$, 2 ways: $2$.
+  Total $8+4+2+2=16$.
+original: null
+variant_of: null

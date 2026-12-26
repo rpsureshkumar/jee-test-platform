@@ -1,0 +1,69 @@
+id: adv-2024-p1-phy-14
+subject: Physics
+chapter: thermodynamics
+topic: cyclic-processes
+type: single
+difficulty: medium
+difficulty_reason: The cycle is drawn on a P-T diagram, so the vertical sides are isothermal and the horizontal sides isobaric; signs of work on each leg must be kept.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  One mole of a monatomic ideal gas undergoes the cyclic process J $\to$ K $\to$ L $\to$ M $\to$ J, as shown in the P-T diagram.
+
+  Match the quantities mentioned in List-I with their values in List-II and choose the correct option.
+
+  [$\mathcal R$ is the gas constant.]
+
+  **List-I**
+  - (P) Work done in the complete cyclic process
+  - (Q) Change in the internal energy of the gas in the process JK
+  - (R) Heat given to the gas in the process KL
+  - (S) Change in the internal energy of the gas in the process MJ
+
+  **List-II**
+  - (1) $\mathcal RT_0-4\mathcal RT_0\ln2$
+  - (2) $0$
+  - (3) $3\mathcal RT_0$
+  - (4) $-2\mathcal RT_0\ln2$
+  - (5) $-3\mathcal RT_0\ln2$
+media:
+- file: media/adv-2024-p1-phy-14/setup.svg
+  alt: P-T diagram of a rectangle. J at (T0, P0), K at (3T0, P0), L at (3T0, 2P0), M at (T0, 2P0). Arrows run J to K to the right, K to L upwards, L to M to the left and M to J downwards.
+options:
+- key: A
+  text: P $\to$ 1; Q $\to$ 3; R $\to$ 5; S $\to$ 4
+- key: B
+  text: P $\to$ 4; Q $\to$ 3; R $\to$ 5; S $\to$ 2
+- key: C
+  text: P $\to$ 4; Q $\to$ 1; R $\to$ 2; S $\to$ 2
+- key: D
+  text: P $\to$ 2; Q $\to$ 5; R $\to$ 3; S $\to$ 4
+answer:
+  key_text: (B)
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  JK: isobaric at $P_0$, $T_0\to3T_0$: $W=2\mathcal RT_0$, $\Delta U=\frac32\mathcal R\cdot2T_0=3\mathcal RT_0$.
+  KL: isothermal at $3T_0$, $P_0\to2P_0$: $\Delta U=0$, $Q=W=3\mathcal RT_0\ln\frac{P_0}{2P_0}=-3\mathcal RT_0\ln2$.
+  LM: isobaric at $2P_0$, $3T_0\to T_0$: $W=-2\mathcal RT_0$.
+  MJ: isothermal at $T_0$, $2P_0\to P_0$: $\Delta U=0$, $W=\mathcal RT_0\ln2$.
+  Net work: $2\mathcal RT_0-3\mathcal RT_0\ln2-2\mathcal RT_0+\mathcal RT_0\ln2=-2\mathcal RT_0\ln2$.
+  P $\to$ 4, Q $\to$ 3, R $\to$ 5, S $\to$ 2. The answer is (B).
+original: null
+variant_of: null

@@ -1,0 +1,48 @@
+id: adv-2024-p1-che-01
+subject: Chemistry
+chapter: states-of-matter
+topic: kinetic-theory-of-gases
+type: single
+difficulty: easy
+difficulty_reason: Partial pressures give the mole ratio, the masses then give the molar-mass ratio, and $u_{rms}\propto1/\sqrt M$.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A closed vessel contains $10$ g of an ideal gas **X** at $300$ K, which exerts $2$ atm pressure. At the same temperature, $80$ g of another ideal gas **Y** is added to it and the pressure becomes $6$ atm. The ratio of root mean square velocities of **X** and **Y** at $300$ K is
+media: []
+options:
+- key: A
+  text: $2\sqrt2:\sqrt3$
+- key: B
+  text: $2\sqrt2:1$
+- key: C
+  text: $1:2$
+- key: D
+  text: $2:1$
+answer:
+  key_text: (D)
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  At fixed $V$ and $T$, moles are proportional to partial pressure: $p_X=2$ atm and $p_Y=4$ atm, so $n_Y=2n_X$.
+  $M_X=\frac{10}{n_X}$ and $M_Y=\frac{80}{2n_X}=\frac{40}{n_X}$, so $M_Y=4M_X$.
+  $$\frac{u_X}{u_Y}=\sqrt{\frac{M_Y}{M_X}}=2.$$
+  The answer is (D).
+original: null
+variant_of: null

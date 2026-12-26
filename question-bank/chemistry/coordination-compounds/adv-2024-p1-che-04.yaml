@@ -1,0 +1,51 @@
+id: adv-2024-p1-che-04
+subject: Chemistry
+chapter: coordination-compounds
+topic: isomerism
+type: single
+difficulty: medium
+difficulty_reason: Each option mixes one geometrical-isomerism test and one isomer-type test; distractors use coordination and hydrate isomers.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Among the following options, select the option in which each complex in **Set-I** shows geometrical isomerism and the two complexes in **Set-II** are ionization isomers of each other.
+
+  [en $=\ce{H2NCH2CH2NH2}$]
+media: []
+options:
+- key: A
+  text: '**Set-I**: $\ce{[Ni(CO)4]}$ and $\ce{[PdCl2(PPh3)2]}$; **Set-II**: $\ce{[Co(NH3)5Cl]SO4}$ and $\ce{[Co(NH3)5(SO4)]Cl}$'
+- key: B
+  text: '**Set-I**: $\ce{[Co(en)(NH3)2Cl2]}$ and $\ce{[PdCl2(PPh3)2]}$; **Set-II**: $\ce{[Co(NH3)6][Cr(CN)6]}$ and $\ce{[Cr(NH3)6][Co(CN)6]}$'
+- key: C
+  text: '**Set-I**: $\ce{[Co(NH3)3(NO2)3]}$ and $\ce{[Co(en)2Cl2]}$; **Set-II**: $\ce{[Co(NH3)5Cl]SO4}$ and $\ce{[Co(NH3)5(SO4)]Cl}$'
+- key: D
+  text: '**Set-I**: $\ce{[Cr(NH3)5Cl]Cl2}$ and $\ce{[Co(en)(NH3)2Cl2]}$; **Set-II**: $\ce{[Cr(H2O)6]Cl3}$ and $\ce{[Cr(H2O)5Cl]Cl2.H2O}$'
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (A) Tetrahedral $\ce{[Ni(CO)4]}$ has no geometrical isomers. False.
+  (B) Set-II are coordination isomers (the metals swap ligands), not ionization isomers. False.
+  (C) $\ce{[Co(NH3)3(NO2)3]}$ (type $\ce{MA3B3}$) has fac and mer forms; $\ce{[Co(en)2Cl2]}$ has cis and trans forms. $\ce{[Co(NH3)5Cl]SO4}$ and $\ce{[Co(NH3)5(SO4)]Cl}$ exchange the ion inside and outside the sphere, so they give different ions in solution: ionization isomers. True.
+  (D) $\ce{[Cr(NH3)5Cl]^2+}$ ($\ce{MA5B}$) has no geometrical isomers, and Set-II are hydrate isomers. False.
+  The answer is (C).
+original: null
+variant_of: null

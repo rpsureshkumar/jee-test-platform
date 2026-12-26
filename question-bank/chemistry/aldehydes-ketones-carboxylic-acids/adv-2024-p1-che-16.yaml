@@ -1,0 +1,51 @@
+id: adv-2024-p1-che-16
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: reagents-and-sequences
+type: single
+difficulty: hard
+difficulty_reason: Four multi-step sequences combining ozonolysis, intramolecular aldol condensation, protection, regioselective hydration and reduction; each product must be built from the ring size up.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 29
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  **List-I** contains various reaction sequences and **List-II** contains the possible products. Match each entry in **List-I** with the appropriate entry in **List-II** and choose the correct option.
+media:
+- file: media/adv-2024-p1-che-16/lists.png
+  alt: 'List-I. (P) cyclohexene: i) O3, Zn; ii) aq. NaOH, heat; iii) ethylene glycol, PTSA; iv) a) BH3, b) H2O2, NaOH; v) H3O+; vi) NaBH4. (Q) 1-methylcyclohexene: the same six steps. (R) 2-methylcyclopent-2-en-1-one: i) ethylene glycol, PTSA; ii) a) Hg(OAc)2, H2O, b) NaBH4; iii) H3O+; iv) NaBH4. (S) 2-methylcyclopent-2-en-1-one: i) ethylene glycol, PTSA; ii) a) BH3, b) H2O2, NaOH; iii) H3O+; iv) NaBH4. List-II. (1) 2-methylcyclopentane-1,3-diol. (2) a cyclopentane with OH on one carbon and, on the next carbon, a CH(CH3) group carrying CH2OH. (3) 2-(hydroxymethyl)cyclopentan-1-ol. (4) 1-methylcyclopentane-1,2-diol. (5) 1-(2-hydroxycyclopentyl)ethan-1-ol.'
+options:
+- key: A
+  text: P-3, Q-5, R-4, S-1
+- key: B
+  text: P-3, Q-2, R-4, S-1
+- key: C
+  text: P-3, Q-5, R-1, S-4
+- key: D
+  text: P-5, Q-2, R-4, S-1
+answer:
+  key_text: (A)
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (P) Ozonolysis of cyclohexene gives hexane-1,6-dial; base gives the intramolecular aldol condensation product cyclopent-1-ene-1-carbaldehyde. The CHO is protected as an acetal; hydroboration-oxidation puts OH on the ring carbon next to it (anti-Markovnikov); acid removes the acetal and $\ce{NaBH4}$ reduces CHO to $\ce{CH2OH}$: 2-(hydroxymethyl)cyclopentan-1-ol (3).
+  (Q) Ozonolysis gives 6-oxoheptanal; the aldol condensation closes a five-membered ring to 1-acetylcyclopentene. Protection of the ketone, hydroboration-oxidation at the ring carbon next to it, deprotection and reduction give 1-(2-hydroxycyclopentyl)ethan-1-ol (5).
+  (R) The ketone is protected. Oxymercuration-demercuration adds OH at the more substituted carbon (the one carrying $\ce{CH3}$). Deprotection then reduction of the ketone gives 1-methylcyclopentane-1,2-diol (4).
+  (S) After protection, hydroboration-oxidation puts OH on the less substituted carbon C3. Deprotection and reduction give 2-methylcyclopentane-1,3-diol (1).
+  The answer is (A).
+original: null
+variant_of: null

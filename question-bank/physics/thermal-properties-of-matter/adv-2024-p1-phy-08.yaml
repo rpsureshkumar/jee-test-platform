@@ -1,0 +1,40 @@
+id: adv-2024-p1-phy-08
+subject: Physics
+chapter: thermal-properties-of-matter
+topic: calorimetry
+type: numerical
+difficulty: easy
+difficulty_reason: One integral of $kT$ in kelvin; the only trap is not converting from Celsius.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 8
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  The specific heat capacity of a substance is temperature dependent and is given by the formula $C=kT$, where $k$ is a constant of suitable dimensions in SI units, and $T$ is the absolute temperature. If the heat required to raise the temperature of $1$ kg of the substance from $-73\,^\circ\mathrm C$ to $27\,^\circ\mathrm C$ is $nk$, the value of $n$ is ______.
+
+  [Given: $0\ \mathrm K=-273\,^\circ\mathrm C$.]
+media: []
+answer:
+  key_text: '25000'
+  status: ok
+  accepted:
+  - 25000
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  $-73\,^\circ$C $=200$ K and $27\,^\circ$C $=300$ K. For $m=1$ kg:
+  $$Q=\int_{200}^{300}kT\,dT=\frac k2\left(300^2-200^2\right)=25000\,k.$$
+  So $n=25000$.
+original: null
+variant_of: null

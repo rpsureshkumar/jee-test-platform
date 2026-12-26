@@ -1,0 +1,51 @@
+id: adv-2024-p1-mat-05
+subject: Mathematics
+chapter: sets-and-relations
+topic: number-sets
+type: multiple
+difficulty: medium
+difficulty_reason: Each statement needs a different idea (closure of $\mathbb Z[\sqrt2]$, $(\sqrt2-1)^n\to0$, growth, irrationality of $\sqrt2$).
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 3
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $S=\left\{a+b\sqrt2:a,b\in\mathbb Z\right\}$, $T_1=\left\{\left(-1+\sqrt2\right)^n:n\in\mathbb N\right\}$, and $T_2=\left\{\left(1+\sqrt2\right)^n:n\in\mathbb N\right\}$. Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: $\mathbb Z\cup T_1\cup T_2\subset S$
+- key: B
+  text: $T_1\cap\left(0,\dfrac{1}{2024}\right)=\phi$, where $\phi$ denotes the empty set.
+- key: C
+  text: $T_2\cap(2024,\infty)\neq\phi$
+- key: D
+  text: For any given $a,b\in\mathbb Z$, $\cos\left(\pi\left(a+b\sqrt2\right)\right)+i\sin\left(\pi\left(a+b\sqrt2\right)\right)\in\mathbb Z$ if and only if $b=0$, where $i=\sqrt{-1}$.
+answer:
+  key_text: (A), (C), (D)
+  status: ok
+  accepted:
+  - - A
+    - C
+    - D
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (A) True. $a=a+0\sqrt2\in S$, and $S$ is closed under multiplication, so every power of $\pm1+\sqrt2$ lies in $S$.
+  (B) False. $0<\sqrt2-1<1$, so $(\sqrt2-1)^n\to0$ and some power lies in $\left(0,\frac1{2024}\right)$.
+  (C) True. $1+\sqrt2>1$, so $(1+\sqrt2)^n\to\infty$.
+  (D) True. The number is $e^{i\pi(a+b\sqrt2)}$, of modulus 1; it is an integer only if it is $\pm1$, i.e. $\sin(\pi(a+b\sqrt2))=\pm\sin(\pi b\sqrt2)=0$, i.e. $b\sqrt2\in\mathbb Z$, which forces $b=0$. Conversely $b=0$ gives $\cos\pi a=\pm1\in\mathbb Z$.
+  The answer is (A), (C), (D).
+original: null
+variant_of: null

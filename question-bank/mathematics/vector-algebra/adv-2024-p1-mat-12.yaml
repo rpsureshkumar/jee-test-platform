@@ -1,0 +1,40 @@
+id: adv-2024-p1-mat-12
+subject: Mathematics
+chapter: vector-algebra
+topic: scalar-triple-product
+type: numerical
+difficulty: medium
+difficulty_reason: The triple product condition has to be rearranged into $(p-2)(q-2)=1$ to give $\alpha+\beta=-1$.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $\overrightarrow{OP}=\dfrac{\alpha-1}{\alpha}\hat i+\hat j+\hat k$, $\overrightarrow{OQ}=\hat i+\dfrac{\beta-1}{\beta}\hat j+\hat k$ and $\overrightarrow{OR}=\hat i+\hat j+\dfrac12\hat k$ be three vectors, where $\alpha,\beta\in\mathbb R-\{0\}$ and $O$ denotes the origin. If $\left(\overrightarrow{OP}\times\overrightarrow{OQ}\right)\cdot\overrightarrow{OR}=0$ and the point $(\alpha,\beta,2)$ lies on the plane $3x+3y-z+l=0$, then the value of $l$ is ______.
+media: []
+answer:
+  key_text: '5'
+  status: ok
+  accepted:
+  - 5
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  Let $p=\frac{\alpha-1}{\alpha}$, $q=\frac{\beta-1}{\beta}$. Then
+  $$\begin{vmatrix}p&1&1\\1&q&1\\1&1&\tfrac12\end{vmatrix}=p\left(\tfrac q2-1\right)-\left(\tfrac12-1\right)+(1-q)=\tfrac{pq}{2}-p-q+\tfrac32=0,$$
+  so $pq-2p-2q+3=0$, i.e. $(p-2)(q-2)=1$.
+  $p-2=-\left(1+\frac1\alpha\right)$ and $q-2=-\left(1+\frac1\beta\right)$, so $\left(1+\frac1\alpha\right)\left(1+\frac1\beta\right)=1$, which gives $\frac{\alpha+\beta+1}{\alpha\beta}=0$, i.e. $\alpha+\beta=-1$.
+  On the plane: $3(\alpha+\beta)-2+l=0\Rightarrow l=5$.
+original: null
+variant_of: null

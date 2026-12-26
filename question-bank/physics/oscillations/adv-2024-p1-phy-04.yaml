@@ -1,0 +1,48 @@
+id: adv-2024-p1-phy-04
+subject: Physics
+chapter: oscillations
+topic: simple-harmonic-motion
+type: single
+difficulty: easy
+difficulty_reason: A linear restoring force about $x=0.5$ m; $t=\pi/4$ s is a quarter period.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A block of mass $5$ kg moves along the $x$-direction subject to the force $F=(-20x+10)$ N, with the value of $x$ in metre. At time $t=0$ s, it is at rest at position $x=1$ m. The position and momentum of the block at $t=(\pi/4)$ s are
+media: []
+options:
+- key: A
+  text: $-0.5$ m, $5$ kg m/s
+- key: B
+  text: $0.5$ m, $0$ kg m/s
+- key: C
+  text: $0.5$ m, $-5$ kg m/s
+- key: D
+  text: $-1$ m, $5$ kg m/s
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $F=-20(x-0.5)$, so the motion is SHM about $x=0.5$ m with $\omega=\sqrt{20/5}=2$ rad/s and amplitude $0.5$ m (released from rest at $x=1$ m):
+  $$x=0.5+0.5\cos2t,\qquad v=-\sin2t.$$
+  At $t=\frac\pi4$: $x=0.5$ m and $v=-1$ m/s, so $p=-5$ kg m/s.
+  The answer is (C).
+original: null
+variant_of: null

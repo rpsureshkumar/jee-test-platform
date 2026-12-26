@@ -1,0 +1,65 @@
+id: adv-2024-p1-mat-15
+subject: Mathematics
+chapter: circles
+topic: tangents-to-a-circle
+type: single
+difficulty: easy
+difficulty_reason: Tangency gives $r=\alpha/\sqrt5$; the point of contact is the foot of the perpendicular and $B_1$ is its reflection in the centre.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let the straight line $y=2x$ touch a circle with center $(0,\alpha)$, $\alpha>0$, and radius $r$ at a point $A_1$. Let $B_1$ be the point on the circle such that the line segment $A_1B_1$ is a diameter of the circle. Let $\alpha+r=5+\sqrt5$.
+
+  Match each entry in **List-I** to the correct entry in **List-II**.
+
+  **List-I**
+  - (P) $\alpha$ equals
+  - (Q) $r$ equals
+  - (R) $A_1$ equals
+  - (S) $B_1$ equals
+
+  **List-II**
+  - (1) $(-2,4)$
+  - (2) $\sqrt5$
+  - (3) $(-2,6)$
+  - (4) $5$
+  - (5) $(2,4)$
+
+  The correct option is
+media: []
+options:
+- key: A
+  text: (P) $\to$ (4), (Q) $\to$ (2), (R) $\to$ (1), (S) $\to$ (3)
+- key: B
+  text: (P) $\to$ (2), (Q) $\to$ (4), (R) $\to$ (1), (S) $\to$ (3)
+- key: C
+  text: (P) $\to$ (4), (Q) $\to$ (2), (R) $\to$ (5), (S) $\to$ (3)
+- key: D
+  text: (P) $\to$ (2), (Q) $\to$ (4), (R) $\to$ (3), (S) $\to$ (5)
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The distance from $(0,\alpha)$ to $2x-y=0$ is $\frac{\alpha}{\sqrt5}=r$. Then $\alpha+r=\alpha\cdot\frac{\sqrt5+1}{\sqrt5}=5+\sqrt5=\sqrt5(\sqrt5+1)$, so $\alpha=5$ and $r=\sqrt5$.
+  $A_1$ is the foot of the perpendicular from $(0,5)$ to $2x-y=0$: $(0,5)-\frac{2\cdot0-5}{5}(2,-1)=(2,4)$.
+  $B_1=2(0,5)-(2,4)=(-2,6)$.
+  (P) $\to$ (4), (Q) $\to$ (2), (R) $\to$ (5), (S) $\to$ (3). The answer is (C).
+original: null
+variant_of: null

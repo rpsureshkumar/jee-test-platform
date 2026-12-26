@@ -1,0 +1,51 @@
+id: adv-2024-p1-che-05
+subject: Chemistry
+chapter: atomic-structure
+topic: bohr-model
+type: multiple
+difficulty: easy
+difficulty_reason: Direct statements about the uncertainty principle, the zero of energy and the $n$-dependence of Bohr velocity.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Among the following, the correct statement(s) for electrons in an atom is(are)
+media: []
+options:
+- key: A
+  text: Uncertainty principle rules out the existence of definite paths for electrons.
+- key: B
+  text: The energy of an electron in $2s$ orbital of an atom is lower than the energy of an electron that is infinitely far away from the nucleus.
+- key: C
+  text: According to Bohr's model, the most negative energy value for an electron is given by $n=1$, which corresponds to the most stable orbit.
+- key: D
+  text: According to Bohr's model, the magnitude of velocity of electrons increases with increase in values of $n$.
+answer:
+  key_text: (A), (B), (C)
+  status: ok
+  accepted:
+  - - A
+    - B
+    - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (A) True. A definite path needs exact position and momentum together, which the uncertainty principle forbids.
+  (B) True. A free electron at infinite distance has zero energy; every bound state, including $2s$, has negative energy.
+  (C) True. $E_n\propto-\frac{Z^2}{n^2}$ is most negative for $n=1$, the most stable orbit.
+  (D) False. $v_n\propto\frac Zn$ decreases as $n$ increases.
+  The answer is (A), (B), (C).
+original: null
+variant_of: null

@@ -1,0 +1,41 @@
+id: adv-2024-p1-mat-08
+subject: Mathematics
+chapter: logarithms
+topic: laws-of-logarithms
+type: numerical
+difficulty: easy
+difficulty_reason: Both logarithms are rational once $a=18^{1/2}$ and $b=1080^{-1/6}$ are seen; then a 2 by 2 linear system.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 8
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $a=3\sqrt2$ and $b=\dfrac{1}{5^{1/6}\sqrt6}$. If $x,y\in\mathbb R$ are such that
+  $$3x+2y=\log_a(18)^{\frac54}\quad\text{and}\quad 2x-y=\log_b\left(\sqrt{1080}\right),$$
+  then $4x+5y$ is equal to ______.
+media: []
+answer:
+  key_text: '8'
+  status: ok
+  accepted:
+  - 8
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  $a=\sqrt{18}=18^{1/2}$, so $\log_a 18^{5/4}=\frac{5/4}{1/2}=\frac52$.
+  $b=\left(5\cdot6^3\right)^{-1/6}=1080^{-1/6}$, so $\log_b 1080^{1/2}=\frac{1/2}{-1/6}=-3$.
+  Then $3x+2y=\frac52$ and $2x-y=-3$. Substituting $y=2x+3$: $7x+6=\frac52$, so $x=-\frac12$, $y=2$.
+  $4x+5y=-2+10=8$.
+original: null
+variant_of: null

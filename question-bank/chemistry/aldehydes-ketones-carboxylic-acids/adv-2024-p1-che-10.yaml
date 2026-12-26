@@ -1,0 +1,40 @@
+id: adv-2024-p1-che-10
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: aldol-and-cannizzaro
+type: numerical
+difficulty: medium
+difficulty_reason: Three aldol additions then a crossed Cannizzaro give pentaerythritol, which forms a bis-ketal with two cyclohexanones; the count must cover both rings.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 24
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Complete reaction of acetaldehyde with excess formaldehyde, upon heating with conc. NaOH solution, gives **P** and **Q**. Compound **P** does not give Tollens' test, whereas **Q** on acidification gives positive Tollens' test. Treatment of **P** with excess cyclohexanone in the presence of catalytic amount of *p*-toluenesulfonic acid (PTSA) gives product **R**.
+
+  Sum of the number of methylene groups ($\ce{-CH2-}$) and oxygen atoms in **R** is ______.
+media: []
+answer:
+  key_text: '18'
+  status: ok
+  accepted:
+  - 18
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  Three crossed aldol additions of HCHO to $\ce{CH3CHO}$ give $\ce{(HOCH2)3C-CHO}$. A crossed Cannizzaro with more HCHO reduces it to pentaerythritol $\ce{C(CH2OH)4}$ (**P**, no Tollens' test) and gives $\ce{HCOONa}$ (**Q**; formic acid reduces Tollens' reagent).
+  With excess cyclohexanone and acid, each pair of $\ce{CH2OH}$ groups forms a cyclic ketal (a 1,3-dioxane), so **R** is the bis-ketal with two spiro-cyclohexane rings.
+  Methylene groups: 4 from pentaerythritol plus 5 in each cyclohexane ring, $4+10=14$. Oxygen atoms: 4. Sum $=18$.
+original: null
+variant_of: null

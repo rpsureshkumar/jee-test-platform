@@ -1,0 +1,41 @@
+id: adv-2024-p1-che-13
+subject: Chemistry
+chapter: coordination-compounds
+topic: crystal-field-theory
+type: numerical
+difficulty: easy
+difficulty_reason: Oxidation state, $d$-count and ligand strength for six octahedral complexes; only one low-spin $d^6$ case.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 25
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Among the following complexes, the total number of diamagnetic species is ______.
+
+  $\ce{[Mn(NH3)6]^3+}$, $\ce{[MnCl6]^3-}$, $\ce{[FeF6]^3-}$, $\ce{[CoF6]^3-}$, $\ce{[Fe(NH3)6]^3+}$, and $\ce{[Co(en)3]^3+}$
+
+  [Given, atomic number: Mn = 25, Fe = 26, Co = 27; en $=\ce{H2NCH2CH2NH2}$]
+media: []
+answer:
+  key_text: '1'
+  status: ok
+  accepted:
+  - 1
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  $\ce{Mn^3+}$ is $d^4$: both Mn complexes have unpaired electrons. $\ce{Fe^3+}$ is $d^5$: an odd count, always paramagnetic. $\ce{Co^3+}$ is $d^6$: with weak-field $\ce{F-}$ it is high spin (4 unpaired); with strong-field en it is low spin $t_{2g}^6$, diamagnetic.
+  Only $\ce{[Co(en)3]^3+}$ is diamagnetic, so the answer is 1.
+original: null
+variant_of: null

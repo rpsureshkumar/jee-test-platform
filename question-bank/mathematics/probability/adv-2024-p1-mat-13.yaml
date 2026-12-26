@@ -1,0 +1,38 @@
+id: adv-2024-p1-mat-13
+subject: Mathematics
+chapter: probability
+topic: probability-distributions
+type: numerical
+difficulty: easy
+difficulty_reason: Two linear conditions (total probability and mean) fix the line; the variance follows directly.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $X$ be a random variable, and let $P(X=x)$ denote the probability that $X$ takes the value $x$. Suppose that the points $(x,P(X=x))$, $x=0,1,2,3,4$, lie on a fixed straight line in the $xy$-plane, and $P(X=x)=0$ for all $x\in\mathbb R-\{0,1,2,3,4\}$. If the mean of $X$ is $\dfrac52$, and the variance of $X$ is $\alpha$, then the value of $24\alpha$ is ______.
+media: []
+answer:
+  key_text: '42'
+  status: ok
+  accepted:
+  - 42
+  range: null
+  integer: true
+checked_by: null
+solution: |
+  Let $P(X=x)=mx+c$ for $x=0,\ldots,4$.
+  Total: $10m+5c=1$. Mean: $\sum x(mx+c)=30m+10c=\frac52$. Then $30m+2(1-10m)=\frac52$, so $m=\frac1{20}$, $c=\frac1{10}$.
+  $E[X^2]=\sum x^2(mx+c)=100m+30c=5+3=8$, so $\alpha=8-\frac{25}{4}=\frac74$ and $24\alpha=42$.
+original: null
+variant_of: null
