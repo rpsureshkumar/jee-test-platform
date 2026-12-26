@@ -32,6 +32,8 @@ docker-compose, CI configuration and .gitignore.
 
 Configuration comes from environment variables: `DATABASE_URL` (default `jdbc:postgresql://localhost:5432/jee`),
 `DATABASE_USERNAME`, `DATABASE_PASSWORD`. Never commit secrets.
+The first admin account is created at start-up when no admin exists and `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set
+(`ADMIN_DISPLAY_NAME` is optional).
 
 ## Frontend commands (run from the repository root)
 - `npm --prefix frontend ci` install
