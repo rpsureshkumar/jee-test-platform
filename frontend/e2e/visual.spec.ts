@@ -81,6 +81,13 @@ for (const size of sizes) {
       await page.screenshot({ path: `../.screenshots/change-password-error-${size.suffix}.png`, fullPage: true });
     });
 
+    test(`access denied ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      await page.goto("/#/admin/students");
+      await expect(page.getByText("You do not have access to this page")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/access-denied-${size.suffix}.png`, fullPage: true });
+    });
+
     test(`student home ${size.suffix}`, async ({ page }) => {
       await answerAuth(page, "STUDENT");
       await page.goto("/#/student/home");
