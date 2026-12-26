@@ -1,0 +1,41 @@
+id: adv-2025-p2-mat-13
+subject: Mathematics
+chapter: complex-numbers
+topic: cube-roots-of-unity
+type: numerical
+difficulty: easy
+difficulty_reason: -ω is a primitive sixth root of unity, so the sum reduces to three terms.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  For a non-zero complex number $z$, let $\arg(z)$ denote the principal argument of $z$, with $-\pi<\arg(z)\le\pi$. Let $\omega$ be the cube root of unity for which $0<\arg(\omega)<\pi$. Let
+  $$\alpha=\arg\left(\sum_{n=1}^{2025}(-\omega)^n\right).$$
+  Then the value of $\dfrac{3\alpha}{\pi}$ is ______.
+media: []
+answer:
+  key_text: '-2'
+  status: ok
+  accepted: [-2]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\omega=e^{2\pi i/3}$, so $r=-\omega=e^{-i\pi/3}$ and $r^6=1$; any six consecutive powers sum to 0.
+
+  $2025=6\cdot337+3$, so the sum equals $r+r^2+r^3=\left(\tfrac12-\tfrac{\sqrt3}{2}i\right)+\left(-\tfrac12-\tfrac{\sqrt3}{2}i\right)-1=-1-\sqrt3\,i$.
+
+  Its principal argument is $-\frac{2\pi}{3}$, so $\frac{3\alpha}{\pi}=-2$.
+original: null
+variant_of: null

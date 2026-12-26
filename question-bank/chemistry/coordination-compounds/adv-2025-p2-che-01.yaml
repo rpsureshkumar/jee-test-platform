@@ -1,0 +1,40 @@
+id: adv-2025-p2-che-01
+subject: Chemistry
+chapter: coordination-compounds
+topic: complexes-in-analysis
+type: single
+difficulty: easy
+difficulty_reason: Recall of the product of the nitroprusside test.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  During sodium nitroprusside test of sulphide ion in an aqueous solution, one of the ligands coordinated to the metal ion is converted to
+media: []
+options:
+- {key: A, text: '$\ce{NOS-}$'}
+- {key: B, text: '$\ce{SCN-}$'}
+- {key: C, text: '$\ce{SNO-}$'}
+- {key: D, text: '$\ce{NCS-}$'}
+answer:
+  key_text: A
+  status: ok
+  accepted: [[A]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\ce{[Fe(CN)5NO]^{2-} + S^{2-} -> [Fe(CN)5NOS]^{4-}}$ (violet). Sulphide adds to the nitrosyl ligand, which becomes $\ce{NOS-}$ bound through N; the cyanide ligands are unchanged.
+original: null
+variant_of: null

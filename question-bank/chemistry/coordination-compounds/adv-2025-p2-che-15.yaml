@@ -1,0 +1,40 @@
+id: adv-2025-p2-che-15
+subject: Chemistry
+chapter: coordination-compounds
+topic: crystal-field-theory
+type: numerical
+difficulty: easy
+difficulty_reason: Spin state of d4 Mn(III) with a weak-field and a strong-field ligand.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 15
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The sum of the spin only magnetic moment values (in B.M.) of $\ce{[Mn(Br)6]^{3-}}$ and $\ce{[Mn(CN)6]^{3-}}$ is ______.
+media: []
+answer:
+  key_text: '[7.5 to 7.8]'
+  status: ok
+  accepted: []
+  range: {min: 7.5, max: 7.8}
+  integer: false
+checked_by: null
+solution: |
+  Both contain $\ce{Mn^{3+}}$, $d^4$.
+
+  - $\ce{Br-}$ is a weak-field ligand: high spin $t_{2g}^3e_g^1$, 4 unpaired electrons, $\mu=\sqrt{24}=4.90$ B.M.
+  - $\ce{CN-}$ is a strong-field ligand: low spin $t_{2g}^4$, 2 unpaired electrons, $\mu=\sqrt8=2.83$ B.M.
+
+  Sum $\approx7.73$ B.M.
+original: null
+variant_of: null

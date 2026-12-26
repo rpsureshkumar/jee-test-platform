@@ -1,0 +1,44 @@
+id: adv-2025-p2-phy-01
+subject: Physics
+chapter: units-and-measurements
+topic: dimensional-analysis
+type: single
+difficulty: easy
+difficulty_reason: Straight dimensional bookkeeping once the dimensions of the two conductivities are written out.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  A temperature difference can generate e.m.f. in some materials. Let $S$ be the e.m.f. produced per unit temperature difference between the ends of a wire, $\sigma$ the electrical conductivity and $\kappa$ the thermal conductivity of the material of the wire. Taking $M$, $L$, $T$, $I$ and $K$ as dimensions of mass, length, time, current and temperature, respectively, the dimensional formula of the quantity $Z=\dfrac{S^2\sigma}{\kappa}$ is:
+media: []
+options:
+- {key: A, text: '$[M^0L^0T^0I^0K^0]$'}
+- {key: B, text: '$[M^0L^0T^0I^0K^{-1}]$'}
+- {key: C, text: '$[M^1L^2T^{-2}I^{-1}K^{-1}]$'}
+- {key: D, text: '$[M^1L^2T^{-4}I^{-1}K^{-1}]$'}
+answer:
+  key_text: B
+  status: ok
+  accepted: [[B]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  - $[S]=\dfrac{[\text{e.m.f.}]}{K}=ML^2T^{-3}I^{-1}K^{-1}$, so $[S^2]=M^2L^4T^{-6}I^{-2}K^{-2}$.
+  - $[\sigma]=\dfrac{1}{[\text{resistivity}]}=M^{-1}L^{-3}T^3I^2$.
+  - $[\kappa]=\dfrac{\text{W}}{\text{m K}}=MLT^{-3}K^{-1}$.
+
+  $[Z]=\dfrac{M^2L^4T^{-6}I^{-2}K^{-2}\cdot M^{-1}L^{-3}T^{3}I^{2}}{MLT^{-3}K^{-1}}=M^0L^0T^0I^0K^{-1}$.
+original: null
+variant_of: null

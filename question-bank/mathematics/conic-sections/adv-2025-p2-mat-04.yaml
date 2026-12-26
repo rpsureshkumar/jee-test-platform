@@ -1,0 +1,48 @@
+id: adv-2025-p2-mat-04
+subject: Mathematics
+chapter: conic-sections
+topic: hyperbola
+type: single
+difficulty: medium
+difficulty_reason: Eliminating the parameter gives a hyperbola; then the standard tangent condition c^2 = a^2 m^2 - b^2.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 2
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $S$ denote the locus of the point of intersection of the pair of lines
+  $$4x-3y=12\alpha,\qquad 4\alpha x+3\alpha y=12,$$
+  where $\alpha$ varies over the set of non-zero real numbers. Let $T$ be the tangent to $S$ passing through the points $(p,0)$ and $(0,q)$, $q>0$, and parallel to the line $4x-\frac{3}{\sqrt2}y=0$.
+
+  Then the value of $pq$ is
+media: []
+options:
+- {key: A, text: '$-6\sqrt2$'}
+- {key: B, text: '$-3\sqrt2$'}
+- {key: C, text: '$-9\sqrt2$'}
+- {key: D, text: '$-12\sqrt2$'}
+answer:
+  key_text: A
+  status: ok
+  accepted: [[A]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The second line is $4x+3y=\frac{12}{\alpha}$. Multiplying with $4x-3y=12\alpha$ gives $16x^2-9y^2=144$, i.e. $S:\ \frac{x^2}{9}-\frac{y^2}{16}=1$.
+
+  The tangent has slope $m=\frac{4\sqrt2}{3}$. For $y=mx+c$ to touch $S$: $c^2=9m^2-16=32-16=16$. Since $q=c>0$, $c=4$.
+
+  Then $p=-\frac{c}{m}=-\frac{3}{\sqrt2}$ and $pq=-\frac{12}{\sqrt2}=-6\sqrt2$.
+original: null
+variant_of: null

@@ -1,0 +1,43 @@
+id: adv-2025-p2-phy-14
+subject: Physics
+chapter: wave-optics
+topic: young-double-slit
+type: numerical
+difficulty: medium
+difficulty_reason: The thickness of each wedge in front of each slit must be read from the geometry before the usual fringe-shift formula.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 14
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  In a Young's double slit experiment, a combination of two glass wedges $A$ and $B$, having refractive indices 1.7 and 1.5, respectively, are placed in front of the slits, as shown in the figure. The separation between the slits is $d=2$ mm and the shortest distance between the slits and the screen is $D=2$ m. Thickness of the combination of the wedges is $t=12\ \mu$m. The value of $l$ as shown in the figure is 1 mm. Neglect any refraction effect at the slanted interface of the wedges. Due to the combination of the wedges, the central maximum shifts (in mm) with respect to O by ______.
+media:
+- file: media/adv-2025-p2-phy-14/setup.svg
+  alt: 'Slit plate on the left with two slits a distance d apart; screen on the right at distance D, with O opposite the midpoint of the slits. In front of the slits is a rectangular block of thickness t made of two wedges meeting along a diagonal: wedge A (top, n = 1.7) is full thickness at the top edge and thins to zero at the bottom; wedge B (n = 1.5) is the complement. The block extends a distance l beyond each slit.'
+answer:
+  key_text: '1.2'
+  status: ok
+  accepted: [1.2]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The block is $d+2l=4$ mm tall, and the thickness of $A$ falls linearly from $t$ at the top to 0 at the bottom. The upper slit is 1 mm below the top edge and the lower slit 3 mm below it.
+
+  - Upper slit: $A=\frac34t$, $B=\frac14t$; optical path $1.7\cdot\frac34t+1.5\cdot\frac14t=1.65t$.
+  - Lower slit: $A=\frac14t$, $B=\frac34t$; optical path $1.7\cdot\frac14t+1.5\cdot\frac34t=1.55t$.
+
+  The extra path in front of the upper slit is $0.1t=1.2\ \mu$m, so the central maximum moves towards the upper slit by
+  $$\Delta y=\frac{D}{d}\times1.2\ \mu\text{m}=\frac{2}{2\times10^{-3}}\times1.2\times10^{-6}\ \text{m}=1.2\ \text{mm}.$$
+original: null
+variant_of: null

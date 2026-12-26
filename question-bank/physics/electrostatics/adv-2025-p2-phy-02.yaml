@@ -1,0 +1,48 @@
+id: adv-2025-p2-phy-02
+subject: Physics
+chapter: electrostatics
+topic: gauss-law
+type: single
+difficulty: medium
+difficulty_reason: The flux of a radial field through a plane strip is fixed by the angle the strip subtends at the axis.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Two co-axial conducting cylinders of same length $\ell$ with radii $\sqrt2R$ and $2R$ are kept, as shown in Fig. 1. The charge on the inner cylinder is $Q$ and the outer cylinder is grounded. The annular region between the cylinders is filled with a material of dielectric constant $\kappa=5$. Consider an imaginary plane of the same length $\ell$ at a distance $R$ from the common axis of the cylinders. This plane is parallel to the axis of the cylinders. The cross-sectional view of this arrangement is shown in Fig. 2. Ignoring edge effects, the flux of the electric field through the plane is ($\epsilon_0$ is the permittivity of free space):
+media:
+- file: media/adv-2025-p2-phy-02/cross-section.svg
+  alt: 'Fig. 2, cross-section: inner circle of radius √2R carrying charge Q, outer circle of radius 2R grounded, the annulus between them shaded (dielectric). A dashed vertical line, the trace of the imaginary plane, runs at distance R from the centre and cuts both circles. Fig. 1 of the paper shows the same plane in 3D, parallel to the axis, of length ℓ.'
+options:
+- {key: A, text: '$\dfrac{Q}{30\epsilon_0}$'}
+- {key: B, text: '$\dfrac{Q}{15\epsilon_0}$'}
+- {key: C, text: '$\dfrac{Q}{60\epsilon_0}$'}
+- {key: D, text: '$\dfrac{Q}{120\epsilon_0}$'}
+answer:
+  key_text: C
+  status: ok
+  accepted: [[C]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The field is non-zero only in the dielectric, $\sqrt2R<r<2R$, where it is radial: $E=\dfrac{Q}{2\pi\kappa\epsilon_0\ell r}$ (inside the inner conductor and outside the grounded outer one it is zero).
+
+  Field lines from the axis in an angular sector $\Delta\phi$ carry flux $\dfrac{Q}{\kappa\epsilon_0}\cdot\dfrac{\Delta\phi}{2\pi}$, whatever surface they cross once.
+
+  On the plane $x=R$, the point at $r=\sqrt2R$ is at angle $\cos\phi=\frac{1}{\sqrt2}$, $\phi=45^\circ$; the point at $r=2R$ is at $\cos\phi=\frac12$, $\phi=60^\circ$. Each half of the plane catches the sector from $45^\circ$ to $60^\circ$, so in total $\Delta\phi=30^\circ=\frac{\pi}{6}$ (both halves are crossed in the same direction).
+
+  $$\Phi=\frac{Q}{5\epsilon_0}\cdot\frac{1}{12}=\frac{Q}{60\epsilon_0}.$$
+original: null
+variant_of: null

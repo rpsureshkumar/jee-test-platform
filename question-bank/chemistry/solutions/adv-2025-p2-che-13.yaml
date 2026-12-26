@@ -1,0 +1,39 @@
+id: adv-2025-p2-che-13
+subject: Chemistry
+chapter: solutions
+topic: colligative-properties
+type: numerical
+difficulty: easy
+difficulty_reason: Osmotic pressure from a liquid column, then the van 't Hoff equation with careful SI units.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  At 300 K, an ideal dilute solution of a macromolecule exerts osmotic pressure that is expressed in terms of the height ($h$) of the solution (density $=1.00$ g cm$^{-3}$) where $h$ is equal to 2.00 cm. If the concentration of the dilute solution of the macromolecule is 2.00 g dm$^{-3}$, the molar mass of the macromolecule is calculated to be $X\times10^4$ g mol$^{-1}$. The value of $X$ is ______.
+
+  Use: Universal gas constant ($R$) $=8.3$ J K$^{-1}$ mol$^{-1}$ and acceleration due to gravity ($g$) $=10$ m s$^{-2}$
+media: []
+answer:
+  key_text: '[2.4 to 2.55]'
+  status: ok
+  accepted: []
+  range: {min: 2.4, max: 2.55}
+  integer: false
+checked_by: null
+solution: |
+  $\pi=h\rho g=0.02\times1000\times10=200$ Pa. Concentration $c=2.00$ g dm$^{-3}=2000$ g m$^{-3}$.
+
+  $\pi=\frac{c}{M}RT\Rightarrow M=\dfrac{2000\times8.3\times300}{200}=2.49\times10^4$ g mol$^{-1}$, so $X=2.49$.
+original: null
+variant_of: null

@@ -1,0 +1,43 @@
+id: adv-2025-p2-mat-14
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: derivative-of-inverse-function
+type: numerical
+difficulty: easy
+difficulty_reason: Chain rule with the derivative of an inverse function at one point.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 14
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $\mathbb{R}$ denote the set of all real numbers. Let $f:\mathbb{R}\to\mathbb{R}$ and $g:\mathbb{R}\to(0,4)$ be functions defined by
+  $$f(x)=\log_e(x^2+2x+4),\qquad\text{and}\qquad g(x)=\frac{4}{1+e^{-2x}}.$$
+  Define the composite function $f\circ g^{-1}$ by $(f\circ g^{-1})(x)=f(g^{-1}(x))$, where $g^{-1}$ is the inverse of the function $g$.
+
+  Then the value of the derivative of the composite function $f\circ g^{-1}$ at $x=2$ is ______.
+media: []
+answer:
+  key_text: '[0.2 to 0.3]'
+  status: ok
+  accepted: []
+  range: {min: 0.2, max: 0.3}
+  integer: false
+checked_by: null
+solution: |
+  $g(0)=2$, so $g^{-1}(2)=0$ and $(f\circ g^{-1})'(2)=\dfrac{f'(0)}{g'(0)}$.
+
+  $f'(x)=\frac{2x+2}{x^2+2x+4}$, $f'(0)=\frac12$. $g'(x)=\frac{8e^{-2x}}{(1+e^{-2x})^2}$, $g'(0)=2$.
+
+  The derivative is $\frac{1/2}{2}=0.25$.
+original: null
+variant_of: null

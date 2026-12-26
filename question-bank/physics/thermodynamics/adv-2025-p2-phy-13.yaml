@@ -1,0 +1,41 @@
+id: adv-2025-p2-phy-13
+subject: Physics
+chapter: thermodynamics
+topic: ideal-gas-equilibrium
+type: numerical
+difficulty: medium
+difficulty_reason: Combines the common temperature set by the conducting piston with a force balance that includes the spring.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The left and right compartments of a thermally isolated container of length $L$ are separated by a thermally conducting, movable piston of area $A$. The left and right compartments are filled with $\frac32$ and 1 moles of an ideal gas, respectively. In the left compartment the piston is attached by a spring with spring constant $k$ and natural length $\frac{2L}{5}$. In thermodynamic equilibrium, the piston is at a distance $\frac L2$ from the left and right edges of the container as shown in the figure. Under the above conditions, if the pressure in the right compartment is $P=\dfrac{kL}{A}\alpha$, then the value of $\alpha$ is ______.
+media:
+- file: media/adv-2025-p2-phy-13/setup.svg
+  alt: A closed box of length L divided by a vertical piston at L/2 from the left wall. A spring in the left compartment joins the left wall to the piston.
+answer:
+  key_text: '0.2'
+  status: ok
+  accepted: [0.2]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The piston conducts heat, so both gases share one temperature $T$, and both volumes are $\frac{AL}{2}$. Hence $P_{\text{left}}=\frac32P$.
+
+  The spring is stretched by $\frac L2-\frac{2L}{5}=\frac{L}{10}$ and pulls the piston towards the left wall with force $\frac{kL}{10}$.
+
+  Force balance on the piston: $\frac32PA=PA+\frac{kL}{10}\Rightarrow P=\frac{kL}{5A}$, so $\alpha=0.2$.
+original: null
+variant_of: null

@@ -1,0 +1,39 @@
+id: adv-2025-p2-phy-09
+subject: Physics
+chapter: magnetic-effects-of-current
+topic: magnetic-moment
+type: numerical
+difficulty: medium
+difficulty_reason: The charge sits on the surface while the mass fills the sphere, so the ratio is not the usual Q/2M.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  A conducting solid sphere of radius $R$ and mass $M$ carries a charge $Q$. The sphere is rotating about an axis passing through its center with a uniform angular speed $\omega$. The ratio of the magnitudes of the magnetic dipole moment to the angular momentum about the same axis is given as $\alpha\dfrac{Q}{2M}$. The value of $\alpha$ is ______.
+media: []
+answer:
+  key_text: '[1.65 to 1.67]'
+  status: ok
+  accepted: []
+  range: {min: 1.65, max: 1.67}
+  integer: false
+checked_by: null
+solution: |
+  On a conductor the charge lies on the surface. A spinning spherical shell of charge $Q$ has $\mu=\frac{QR^2\omega}{3}$ (summing rings $dq\cdot\pi(R\sin\theta)^2\cdot\frac{\omega}{2\pi}$ over the sphere).
+
+  The solid sphere has $L=\frac25MR^2\omega$.
+
+  $$\frac{\mu}{L}=\frac{Q/3}{2M/5}=\frac{5Q}{6M}=\frac53\cdot\frac{Q}{2M},\qquad\alpha=\frac53\approx1.67.$$
+original: null
+variant_of: null

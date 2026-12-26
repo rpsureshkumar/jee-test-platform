@@ -1,0 +1,46 @@
+id: adv-2025-p2-che-08
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: reagents-and-sequences
+type: multiple
+difficulty: medium
+difficulty_reason: The diol from the lactone is symmetric, which settles optical activity; the remaining steps are standard reagents.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  For the reaction sequence given below, the correct statement(s) is(are)
+
+  The lactone 4-benzyltetrahydro-2H-pyran-2-one (six-membered ring O–C(=O)–CH$_2$–CH(CH$_2$Ph)–CH$_2$–CH$_2$–, drawn with a wedged $\ce{CH2Ph}$) $\xrightarrow{\ce{LiAlH4}}$ **P** $\xrightarrow{\ce{CrO3-H2SO4}}$ **Q** $\xrightarrow{\text{NaOH and CaO},\ \Delta}$ **R**; and **P** $\xrightarrow{\ce{H2SO4},\ 443\ \text{K}}$ **S**
+media: []
+options:
+- {key: A, text: '**P** is optically active.'}
+- {key: B, text: '**S** gives Bayer’s test.'}
+- {key: C, text: '**Q** gives effervescence with aq. $\ce{NaHCO3}$.'}
+- {key: D, text: '**R** is an alkyne.'}
+answer:
+  key_text: B, C
+  status: ok
+  accepted: [[B, C]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  - $\ce{LiAlH4}$ reduces the lactone to the diol **P** = 3-benzylpentane-1,5-diol, $\ce{HOCH2CH2CH(CH2Ph)CH2CH2OH}$. C3 carries two identical $\ce{CH2CH2OH}$ arms, so **P** is achiral: (A) false.
+  - Jones oxidation gives the diacid **Q** = 3-benzylpentanedioic acid, which releases $\ce{CO2}$ from $\ce{NaHCO3}$: (C) true.
+  - Soda-lime removes both carboxyl groups: **R** = $\ce{PhCH2CH(CH3)2}$ (isobutylbenzene), with a saturated side chain: (D) false.
+  - Concentrated $\ce{H2SO4}$ at 443 K dehydrates the alcohol groups to C=C, so **S** is unsaturated and decolourises cold alkaline $\ce{KMnO4}$: (B) true.
+original: |
+  The paper draws the lactone as a skeletal structure; it is written here by name and ring sequence.
+variant_of: null

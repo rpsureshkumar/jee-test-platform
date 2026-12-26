@@ -1,0 +1,55 @@
+id: adv-2025-p2-che-03
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: reagents-and-sequences
+type: single
+difficulty: hard
+difficulty_reason: Four separate sequences, the last a ring-opening ozonolysis followed by double Grignard addition and double dehydration.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Monocyclic compounds **P**, **Q**, **R** and **S** are the major products formed in the reaction sequences given below.
+
+  1. 3-Phenylpropanoic acid, $\ce{C6H5CH2CH2COOH}$, treated with (i) $\ce{Br2}$/red phosphorus, (ii) $\ce{H2O}$ gives **P**.
+  2. Benzaldehyde, $\ce{C6H5CHO}$, + acetaldehyde, $\ce{CH3CHO}$, with aq. NaOH at 293 K gives **Q**.
+  3. Phenylacetylene, $\ce{C6H5C#CH}$, treated with (i) $\ce{NaNH2}$, then allyl bromide $\ce{CH2=CHCH2Br}$; (ii) $\ce{Hg^{2+}}$, $\ce{H3O+}$ gives **R**.
+  4. 2-Methylindene (2-methyl-1H-indene) treated with (i) $\ce{O3}$, Zn–$\ce{H2O}$; (ii) $\ce{CH3MgBr}$ (2 equiv.); (iii) $\ce{H+}$, $\Delta$ gives **S**.
+
+  The product having the highest number of unsaturated carbon atom(s) is
+media: []
+options:
+- {key: A, text: '**P**'}
+- {key: B, text: '**Q**'}
+- {key: C, text: '**R**'}
+- {key: D, text: '**S**'}
+answer:
+  key_text: D
+  status: ok
+  accepted: [[D]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Count the $sp^2$ and $sp$ carbons in each product.
+
+  - **P**: HVZ $\alpha$-bromination, then hydrolysis of the acyl bromide: $\ce{C6H5CH2CHBrCOOH}$. Unsaturated C: $6+1=7$.
+  - **Q**: Claisen–Schmidt condensation to cinnamaldehyde, $\ce{C6H5CH=CHCHO}$: $6+2+1=9$.
+  - **R**: alkylation gives $\ce{C6H5C#CCH2CH=CH2}$; Markovnikov hydration of the alkyne puts the carbonyl next to the ring: $\ce{C6H5COCH2CH2CH=CH2}$: $6+1+2=9$.
+  - **S**: ozonolysis opens the five-membered ring at C2=C3, giving 2-(2-oxopropyl)benzaldehyde, $o$-$\ce{OHC-C6H4-CH2COCH3}$. Two equivalents of $\ce{CH3MgBr}$ give $o$-$\ce{CH3CH(OH)-C6H4-CH2C(OH)(CH3)2}$, and acid with heat dehydrates both alcohols to $o$-$\ce{CH2=CH-C6H4-CH=C(CH3)2}$: $6+2+2=10$.
+
+  **S** has the most unsaturated carbons.
+original: |
+  The paper draws the four reaction sequences as skeletal structures; they are written here as names and condensed formulas.
+variant_of: null

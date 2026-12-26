@@ -1,0 +1,51 @@
+id: adv-2025-p2-mat-07
+subject: Mathematics
+chapter: conic-sections
+topic: ellipse
+type: multiple
+difficulty: medium
+difficulty_reason: Recognising R and S as the auxiliary-circle points of P and Q turns the given angles into eccentric angles.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $P(x_1,y_1)$ and $Q(x_2,y_2)$ be two distinct points on the ellipse
+  $$\frac{x^2}{9}+\frac{y^2}{4}=1$$
+  such that $y_1>0$, and $y_2>0$. Let $C$ denote the circle $x^2+y^2=9$, and $M$ be the point $(3,0)$.
+
+  Suppose the line $x=x_1$ intersects $C$ at $R$, and the line $x=x_2$ intersects $C$ at $S$, such that the $y$-coordinates of $R$ and $S$ are positive. Let $\angle ROM=\frac{\pi}{6}$ and $\angle SOM=\frac{\pi}{3}$, where $O$ denotes the origin $(0,0)$. Let $|XY|$ denote the length of the line segment $XY$.
+
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- {key: A, text: 'The equation of the line joining $P$ and $Q$ is $2x+3y=3(1+\sqrt3)$'}
+- {key: B, text: 'The equation of the line joining $P$ and $Q$ is $2x+y=3(1+\sqrt3)$'}
+- {key: C, text: 'If $N_2=(x_2,0)$, then $3|N_2Q|=2|N_2S|$'}
+- {key: D, text: 'If $N_1=(x_1,0)$, then $9|N_1P|=4|N_1R|$'}
+answer:
+  key_text: A, C
+  status: ok
+  accepted: [[A, C]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $C$ is the auxiliary circle, so the eccentric angles of $P$ and $Q$ are $\frac{\pi}{6}$ and $\frac{\pi}{3}$:
+  $P=\left(\frac{3\sqrt3}{2},1\right)$, $R=\left(\frac{3\sqrt3}{2},\frac32\right)$, $Q=\left(\frac32,\sqrt3\right)$, $S=\left(\frac32,\frac{3\sqrt3}{2}\right)$.
+
+  Slope of $PQ=\dfrac{\sqrt3-1}{\frac32-\frac{3\sqrt3}{2}}=-\frac23$, so $PQ:\ 2x+3y=3\sqrt3+3=3(1+\sqrt3)$. (A) true, (B) false.
+
+  (C) $3|N_2Q|=3\sqrt3$ and $2|N_2S|=3\sqrt3$: true. (D) $9|N_1P|=9$ but $4|N_1R|=6$: false.
+original: null
+variant_of: null

@@ -1,0 +1,43 @@
+id: adv-2025-p2-phy-11
+subject: Physics
+chapter: thermodynamics
+topic: cyclic-processes
+type: numerical
+difficulty: medium
+difficulty_reason: The process types must be read from a V-T graph, where isobars are lines through the origin.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  An ideal monatomic gas of $n$ moles is taken through a cycle $WXYZW$ consisting of consecutive adiabatic and isobaric quasi-static processes, as shown in the schematic $V$-$T$ diagram. The volume of the gas at $W$, $X$ and $Y$ points are, 64 cm$^3$, 125 cm$^3$ and 250 cm$^3$, respectively. If the absolute temperature of the gas $T_W$ at the point $W$ is such that $nRT_W=1$ J ($R$ is the universal gas constant), then the amount of heat absorbed (in J) by the gas along the path $XY$ is ______.
+media:
+- file: media/adv-2025-p2-phy-11/cycle.svg
+  alt: 'V-T diagram, V vertical and T horizontal. From W a curve rises to the upper left to X; from X a straight segment, which extended passes through the origin (dotted), runs up to Y; from Y a curve falls to the lower right to Z; a short straight segment from Z, on another dotted line through the origin, returns to W.'
+answer:
+  key_text: '1.6'
+  status: ok
+  accepted: [1.6]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  On a $V$-$T$ diagram an isobar is a straight line through the origin, so $XY$ and $ZW$ are isobaric and $WX$, $YZ$ are adiabatic.
+
+  Adiabatic $W\to X$ ($\gamma=\frac53$, $TV^{2/3}$ constant): $T_X=T_W\left(\frac{64}{125}\right)^{2/3}=\frac{16}{25}T_W$.
+
+  Isobaric $X\to Y$: $T_Y=T_X\cdot\frac{250}{125}=2T_X$.
+
+  $$Q_{XY}=nC_p(T_Y-T_X)=\frac52nRT_X=\frac52\cdot\frac{16}{25}\,nRT_W=1.6\ \text{J}.$$
+original: null
+variant_of: null

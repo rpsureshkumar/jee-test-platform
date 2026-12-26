@@ -1,0 +1,43 @@
+id: adv-2025-p2-phy-08
+subject: Physics
+chapter: thermodynamics
+topic: heat-engines-and-heat-pumps
+type: multiple
+difficulty: easy
+difficulty_reason: Direct Carnot efficiency and heat-pump coefficient of performance relations.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 12
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The efficiency of a Carnot engine operating with a hot reservoir kept at a temperature of 1000 K is 0.4. It extracts 150 J of heat per cycle from the hot reservoir. The work extracted from this engine is being fully used to run a heat pump which has a coefficient of performance 10. The hot reservoir of the heat pump is at a temperature of 300 K. Which of the following statements is/are correct:
+media: []
+options:
+- {key: A, text: 'Work extracted from the Carnot engine in one cycle is 60 J.'}
+- {key: B, text: 'Temperature of the cold reservoir of the Carnot engine is 600 K.'}
+- {key: C, text: 'Temperature of the cold reservoir of the heat pump is 270 K.'}
+- {key: D, text: 'Heat supplied to the hot reservoir of the heat pump in one cycle is 540 J.'}
+answer:
+  key_text: A, B, C
+  status: ok
+  accepted: [[A, B, C]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  - (A) $W=\eta Q_H=0.4\times150=60$ J. True.
+  - (B) $1-\frac{T_C}{1000}=0.4\Rightarrow T_C=600$ K. True.
+  - (C) For a heat pump, $\text{COP}=\frac{Q_H}{W}=\frac{T_H}{T_H-T_C}$: $\frac{300}{300-T_C}=10\Rightarrow T_C=270$ K. True.
+  - (D) $Q_H=\text{COP}\times W=600$ J, not 540 J (540 J is the heat taken from the cold reservoir). False.
+original: null
+variant_of: null

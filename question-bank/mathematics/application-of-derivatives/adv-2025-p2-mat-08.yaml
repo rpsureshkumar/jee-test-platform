@@ -1,0 +1,49 @@
+id: adv-2025-p2-mat-08
+subject: Mathematics
+chapter: application-of-derivatives
+topic: maxima-and-minima
+type: multiple
+difficulty: hard
+difficulty_reason: Needs the reduction to sin x / x and locating the roots of tan x = x interval by interval.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $\mathbb{R}$ denote the set of all real numbers. Let $f:\mathbb{R}\to\mathbb{R}$ be defined by
+  $$f(x)=\begin{cases}\dfrac{6x+\sin x}{2x+\sin x} & \text{if } x\ne0,\\[2mm] \dfrac73 & \text{if } x=0.\end{cases}$$
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- {key: A, text: 'The point $x=0$ is a point of local maxima of $f$'}
+- {key: B, text: 'The point $x=0$ is a point of local minima of $f$'}
+- {key: C, text: 'Number of points of local maxima of $f$ in the interval $[\pi,6\pi]$ is 3'}
+- {key: D, text: 'Number of points of local minima of $f$ in the interval $[2\pi,4\pi]$ is 1'}
+answer:
+  key_text: B, C, D
+  status: ok
+  accepted: [[B, C, D]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  With $u(x)=\frac{\sin x}{x}$ ($u(0)=1$), $f=1+\frac{4}{2+u}$, which is continuous and a decreasing function of $u$ (note $2+u>0$). So $f$ has a local maximum where $u$ has a local minimum and vice versa.
+
+  At $x=0$, $u$ has its greatest value 1, so $f$ has a local minimum: (B) true, (A) false.
+
+  For $x>0$, $u'(x)=\frac{x\cos x-\sin x}{x^2}=0\iff\tan x=x$, with one root in each $\left(n\pi,n\pi+\frac{\pi}{2}\right)$, $n\ge1$: about $4.49,\ 7.73,\ 10.90,\ 14.07,\ 17.22$. At such a root $u=\cos x$; for odd $n$, $\cos x<0$ and $u$ has a local minimum, so $f$ has a local maximum; for even $n$, $f$ has a local minimum.
+
+  - $[\pi,6\pi]$ contains the roots for $n=1,\dots,5$; local maxima of $f$ at $n=1,3,5$: three. (C) true.
+  - $[2\pi,4\pi]$ contains $n=2,3$; one local minimum ($n=2$). (D) true.
+original: null
+variant_of: null

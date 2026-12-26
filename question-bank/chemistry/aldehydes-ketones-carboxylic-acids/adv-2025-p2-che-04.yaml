@@ -1,0 +1,44 @@
+id: adv-2025-p2-che-04
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: reagents-and-sequences
+type: single
+difficulty: medium
+difficulty_reason: Each option must be followed to its product; only one oxidises to two carboxyl groups.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The correct reaction/reaction sequence that would produce a dicarboxylic acid as the major product is
+media: []
+options:
+- {key: A, text: '2-Chloroethanol, $\ce{HOCH2CH2Cl}$, with (i) NaCN, (ii) $\ce{HO-}$, $\ce{H2O}$, (iii) $\ce{H3O+}$'}
+- {key: B, text: 'An aldohexose, $\ce{CHO-(CHOH)4-CH2OH}$, with $\ce{Br2}$, $\ce{H2O}$'}
+- {key: C, text: 'Bromocyclohexane with (i) KOH, EtOH, (ii) $\ce{KMnO4}$, $\ce{H2SO4}$, $\Delta$'}
+- {key: D, text: '1-Hydroxy-2,4-dimethylpentan-3-one, $\ce{(CH3)2CH-CO-CH(CH3)-CH2OH}$, with $\ce{H2CrO4}$'}
+answer:
+  key_text: C
+  status: ok
+  accepted: [[C]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  - (A) $\ce{HOCH2CH2Cl -> HOCH2CH2CN -> HOCH2CH2COOH}$: a hydroxy monoacid.
+  - (B) Bromine water oxidises only the aldehyde group: gluconic acid, a monoacid.
+  - (C) Dehydrohalogenation gives cyclohexene; hot acidic permanganate cleaves the C=C to adipic acid, $\ce{HOOC(CH2)4COOH}$: a dicarboxylic acid.
+  - (D) Chromic acid oxidises the primary alcohol to COOH and leaves the ketone: a keto monoacid.
+original: |
+  The paper draws the starting materials of options (A), (C) and (D) as skeletal structures; they are written here as names and condensed formulas.
+variant_of: null

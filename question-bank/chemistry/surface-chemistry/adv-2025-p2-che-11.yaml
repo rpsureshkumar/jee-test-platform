@@ -1,0 +1,41 @@
+id: adv-2025-p2-che-11
+subject: Chemistry
+chapter: surface-chemistry
+topic: adsorption
+type: numerical
+difficulty: easy
+difficulty_reason: Two data points fix the Freundlich exponent, and the given log value makes the arithmetic exact.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Adsorption of phenol from its aqueous solution on to fly ash obeys Freundlich isotherm. At a given temperature, from 10 mg g$^{-1}$ and 16 mg g$^{-1}$ aqueous phenol solutions, the concentrations of adsorbed phenol are measured to be 4 mg g$^{-1}$ and 10 mg g$^{-1}$, respectively. At this temperature, the concentration (in mg g$^{-1}$) of adsorbed phenol from 20 mg g$^{-1}$ aqueous solution of phenol will be ______.
+
+  Use: $\log_{10}2=0.3$
+media: []
+answer:
+  key_text: '[15.5 to 16.5]'
+  status: ok
+  accepted: []
+  range: {min: 15.5, max: 16.5}
+  integer: false
+checked_by: null
+solution: |
+  Freundlich: $\frac xm=kC^{1/n}$. Dividing the two data points: $\frac{10}{4}=\left(\frac{16}{10}\right)^{1/n}$.
+
+  $\log2.5=1-2\log2=0.4$ and $\log1.6=4\log2-1=0.2$, so $\frac1n=2$.
+
+  Going from 10 to 20 mg g$^{-1}$ doubles $C$: $\frac xm=4\times2^2=16$ mg g$^{-1}$.
+original: null
+variant_of: null

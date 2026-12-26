@@ -1,0 +1,43 @@
+id: adv-2025-p2-che-06
+subject: Chemistry
+chapter: p-block-elements
+topic: oxoacids-of-phosphorus
+type: multiple
+difficulty: easy
+difficulty_reason: Recall of the structures of the phosphorus oxoacids.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 18
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The compound(s) with P–H bond(s) is(are)
+media: []
+options:
+- {key: A, text: '$\ce{H3PO4}$'}
+- {key: B, text: '$\ce{H3PO3}$'}
+- {key: C, text: '$\ce{H4P2O7}$'}
+- {key: D, text: '$\ce{H3PO2}$'}
+answer:
+  key_text: B, D
+  status: ok
+  accepted: [[B, D]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  - $\ce{H3PO4}$: three P–OH and one P=O; no P–H.
+  - $\ce{H3PO3}$: $\ce{HP(O)(OH)2}$, one P–H (hence dibasic).
+  - $\ce{H4P2O7}$: two $\ce{P(O)(OH)2}$ units joined by P–O–P; no P–H.
+  - $\ce{H3PO2}$: $\ce{H2P(O)OH}$, two P–H (monobasic).
+original: null
+variant_of: null

@@ -1,0 +1,44 @@
+id: adv-2025-p2-phy-04
+subject: Physics
+chapter: gravitation
+topic: orbital-motion
+type: single
+difficulty: hard
+difficulty_reason: Needs a choice about the angular momentum carried by the transferred mass; the official key awarded marks to all.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 9
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Consider a star of mass $m_2$ kg revolving in a circular orbit around another star of mass $m_1$ kg with $m_1\gg m_2$. The heavier star slowly acquires mass from the lighter star at a constant rate of $\gamma$ kg/s. In this transfer process, there is no other loss of mass. If the separation between the centers of the stars is $r$, then its relative rate of change $\dfrac{1}{r}\dfrac{dr}{dt}$ (in s$^{-1}$) is given by:
+media: []
+options:
+- {key: A, text: '$-\dfrac{3\gamma}{2m_2}$'}
+- {key: B, text: '$-\dfrac{2\gamma}{m_2}$'}
+- {key: C, text: '$-\dfrac{2\gamma}{m_1}$'}
+- {key: D, text: '$-\dfrac{3\gamma}{2m_1}$'}
+answer:
+  key_text: MARKS TO ALL
+  status: dropped
+  accepted: []
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The official final key gives marks to all for this question.
+
+  With conservative transfer, the total mass $M=m_1+m_2$ and the orbital angular momentum $L=\dfrac{m_1m_2}{M}\sqrt{GMr}$ stay constant. Taking logarithmic derivatives with $\dot m_1=\gamma$, $\dot m_2=-\gamma$:
+  $$\frac{\gamma}{m_1}-\frac{\gamma}{m_2}+\frac12\cdot\frac{\dot r}{r}=0\ \Rightarrow\ \frac{1}{r}\frac{dr}{dt}=2\gamma\left(\frac{1}{m_2}-\frac{1}{m_1}\right)\approx\frac{2\gamma}{m_2}.$$
+  The separation grows, while every option is negative, which is consistent with the question being dropped.
+original: null
+variant_of: null

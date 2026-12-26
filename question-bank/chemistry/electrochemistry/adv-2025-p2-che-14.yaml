@@ -1,0 +1,43 @@
+id: adv-2025-p2-che-14
+subject: Chemistry
+chapter: electrochemistry
+topic: fuel-cells
+type: numerical
+difficulty: medium
+difficulty_reason: Needs the 26-electron count for butane oxidation as well as the Gibbs energy of combustion.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 14
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  An electrochemical cell is fueled by the combustion of butane at 1 bar and 298 K. Its cell potential is $\dfrac{X}{F}\times10^3$ volts, where $F$ is the Faraday constant. The value of $X$ is ______.
+
+  Use: Standard Gibbs energies of formation at 298 K are: $\Delta_fG^\circ_{\ce{CO2}}=-394$ kJ mol$^{-1}$; $\Delta_fG^\circ_{\text{water}}=-237$ kJ mol$^{-1}$; $\Delta_fG^\circ_{\text{butane}}=-18$ kJ mol$^{-1}$
+media: []
+answer:
+  key_text: '[105.4 to 105.6]'
+  status: ok
+  accepted: []
+  range: {min: 105.4, max: 105.6}
+  integer: false
+checked_by: null
+solution: |
+  $\ce{C4H10 + 13/2 O2 -> 4CO2 + 5H2O}$
+
+  $\Delta_rG^\circ=4(-394)+5(-237)-(-18)=-2743$ kJ mol$^{-1}$.
+
+  Carbon goes from $-\frac52$ to $+4$: $4\times6.5=26$ electrons per butane.
+
+  $$E^\circ=-\frac{\Delta_rG^\circ}{nF}=\frac{2743\times10^3}{26F}=\frac{105.5}{F}\times10^3\ \text{V},\qquad X=105.5.$$
+original: null
+variant_of: null

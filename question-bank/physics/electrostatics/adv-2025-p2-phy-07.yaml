@@ -1,0 +1,48 @@
+id: adv-2025-p2-phy-07
+subject: Physics
+chapter: electrostatics
+topic: gauss-law
+type: multiple
+difficulty: medium
+difficulty_reason: Superposition over six sheets; the field in each gap follows from the net charge on one side.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Six infinitely large and thin non-conducting sheets are fixed in configurations I and II. As shown in the figure, the sheets carry uniform surface charge densities which are indicated in terms of $\sigma_0$. The separation between any two consecutive sheets is 1 $\mu$m. The various regions between the sheets are denoted as 1, 2, 3, 4 and 5. If $\sigma_0=9\ \mu\text{C/m}^2$, then which of the following statements is/are correct:
+
+  (Take permittivity of free space $\epsilon_0=9\times10^{-12}$ F/m)
+media:
+- file: media/adv-2025-p2-phy-07/setup.svg
+  alt: 'Two rows of six parallel vertical sheets with the gaps numbered 1 to 5 from left to right. Configuration I charges, left to right: +σ0, −σ0, +σ0, −σ0, +σ0, −σ0. Configuration II: +σ0/2, −σ0, +σ0, −σ0, +σ0, −σ0/2.'
+options:
+- {key: A, text: 'In region 4 of the configuration I, the magnitude of the electric field is zero.'}
+- {key: B, text: 'In region 3 of the configuration II, the magnitude of the electric field is $\dfrac{\sigma_0}{\epsilon_0}$.'}
+- {key: C, text: 'Potential difference between the first and the last sheets of the configuration I is 5 V.'}
+- {key: D, text: 'Potential difference between the first and the last sheets of the configuration II is zero.'}
+answer:
+  key_text: A
+  status: ok
+  accepted: [[A]]
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The total charge is zero in both configurations, so in a gap with net charge $\Sigma$ to its left (and $-\Sigma$ to its right) the field is $E=\frac{\Sigma}{\epsilon_0}$, pointing right. Here $\frac{\sigma_0}{\epsilon_0}=10^6$ V/m, and $10^6\ \text{V/m}\times1\ \mu\text{m}=1$ V.
+
+  Configuration I: $\Sigma=\sigma_0,0,\sigma_0,0,\sigma_0$ in regions 1 to 5. The field in region 4 is zero: (A) true. Potential difference between the first and last sheets $=3\times1=3$ V: (C) false.
+
+  Configuration II: $\Sigma=\frac{\sigma_0}{2},-\frac{\sigma_0}{2},\frac{\sigma_0}{2},-\frac{\sigma_0}{2},\frac{\sigma_0}{2}$. The field in region 3 is $\frac{\sigma_0}{2\epsilon_0}$: (B) false. Potential difference $=(0.5-0.5+0.5-0.5+0.5)$ V $=0.5$ V: (D) false.
+original: null
+variant_of: null

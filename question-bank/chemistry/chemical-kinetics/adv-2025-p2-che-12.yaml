@@ -1,0 +1,41 @@
+id: adv-2025-p2-che-12
+subject: Chemistry
+chapter: chemical-kinetics
+topic: pseudo-first-order
+type: numerical
+difficulty: medium
+difficulty_reason: Needs the remaining concentration of the excess reactant at 40 % conversion and a clear reference for the relative error.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Consider a reaction $A+R\longrightarrow\text{Product}$. The rate of this reaction is measured to be $k[A][R]$. At the start of the reaction, the concentration of $R$, $[R]_0$, is 10-times the concentration of $A$, $[A]_0$. The reaction can be considered to be a pseudo first order reaction with assumption that $k[R]=k'$ is constant. Due to this assumption, the relative error (in %) in the rate when this reaction is 40 % complete, is ______.
+
+  [$k$ and $k'$ represent corresponding rate constants]
+media: []
+answer:
+  key_text: '[4 to 4.25]'
+  status: ok
+  accepted: []
+  range: {min: 4, max: 4.25}
+  integer: false
+checked_by: null
+solution: |
+  At 40 % completion (of the limiting reactant $A$): $[A]=0.6[A]_0$ and $[R]=10[A]_0-0.4[A]_0=9.6[A]_0$.
+
+  True rate $=k(0.6[A]_0)(9.6[A]_0)$; pseudo-first-order rate $=k(10[A]_0)(0.6[A]_0)$.
+
+  Relative error $=\dfrac{10-9.6}{9.6}\times100\approx4.17\,\%$ (4 % if referred to the assumed rate; the key range covers both).
+original: null
+variant_of: null

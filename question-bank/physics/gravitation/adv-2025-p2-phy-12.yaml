@@ -1,0 +1,37 @@
+id: adv-2025-p2-phy-12
+subject: Physics
+chapter: gravitation
+topic: orbital-motion
+type: numerical
+difficulty: medium
+difficulty_reason: Kepler's third law plus the relative angular velocity of counter-rotating orbits.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  A geostationary satellite above the equator is orbiting around the earth at a fixed distance $r_1$ from the center of the earth. A second satellite is orbiting in the equatorial plane in the opposite direction to the earth's rotation, at a distance $r_2$ from the center of the earth, such that $r_1=1.21\,r_2$. The time period of the second satellite as measured from the geostationary satellite is $\dfrac{24}{p}$ hours. The value of $p$ is ______.
+media: []
+answer:
+  key_text: '[2.3 to 2.4]'
+  status: ok
+  accepted: []
+  range: {min: 2.3, max: 2.4}
+  integer: false
+checked_by: null
+solution: |
+  $T\propto r^{3/2}$: $T_2=\frac{24}{(1.21)^{3/2}}=\frac{24}{1.331}$ h.
+
+  The satellites move in opposite senses, so the relative angular speed is $\omega_1+\omega_2=2\pi\left(\frac{1}{24}+\frac{1.331}{24}\right)$ per hour and the relative period is $\frac{24}{2.331}$ h. Thus $p=2.331$.
+original: null
+variant_of: null
