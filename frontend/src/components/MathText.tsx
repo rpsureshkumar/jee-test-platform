@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import katex from "katex";
+import "katex/contrib/mhchem";
 import "katex/dist/katex.min.css";
 
 interface MathTextProps {

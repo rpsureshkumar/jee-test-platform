@@ -1,0 +1,154 @@
+import { useState } from "react";
+import { BookOpen, Download, Eye } from "lucide-react";
+import { Badge } from "../components/Badge";
+import { Button } from "../components/Button";
+import { Card } from "../components/Card";
+import { EmptyState } from "../components/EmptyState";
+import { PageHeader } from "../components/PageHeader";
+import { Select } from "../components/Select";
+import { Skeleton } from "../components/Skeleton";
+import { Table } from "../components/Table";
+import { useToast } from "../components/Toast";
+import { questionsApi } from "../api/questions";
+import type { ImportSummary, QuestionFilters } from "../api/questions";
+import { ImportDialog } from "./ImportDialog";
+import { QuestionPreview } from "./QuestionPreview";
+import { useQuestions } from "./useQuestions";
+
+const ANY = (label: string) => ({ value: "", label });
+
+const SUBJECTS = [ANY("All subjects"), ...["Physics", "Chemistry", "Mathematics"].map((s) => ({ value: s, label: s }))];
+const TYPES = [
+  ANY("All types"),
+  { value: "single", label: "Single correct" },
+  { value: "multiple", label: "Multiple correct" },
+  { value: "numerical", label: "Numerical" },
+];
+const DIFFICULTIES = [
+  ANY("All difficulties"),
+  { value: "easy", label: "Easy" },
+  { value: "medium", label: "Medium" },
+  { value: "hard", label: "Hard" },
+];
+const EXAMS = [ANY("All exams"), { value: "JEE Main", label: "JEE Main" }, { value: "JEE Advanced", label: "JEE Advanced" }];
+
+const NO_FILTERS: QuestionFilters = { subject: "", chapter: "", type: "", difficulty: "", exam: "" };
+
+function excerpt(stem: string): string {
+  const plain = stem.replace(/[$*]/g, "").replace(/\s+/g, " ").trim();
+  return plain.length > 90 ? `${plain.slice(0, 90)}…` : plain;
+}
+
+export function QuestionsPage() {
+  const toast = useToast();
+  const [filters, setFilters] = useState<QuestionFilters>(NO_FILTERS);
+  const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [summary, setSummary] = useState<ImportSummary | null>(null);
+  const { data, failed, reload } = useQuestions(filters, page);
+
+  function change(name: keyof QuestionFilters, value: string) {
+    setFilters((current) => ({ ...current, [name]: value, ...(name === "subject" ? { chapter: "" } : {}) }));
+    setPage(1);
+  }
+
+  async function runImport() {
+    setImporting(true);
+    try {
+      const result = await questionsApi.importAll();
+      setSummary(result);
+      toast(result.failed > 0 ? `Import finished with ${result.failed} failed` : "Import finished");
+      reload();
+    } catch {
+      toast("Could not import the questions. Try again.", "error");
+    } finally {
+      setImporting(false);
+    }
+  }
+
+  const chapters = (data?.chapterCounts ?? []).filter((c) => !filters.subject || c.subject === filters.subject);
+  const chapterOptions = [
+    ANY("All chapters"),
+    ...chapters.map((c) => ({ value: c.chapter, label: `${c.chapter} (${c.count})` })),
+  ];
+  const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
+
+  let body;
+  if (failed) {
+    body = (
+      <EmptyState
+        icon={<BookOpen size={24} />}
+        title="Questions could not be loaded"
+        description="Check your connection and try again."
+        action={<Button onClick={reload}>Try again</Button>}
+      />
+    );
+  } else if (data === null) {
+    body = <Skeleton lines={6} />;
+  } else {
+    body = (
+      <>
+        <Table
+          caption="Questions"
+          rows={data.questions}
+          rowKey={(q) => String(q.id)}
+          empty={{
+            icon: <BookOpen size={24} />,
+            title: "No questions found",
+            description: "Change the filters, or import the question files.",
+          }}
+          columns={[
+            { header: "Question", cell: (q) => <span className="person">{q.questionId}<small>{excerpt(q.stem)}</small></span> },
+            { header: "Subject", cell: (q) => `${q.subject}, ${q.chapter}` },
+            { header: "Type", cell: (q) => q.type },
+            { header: "Difficulty", cell: (q) => <Badge tone={q.difficulty === "hard" ? "danger" : q.difficulty === "medium" ? "warning" : "success"}>{q.difficulty}</Badge> },
+            {
+              header: "Actions",
+              cell: (q) => (
+                <Button variant="ghost" aria-label={`Preview ${q.questionId}`} title="Preview" icon={<Eye size={16} aria-hidden="true" />} onClick={() => setSelected(q.id)} />
+              ),
+            },
+          ]}
+        />
+        <nav className="pagination" aria-label="Pages">
+          <span>Page {data.page} of {pages} · {data.total} questions</span>
+          <div className="row-actions">
+            <Button disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</Button>
+            <Button disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</Button>
+          </div>
+        </nav>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageHeader
+        title="Questions"
+        description="Browse the question bank and check how each question reads."
+        actions={<Button variant="primary" loading={importing} icon={<Download size={16} aria-hidden="true" />} onClick={() => void runImport()}>Import questions</Button>}
+      />
+      <div className="questions-layout">
+        <Card>
+          <div className="filter-grid">
+            <Select label="Subject" options={SUBJECTS} value={filters.subject} onChange={(e) => change("subject", e.target.value)} />
+            <Select label="Chapter" options={chapterOptions} value={filters.chapter} onChange={(e) => change("chapter", e.target.value)} />
+            <Select label="Type" options={TYPES} value={filters.type} onChange={(e) => change("type", e.target.value)} />
+            <Select label="Difficulty" options={DIFFICULTIES} value={filters.difficulty} onChange={(e) => change("difficulty", e.target.value)} />
+            <Select label="Exam" options={EXAMS} value={filters.exam} onChange={(e) => change("exam", e.target.value)} />
+          </div>
+          {body}
+        </Card>
+        <Card title="Preview">
+          {selected === null ? (
+            <EmptyState icon={<Eye size={24} />} title="No question selected" description="Choose Preview on a question to read it here." />
+          ) : (
+            <QuestionPreview id={selected} />
+          )}
+        </Card>
+      </div>
+      {summary && <ImportDialog summary={summary} onClose={() => setSummary(null)} />}
+    </>
+  );
+}
