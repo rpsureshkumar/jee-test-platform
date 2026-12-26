@@ -114,6 +114,33 @@ it("returns to sign-in after signing out", async () => {
   expect(await screen.findByRole("heading", { name: "Sign in" })).toBeInTheDocument();
 });
 
+it("tells a student who opens an admin page that they have no access, without loading admin data", async () => {
+  window.location.hash = "#/admin/students";
+  const fetchMock = mockApi(reply(200, student));
+  render(<App />);
+  expect(await screen.findByText("You do not have access to this page")).toBeInTheDocument();
+  expect(screen.getByRole("navigation", { name: "Student" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Go to Home" })).toHaveAttribute("href", "#/student/home");
+  expect(fetchMock.mock.calls.some(([url]) => String(url).includes("/admin/"))).toBe(false);
+});
+
+it("tells a student who goes from Home to an admin page that they have no access", async () => {
+  window.location.hash = "#/student/home";
+  mockApi(reply(200, student));
+  render(<App />);
+  await screen.findByRole("heading", { name: "JEE Test Platform" });
+  window.location.hash = "#/admin/students";
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  expect(await screen.findByText("You do not have access to this page")).toBeInTheDocument();
+});
+
+it("tells an admin who opens a student page that they have no access", async () => {
+  window.location.hash = "#/student/home";
+  mockApi(reply(200, admin));
+  render(<App />);
+  expect(await screen.findByText("You do not have access to this page")).toBeInTheDocument();
+});
+
 it("opens and closes the menu with its button", async () => {
   mockApi(reply(200, student));
   render(<App />);
