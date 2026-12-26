@@ -5,7 +5,7 @@ topic: standing-waves
 type: multiple
 difficulty: medium
 difficulty_reason: Each part must hold its own whole number of loops at a common frequency; the antinode case fails on parity.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C), (D)'
+  method: 'v2 = v1/2. Node at O: p nu0 = q nu0/4, minimum nu0 with 1 and 4 loops, 6 nodes. Antinode at O needs 4(2p - 1) = 2q - 1, impossible by parity.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Wave speeds: $v_1=\sqrt{T/\mu}$ on PO and $v_2=\sqrt{T/4\mu}=v_1/2$ on OQ.
   Node at O: PO allows $f=\frac{p\,v_1}{2L}=p\nu_0$ and OQ allows $f=\frac{s\,v_2}{4L}=\frac{s}{4}\nu_0$. The smallest common value is $\nu_0$ ($p=1$, $s=4$): (A) true. Then PO has nodes P and O, and OQ has 4 loops with 3 interior nodes, plus Q: $2+3+1=6$ nodes: (C) true.

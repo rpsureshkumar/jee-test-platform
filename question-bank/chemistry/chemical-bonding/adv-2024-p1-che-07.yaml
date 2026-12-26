@@ -5,7 +5,7 @@ topic: octet-rule
 type: multiple
 difficulty: easy
 difficulty_reason: Sort twelve molecules into octet-obeying, odd-electron, electron-deficient and expanded-octet cases.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (D)'
+  method: 'Octet followed by CO2, C2H4, HCl, O3; not by NO, NO2, BCl3 or H2SO4.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Follow the octet rule (H with its duet): $\ce{CO2}$, $\ce{C2H4}$, $\ce{HCl}$, $\ce{O3}$.
   Do not: $\ce{NO}$ and $\ce{NO2}$ (odd electron), $\ce{BCl3}$ (six electrons on B), $\ce{H2SO4}$ (twelve electrons round S in its usual structure).

@@ -5,7 +5,7 @@ topic: phenols
 type: single
 difficulty: hard
 difficulty_reason: Four aromatic sequences with directing effects, a sulfonic acid blocking group and a Hofmann degradation; each nitration pattern must be followed.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'P picric acid; Q via m-phenylenediamine to resorcinol then trinitration; R sulfonic acid blocking gives 2-nitroresorcinol; S via 3,5-dinitrobenzamide and Hofmann to 3,5-dinitrophenol.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   (P) Alkali fusion gives phenol; concentrated nitric acid nitrates all ortho and para positions: picric acid, 2,4,6-trinitrophenol (3).
   (Q) Nitration gives 1,3-dinitrobenzene; Sn/HCl gives benzene-1,3-diamine; double diazotisation and warming with water give resorcinol; nitration at the three positions activated by both OH groups gives 2,4,6-trinitrobenzene-1,3-diol (5).

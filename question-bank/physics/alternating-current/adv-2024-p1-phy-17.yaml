@@ -5,7 +5,7 @@ topic: lc-oscillations
 type: single
 difficulty: easy
 difficulty_reason: Inductor current starts at zero, reaches $E/R_0$, and that current then drives an ideal LC loop whose energy fixes $V_0$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Inductor current starts at 0 and settles at 20/5 = 4 A; LC loop omega0 = 1/sqrt(25e-3 x 1e-5) = 2000 rad/s; V0 = I sqrt(L/C) = 200 V.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   With $\mathrm K_1$ closed and $\mathrm K_2$ open, the battery, $R_0$ and $L$ form a series loop.
   (P) The inductor current cannot jump, so $I_1=0$ (1).

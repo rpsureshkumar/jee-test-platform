@@ -5,7 +5,7 @@ topic: differentiability
 type: single
 difficulty: medium
 difficulty_reason: Each case is a separate piecewise function; the reader must check range, onto-ness and differentiability at the joins.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -58,7 +58,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'P: h = 1 on [0, 1/2] and 0 elsewhere, range {0, 1}. Q: x|x| sin(1/x) is differentiable at 0. R: pieces x and 3x - 1 cover R but overlap, onto not one-one. S: range of g is [0, 1].'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   (P) $h(x)=g(x)+g\left(\frac12-x\right)$. For $0\le x\le\frac12$ both arguments lie in $\left[0,\frac12\right]$ and $h=(1-2x)+2x=1$; otherwise both terms are $0$. Range $\{0,1\}$: (5).
   (Q) $h=f$. For $x\neq0$ it is a product of differentiable functions; at $0$, $\frac{f(x)-f(0)}{x}=|x|\sin\frac1x\to0$. So $h$ is differentiable on $\mathbb R$: (3).

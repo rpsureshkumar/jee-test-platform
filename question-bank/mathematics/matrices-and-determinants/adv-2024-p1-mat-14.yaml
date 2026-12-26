@@ -5,7 +5,7 @@ topic: special-matrices
 type: single
 difficulty: hard
 difficulty_reason: Needs the irrationality argument that a zero sum of three entries of $T$ uses each of $1,\alpha,\beta$ once, then Latin-square counting and a skew-symmetric consistency check.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'A zero row or column uses 1, alpha, beta once each. Latin squares of order 3: 12; symmetric ones: 6; the skew system is consistent with rank 2, so infinitely many solutions; row sums zero give det 0.'
+  minutes: 10
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\alpha,\beta=\frac{-1\pm\sqrt5}{2}$. If three entries of $T$ with counts $n_1,n_\alpha,n_\beta$ sum to $0$, the $\sqrt5$ part gives $n_\alpha=n_\beta$ and the rational part gives $n_1=\frac{n_\alpha+n_\beta}{2}=n_\alpha$. So a zero row or column contains $1,\alpha,\beta$ once each.
   (P) Every row and column is a permutation of $1,\alpha,\beta$: a Latin square of order 3. There are $3!\cdot2=12$. (P) $\to$ (2).

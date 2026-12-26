@@ -5,7 +5,7 @@ topic: scalar-triple-product
 type: numerical
 difficulty: medium
 difficulty_reason: The triple product condition has to be rearranged into $(p-2)(q-2)=1$ to give $\alpha+\beta=-1$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 5
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '5'
+  method: 'Triple product zero reduces to (p-2)(q-2) = 1 with p = 1 - 1/alpha, q = 1 - 1/beta, so alpha + beta = -1 and l = 5.'
+  minutes: 7
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Let $p=\frac{\alpha-1}{\alpha}$, $q=\frac{\beta-1}{\beta}$. Then
   $$\begin{vmatrix}p&1&1\\1&q&1\\1&1&\tfrac12\end{vmatrix}=p\left(\tfrac q2-1\right)-\left(\tfrac12-1\right)+(1-q)=\tfrac{pq}{2}-p-q+\tfrac32=0,$$

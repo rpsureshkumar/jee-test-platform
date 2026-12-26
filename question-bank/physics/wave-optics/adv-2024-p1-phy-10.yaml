@@ -5,7 +5,7 @@ topic: polarisation
 type: numerical
 difficulty: easy
 difficulty_reason: Halving at the first polaroid and Malus's law at the second.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 8
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '8'
+  method: 'Two polaroids at 45 deg pass 1/2 x 1/2 of unpolarised light, so I_B falls to a quarter.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The first polaroid passes half of the unpolarized intensity; the second passes $\cos^245^\circ=\frac12$ of that. So $I_B$ becomes $\frac{I_B}{4}$ and
   $$r=\frac{I_A}{I_B/4}=4\cdot2=8.$$

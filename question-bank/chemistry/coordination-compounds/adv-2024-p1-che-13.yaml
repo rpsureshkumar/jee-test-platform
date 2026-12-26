@@ -5,7 +5,7 @@ topic: crystal-field-theory
 type: numerical
 difficulty: easy
 difficulty_reason: Oxidation state, $d$-count and ligand strength for six octahedral complexes; only one low-spin $d^6$ case.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   - 1
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '1'
+  method: 'Only low-spin d6 [Co(en)3]3+ has no unpaired electrons; d4 Mn(III), d5 Fe(III) and high-spin [CoF6]3- are paramagnetic.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\ce{Mn^3+}$ is $d^4$: both Mn complexes have unpaired electrons. $\ce{Fe^3+}$ is $d^5$: an odd count, always paramagnetic. $\ce{Co^3+}$ is $d^6$: with weak-field $\ce{F-}$ it is high spin (4 unpaired); with strong-field en it is low spin $t_{2g}^6$, diamagnetic.
   Only $\ce{[Co(en)3]^3+}$ is diamagnetic, so the answer is 1.

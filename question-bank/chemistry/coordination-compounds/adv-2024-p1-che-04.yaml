@@ -5,7 +5,7 @@ topic: isomerism
 type: single
 difficulty: medium
 difficulty_reason: Each option mixes one geometrical-isomerism test and one isomer-type test; distractors use coordination and hydrate isomers.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'fac/mer and cis/trans in Set-I; Set-II swap sulfate and chloride between the sphere and the counter-ion.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   (A) Tetrahedral $\ce{[Ni(CO)4]}$ has no geometrical isomers. False.
   (B) Set-II are coordination isomers (the metals swap ligands), not ionization isomers. False.

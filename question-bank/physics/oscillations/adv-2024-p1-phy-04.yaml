@@ -5,7 +5,7 @@ topic: simple-harmonic-motion
 type: single
 difficulty: easy
 difficulty_reason: A linear restoring force about $x=0.5$ m; $t=\pi/4$ s is a quarter period.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'SHM about x = 0.5 m with omega = 2 rad/s and amplitude 0.5 m; at t = pi/4 s, x = 0.5 m and v = -1 m/s.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $F=-20(x-0.5)$, so the motion is SHM about $x=0.5$ m with $\omega=\sqrt{20/5}=2$ rad/s and amplitude $0.5$ m (released from rest at $x=1$ m):
   $$x=0.5+0.5\cos2t,\qquad v=-\sin2t.$$

@@ -5,7 +5,7 @@ topic: enthalpy-change
 type: numerical
 difficulty: medium
 difficulty_reason: The V-T diagram must be read as an isothermal step (no enthalpy change for an ideal gas) followed by an isochoric step, where $\Delta H$ still uses $C_p$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   - 8300
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '8120'
+  method: 'X to Y isothermal so dH = 0; Y to Z: 5 x (12 + 8.3) x 80 = 8120 J. Key also accepts 8000 and 8300.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   X $\to$ Y: $T$ stays at $335$ K, and the enthalpy of an ideal gas depends only on $T$, so $\Delta H=0$.
   Y $\to$ Z: $V$ stays at $20$ L while $T$ rises by $80$ K. With $C_{p,\mathrm m}=C_{V,\mathrm m}+R=20.3\ \mathrm{J\,K^{-1}\,mol^{-1}}$:

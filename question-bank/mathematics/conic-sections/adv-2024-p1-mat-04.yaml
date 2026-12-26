@@ -5,7 +5,7 @@ topic: ellipse
 type: single
 difficulty: medium
 difficulty_reason: The area condition fixes the point of contact T, and the tangent at T then meets the horizontal tangent $y=2$ at S.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Tangent at (0, 2) is y = 2 so q = 2; area 3|sin t| = 3/2 puts T at (3sqrt3/2, -1); its tangent meets y = 2 at x = 3sqrt3.'
+  minutes: 7
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $S$ is in the first quadrant, so the tangent at an end of the minor axis is $y=2$ and $q=2$.
   With $R=(3,0)$, area $\Delta ORT=\frac12\cdot3\cdot|y_T|=\frac32$ gives $|y_T|=1$. In the fourth quadrant, $T=(3\cos\theta,2\sin\theta)$ with $\sin\theta=-\frac12$, $\cos\theta=\frac{\sqrt3}{2}$, i.e. $T=\left(\frac{3\sqrt3}{2},-1\right)$.

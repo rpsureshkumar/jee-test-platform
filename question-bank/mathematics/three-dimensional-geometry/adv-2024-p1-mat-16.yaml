@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: single
 difficulty: easy
 difficulty_reason: Two coordinate equations fix the intersection; $\gamma$ and the normal follow by substitution and a cross product.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Equating x and y gives s = 5, t = 10, R1 = (-1, -1, 1), gamma = 1; normal (1, 2, 3) x (3, 2, 1) is parallel to (1, -2, 1); dot product 2/sqrt6 = sqrt(2/3).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Points: $L_1=(-11+t,\,-21+2t,\,-29+3t)$, $L_2=(-16+3s,\,-11+2s,\,-4+\gamma s)$.
   From $x$: $t=3s-5$. From $y$: $t=s+5$. So $s=5$, $t=10$, and $R_1=(-1,-1,1)$. From $z$: $-4+5\gamma=1$, so $\gamma=1$.

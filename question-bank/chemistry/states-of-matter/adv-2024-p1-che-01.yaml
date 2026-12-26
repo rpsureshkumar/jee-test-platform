@@ -5,7 +5,7 @@ topic: kinetic-theory-of-gases
 type: single
 difficulty: easy
 difficulty_reason: Partial pressures give the mole ratio, the masses then give the molar-mass ratio, and $u_{rms}\propto1/\sqrt M$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(D)'
+  method: 'Partial pressures 2 and 4 atm give n_Y = 2 n_X, so M_Y = 4 M_X and u_X : u_Y = 2 : 1.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   At fixed $V$ and $T$, moles are proportional to partial pressure: $p_X=2$ atm and $p_Y=4$ atm, so $n_Y=2n_X$.
   $M_X=\frac{10}{n_X}$ and $M_Y=\frac{80}{2n_X}=\frac{40}{n_X}$, so $M_Y=4M_X$.

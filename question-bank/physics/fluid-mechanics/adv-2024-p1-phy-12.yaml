@@ -5,7 +5,7 @@ topic: bernoulli-and-efflux
 type: numerical
 difficulty: medium
 difficulty_reason: The pipe adds the building height to the effective head, so the draining integral for tank 2 runs over $\sqrt{y+H}$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 3
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '3'
+  method: 'Draining times proportional to 2 sqrt h and 2(sqrt(h + H) - sqrt H) = (2/3) sqrt h.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Tank area $A$, hole area $a$, water depth $y$: $A\,\frac{dy}{dt}=-a\,u$.
   Tank 1: $u=\sqrt{2gy}$, so $t_1=\frac Aa\int_0^h\frac{dy}{\sqrt{2gy}}=\frac Aa\cdot\frac{2\sqrt h}{\sqrt{2g}}$.

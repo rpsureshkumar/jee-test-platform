@@ -5,7 +5,7 @@ topic: refraction-through-sphere
 type: single
 difficulty: medium
 difficulty_reason: The deviation $\pi+2\theta_0-4\phi_0$ for one internal reflection must be derived, then $\alpha=180^\circ$ gives $\sin2\phi_0=n\sin\phi_0$ with the trivial root $0$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'One internal reflection: alpha = 180 + 2 theta - 4 phi; alpha = 180 gives phi = 0 or cos phi = n/2. n = 2: 0 only; n = sqrt3: theta 60/0, phi 30/0; n = sqrt2, theta 45: phi 30, alpha 150.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Deviations: $\theta_0-\phi_0$ at entry, $180^\circ-2\phi_0$ at the reflection, $\theta_0-\phi_0$ at exit, so $\alpha=180^\circ+2\theta_0-4\phi_0$.
   $\alpha=180^\circ$ means $\theta_0=2\phi_0$; with Snell's law, $\sin2\phi_0=n\sin\phi_0$, so $\phi_0=0$ or $\cos\phi_0=\frac n2$.

@@ -5,7 +5,7 @@ topic: small-oscillations
 type: single
 difficulty: medium
 difficulty_reason: The equilibrium is diametrically opposite the fixed bead; the potential must be expanded to second order in the angular displacement.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Equilibrium is diametrically opposite; U = kq^2/(2R cos(phi/2)) gives U'''' = kq^2/(8R) against inertia m R^2.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Let the free bead be at angle $\theta$ from the fixed one, measured at the centre. Their separation is $2R\sin\frac\theta2$, so $U=\frac{kq^2}{2R\sin(\theta/2)}$ with $k=\frac1{4\pi\varepsilon_0}$. The equilibrium is $\theta=\pi$.
   With $\theta=\pi+\varphi$: $\sin\frac\theta2=\cos\frac\varphi2\approx1-\frac{\varphi^2}{8}$, so $U\approx\frac{kq^2}{2R}\left(1+\frac{\varphi^2}{8}\right)$.

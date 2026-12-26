@@ -5,7 +5,7 @@ topic: peptides
 type: single
 difficulty: medium
 difficulty_reason: The name fixes which carboxyl of aspartic acid forms the amide (the alpha one), which residue is N-terminal, and which carboxyl is the methyl ester.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Asp-Phe-OMe: aspartyl alpha-carboxyl in the amide, side-chain COOH free, phenylalanine as methyl ester.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   "Aspartyl phenylalanine" means aspartic acid is the N-terminal residue: its free $\ce{NH2}$ stays, and its $\alpha$-carboxyl forms the peptide bond with the $\ce{NH2}$ of phenylalanine. "Methyl ester" refers to the C-terminal carboxyl, the one on phenylalanine, so it is $\ce{CO2Me}$. The side-chain $\ce{CH2COOH}$ of aspartic acid stays free.
   (A) uses the side-chain carboxyl for the amide; (C) has the residues reversed; (D) esterifies the aspartyl side chain and leaves phenylalanine as a free acid. Only (B) fits. The answer is (B).

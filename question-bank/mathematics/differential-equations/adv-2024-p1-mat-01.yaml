@@ -5,7 +5,7 @@ topic: linear-differential-equations
 type: single
 difficulty: medium
 difficulty_reason: The limit has to be recognised as a derivative ratio (L'Hospital in $t$) before it becomes a linear first-order equation.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'L''Hospital in t gives f'' - (10/x) f = -9/x^2; integrating factor x^-10 gives f = 9/(11x) + C x^10, and f(1) = 2 gives C = 13/11.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Both numerator and denominator vanish at $t=x$, so differentiate with respect to $t$:
   $$\frac{10x^9f(x)-x^{10}f'(x)}{9x^8}=1\Rightarrow 10xf(x)-x^2f'(x)=9\Rightarrow f'(x)-\frac{10}{x}f(x)=-\frac{9}{x^2}.$$

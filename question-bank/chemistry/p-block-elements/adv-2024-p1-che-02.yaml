@@ -5,7 +5,7 @@ topic: oxoacids-of-nitrogen
 type: single
 difficulty: easy
 difficulty_reason: Recall of the disproportionation of nitrous acid, checked by balancing oxidation states.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: '3HNO2 -> HNO3 + 2NO + H2O; N goes from +3 to +5 and +2.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Nitrogen in $\ce{HNO2}$ is $+3$. It disproportionates to $+5$ (nitrate) and $+2$ (nitric oxide):
   $$\ce{3HNO2 + H2O -> H3O+ + NO3- + 2NO}$$

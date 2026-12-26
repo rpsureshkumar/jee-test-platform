@@ -5,7 +5,7 @@ topic: laws-of-logarithms
 type: numerical
 difficulty: easy
 difficulty_reason: Both logarithms are rational once $a=18^{1/2}$ and $b=1080^{-1/6}$ are seen; then a 2 by 2 linear system.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,7 +31,12 @@ answer:
   - 8
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '8'
+  method: 'log_a 18^(5/4) = 5/2 and b = 1080^(-1/6) gives log_b sqrt1080 = -3; solving 3x + 2y = 5/2, 2x - y = -3 gives x = -1/2, y = 2.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $a=\sqrt{18}=18^{1/2}$, so $\log_a 18^{5/4}=\frac{5/4}{1/2}=\frac52$.
   $b=\left(5\cdot6^3\right)^{-1/6}=1080^{-1/6}$, so $\log_b 1080^{1/2}=\frac{1/2}{-1/6}=-3$.

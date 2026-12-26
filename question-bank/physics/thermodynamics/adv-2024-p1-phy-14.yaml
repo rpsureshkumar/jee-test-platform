@@ -5,7 +5,7 @@ topic: cyclic-processes
 type: single
 difficulty: medium
 difficulty_reason: The cycle is drawn on a P-T diagram, so the vertical sides are isothermal and the horizontal sides isobaric; signs of work on each leg must be kept.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -57,7 +57,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Horizontal legs of the P-T rectangle are isobaric and vertical legs isothermal; net work -2RT0 ln2, dU(JK) = 3RT0, Q(KL) = -3RT0 ln2, dU(MJ) = 0.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   JK: isobaric at $P_0$, $T_0\to3T_0$: $W=2\mathcal RT_0$, $\Delta U=\frac32\mathcal R\cdot2T_0=3\mathcal RT_0$.
   KL: isothermal at $3T_0$, $P_0\to2P_0$: $\Delta U=0$, $Q=W=3\mathcal RT_0\ln\frac{P_0}{2P_0}=-3\mathcal RT_0\ln2$.

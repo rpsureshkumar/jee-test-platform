@@ -5,7 +5,7 @@ topic: metal-carbonyls
 type: numerical
 difficulty: medium
 difficulty_reason: Isoelectronic here means the same metal electron count as $\ce{Ni(CO)4}$ (18 valence electrons, 36 by EAN), and the anion charges must be counted.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,7 +31,12 @@ answer:
   - 3
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '3'
+  method: 'First count by total electrons gave 1 ([Cr(CO)4]4- only). Re-solved by metal valence electron count (18, as in Ni(CO)4): Fe(CO)5, [Co(CO)3]3- and [Cr(CO)4]4-, which is the key''s reading of isoelectronic.'
+  minutes: 8
+  result: 'Matches the official final key (3). Strictly, total electron counts would give 1; the solution states the valence-electron reading the key uses.'
+  date: 2026-12-26
 solution: |
   Count the electrons on the metal: atomic number, plus the charge of an anion, plus 2 per CO. $\ce{Ni(CO)4}$: $28+8=36$.
   $\ce{V(CO)6}$ $23+12=35$; $\ce{Cr(CO)5}$ $24+10=34$; $\ce{Cu(CO)3}$ $29+6=35$; $\ce{Mn(CO)5}$ $25+10=35$; $\ce{Fe(CO)5}$ $26+10=36$; $\ce{[Co(CO)3]^3-}$ $27+3+6=36$; $\ce{[Cr(CO)4]^4-}$ $24+4+8=36$; $\ce{Ir(CO)3}$ $77+6=83$.

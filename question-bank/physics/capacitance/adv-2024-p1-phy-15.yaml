@@ -5,7 +5,7 @@ topic: combination-of-capacitors
 type: single
 difficulty: medium
 difficulty_reason: Each connection must be reduced to adjacent-gap capacitors between labelled nodes before combining.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Three gap capacitors C0 combined by node: C0/3, C0/2, C0 in series with 2C0 = 2C0/3, all three in parallel = 3C0.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Each of the three gaps is a capacitor $C_0$: gap 1 ($S_1S_2$), gap 2 ($S_2S_3$), gap 3 ($S_3S_4$).
   (P) Three in series: $C_0/3$ (3).

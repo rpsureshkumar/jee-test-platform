@@ -5,7 +5,7 @@ topic: refraction-at-spherical-surfaces
 type: multiple
 difficulty: medium
 difficulty_reason: The image returns onto the object only when the rays fall normally on the plane mirror, i.e. are parallel after the curved liquid-glass surface; the flat liquid surface must be included.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B)'
+  method: 'Object in air above the liquid level through P; flat surface then curved liquid-glass surface must send rays parallel onto the mirror: h = 9/(1.6 - n) cm, giving 50 and 36 cm.'
+  minutes: 10
+  result: 'Matches the official final key. Needs the base taken as thin, with O in air above the liquid level through P, as the solution states.'
+  date: 2026-12-26
 solution: |
   The thickness PT of the base is taken as negligible, so $h$ is the distance of O above P. The image falls back on O when the rays reach the plane mirror STU normally, i.e. travel parallel to the axis inside the glass.
   Flat surface air to liquid at P: object at distance $h$ gives a virtual image at $nh$ above P.

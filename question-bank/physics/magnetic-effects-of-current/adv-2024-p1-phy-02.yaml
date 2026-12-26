@@ -5,7 +5,7 @@ topic: amperes-law
 type: single
 difficulty: medium
 difficulty_reason: The line integral of the field of a long wire depends only on the angle swept about the wire, which must be read from the two end points.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'The integral is mu0 I/(2 pi) times the angle swept about the wire: from 150 deg to 45 deg, 7 pi/12, giving 7 mu0 I/24.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\vec B=\frac{\mu_0I}{2\pi\rho}\hat\phi$ and $\vec{dl}\cdot\hat\phi=\rho\,d\phi$, so $\int\vec B\cdot\vec{dl}=\frac{\mu_0I}{2\pi}\Delta\phi$ for any path that does not wind round the wire.
   The start point $(-\sqrt3a,a)$ is at azimuth $150^\circ$, the end point $(a,a)$ at $45^\circ$. The straight segment (at $y=a$) sweeps $|\Delta\phi|=105^\circ=\frac{7\pi}{12}$.

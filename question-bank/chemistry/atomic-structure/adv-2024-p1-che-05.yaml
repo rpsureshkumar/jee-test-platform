@@ -5,7 +5,7 @@ topic: bohr-model
 type: multiple
 difficulty: easy
 difficulty_reason: Direct statements about the uncertainty principle, the zero of energy and the $n$-dependence of Bohr velocity.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Bohr velocity varies as Z/n and falls with n; the other three statements are standard.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   (A) True. A definite path needs exact position and momentum together, which the uncertainty principle forbids.
   (B) True. A free electron at infinite distance has zero energy; every bound state, including $2s$, has negative energy.

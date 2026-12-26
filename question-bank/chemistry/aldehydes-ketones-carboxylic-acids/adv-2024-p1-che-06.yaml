@@ -5,7 +5,7 @@ topic: ozonolysis-and-iodoform
 type: multiple
 difficulty: medium
 difficulty_reason: Four linked identifications (cumene process, trichlorination of acetone, haloform cleavage, dry distillation of calcium acetate) before the statements can be judged.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (D)'
+  method: 'P acetone, Q CH3COCCl3, R CHCl3, S calcium acetate. Chloretone, phosgene and dry distillation to acetone are right; aqueous NaOH gives CHCl3 and acetate, not option C''s products.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Cumene hydroperoxide cleaves to phenol and acetone, so **P** is $\ce{CH3COCH3}$. Three equivalents of $\ce{Cl2}$ chlorinate one methyl fully: **Q** is $\ce{CH3COCCl3}$. Base cleaves it (haloform): **R** is $\ce{CHCl3}$ and **S** is $\ce{(CH3COO)2Ca}$.
   (A) True. $\ce{CCl3-}$ from chloroform and KOH adds to acetone, giving $\ce{(CH3)2C(OH)CCl3}$ (chloretone) after acidification.

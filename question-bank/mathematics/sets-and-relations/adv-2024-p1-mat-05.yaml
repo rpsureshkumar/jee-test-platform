@@ -5,7 +5,7 @@ topic: number-sets
 type: multiple
 difficulty: medium
 difficulty_reason: Each statement needs a different idea (closure of $\mathbb Z[\sqrt2]$, $(\sqrt2-1)^n\to0$, growth, irrationality of $\sqrt2$).
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C), (D)'
+  method: 'S is closed under products; (sqrt2-1)^n tends to 0 so B fails; (1+sqrt2)^n grows; e^(i pi(a+b sqrt2)) is an integer only when sin is 0, i.e. b = 0.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   (A) True. $a=a+0\sqrt2\in S$, and $S$ is closed under multiplication, so every power of $\pm1+\sqrt2$ lies in $S$.
   (B) False. $0<\sqrt2-1<1$, so $(\sqrt2-1)^n\to0$ and some power lies in $\left(0,\frac1{2024}\right)$.

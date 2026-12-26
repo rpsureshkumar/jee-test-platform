@@ -5,7 +5,7 @@ topic: conductometric-titrations
 type: single
 difficulty: medium
 difficulty_reason: The slope before the end point comes from which ion replaces which (using the given $\Lambda_0$ values); after it, from whether the excess titrant is a strong or weak electrolyte.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -58,7 +58,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Before the end point the ion replaced sets the slope (Cl- 7.6 to NO3- 7.2, Ag+ 6.2 to K+ 7.4, OH- to Cl-, OH- to acetate); after it, strong electrolyte rises and acetic acid stays flat.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The titrant is concentrated, so dilution is negligible; before the end point the precipitated or neutralised ion is replaced by another.
   (P) $\ce{Cl-}$ (7.6) is replaced by $\ce{NO3-}$ (7.2): a slight fall, then a rise from excess $\ce{AgNO3}$. Graph (3).

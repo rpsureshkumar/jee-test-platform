@@ -5,7 +5,7 @@ topic: bohr-model
 type: multiple
 difficulty: medium
 difficulty_reason: The Bohr rule must be applied to a linear (spring-like) central force; for this force the potential energy equals the kinetic energy, which catches the factor in (D).
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'm v^2/r = k r gives omega = sqrt(k/m); L = r^2 sqrt(mk) = n hbar; E = k r^2 = n hbar sqrt(k/m), twice option D.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\frac{mv^2}{r}=kr$ gives $v=r\sqrt{k/m}$, i.e. angular speed $\omega=\sqrt{k/m}$ for every orbit. So (C) is true, since $\frac{L}{mr^2}=\omega$.
   $L=mvr=r^2\sqrt{mk}=n\hbar\Rightarrow r^2=\frac{n\hbar}{\sqrt{mk}}$: (A) true.

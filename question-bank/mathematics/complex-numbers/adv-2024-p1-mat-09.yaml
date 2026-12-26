@@ -5,7 +5,7 @@ topic: roots-of-polynomials
 type: numerical
 difficulty: easy
 difficulty_reason: The cubic is $f'(x)$; a conjugate pair of roots fixes $a$ and $b$, and the quartic then factors.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 20
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '20'
+  method: 'The cubic is f''(x) = x(4x^2 + 3ax + 2b) with roots +-i sqrt3, so a = 0, b = 6, c = -16; f = (x^2 + 8)(x^2 - 2), sum of |roots|^2 = 8 + 8 + 2 + 2.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $4x^3+3ax^2+2bx=x(4x^2+3ax+2b)$. The quadratic has real coefficients and root $i\sqrt3$, so its roots are $\pm i\sqrt3$: sum $0\Rightarrow a=0$, product $\frac{2b}{4}=3\Rightarrow b=6$.
   $f(1)=1+6+c=-9\Rightarrow c=-16$, so $f(x)=x^4+6x^2-16=(x^2+8)(x^2-2)$.

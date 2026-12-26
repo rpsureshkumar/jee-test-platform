@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: multiple
 difficulty: medium
 difficulty_reason: Both sets turn out to be parallel planes 10 apart; the rectangle and square statements then reduce to side lengths of at least 10.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C), (D)'
+  method: 'S is the plane 3x + 4z = 105/2 and T is 3x + 4z = 5/2, parallel and 10 apart; rectangles of perimeter 48 need cross sides of length at least 10, so a 12 by 12 square also fits.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   For $X=(x,y,z)$: $|X-P|^2-|X-Q|^2=2X\cdot(Q-P)+|P|^2-|Q|^2=2(3x+4z)+14-69$.
   So $S$ is the plane $3x+4z=\frac{105}{2}$ and $T$ is the plane $3x+4z=\frac52$. They are parallel, at distance $\frac{50}{5}=10$.

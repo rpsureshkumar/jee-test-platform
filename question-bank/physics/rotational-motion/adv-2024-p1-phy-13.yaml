@@ -5,7 +5,7 @@ topic: angular-impulse
 type: numerical
 difficulty: hard
 difficulty_reason: The string can only give a radial impulse, so linear and angular impulse must both match rigid rotation about O; the point found is the centre of percussion about O.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,7 +31,12 @@ answer:
   - 18
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '18'
+  method: 'Rigid rotation about O: P = m omega (3L/2) and P x = (mL^2/12) omega, so x = L/18 beyond the mid-point, away from O.'
+  minutes: 7
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The rod's centre is at $\frac{3L}{2}$ from O. For rigid rotation about O with angular speed $\omega$, and with the string giving only a radial impulse:
   Linear impulse (perpendicular to the rod): $P=m\omega\cdot\frac{3L}{2}$.

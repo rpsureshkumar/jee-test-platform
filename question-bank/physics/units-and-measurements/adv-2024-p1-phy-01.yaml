@@ -5,7 +5,7 @@ topic: dimensional-analysis
 type: single
 difficulty: easy
 difficulty_reason: The fine-structure combination $e^2/(\varepsilon_0hc)$ is dimensionless, and every power of it is too.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'e^2/(eps0 h c) is the dimensionless fine-structure combination; its n-th power gives (2n, -n, -n, -n).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $\frac{e^2}{4\pi\varepsilon_0 r}$ is an energy and $\frac{hc}{\lambda}$ is an energy, so $\frac{e^2}{\varepsilon_0}$ and $hc$ both have dimensions of energy times length. Hence $\frac{e^2}{\varepsilon_0hc}$ is dimensionless, and so is its $n$-th power $e^{2n}\varepsilon_0^{-n}h^{-n}c^{-n}$.
   Check of uniqueness in $M,L,T,A$: $[e]=AT$, $[\varepsilon_0]=M^{-1}L^{-3}T^4A^2$, $[h]=ML^2T^{-1}$, $[c]=LT^{-1}$. Matching $A$: $\alpha+2\beta=0$; $M$: $-\beta+\gamma=0$; $L$: $-3\beta+2\gamma+\delta=0$. So $\beta=\gamma=\delta=-\alpha/2$, giving $(2n,-n,-n,-n)$.

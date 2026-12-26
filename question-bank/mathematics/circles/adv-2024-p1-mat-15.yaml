@@ -5,7 +5,7 @@ topic: tangents-to-a-circle
 type: single
 difficulty: easy
 difficulty_reason: Tangency gives $r=\alpha/\sqrt5$; the point of contact is the foot of the perpendicular and $B_1$ is its reflection in the centre.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'r = alpha/sqrt5 and alpha + r = 5 + sqrt5 give alpha = 5, r = sqrt5; foot of perpendicular A1 = (2, 4); B1 = (-2, 6).'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   The distance from $(0,\alpha)$ to $2x-y=0$ is $\frac{\alpha}{\sqrt5}=r$. Then $\alpha+r=\alpha\cdot\frac{\sqrt5+1}{\sqrt5}=5+\sqrt5=\sqrt5(\sqrt5+1)$, so $\alpha=5$ and $r=\sqrt5$.
   $A_1$ is the foot of the perpendicular from $(0,5)$ to $2x-y=0$: $(0,5)-\frac{2\cdot0-5}{5}(2,-1)=(2,4)$.

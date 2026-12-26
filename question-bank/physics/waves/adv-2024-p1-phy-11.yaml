@@ -5,7 +5,7 @@ topic: doppler-effect
 type: numerical
 difficulty: easy
 difficulty_reason: The approach case gives the ratio $(c+v)/(c-v)$, and the recession case is its reciprocal.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,7 +31,12 @@ answer:
   - 200
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '200'
+  method: '(c + v)/(c - v) = 6/5 from Case 1; Case 2 is the reciprocal: 240 x 5/6.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   With sound speed $c$, Case 1: $240\cdot\frac{c+v}{c-v}=288$, so $\frac{c+v}{c-v}=\frac65$.
   Case 2: $n=240\cdot\frac{c-v}{c+v}=240\cdot\frac56=200$.

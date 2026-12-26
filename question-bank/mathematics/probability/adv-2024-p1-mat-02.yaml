@@ -5,7 +5,7 @@ topic: bayes-theorem
 type: single
 difficulty: easy
 difficulty_reason: One unknown; the given conditional probability is a direct Bayes ratio.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'With k = P(knows), P(guess | correct) = ((1-k)/2)/((1+k)/2) = 1/6, so k = 5/7.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Let $k$ be the probability that the student knows the answer. Then $P(\text{correct})=k+\frac{1-k}{2}=\frac{1+k}{2}$ and $P(\text{guessed}\cap\text{correct})=\frac{1-k}{2}$.
   $$P(\text{guessed}\mid\text{correct})=\frac{1-k}{1+k}=\frac16\Rightarrow 6-6k=1+k\Rightarrow k=\frac57.$$

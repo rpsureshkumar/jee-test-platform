@@ -5,7 +5,7 @@ topic: trigonometric-identities
 type: single
 difficulty: medium
 difficulty_reason: The four products collapse to $\cos\frac x2+\sin\frac x2$ only after grouping them as compound-angle formulas; the sign of the half-angle sum must be fixed from the quadrant.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Grouping as compound angles gives cos(x/2) + sin(x/2); its square is 1 + sin x = 1 + sqrt11/6 and it is positive, so (sqrt11 + 1)/(2 sqrt3).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Write $a=\frac{11x}{2}$, $b=6x$. The expression is
   $$(\cos a\cos b+\sin a\sin b)+(\sin b\cos a-\cos b\sin a)=\cos(b-a)+\sin(b-a)=\cos\frac x2+\sin\frac x2.$$

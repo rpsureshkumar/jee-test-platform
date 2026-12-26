@@ -5,7 +5,7 @@ topic: reaction-mechanism
 type: numerical
 difficulty: easy
 difficulty_reason: Rate from the slow step, with the intermediate removed using the fast pre-equilibrium.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -35,7 +35,12 @@ answer:
   - 3
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '3'
+  method: 'Rate = k2 K [NO]^2 [H2] from the slow step and the pre-equilibrium.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Rate $=k_2[\ce{N2O2}][\ce{H2}]$. From the fast equilibrium, $[\ce{N2O2}]=\frac{k_1}{k_{-1}}[\ce{NO}]^2$, so
   $$\text{Rate}=\frac{k_1k_2}{k_{-1}}[\ce{NO}]^2[\ce{H2}].$$

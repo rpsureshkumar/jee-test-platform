@@ -5,7 +5,7 @@ topic: vsepr-theory
 type: single
 difficulty: easy
 difficulty_reason: Electron-pair counts on xenon for four standard compounds; the List-II wording names the electron-pair geometry.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Electron-pair geometry and lone pairs: XeF2 tbp 3, XeF4 octahedral 2, XeO3 tetrahedral 1, XeO3F2 tbp 0.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   Xe has 8 valence electrons; each F uses one and each (double-bonded) O uses two.
   (P) $\ce{XeF2}$: 2 bond pairs, 3 lone pairs, 5 pairs: trigonal bipyramidal, three lone pairs (5).

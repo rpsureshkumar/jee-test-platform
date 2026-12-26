@@ -5,7 +5,7 @@ topic: systems-of-linear-equations
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the condition $a>0$, $ac>b^2$ for a positive definite quadratic form, then determinant checks for both systems.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (C), (D)'
+  method: 'Positive definite form: a > 0 and ac > b^2. A fails (12 < 49/4); B gives b^2 < 1/4; both systems have determinants ac - b^2 > 0 and (a+1)(c+1) - b^2 > 0.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
 solution: |
   $ax^2+2bxy+cy^2>0$ for all $(x,y)\neq(0,0)$ exactly when $a>0$ and $ac-b^2>0$.
   (A) False: $2\cdot6-\frac{49}{4}=-\frac14<0$.
