@@ -1,0 +1,56 @@
+id: adv-2024-p1-che-17
+subject: Chemistry
+chapter: alcohols-phenols-ethers
+topic: phenols
+type: single
+difficulty: hard
+difficulty_reason: Four aromatic sequences with directing effects, a sulfonic acid blocking group and a Hofmann degradation; each nitration pattern must be followed.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 30
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  **List-I** contains various reaction sequences and **List-II** contains different phenolic compounds. Match each entry in **List-I** with the appropriate entry in **List-II** and choose the correct option.
+media:
+- file: media/adv-2024-p1-che-17/lists.png
+  alt: 'List-I. (P) benzenesulfonic acid: i) molten NaOH, H3O+; ii) conc. HNO3. (Q) nitrobenzene: i) conc. HNO3/conc. H2SO4; ii) Sn/HCl; iii) NaNO2/HCl, 0-5 C; iv) H2O; v) conc. HNO3/conc. H2SO4. (R) benzene-1,3-diol (resorcinol): i) conc. H2SO4; ii) conc. HNO3; iii) H3O+, heat. (S) toluene: i) a) KMnO4/KOH, heat, b) H3O+; ii) conc. HNO3/conc. H2SO4, heat; iii) a) SOCl2, b) NH3; iv) Br2, NaOH; v) NaNO2/HCl, 0-5 C; vi) H2O. List-II. (1) 3,5-dinitrophenol. (2) 2,4-dinitrophenol. (3) 2,4,6-trinitrophenol. (4) 2-nitrobenzene-1,3-diol. (5) 2,4,6-trinitrobenzene-1,3-diol.'
+options:
+- key: A
+  text: P-2, Q-3, R-4, S-5
+- key: B
+  text: P-2, Q-3, R-5, S-1
+- key: C
+  text: P-3, Q-5, R-4, S-1
+- key: D
+  text: P-3, Q-2, R-5, S-4
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'P picric acid; Q via m-phenylenediamine to resorcinol then trinitration; R sulfonic acid blocking gives 2-nitroresorcinol; S via 3,5-dinitrobenzamide and Hofmann to 3,5-dinitrophenol.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  (P) Alkali fusion gives phenol; concentrated nitric acid nitrates all ortho and para positions: picric acid, 2,4,6-trinitrophenol (3).
+  (Q) Nitration gives 1,3-dinitrobenzene; Sn/HCl gives benzene-1,3-diamine; double diazotisation and warming with water give resorcinol; nitration at the three positions activated by both OH groups gives 2,4,6-trinitrobenzene-1,3-diol (5).
+  (R) Sulfonation blocks positions 4 and 6 of resorcinol; nitration then goes to C2, between the OH groups; heating with dilute acid removes the sulfonic acid groups: 2-nitrobenzene-1,3-diol (4).
+  (S) Oxidation gives benzoic acid; nitration with heat gives 3,5-dinitrobenzoic acid; the amide undergoes Hofmann degradation to 3,5-dinitroaniline; diazotisation and hydrolysis give 3,5-dinitrophenol (1).
+  The answer is (C).
+original: null
+variant_of: null

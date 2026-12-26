@@ -1,0 +1,54 @@
+id: adv-2024-p1-che-07
+subject: Chemistry
+chapter: chemical-bonding
+topic: octet-rule
+type: multiple
+difficulty: easy
+difficulty_reason: Sort twelve molecules into octet-obeying, odd-electron, electron-deficient and expanded-octet cases.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 22
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  The option(s) in which at least three molecules follow Octet Rule is(are)
+media: []
+options:
+- key: A
+  text: $\ce{CO2}$, $\ce{C2H4}$, $\ce{NO}$ and $\ce{HCl}$
+- key: B
+  text: $\ce{NO2}$, $\ce{O3}$, $\ce{HCl}$ and $\ce{H2SO4}$
+- key: C
+  text: $\ce{BCl3}$, $\ce{NO}$, $\ce{NO2}$ and $\ce{H2SO4}$
+- key: D
+  text: $\ce{CO2}$, $\ce{BCl3}$, $\ce{O3}$ and $\ce{C2H4}$
+answer:
+  key_text: (A), (D)
+  status: ok
+  accepted:
+  - - A
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (D)'
+  method: 'Octet followed by CO2, C2H4, HCl, O3; not by NO, NO2, BCl3 or H2SO4.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Follow the octet rule (H with its duet): $\ce{CO2}$, $\ce{C2H4}$, $\ce{HCl}$, $\ce{O3}$.
+  Do not: $\ce{NO}$ and $\ce{NO2}$ (odd electron), $\ce{BCl3}$ (six electrons on B), $\ce{H2SO4}$ (twelve electrons round S in its usual structure).
+  (A) 3 of 4: true. (B) 2: false. (C) 0: false. (D) 3: true.
+  The answer is (A), (D).
+original: null
+variant_of: null

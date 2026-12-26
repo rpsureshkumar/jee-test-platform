@@ -1,0 +1,60 @@
+id: adv-2024-p1-mat-07
+subject: Mathematics
+chapter: three-dimensional-geometry
+topic: lines-and-planes
+type: multiple
+difficulty: medium
+difficulty_reason: Both sets turn out to be parallel planes 10 apart; the rectangle and square statements then reduce to side lengths of at least 10.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $\mathbb R^3$ denote the three-dimensional space. Take two points $P=(1,2,3)$ and $Q=(4,2,7)$. Let $dist(X,Y)$ denote the distance between two points $X$ and $Y$ in $\mathbb R^3$. Let
+  $$S=\left\{X\in\mathbb R^3:(dist(X,P))^2-(dist(X,Q))^2=50\right\}\quad\text{and}$$
+  $$T=\left\{Y\in\mathbb R^3:(dist(Y,Q))^2-(dist(Y,P))^2=50\right\}.$$
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: There is a triangle whose area is 1 and all of whose vertices are from $S$.
+- key: B
+  text: There are two distinct points $L$ and $M$ in $T$ such that each point on the line segment $LM$ is also in $T$.
+- key: C
+  text: There are infinitely many rectangles of perimeter 48, two of whose vertices are from $S$ and the other two vertices are from $T$.
+- key: D
+  text: There is a square of perimeter 48, two of whose vertices are from $S$ and the other two vertices are from $T$.
+answer:
+  key_text: (A), (B), (C), (D)
+  status: ok
+  accepted:
+  - - A
+    - B
+    - C
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (C), (D)'
+  method: 'S is the plane 3x + 4z = 105/2 and T is 3x + 4z = 5/2, parallel and 10 apart; rectangles of perimeter 48 need cross sides of length at least 10, so a 12 by 12 square also fits.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  For $X=(x,y,z)$: $|X-P|^2-|X-Q|^2=2X\cdot(Q-P)+|P|^2-|Q|^2=2(3x+4z)+14-69$.
+  So $S$ is the plane $3x+4z=\frac{105}{2}$ and $T$ is the plane $3x+4z=\frac52$. They are parallel, at distance $\frac{50}{5}=10$.
+  (A) True: a plane contains triangles of every area. (B) True: a plane contains every segment joining two of its points.
+  (C), (D) True: take a rectangle with two vertices on each plane, the sides joining the planes crossing between them. Those sides only need length $\geq10$, so sides $\ell$ and $24-\ell$ with $10\le\ell\le14$ (and every orientation) give infinitely many rectangles of perimeter 48, including the square of side 12.
+  The answer is (A), (B), (C), (D).
+original: null
+variant_of: null

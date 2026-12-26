@@ -1,0 +1,75 @@
+id: adv-2024-p1-che-14
+subject: Chemistry
+chapter: electrochemistry
+topic: conductometric-titrations
+type: single
+difficulty: medium
+difficulty_reason: The slope before the end point comes from which ion replaces which (using the given $\Lambda_0$ values); after it, from whether the excess titrant is a strong or weak electrolyte.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  In a conductometric titration, small volume of titrant of higher concentration is added stepwise to a larger volume of titrate of much lower concentration, and the conductance is measured after each addition.
+
+  The limiting ionic conductivity ($\Lambda_0$) values (in $\mathrm{mS\,m^2\,mol^{-1}}$) for different ions in aqueous solutions are given below:
+
+  | Ions | $\ce{Ag+}$ | $\ce{K+}$ | $\ce{Na+}$ | $\ce{H+}$ | $\ce{NO3-}$ | $\ce{Cl-}$ | $\ce{SO4^2-}$ | $\ce{OH-}$ | $\ce{CH3COO-}$ |
+  |---|---|---|---|---|---|---|---|---|---|
+  | $\Lambda_0$ | 6.2 | 7.4 | 5.0 | 35.0 | 7.2 | 7.6 | 16.0 | 19.9 | 4.1 |
+
+  For different combinations of titrates and titrants given in **List-I**, the graphs of 'conductance' versus 'volume of titrant' are given in **List-II**.
+
+  Match each entry in **List-I** with the appropriate entry in **List-II** and choose the correct option.
+
+  **List-I**
+  - (P) Titrate: KCl; Titrant: $\ce{AgNO3}$
+  - (Q) Titrate: $\ce{AgNO3}$; Titrant: KCl
+  - (R) Titrate: NaOH; Titrant: HCl
+  - (S) Titrate: NaOH; Titrant: $\ce{CH3COOH}$
+
+  **List-II**: graphs (1) to (5) in the figure.
+media:
+- file: media/adv-2024-p1-che-14/graphs.svg
+  alt: 'Five sketches of conductance against volume of titrant. (1) a small dip, a slow rise, then a steep rise. (2) a steep fall to a minimum, then a steep rise. (3) a slight fall, then a moderate rise. (4) a slow rise, then a steep rise. (5) a steep fall, then a flat line.'
+options:
+- key: A
+  text: P-4, Q-3, R-2, S-5
+- key: B
+  text: P-2, Q-4, R-3, S-1
+- key: C
+  text: P-3, Q-4, R-2, S-5
+- key: D
+  text: P-4, Q-3, R-2, S-1
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Before the end point the ion replaced sets the slope (Cl- 7.6 to NO3- 7.2, Ag+ 6.2 to K+ 7.4, OH- to Cl-, OH- to acetate); after it, strong electrolyte rises and acetic acid stays flat.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  The titrant is concentrated, so dilution is negligible; before the end point the precipitated or neutralised ion is replaced by another.
+  (P) $\ce{Cl-}$ (7.6) is replaced by $\ce{NO3-}$ (7.2): a slight fall, then a rise from excess $\ce{AgNO3}$. Graph (3).
+  (Q) $\ce{Ag+}$ (6.2) is replaced by $\ce{K+}$ (7.4): a slow rise, then a steeper rise from excess KCl. Graph (4).
+  (R) $\ce{OH-}$ (19.9) is replaced by $\ce{Cl-}$ (7.6): a steep fall, then a steep rise from excess $\ce{H+}$ and $\ce{Cl-}$. Graph (2).
+  (S) $\ce{OH-}$ is replaced by $\ce{CH3COO-}$ (4.1): a steep fall; after the end point acetic acid barely ionises (common ion), so the line is flat. Graph (5).
+  The answer is (C).
+original: null
+variant_of: null

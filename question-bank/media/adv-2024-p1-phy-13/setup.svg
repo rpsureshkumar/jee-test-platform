@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300" font-family="Times New Roman, serif" font-size="16">
+  <title>Top view: rod and string in line, pivot O, impulse P at distance x from the rod's mid-point</title>
+  <rect x="1" y="1" width="318" height="298" fill="none" stroke="#888"/>
+  <circle cx="200" cy="150" r="135" fill="none" stroke="#000" stroke-dasharray="6 5"/>
+  <line x1="65" y1="150" x2="132" y2="150" stroke="#000" stroke-width="5"/>
+  <line x1="132" y1="150" x2="200" y2="150" stroke="#000" stroke-width="1.2"/>
+  <circle cx="200" cy="150" r="3.5" fill="#000"/>
+  <text x="206" y="168">O</text>
+  <g stroke="#000" stroke-width="1">
+    <line x1="65" y1="118" x2="65" y2="146" stroke-dasharray="3 2"/>
+    <line x1="132" y1="118" x2="132" y2="146" stroke-dasharray="3 2"/>
+    <line x1="200" y1="118" x2="200" y2="146" stroke-dasharray="3 2"/>
+    <line x1="65" y1="128" x2="200" y2="128"/>
+  </g>
+  <path d="M71 125 L65 128 L71 131 M126 125 L132 128 L126 131 M138 125 L132 128 L138 131 M194 125 L200 128 L194 131" fill="none" stroke="#000"/>
+  <text x="94" y="122" font-style="italic">L</text>
+  <text x="162" y="122" font-style="italic">L</text>
+  <line x1="86" y1="185" x2="86" y2="157" stroke="#d00" stroke-width="3"/>
+  <path d="M80 160 L86 152 L92 160 Z" fill="#d00"/>
+  <text x="70" y="182" font-style="italic">P</text>
+  <g stroke="#000" stroke-width="1">
+    <line x1="86" y1="186" x2="86" y2="212" stroke-dasharray="3 2"/>
+    <line x1="98.5" y1="154" x2="98.5" y2="212" stroke-dasharray="3 2"/>
+    <line x1="70" y1="207" x2="86" y2="207"/>
+    <line x1="98.5" y1="207" x2="114" y2="207"/>
+  </g>
+  <path d="M80 204 L86 207 L80 210 M104.5 204 L98.5 207 L104.5 210" fill="none" stroke="#000"/>
+  <text x="88" y="228" font-style="italic">x</text>
+  <text x="104" y="240" font-size="13">mid-point of rod</text>
+</svg>

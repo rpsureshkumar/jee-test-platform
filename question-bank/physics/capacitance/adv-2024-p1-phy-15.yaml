@@ -1,0 +1,72 @@
+id: adv-2024-p1-phy-15
+subject: Physics
+chapter: capacitance
+topic: combination-of-capacitors
+type: single
+difficulty: medium
+difficulty_reason: Each connection must be reduced to adjacent-gap capacitors between labelled nodes before combining.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Four identical thin, square metal sheets, $S_1$, $S_2$, $S_3$ and $S_4$, each of side $a$ are kept parallel to each other with equal distance $d\ (\ll a)$ between them, as shown in the figure. Let $C_0=\varepsilon_0a^2/d$, where $\varepsilon_0$ is the permittivity of free space.
+
+  Match the quantities mentioned in List-I with their values in List-II and choose the correct option.
+
+  **List-I**
+  - (P) The capacitance between $S_1$ and $S_4$, with $S_2$ and $S_3$ not connected, is
+  - (Q) The capacitance between $S_1$ and $S_4$, with $S_2$ shorted to $S_3$, is
+  - (R) The capacitance between $S_1$ and $S_3$, with $S_2$ shorted to $S_4$, is
+  - (S) The capacitance between $S_1$ and $S_2$, with $S_3$ shorted to $S_1$, and $S_2$ shorted to $S_4$, is
+
+  **List-II**
+  - (1) $3C_0$
+  - (2) $C_0/2$
+  - (3) $C_0/3$
+  - (4) $2C_0/3$
+  - (5) $2C_0$
+media:
+- file: media/adv-2024-p1-phy-15/setup.svg
+  alt: Four parallel square sheets S1, S2, S3 and S4 of side a, one behind the other, with gap d between neighbours.
+options:
+- key: A
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 4; S $\to$ 5
+- key: B
+  text: P $\to$ 2; Q $\to$ 3; R $\to$ 2; S $\to$ 1
+- key: C
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 4; S $\to$ 1
+- key: D
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 2; S $\to$ 5
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Three gap capacitors C0 combined by node: C0/3, C0/2, C0 in series with 2C0 = 2C0/3, all three in parallel = 3C0.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Each of the three gaps is a capacitor $C_0$: gap 1 ($S_1S_2$), gap 2 ($S_2S_3$), gap 3 ($S_3S_4$).
+  (P) Three in series: $C_0/3$ (3).
+  (Q) Gap 2 is shorted; gaps 1 and 3 in series: $C_0/2$ (2).
+  (R) Node $N=\{S_2,S_4\}$. Gap 1 joins $S_1$ to $N$; gaps 2 and 3 both join $N$ to $S_3$ ($2C_0$). Series: $\frac{C_0\cdot2C_0}{3C_0}=\frac{2C_0}{3}$ (4).
+  (S) Nodes $A=\{S_1,S_3\}$ and $B=\{S_2,S_4\}$. All three gaps join $A$ to $B$: $3C_0$ (1).
+  The answer is (C).
+original: null
+variant_of: null

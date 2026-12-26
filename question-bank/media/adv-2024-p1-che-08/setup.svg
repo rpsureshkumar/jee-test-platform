@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="270" viewBox="0 0 360 270" font-family="Arial, Helvetica, sans-serif" font-size="16">
+  <title>V-T diagram: X (335 K, 10 L) to Y (335 K, 20 L) to Z (415 K, 20 L)</title>
+  <defs>
+    <marker id="ax" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#000"/></marker>
+  </defs>
+  <line x1="80" y1="210" x2="340" y2="210" stroke="#000" stroke-width="1.5" marker-end="url(#ax)"/>
+  <line x1="80" y1="210" x2="80" y2="10" stroke="#000" stroke-width="1.5" marker-end="url(#ax)"/>
+  <g stroke="#000" stroke-dasharray="5 4">
+    <line x1="80" y1="75" x2="345" y2="75"/>
+    <line x1="80" y1="142" x2="340" y2="142"/>
+    <line x1="148" y1="142" x2="148" y2="210"/>
+    <line x1="280" y1="75" x2="280" y2="210"/>
+  </g>
+  <line x1="148" y1="142" x2="148" y2="75" stroke="#000" stroke-width="2"/>
+  <line x1="148" y1="75" x2="280" y2="75" stroke="#000" stroke-width="2"/>
+  <path d="M143 112 L148 102 L153 112" fill="none" stroke="#000" stroke-width="1.5"/>
+  <path d="M208 70 L218 75 L208 80" fill="none" stroke="#000" stroke-width="1.5"/>
+  <g fill="#fff" stroke="#000" stroke-width="1.5">
+    <circle cx="148" cy="142" r="4"/><circle cx="148" cy="75" r="4"/><circle cx="280" cy="75" r="4"/>
+  </g>
+  <text x="122" y="148">X</text>
+  <text x="142" y="62">Y</text>
+  <text x="274" y="62">Z</text>
+  <text x="50" y="81">20</text>
+  <text x="50" y="148">10</text>
+  <text x="133" y="235">335</text>
+  <text x="265" y="235">415</text>
+  <text x="185" y="262">T(K) →</text>
+  <text x="30" y="150" transform="rotate(-90 30 150)">V(L) →</text>
+</svg>

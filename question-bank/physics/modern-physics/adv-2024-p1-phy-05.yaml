@@ -1,0 +1,56 @@
+id: adv-2024-p1-phy-05
+subject: Physics
+chapter: modern-physics
+topic: bohr-model
+type: multiple
+difficulty: medium
+difficulty_reason: The Bohr rule must be applied to a linear (spring-like) central force; for this force the potential energy equals the kinetic energy, which catches the factor in (D).
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 12
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  A particle of mass $m$ is moving in a circular orbit under the influence of the central force $F(r)=-kr$, corresponding to the potential energy $V(r)=kr^2/2$, where $k$ is a positive force constant and $r$ is the radial distance from the origin. According to the Bohr's quantization rule, the angular momentum of the particle is given by $L=n\hbar$, where $\hbar=h/(2\pi)$, $h$ is the Planck's constant, and $n$ a positive integer. If $v$ and $E$ are the speed and total energy of the particle, respectively, then which of the following expression(s) is(are) correct?
+media: []
+options:
+- key: A
+  text: $r^2=n\hbar\sqrt{\dfrac{1}{mk}}$
+- key: B
+  text: $v^2=n\hbar\sqrt{\dfrac{k}{m^3}}$
+- key: C
+  text: $\dfrac{L}{mr^2}=\sqrt{\dfrac km}$
+- key: D
+  text: $E=\dfrac{n\hbar}{2}\sqrt{\dfrac km}$
+answer:
+  key_text: (A), (B), (C)
+  status: ok
+  accepted:
+  - - A
+    - B
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'm v^2/r = k r gives omega = sqrt(k/m); L = r^2 sqrt(mk) = n hbar; E = k r^2 = n hbar sqrt(k/m), twice option D.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $\frac{mv^2}{r}=kr$ gives $v=r\sqrt{k/m}$, i.e. angular speed $\omega=\sqrt{k/m}$ for every orbit. So (C) is true, since $\frac{L}{mr^2}=\omega$.
+  $L=mvr=r^2\sqrt{mk}=n\hbar\Rightarrow r^2=\frac{n\hbar}{\sqrt{mk}}$: (A) true.
+  $v^2=r^2\frac km=\frac{n\hbar k}{m\sqrt{mk}}=n\hbar\sqrt{\frac{k}{m^3}}$: (B) true.
+  $E=\frac12mv^2+\frac12kr^2=kr^2=n\hbar\sqrt{\frac km}$, twice the value in (D): (D) false.
+  The answer is (A), (B), (C).
+original: null
+variant_of: null

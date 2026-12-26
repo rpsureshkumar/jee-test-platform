@@ -1,0 +1,71 @@
+id: adv-2024-p1-mat-16
+subject: Mathematics
+chapter: three-dimensional-geometry
+topic: lines-and-planes
+type: single
+difficulty: easy
+difficulty_reason: Two coordinate equations fix the intersection; $\gamma$ and the normal follow by substitution and a cross product.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2024
+  date: '2024-05-26'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2024/2024_1_English.pdf
+  page: 9
+  answer_key_file: sources/jee-advanced/2024/2024_1_English_Key.pdf
+paragraph: null
+stem: |
+  Let $\gamma\in\mathbb R$ be such that the lines $L_1:\dfrac{x+11}{1}=\dfrac{y+21}{2}=\dfrac{z+29}{3}$ and $L_2:\dfrac{x+16}{3}=\dfrac{y+11}{2}=\dfrac{z+4}{\gamma}$ intersect. Let $R_1$ be the point of intersection of $L_1$ and $L_2$. Let $O=(0,0,0)$, and $\hat n$ denote a unit normal vector to the plane containing both the lines $L_1$ and $L_2$.
+
+  Match each entry in **List-I** to the correct entry in **List-II**.
+
+  **List-I**
+  - (P) $\gamma$ equals
+  - (Q) A possible choice for $\hat n$ is
+  - (R) $\overrightarrow{OR_1}$ equals
+  - (S) A possible value of $\overrightarrow{OR_1}\cdot\hat n$ is
+
+  **List-II**
+  - (1) $-\hat i-\hat j+\hat k$
+  - (2) $\sqrt{\dfrac32}$
+  - (3) $1$
+  - (4) $\dfrac1{\sqrt6}\hat i-\dfrac2{\sqrt6}\hat j+\dfrac1{\sqrt6}\hat k$
+  - (5) $\sqrt{\dfrac23}$
+
+  The correct option is
+media: []
+options:
+- key: A
+  text: (P) $\to$ (3), (Q) $\to$ (4), (R) $\to$ (1), (S) $\to$ (2)
+- key: B
+  text: (P) $\to$ (5), (Q) $\to$ (4), (R) $\to$ (1), (S) $\to$ (2)
+- key: C
+  text: (P) $\to$ (3), (Q) $\to$ (4), (R) $\to$ (1), (S) $\to$ (5)
+- key: D
+  text: (P) $\to$ (3), (Q) $\to$ (1), (R) $\to$ (4), (S) $\to$ (5)
+answer:
+  key_text: (C)
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Equating x and y gives s = 5, t = 10, R1 = (-1, -1, 1), gamma = 1; normal (1, 2, 3) x (3, 2, 1) is parallel to (1, -2, 1); dot product 2/sqrt6 = sqrt(2/3).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Points: $L_1=(-11+t,\,-21+2t,\,-29+3t)$, $L_2=(-16+3s,\,-11+2s,\,-4+\gamma s)$.
+  From $x$: $t=3s-5$. From $y$: $t=s+5$. So $s=5$, $t=10$, and $R_1=(-1,-1,1)$. From $z$: $-4+5\gamma=1$, so $\gamma=1$.
+  Normal: $(1,2,3)\times(3,2,1)=(-4,8,-4)\parallel(1,-2,1)$, so $\hat n=\frac1{\sqrt6}(1,-2,1)$ is a possible choice.
+  $\overrightarrow{OR_1}\cdot\hat n=\frac{-1+2+1}{\sqrt6}=\frac{2}{\sqrt6}=\sqrt{\frac23}$.
+  (P) $\to$ (3), (Q) $\to$ (4), (R) $\to$ (1), (S) $\to$ (5). The answer is (C).
+original: null
+variant_of: null
