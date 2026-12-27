@@ -1,0 +1,48 @@
+id: adv-2025-p2-mat-12
+subject: Mathematics
+chapter: vector-algebra
+topic: scalar-triple-product
+type: numerical
+difficulty: medium
+difficulty_reason: Coplanarity reduces to a circulant determinant whose factorisation must be spotted.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Consider the vectors
+  $$\vec x=\hat\imath+2\hat\jmath+3\hat k,\qquad \vec y=2\hat\imath+3\hat\jmath+\hat k,\qquad\text{and}\qquad \vec z=3\hat\imath+\hat\jmath+2\hat k.$$
+  For two distinct positive real numbers $\alpha$ and $\beta$, define
+  $$\vec X=\alpha\vec x+\beta\vec y-\vec z,\qquad \vec Y=\alpha\vec y+\beta\vec z-\vec x,\qquad\text{and}\qquad \vec Z=\alpha\vec z+\beta\vec x-\vec y.$$
+  If the vectors $\vec X$, $\vec Y$, and $\vec Z$ lie in a plane, then the value of $\alpha+\beta-3$ is ______.
+media: []
+answer:
+  key_text: '-2'
+  status: ok
+  accepted: [-2]
+  range: null
+  integer: false
+checked_by:
+  answer: '-2'
+  method: '[X Y Z] = det(circulant(alpha, beta, -1)) [x y z], with [x y z] = -18. The circulant vanishes only through alpha + beta - 1 = 0 since alpha != beta.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $[\vec x\ \vec y\ \vec z]=\begin{vmatrix}1&2&3\\2&3&1\\3&1&2\end{vmatrix}=-18\ne0$, and
+  $$[\vec X\ \vec Y\ \vec Z]=\begin{vmatrix}\alpha&\beta&-1\\-1&\alpha&\beta\\\beta&-1&\alpha\end{vmatrix}[\vec x\ \vec y\ \vec z].$$
+  The matrix is circulant in $(a,b,c)=(\alpha,\beta,-1)$, so its determinant is
+  $$(a+b+c)\cdot\tfrac12\left[(a-b)^2+(b-c)^2+(c-a)^2\right]=(\alpha+\beta-1)\cdot\tfrac12\left[(\alpha-\beta)^2+(\beta+1)^2+(\alpha+1)^2\right].$$
+  The bracket is positive, so coplanarity needs $\alpha+\beta=1$, and $\alpha+\beta-3=-2$.
+original: null
+variant_of: null

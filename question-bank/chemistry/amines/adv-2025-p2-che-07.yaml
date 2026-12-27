@@ -1,0 +1,52 @@
+id: adv-2025-p2-che-07
+subject: Chemistry
+chapter: amines
+topic: preparation-of-amines
+type: multiple
+difficulty: medium
+difficulty_reason: The Gabriel synthesis is hidden behind the oxidation of tetralin to phthalic acid.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  For the reaction sequence given below, the correct statement(s) is(are)
+
+  Tetralin (1,2,3,4-tetrahydronaphthalene) $\xrightarrow{\text{(i) }\ce{KMnO4},\ \ce{H+},\ \Delta;\ \text{(ii) }\ce{NH3},\ \Delta,\ -2\ce{H2O}}$ **X** $\xrightarrow{\text{(i) strong heating; (ii) ethanolic KOH; (iii) R–Br}}$ **Y** $\xrightarrow{\ce{NaOH}}$ Aromatic compound + **Z**
+media: []
+options:
+- {key: A, text: 'Both **X** and **Y** are oxygen containing compounds.'}
+- {key: B, text: '**Y** on heating with $\ce{CHCl3}$/KOH forms isocyanide.'}
+- {key: C, text: '**Z** reacts with Hinsberg’s reagent.'}
+- {key: D, text: '**Z** is an aromatic primary amine.'}
+answer:
+  key_text: A, C
+  status: ok
+  accepted: [[A, C]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Tetralin to phthalic acid to phthalimide (X); K salt and R-Br give N-alkylphthalimide (Y); NaOH gives phthalate and R-NH2 (Z), an aliphatic primary amine.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  - Hot acidic permanganate oxidises the saturated ring at both benzylic positions to phthalic acid. With ammonia and heat (loss of 2 $\ce{H2O}$) it gives phthalimide = **X**.
+  - Ethanolic KOH gives potassium phthalimide, and R–Br alkylates it: N-alkylphthalimide = **Y**.
+  - NaOH hydrolysis gives sodium phthalate (the aromatic compound) and $\ce{R-NH2}$ = **Z** (Gabriel synthesis).
+
+  (A) Both imides contain oxygen: true. (B) **Y** has no $\ce{NH2}$ group, so no carbylamine reaction: false. (C) A primary amine reacts with benzenesulphonyl chloride: true. (D) Gabriel synthesis from an alkyl bromide gives an aliphatic primary amine: false.
+original: |
+  The paper draws the starting material as a skeletal structure; it is written here by name.
+variant_of: null

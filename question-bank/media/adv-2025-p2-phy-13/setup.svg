@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" font-family="serif" font-size="14">
+  <title>Container of length L with a piston at L/2 attached to the left wall by a spring</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <line x1="20" y1="15" x2="280" y2="15" stroke="#000" stroke-dasharray="5,3" marker-start="url(#a)" marker-end="url(#a)"/><text x="146" y="11">L</text>
+  <line x1="20" y1="38" x2="150" y2="38" stroke="#000" stroke-dasharray="5,3" marker-start="url(#a)" marker-end="url(#a)"/><text x="75" y="34">L/2</text>
+  <rect x="20" y="45" width="260" height="75" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="150" y1="45" x2="150" y2="120" stroke="#777" stroke-width="4"/>
+  <path d="M20 60h12l6 -6l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l10 -12l10 12l6 -6h14" fill="none" stroke="#000"/>
+</svg>

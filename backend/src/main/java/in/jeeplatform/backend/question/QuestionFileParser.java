@@ -78,7 +78,9 @@ class QuestionFileParser {
     private Map<String, Object> parseAnswer(Object raw, String type, List<Map<String, Object>> options) {
         Map<String, Object> answer = map(raw, "answer");
         Object accepted = answer.get("accepted");
-        if (!(accepted instanceof List<?> acceptedList) || acceptedList.isEmpty()
+        // A key that prints only a range, such as "[26 to 33]", has no single value to accept.
+        boolean rangeOnly = type.equals("numerical") && answer.get("range") != null;
+        if (!(accepted instanceof List<?> acceptedList) || (acceptedList.isEmpty() && !rangeOnly)
                 || !matchesType(acceptedList, type, options)) {
             throw new InvalidQuestionFileException("answer does not match type " + type);
         }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" font-family="serif" font-size="14">
+  <title>Schematic V-T diagram of the cycle WXYZW</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <line x1="30" y1="200" x2="30" y2="15" stroke="#000" marker-end="url(#a)"/>
+  <line x1="30" y1="200" x2="240" y2="200" stroke="#000" marker-end="url(#a)"/>
+  <text x="12" y="90">V</text><text x="130" y="216">T</text>
+  <line x1="30" y1="200" x2="100" y2="120" stroke="#000" stroke-dasharray="2,3"/>
+  <line x1="30" y1="200" x2="140" y2="168" stroke="#000" stroke-dasharray="2,3"/>
+  <g fill="none" stroke="#000" stroke-width="1.6">
+    <path d="M140 168Q105 160 100 120" marker-end="url(#a)"/>
+    <line x1="100" y1="120" x2="140" y2="40" marker-end="url(#a)"/>
+    <path d="M140 40Q145 130 180 155" marker-end="url(#a)"/>
+    <line x1="180" y1="155" x2="140" y2="168" marker-end="url(#a)"/>
+  </g>
+  <text x="86" y="120">X</text><text x="136" y="34">Y</text><text x="184" y="152">Z</text><text x="134" y="184">W</text>
+</svg>
