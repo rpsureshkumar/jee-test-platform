@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220" font-family="serif" font-size="15">
+  <title>Disk pivoted at its top point C; a particle hits the rim at P, 45 degrees from the downward vertical through the centre O</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <circle cx="150" cy="105" r="70" fill="#d9d9d9" stroke="#000" stroke-width="1.5"/>
+  <g fill="none" stroke="#000">
+    <path d="M150,35 V175" stroke-dasharray="4 3"/>
+    <path d="M150,105 L215,170" stroke-dasharray="4 3"/>
+    <path d="M150,135 A30,30 0 0 0 171,126"/>
+    <!-- incoming particle along -x, outgoing along -y -->
+    <path d="M240,154.5 H204" marker-end="url(#ah)" stroke-width="1.5"/>
+    <path d="M199.5,158 V184" marker-end="url(#ah)" stroke-width="1.5"/>
+    <!-- axes -->
+    <path d="M30,200 V165" marker-end="url(#ah)"/>
+    <path d="M30,200 H65" marker-end="url(#ah)"/>
+  </g>
+  <circle cx="150" cy="35" r="3" fill="#000"/>
+  <circle cx="150" cy="105" r="2" fill="#000"/>
+  <circle cx="244" cy="154.5" r="3" fill="#000"/>
+  <g font-style="italic">
+    <text x="145" y="26">C</text><text x="132" y="104">O</text>
+    <text x="203" y="150">P</text><text x="250" y="159">m</text>
+    <text x="22" y="160">y</text><text x="70" y="205">x</text>
+  </g>
+  <text x="152" y="150" font-size="12">45°</text>
+</svg>

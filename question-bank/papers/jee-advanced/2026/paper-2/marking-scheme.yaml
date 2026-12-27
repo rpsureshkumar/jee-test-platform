@@ -1,0 +1,49 @@
+# JEE Advanced 2026 Paper 2, taken from the section instructions in the paper (identical in all three subjects).
+paper: adv-2026-p2
+exam: JEE Advanced
+year: 2026
+date: 2026-05-17
+source: sources/jee-advanced/2026/2026_2_English.pdf
+subjects: [Mathematics, Physics, Chemistry]   # order in the paper; 18 questions each, 60 marks each
+sections:
+  - section: 1
+    type: single
+    questions: 4
+    max_marks: 12
+    full: 3
+    wrong: -1
+    unattempted: 0
+  - section: 2
+    type: multiple
+    questions: 5
+    max_marks: 20
+    full: 4                        # only if all the correct options are chosen
+    wrong: -1                      # any other combination
+    unattempted: 0
+    partial:
+      - {correct_options: 4, chosen_correct: 3, marks: 3}
+      - {correct_options: [3, 4], chosen_correct: 2, marks: 2}
+      - {correct_options: [2, 3, 4], chosen_correct: 1, marks: 1}
+    partial_rule: Partial marks only when every chosen option is correct.
+  - section: 3
+    type: numerical
+    questions: 5
+    max_marks: 20
+    numerical: {integer: false, decimals: 2}   # truncate or round off to two decimal places
+    full: 4
+    wrong: 0
+    unattempted: 0
+  - section: 4
+    type: numerical                # two question stems, two questions each
+    format: paragraph
+    questions: 4
+    max_marks: 8
+    numerical: {integer: false, decimals: 2}
+    full: 2
+    wrong: 0
+    unattempted: 0
+key_changes:
+  source: sources/jee-advanced/2026/2026_2_English.pdf   # red "Answer Qn" lines; no separate key file
+  dropped: []
+  more_than_one_accepted:
+    - adv-2026-p2-phy-08           # BD or D

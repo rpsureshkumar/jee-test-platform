@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="400" height="240" font-family="serif" font-size="15">
+  <title>Two-chamber container between metal plates M1 and M2, liquid flowing through a hole in the partition</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <!-- liquid -->
+  <rect x="110" y="55" width="90" height="145" fill="#d9d9d9"/>
+  <rect x="200" y="170" width="90" height="30" fill="#d9d9d9"/>
+  <g fill="none" stroke="#000">
+    <!-- plates -->
+    <path d="M60,25 H360 M60,200 H360" stroke-width="3"/>
+    <!-- walls and partition -->
+    <path d="M110,25 V200 M290,25 V200" stroke-width="1.5"/>
+    <path d="M200,25 V192" stroke-width="1.5"/>
+    <!-- height and length markers -->
+    <path d="M90,27 V198" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <path d="M112,220 H198" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  </g>
+  <text x="20" y="30">M<tspan font-size="11" dy="4">1</tspan></text>
+  <text x="20" y="205">M<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="58" y="117">2 m</text>
+  <text x="142" y="236">1 m</text>
+  <text x="122" y="120"><tspan font-style="italic">ε</tspan><tspan font-size="11" dy="4">r</tspan><tspan dy="-4"> = 15</tspan></text>
+  <text x="215" y="120"><tspan font-style="italic">ε</tspan><tspan font-size="11" dy="4">r</tspan><tspan dy="-4"> = 1</tspan></text>
+</svg>

@@ -1,0 +1,66 @@
+id: adv-2026-p2-mat-09
+subject: Mathematics
+chapter: complex-numbers
+topic: mobius-transformations
+type: multiple
+difficulty: hard
+difficulty_reason: 'Needs the order of $ST$ as a matrix and the fact that a real Möbius map with positive determinant preserves the upper half-plane.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 9
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $\mathbb R$ denote the set of all real numbers and let $i=\sqrt{-1}$. Consider the matrices
+  $$S=\begin{bmatrix}0&-1\\1&0\end{bmatrix}\quad\text{and}\quad T=\begin{bmatrix}1&1\\0&1\end{bmatrix}.$$
+  Let $a,b,c,d$ be real numbers such that
+  $$ST=\begin{bmatrix}a&b\\c&d\end{bmatrix}.$$
+  Let
+  $$H=\{x+iy:\ x,y\in\mathbb R\text{ and }y>0\}.$$
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: '$\dfrac{b+ia}{d+ic}=i$'
+- key: B
+  text: 'If $\omega=\dfrac{-1+i\sqrt3}{2}$, then $\dfrac{a\omega+b}{c\omega+d}=\omega$'
+- key: C
+  text: 'If $m$ is an integer greater than $2$ such that $(ST)^2=(ST)^m$, then $m$ is an integer multiple of $8$'
+- key: D
+  text: 'If $z\in H$, then $\dfrac{az+b}{cz+d}\in H$'
+answer:
+  key_text: 'BD'
+  status: ok
+  accepted:
+  - [B, D]
+  range: null
+  integer: false
+checked_by:
+  answer: '(B), (D)'
+  method: 'ST = [[0,-1],[1,1]]; checked each statement; order of ST is 6; Mobius map with ad - bc = 1 keeps the upper half plane.'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  $ST=\begin{bmatrix}0&-1\\1&1\end{bmatrix}$: $a=0,\ b=-1,\ c=1,\ d=1$, and $ad-bc=1$.
+
+  (A) $\dfrac{-1}{1+i}=\dfrac{-1+i}{2}\ne i$. False.
+
+  (B) $\dfrac{-1}{\omega+1}=\dfrac{-1}{-\omega^2}=\omega^{-2}=\omega$. True.
+
+  (C) The characteristic polynomial of $ST$ is $\lambda^2-\lambda+1$, so $(ST)^2=(ST)-I$, $(ST)^3=-I$ and $(ST)^6=I$, with $6$ the least such power. $(ST)^m=(ST)^2\iff 6\mid m-2$, e.g. $m=14$, which is not a multiple of $8$. False.
+
+  (D) For real $a,b,c,d$, $\operatorname{Im}\dfrac{az+b}{cz+d}=\dfrac{(ad-bc)\operatorname{Im}z}{|cz+d|^2}=\dfrac{\operatorname{Im}z}{|z+1|^2}>0$. True.
+
+  The answer is (B), (D).
+original: null
+variant_of: null

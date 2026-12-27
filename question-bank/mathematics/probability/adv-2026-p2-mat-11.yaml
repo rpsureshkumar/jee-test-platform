@@ -1,0 +1,49 @@
+id: adv-2026-p2-mat-11
+subject: Mathematics
+chapter: probability
+topic: probability-distributions
+type: numerical
+difficulty: easy
+difficulty_reason: 'Hypergeometric counts for six cases and a weighted mean.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  A bookshelf contains 6 distinct books of Mathematics and 5 distinct books of Physics. From these 11 books, 6 books are chosen at random. Let $X$ be the absolute value of the difference between the number of Mathematics books chosen and the number of Physics books chosen. If $\alpha$ is the mean of the random variable $X$, then the value of $77\alpha$ is ______.
+media: []
+answer:
+  key_text: '[99 to 101]'
+  status: ok
+  accepted: []
+  range: {min: 99, max: 101}
+  integer: false
+checked_by:
+  answer: '100'
+  method: 'Distribution of |2m - 6| over m maths books chosen; sum 600/462.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  With $m$ Mathematics books, $X=|2m-6|$, $m=1,\dots,6$, and the number of selections is $\binom6m\binom5{6-m}$:
+
+  | $m$ | 1 | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|---|
+  | ways | 6 | 75 | 200 | 150 | 30 | 1 |
+  | $X$ | 4 | 2 | 0 | 2 | 4 | 6 |
+
+  Total $462=\binom{11}6$. $\sum X\cdot\text{ways}=24+150+0+300+120+6=600$.
+
+  $\alpha=\frac{600}{462}=\frac{100}{77}$, so $77\alpha=100$.
+original: null
+variant_of: null

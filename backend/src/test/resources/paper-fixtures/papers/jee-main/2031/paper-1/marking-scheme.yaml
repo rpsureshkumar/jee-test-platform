@@ -1,0 +1,28 @@
+# Fixture paper with one section of every question type: 2 single, 2 multiple, 2 numerical, one subject.
+paper: main-2031-p1
+exam: JEE Main
+year: 2031
+subjects: [Physics]
+sections:
+  - section: 1
+    type: single
+    questions: 2
+    full: 4
+    wrong: -1
+    unattempted: 0
+  - section: 2
+    type: multiple
+    questions: 2
+    full: 4
+    wrong: -2
+    unattempted: 0
+    partial:
+      - {correct_options: 4, chosen_correct: 3, marks: 3}
+      - {correct_options: [3, 4], chosen_correct: 2, marks: 2}
+  - section: 3
+    type: numerical
+    questions: 2
+    numerical: {integer: true, non_negative: true}
+    full: 4
+    wrong: 0
+    unattempted: 0

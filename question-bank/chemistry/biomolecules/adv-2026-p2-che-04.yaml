@@ -1,0 +1,62 @@
+id: adv-2026-p2-che-04
+subject: Chemistry
+chapter: biomolecules
+topic: carbohydrates
+type: single
+difficulty: hard
+difficulty_reason: 'Four close drawings differ in C4 configuration and in which fructose carbon carries the glycosidic oxygen; both must be read from chair and Haworth forms.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 23
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  A known artificial sweetener **X** is composed of 4-chloro-4-deoxy-$\alpha$-D-galactose and 1,6-dichloro-1,6-dideoxy-$\beta$-D-fructose joined by a glycosidic linkage. Structure of D-galactose is given below:
+
+  The correct structure of **X** is
+media:
+- file: media/adv-2026-p2-che-04/galactose.png
+  alt: 'Fischer projection of D-galactose: CHO at top; OH on the right at C2, left at C3, left at C4, right at C5; CH2OH at the bottom.'
+- file: media/adv-2026-p2-che-04/options.png
+  alt: 'Four disaccharide structures, each a chair pyranose joined through an oxygen to a furanose carrying two CH2Cl groups. A: Cl axial at C4 of the pyranose, axial alpha link at C1, oxygen bonded directly to the fructose anomeric carbon that bears CH2Cl. B: as A but Cl equatorial at C4 (glucose configuration). C: Cl equatorial at C4 and the link oxygen joined to the fructose through an extra CH2. D: Cl axial at C4 but the link oxygen joined to the fructose through an extra CH2.'
+options:
+- key: A
+  text: 'Structure (A) in the figure'
+- key: B
+  text: 'Structure (B) in the figure'
+- key: C
+  text: 'Structure (C) in the figure'
+- key: D
+  text: 'Structure (D) in the figure'
+answer:
+  key_text: 'A'
+  status: ok
+  accepted:
+  - [A]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A)'
+  method: 'Sucralose: axial Cl at C4 of the galacto unit, alpha link directly to C2 of the fructofuranose.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  **X** is sucralose: the anomeric C1 of the galactose unit is joined through one oxygen directly to the anomeric C2 of the fructose unit (a 1,2-glycosidic link, as in sucrose).
+
+  Galactose differs from glucose at C4, where the OH is axial in the $^4C_1$ chair; in 4-chloro-4-deoxy-galactose the Cl takes that axial position. The $\alpha$ link puts the C1 oxygen axial.
+
+  In the fructofuranose part, C1 and C6 both carry Cl ($\ce{CH2Cl}$ on C2 and on C5), and the glycosidic oxygen sits on C2 itself.
+
+  (B) has Cl equatorial at C4 (a glucose configuration). (C) and (D) join the oxygen to the fructose through an extra $\ce{CH2}$, i.e. not at the anomeric carbon. Only (A) fits. The answer is (A).
+original: null
+variant_of: null

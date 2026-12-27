@@ -1,0 +1,56 @@
+id: adv-2026-p2-mat-01
+subject: Mathematics
+chapter: vector-algebra
+topic: vector-product
+type: single
+difficulty: easy
+difficulty_reason: 'Two norm equations and one dot product give $|\vec a|^2$, $|\vec b|^2$ and $\vec a\cdot\vec b$; the area is half a cross product.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $\vec a,\ \vec b$ be two vectors, and let $P,Q$ and $R$ be the points with position vectors $\vec a$, $\vec b$ and $\vec a+\vec b$, respectively, with respect to the origin $O$. If $|\vec a+\vec b|=\sqrt{21}$, $|\vec a-\vec b|=3$, and $\vec a$ and $(\vec a-\vec b)$ are perpendicular to each other, then the area of the triangle $OPR$ is
+media: []
+options:
+- key: A
+  text: '$\sqrt3$'
+- key: B
+  text: '$\dfrac{\sqrt3}{2}$'
+- key: C
+  text: '$\dfrac{3\sqrt3}{2}$'
+- key: D
+  text: '$\dfrac32$'
+answer:
+  key_text: 'C'
+  status: ok
+  accepted:
+  - [C]
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Dot products from the three conditions give |a|^2 = 3, |b|^2 = 12, a.b = 3; area = |a x b|/2.'
+  minutes: 3
+  result: 'Agrees with the official key. The stored answer was seen before solving, when the file was opened to read its format.'
+  date: 2026-12-26
+solution: |
+  From $\vec a\cdot(\vec a-\vec b)=0$, $|\vec a|^2=\vec a\cdot\vec b$.
+
+  Adding and subtracting $|\vec a+\vec b|^2=21$ and $|\vec a-\vec b|^2=9$: $|\vec a|^2+|\vec b|^2=15$ and $4\,\vec a\cdot\vec b=12$, so $\vec a\cdot\vec b=3=|\vec a|^2$ and $|\vec b|^2=12$.
+
+  Area of $OPR=\tfrac12|\vec a\times(\vec a+\vec b)|=\tfrac12|\vec a\times\vec b|$, and $|\vec a\times\vec b|^2=|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2=36-9=27$.
+
+  Area $=\tfrac12\cdot3\sqrt3=\dfrac{3\sqrt3}{2}$. The answer is (C).
+original: null
+variant_of: null

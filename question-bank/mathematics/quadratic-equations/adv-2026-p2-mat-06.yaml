@@ -1,0 +1,60 @@
+id: adv-2026-p2-mat-06
+subject: Mathematics
+chapter: quadratic-equations
+topic: integer-roots
+type: multiple
+difficulty: medium
+difficulty_reason: 'Vieta plus the AP condition reduce to $(p-2)(q-2)=3$, which has one admissible solution.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $a,b,c$ be positive integers in arithmetic progression such that the equation
+  $$ax^2+bx+c=0$$
+  has only integer solutions.
+
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: '$c-b$ is an integer multiple of $a$'
+- key: B
+  text: 'Both the roots of the equation $ax^2+bx+c=0$ are odd integers'
+- key: C
+  text: 'If $c=15$, then $ab=8$'
+- key: D
+  text: 'If $b=8$, then $x=3$ is a root of the equation $ax^2+bx+c=0$'
+answer:
+  key_text: 'ABC'
+  status: ok
+  accepted:
+  - [A, B, C]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Roots -p, -q with 2(p+q) = 1 + pq, so (p-2)(q-2) = 3 and the roots are -3, -5.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  All coefficients are positive, so both roots are negative integers; call them $-p,-q$ with $p,q\ge1$. Then $b=a(p+q)$ and $c=apq$.
+
+  $2b=a+c$ gives $2(p+q)=1+pq$, i.e. $(p-2)(q-2)=3$. With $p,q\ge1$ the only solution is $\{p,q\}=\{3,5\}$. So the roots are $-3,-5$, $b=8a$, $c=15a$.
+
+  (A) $c-b=7a$. True. (B) $-3$ and $-5$ are odd. True. (C) $c=15\Rightarrow a=1,b=8$, $ab=8$. True. (D) The roots are $-3,-5$, not $3$. False.
+
+  The answer is (A), (B), (C).
+original: null
+variant_of: null
