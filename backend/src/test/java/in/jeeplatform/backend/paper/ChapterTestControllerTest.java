@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import in.jeeplatform.backend.PostgresTestConfiguration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,15 +36,22 @@ class ChapterTestControllerTest {
 
     @BeforeEach
     void prepare() throws Exception {
-        jdbc.update("delete from tests");
-        jdbc.update("delete from questions");
-        jdbc.update("delete from sign_in_failures");
-        jdbc.update("delete from accounts where email = 'student@chapter.test'");
+        clean();
         jdbc.update("insert into accounts (role, email, password_hash, display_name) values ('STUDENT', "
                 + "'student@chapter.test', ?, 'Student')", new BCryptPasswordEncoder().encode(PASSWORD));
         student = (MockHttpSession) mockMvc.perform(post("/api/auth/sign-in").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"student@chapter.test\",\"password\":\"" + PASSWORD + "\"}"))
                 .andReturn().getRequest().getSession(false);
+    }
+
+    // Other classes share this database and delete questions and student accounts; the tests left here would
+    // block those deletes through test_questions and tests.created_by.
+    @AfterEach
+    void clean() {
+        jdbc.update("delete from tests");
+        jdbc.update("delete from questions");
+        jdbc.update("delete from sign_in_failures");
+        jdbc.update("delete from accounts where email = 'student@chapter.test'");
     }
 
     @Test
