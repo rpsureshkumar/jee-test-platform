@@ -1,0 +1,54 @@
+id: adv-2025-p2-mat-01
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: limits
+type: single
+difficulty: medium
+difficulty_reason: The limit is a derivative in disguise; one must notice that g(x0) = x0 = -e^{x0}.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $x_0$ be the real number such that $e^{x_0}+x_0=0$. For a given real number $\alpha$, define
+  $$g(x)=\frac{3xe^x+3x-\alpha e^x-\alpha x}{3(e^x+1)}$$
+  for all real numbers $x$.
+
+  Then which one of the following statements is TRUE?
+media: []
+options:
+- {key: A, text: 'For $\alpha=2$, $\displaystyle\lim_{x\to x_0}\left|\frac{g(x)+e^{x_0}}{x-x_0}\right|=0$'}
+- {key: B, text: 'For $\alpha=2$, $\displaystyle\lim_{x\to x_0}\left|\frac{g(x)+e^{x_0}}{x-x_0}\right|=1$'}
+- {key: C, text: 'For $\alpha=3$, $\displaystyle\lim_{x\to x_0}\left|\frac{g(x)+e^{x_0}}{x-x_0}\right|=0$'}
+- {key: D, text: 'For $\alpha=3$, $\displaystyle\lim_{x\to x_0}\left|\frac{g(x)+e^{x_0}}{x-x_0}\right|=\frac{2}{3}$'}
+answer:
+  key_text: C
+  status: ok
+  accepted: [[C]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'g(x) = x - (alpha/3)(e^x+x)/(e^x+1), so g(x0) = x0 = -e^{x0} and the limit is |g''(x0)| = |1 - alpha/3|: 1/3 for alpha = 2, 0 for alpha = 3.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Write $g(x)=x-\dfrac{\alpha}{3}\cdot\dfrac{e^x+x}{e^x+1}$. At $x_0$ the fraction vanishes, so $g(x_0)=x_0=-e^{x_0}$.
+  Hence $g(x)+e^{x_0}=g(x)-g(x_0)$ and the limit equals $|g'(x_0)|$.
+
+  $$g'(x)=1-\frac{\alpha}{3}\cdot\frac{(e^x+1)^2-(e^x+x)e^x}{(e^x+1)^2},\qquad g'(x_0)=1-\frac{\alpha}{3}.$$
+
+  For $\alpha=2$ the limit is $\frac13$; for $\alpha=3$ it is $0$. Only (C) is true.
+original: null
+variant_of: null

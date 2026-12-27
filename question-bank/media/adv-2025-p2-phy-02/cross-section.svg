@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" font-family="serif" font-size="14">
+  <title>Cross-section of the coaxial cylinders with the imaginary plane at distance R from the axis</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <circle cx="130" cy="125" r="100" fill="#bbb" stroke="#000" stroke-width="1.5"/>
+  <circle cx="130" cy="125" r="70.7" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <circle cx="130" cy="125" r="2.5"/>
+  <line x1="180" y1="10" x2="180" y2="245" stroke="#000" stroke-dasharray="5,3"/>
+  <line x1="130" y1="125" x2="80" y2="75" stroke="#000" marker-end="url(#a)"/><text x="72" y="100">√2R</text>
+  <line x1="130" y1="125" x2="43" y2="175" stroke="#000" marker-end="url(#a)"/><text x="70" y="168">2R</text>
+  <text x="150" y="120">Q</text>
+  <line x1="130" y1="238" x2="180" y2="238" stroke="#000" marker-start="url(#a)" marker-end="url(#a)"/><text x="150" y="254">R</text>
+  <path d="M230 125H265V150M250 150H280M255 156H275M260 162H270" fill="none" stroke="#000"/>
+</svg>

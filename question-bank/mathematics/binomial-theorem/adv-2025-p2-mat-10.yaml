@@ -1,0 +1,46 @@
+id: adv-2025-p2-mat-10
+subject: Mathematics
+chapter: binomial-theorem
+topic: greatest-term
+type: numerical
+difficulty: easy
+difficulty_reason: Standard ratio test on consecutive binomial coefficients.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $a_0,a_1,\ldots,a_{23}$ be real numbers such that
+  $$\left(1+\frac25x\right)^{23}=\sum_{i=0}^{23}a_ix^i$$
+  for every real number $x$. Let $a_r$ be the largest among the numbers $a_j$ for $0\le j\le23$.
+
+  Then the value of $r$ is ______.
+media: []
+answer:
+  key_text: '6'
+  status: ok
+  accepted: [6]
+  range: null
+  integer: false
+checked_by:
+  answer: '6'
+  method: 'a_{k+1}/a_k = (2/5)(23-k)/(k+1) >= 1 for k <= 41/7, so the terms rise up to a_6.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $a_i=\binom{23}{i}\left(\frac25\right)^i$, so $\dfrac{a_{i+1}}{a_i}=\dfrac{23-i}{i+1}\cdot\dfrac25$.
+
+  This is greater than 1 when $46-2i>5i+5$, i.e. $i<\frac{41}{7}\approx5.86$. So the terms increase up to $a_6$ and decrease afterwards: $r=6$.
+original: null
+variant_of: null

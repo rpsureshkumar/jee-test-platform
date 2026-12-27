@@ -1,0 +1,52 @@
+id: adv-2025-p2-phy-03
+subject: Physics
+chapter: oscillations
+topic: small-oscillations
+type: single
+difficulty: easy
+difficulty_reason: The restoring torque of a spring at height h is kh^2 θ; the rest is a ratio.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 9
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  As shown in the figures, a uniform rod $OO'$ of length $l$ is hinged at the point $O$ and held in place vertically between two walls using two massless springs of same spring constant. The springs are connected at the midpoint and at the top-end ($O'$) of the rod, as shown in Fig. 1 and the rod is made to oscillate by a small angular displacement. The frequency of oscillation of the rod is $f_1$. On the other hand, if both the springs are connected at the midpoint of the rod, as shown in Fig. 2 and the rod is made to oscillate by a small angular displacement, then the frequency of oscillation is $f_2$. Ignoring gravity and assuming motion only in the plane of the diagram, the value of $\dfrac{f_1}{f_2}$ is:
+media:
+- file: media/adv-2025-p2-phy-03/setup.svg
+  alt: 'Two panels. Fig. 1: vertical rod OO′ of length l hinged at O on the floor between two walls; one horizontal spring joins the left wall to the midpoint (height l/2), another joins the top end O′ to the right wall. Fig. 2: the same rod with both springs, one from each wall, attached at the midpoint.'
+options:
+- {key: A, text: '2'}
+- {key: B, text: '$\sqrt2$'}
+- {key: C, text: '$\sqrt{\dfrac52}$'}
+- {key: D, text: '$\sqrt{\dfrac25}$'}
+answer:
+  key_text: C
+  status: ok
+  accepted: [[C]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Restoring torque sum k h^2 theta: (5/4)kl^2 in Fig. 1, (1/2)kl^2 in Fig. 2, same I; f1/f2 = sqrt(5/2).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  For a small angle $\theta$ the point at height $h$ moves $h\theta$ and the spring there gives a restoring torque $kh^2\theta$. The moment of inertia $I=\frac{ml^2}{3}$ is the same in both cases, so $f\propto\sqrt{\sum kh^2}$.
+
+  - Fig. 1: $k\left(\frac l2\right)^2+kl^2=\frac54kl^2$.
+  - Fig. 2: $2k\left(\frac l2\right)^2=\frac12kl^2$.
+
+  $\dfrac{f_1}{f_2}=\sqrt{\dfrac{5/4}{1/2}}=\sqrt{\dfrac52}$.
+original: null
+variant_of: null
