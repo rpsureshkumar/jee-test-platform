@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, Download, Eye } from "lucide-react";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
@@ -34,9 +34,25 @@ const EXAMS = [ANY("All exams"), { value: "JEE Main", label: "JEE Main" }, { val
 
 const NO_FILTERS: QuestionFilters = { subject: "", chapter: "", type: "", difficulty: "", exam: "" };
 
+const TYPE_LABELS: Record<string, string> = { single: "Single correct", multiple: "Multiple correct", numerical: "Numerical" };
+
+// Turns simple LaTeX into readable plain text for the list excerpt.
 function excerpt(stem: string): string {
-  const plain = stem.replace(/[$*]/g, "").replace(/\s+/g, " ").trim();
-  return plain.length > 90 ? `${plain.slice(0, 90)}…` : plain;
+  let t = stem;
+  for (let i = 0; i < 3; i++) {
+    t = t
+      .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)")
+      .replace(/\\sqrt\{([^{}]*)\}/g, "√($1)")
+      .replace(/\\(?:ce|text|mathrm|mathbf|vec|hat|bar)\{([^{}]*)\}/g, "$1");
+  }
+  const plain = t
+    .replace(/\\(?:cdot|times)/g, "×")
+    .replace(/\\(?:left|right|,|;|!)/g, "")
+    .replace(/\\([a-zA-Z]+)/g, "$1")
+    .replace(/[$*{}\\]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return plain.length > 140 ? `${plain.slice(0, 140)}…` : plain;
 }
 
 export function QuestionsPage() {
@@ -47,6 +63,14 @@ export function QuestionsPage() {
   const [importing, setImporting] = useState(false);
   const [summary, setSummary] = useState<ImportSummary | null>(null);
   const { data, failed, reload } = useQuestions(filters, page);
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the preview sits below the list, so bring it into view.
+  useEffect(() => {
+    if (selected === null) return;
+    previewRef.current?.scrollIntoView?.({ block: "start" });
+    previewRef.current?.focus({ preventScroll: true });
+  }, [selected]);
 
   function change(name: keyof QuestionFilters, value: string) {
     setFilters((current) => ({ ...current, [name]: value, ...(name === "subject" ? { chapter: "" } : {}) }));
@@ -91,6 +115,7 @@ export function QuestionsPage() {
       <>
         <Table
           caption="Questions"
+          compact
           rows={data.questions}
           rowKey={(q) => String(q.id)}
           empty={{
@@ -99,9 +124,16 @@ export function QuestionsPage() {
             description: "Change the filters, or import the question files.",
           }}
           columns={[
-            { header: "Question", cell: (q) => <span className="person">{q.questionId}<small>{excerpt(q.stem)}</small></span> },
-            { header: "Subject", cell: (q) => `${q.subject}, ${q.chapter}` },
-            { header: "Type", cell: (q) => q.type },
+            {
+              header: "Question",
+              cell: (q) => (
+                <div className="question-cell">
+                  <span className="question-id">{q.questionId}</span>
+                  <span className="question-excerpt">{excerpt(q.stem)}</span>
+                  <small>{q.subject} · {q.chapter} · {TYPE_LABELS[q.type] ?? q.type}</small>
+                </div>
+              ),
+            },
             { header: "Difficulty", cell: (q) => <Badge tone={q.difficulty === "hard" ? "danger" : q.difficulty === "medium" ? "warning" : "success"}>{q.difficulty}</Badge> },
             {
               header: "Actions",
@@ -140,13 +172,15 @@ export function QuestionsPage() {
           </div>
           {body}
         </Card>
-        <Card title="Preview">
-          {selected === null ? (
-            <EmptyState icon={<Eye size={24} />} title="No question selected" description="Choose Preview on a question to read it here." />
-          ) : (
-            <QuestionPreview id={selected} />
-          )}
-        </Card>
+        <div className="question-preview-pane" ref={previewRef} tabIndex={-1} aria-label="Question preview">
+          <Card title="Preview">
+            {selected === null ? (
+              <EmptyState icon={<Eye size={24} />} title="No question selected" description="Choose Preview on a question to read it here." />
+            ) : (
+              <QuestionPreview id={selected} />
+            )}
+          </Card>
+        </div>
       </div>
       {summary && <ImportDialog summary={summary} onClose={() => setSummary(null)} />}
     </>
