@@ -53,6 +53,23 @@ class LiveTestServiceTest {
     }
 
     @Test
+    void upcomingListsOpenWindowsWithTheServerTimeAndStatus() {
+        Instant started = NOW.minusSeconds(600);
+        Instant later = NOW.plusSeconds(3600);
+        when(repository.findEndingAfter(NOW)).thenReturn(java.util.List.of(
+                new LiveTestRecord(1, 7, "FULL_PAPER", 180, "Running", started, NOW.plusSeconds(9000), 2),
+                new LiveTestRecord(2, 7, "FULL_PAPER", 180, "Coming", later, later.plusSeconds(10800), 2)));
+
+        UpcomingLiveTestsResponse response = service.findUpcoming();
+
+        assertThat(response.serverNow().toInstant()).isEqualTo(NOW);
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::status)
+                .containsExactly("LIVE", "SCHEDULED");
+        assertThat(response.liveTests().get(1).startTime().getOffset())
+                .isEqualTo(ZoneOffset.ofHoursMinutes(5, 30));
+    }
+
+    @Test
     void startInThePastIsRefused() {
         when(repository.findTestDuration(7)).thenReturn(Optional.of(180));
         OffsetDateTime start = at("2026-12-26T03:30:00Z");

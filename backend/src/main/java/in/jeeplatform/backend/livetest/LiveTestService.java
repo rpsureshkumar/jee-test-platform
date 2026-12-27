@@ -38,6 +38,17 @@ public class LiveTestService {
     }
 
     @Transactional(readOnly = true)
+    public UpcomingLiveTestsResponse findUpcoming() {
+        Instant now = clock.instant();
+        List<UpcomingLiveTestsResponse.Entry> entries = repository.findEndingAfter(now).stream()
+                .map(record -> new UpcomingLiveTestsResponse.Entry(record.id(), record.title(),
+                        record.durationMinutes(), inAdminZone(record.startsAt()), inAdminZone(record.endsAt()),
+                        statusAt(record, now)))
+                .toList();
+        return new UpcomingLiveTestsResponse(inAdminZone(now), entries);
+    }
+
+    @Transactional(readOnly = true)
     public LiveTestResponse get(long id) {
         return toResponse(find(id));
     }
@@ -92,11 +103,13 @@ public class LiveTestService {
 
     private LiveTestResponse toResponse(LiveTestRecord record) {
         Instant now = clock.instant();
-        String status = now.isBefore(record.startsAt()) ? "SCHEDULED"
-                : now.isBefore(record.endsAt()) ? "LIVE" : "ENDED";
         return new LiveTestResponse(record.id(), record.testId(), record.testKind(), record.durationMinutes(),
-                record.title(), inAdminZone(record.startsAt()), inAdminZone(record.endsAt()), status,
-                record.invitedStudentCount());
+                record.title(), inAdminZone(record.startsAt()), inAdminZone(record.endsAt()),
+                statusAt(record, now), record.invitedStudentCount());
+    }
+
+    private static String statusAt(LiveTestRecord record, Instant now) {
+        return now.isBefore(record.startsAt()) ? "SCHEDULED" : now.isBefore(record.endsAt()) ? "LIVE" : "ENDED";
     }
 
     private static OffsetDateTime inAdminZone(Instant instant) {
