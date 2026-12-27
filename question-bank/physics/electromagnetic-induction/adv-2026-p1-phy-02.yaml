@@ -1,0 +1,56 @@
+id: adv-2026-p1-phy-02
+subject: Physics
+chapter: electromagnetic-induction
+topic: self-and-mutual-inductance
+type: single
+difficulty: medium
+difficulty_reason: Needs the self and mutual inductances of coaxial coils and the reduced effective inductance caused by the shorted inner coil.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Consider a circuit consisting of a capacitor of capacitance $C$ and a coil with $N$ turns per unit length, cross sectional area $S$ and length $d$, where $d^2\gg S$. There is another coil of length $d/2$, cross sectional area $S/2$ and $2N$ turns per unit length completely inside the larger coil, as shown in the figure. The ends of this smaller coil are connected with each other by an insulated conducting wire. The self-inductance of the larger coil is $L$. Neglecting edge effects and all the Ohmic resistances, the resonant frequency of the circuit is:
+media:
+- file: media/adv-2026-p1-phy-02/setup.svg
+  alt: 'A long solenoid of length d in series with a capacitor C and an AC source. A shorter, narrower solenoid of length d/2 lies wholly inside it, with its two ends joined by a wire.'
+options:
+- key: A
+  text: '$\dfrac{4}{\sqrt{15\,LC}}$'
+- key: B
+  text: '$\dfrac{6}{\sqrt{5\,LC}}$'
+- key: C
+  text: '$\dfrac{2}{\sqrt{3\,LC}}$'
+- key: D
+  text: '$\sqrt{\dfrac{2}{3\,LC}}$'
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Inner coil L2 = L, mutual M = L/2; shorted ideal coil leaves L - M^2/L2 = 3L/4; omega = 2/sqrt(3LC).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Larger coil: $L=\mu_0N^2Sd$. Inner coil: $L_2=\mu_0(2N)^2\dfrac S2\dfrac d2=L$. Mutual inductance (flux of the large coil's field through the inner coil): $M=\mu_0N(2N)\dfrac S2\dfrac d2=\dfrac L2$.
+
+  The inner coil is shorted and has no resistance, so $L_2\dfrac{di_2}{dt}+M\dfrac{di_1}{dt}=0$, giving $\dfrac{di_2}{dt}=-\dfrac{M}{L_2}\dfrac{di_1}{dt}$. The voltage across the larger coil is
+  $$L\frac{di_1}{dt}+M\frac{di_2}{dt}=\left(L-\frac{M^2}{L_2}\right)\frac{di_1}{dt}=\frac{3L}{4}\frac{di_1}{dt}.$$
+  Hence the resonant (angular) frequency is $\omega=\dfrac{1}{\sqrt{3LC/4}}=\dfrac{2}{\sqrt{3LC}}$. The answer is (C).
+original: null
+variant_of: null

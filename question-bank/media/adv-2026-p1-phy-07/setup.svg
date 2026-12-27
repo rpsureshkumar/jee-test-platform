@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="190" viewBox="0 0 250 190" font-family="Times New Roman, serif" font-size="15" font-style="italic">
+  <title>P-V diagram of a cycle with isothermal ab, isochoric bc and adiabatic ca</title>
+  <path d="M30 160 V12 M26 20 L30 12 L34 20 M30 160 H232 M224 156 L232 160 L224 164" stroke="#000" fill="none"/>
+  <path d="M65 28 V160 M190 28 V160" stroke="#000" stroke-dasharray="3 3"/>
+  <path d="M65 45 Q115 82 190 95 V128 Q112 108 65 45" stroke="#000" fill="none"/>
+  <path d="M122 72 L132 80 L120 80 Z M186 108 L190 118 L194 108 Z M112 94 L121 94 L118 103 Z"/>
+  <text x="14" y="18">P</text><text x="52" y="46">a</text><text x="196" y="96">b</text><text x="196" y="136">c</text>
+  <text x="58" y="178">V₁</text><text x="182" y="178">V₂</text><text x="220" y="178">V</text>
+</svg>

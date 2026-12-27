@@ -1,0 +1,56 @@
+id: adv-2026-p1-mat-05
+subject: Mathematics
+chapter: probability
+topic: independent-events
+type: multiple
+difficulty: easy
+difficulty_reason: Both boxes have the same colour ratio, so every check is a single fraction.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 3
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Suppose that Box I contains $6$ red balls and $9$ green balls, and Box II contains $8$ red balls and $12$ green balls. All the balls of Box I and Box II are mixed together and a ball is chosen at random from them. Let $E_1$ be the event that the ball chosen belonged to Box I and let $E_2$ be the event that the ball chosen belonged to Box II. Let $F_1$ be the event that the ball chosen is red and let $F_2$ be the event that the ball chosen is green.
+
+  Then which of the following statements is (are) TRUE ?
+media: []
+options:
+- key: A
+  text: 'The events $E_1$ and $F_1$ are independent'
+- key: B
+  text: 'The events $E_2$ and $F_2$ are dependent'
+- key: C
+  text: 'The conditional probability $P(F_1 \mid E_1)$ is equal to the conditional probability $P(F_1 \mid E_2)$'
+- key: D
+  text: 'The conditional probability $P(F_1 \mid E_1)$ is greater than the conditional probability $P(F_2 \mid E_2)$'
+answer:
+  key_text: AC
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Both boxes are 40 percent red, so P(F1|E1) = P(F1|E2) = P(F1) = 2/5 and every E, F pair is independent; 2/5 < 3/5 rules out D.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  There are $35$ balls, of which $14$ are red. $P(F_1)=\frac{14}{35}=\frac25$ and $P(F_1\mid E_1)=\frac{6}{15}=\frac25$, so $E_1,F_1$ are independent: (A) is true.
+  $P(F_2\mid E_2)=\frac{12}{20}=\frac35=P(F_2)$, so $E_2,F_2$ are independent: (B) is false.
+  $P(F_1\mid E_2)=\frac{8}{20}=\frac25=P(F_1\mid E_1)$: (C) is true.
+  $\frac25<\frac35$: (D) is false. The answer is (A), (C).
+original: null
+variant_of: null

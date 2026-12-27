@@ -1,0 +1,65 @@
+id: adv-2026-p1-phy-06
+subject: Physics
+chapter: kinematics
+topic: projectile-motion
+type: multiple
+difficulty: easy
+difficulty_reason: Direct use of the trajectory equation and the position of the highest point.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  A particle is thrown with a speed $v$ from a point $O$ at an angle $\theta$ with the horizontal plane such that it passes through the point $P$ at a height of $1\,\mathrm m$ and horizontal distance of $5\,\mathrm m$ from $O$, as shown in the figure. If acceleration due to gravity is $g\ \mathrm{m\,s^{-2}}$, then the correct statement(s) is/are:
+media:
+- file: media/adv-2026-p1-phy-06/setup.svg
+  alt: 'Ground with the launch point O at the left, velocity v at angle theta above the horizontal. Point P is 1 m above the ground at a horizontal distance of 5 m from O.'
+options:
+- key: A
+  text: 'If $\theta=45^\circ$, then $v=\dfrac{5\sqrt g}{2}\ \mathrm{m\,s^{-1}}$.'
+- key: B
+  text: 'If $\theta=45^\circ$, the particle reaches its maximum height before it reaches $P$.'
+- key: C
+  text: 'If $\theta=30^\circ$, the particle reaches its maximum height after reaching $P$.'
+- key: D
+  text: 'If $\theta=\tan^{-1}\left(\dfrac15\right)$, then $v=125\sqrt g\ \mathrm{m\,s^{-1}}$.'
+answer:
+  key_text: AB
+  status: ok
+  accepted:
+  - - A
+    - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B)'
+  method: 'Trajectory through (5,1). At 45 degrees v^2 = 25g/4 and the top is at x = 25/8. At 30 degrees v^2 = 8.83g and the top is at x = 3.8, before P. tan theta = 1/5 points straight at P, so no speed works.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Trajectory through $P(5,1)$:
+  $$1=5\tan\theta-\frac{25g}{2v^2\cos^2\theta}.$$
+  The highest point is at $x_H=\dfrac{v^2\sin\theta\cos\theta}{g}$.
+
+  (A) $\theta=45^\circ$: $1=5-\dfrac{25g}{v^2}$, so $v=\dfrac{5\sqrt g}{2}$. True.
+
+  (B) $x_H=\dfrac{v^2}{2g}=\dfrac{25}{8}<5$. True.
+
+  (C) $\theta=30^\circ$: $\dfrac{50g}{3v^2}=\dfrac{5}{\sqrt3}-1\approx1.887$, so $v^2\approx8.83g$ and $x_H\approx3.8<5$: the highest point comes before $P$. False.
+
+  (D) $\tan\theta=\tfrac15$ gives $5\tan\theta=1$, so the gravity term would have to vanish. No finite speed works. False.
+
+  The answer is (A), (B).
+original: null
+variant_of: null

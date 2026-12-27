@@ -1,0 +1,46 @@
+id: adv-2026-p1-che-11
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: decarboxylation-and-anhydrides
+type: numerical
+difficulty: medium
+difficulty_reason: One diacid loses carbon dioxide twice as a beta-keto acid while the other, a cis 1,2-diacid, forms a cyclic anhydride.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 31
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  The sum of total number of carbonyl groups ( >C=O ) present in the major products **X** and **Y** in the following reactions is ______.
+media:
+- file: media/adv-2026-p1-che-11/reactions.svg
+  alt: On heating, HO2C-CH(CH3)-CO-CH(CH3)-CO2H gives X, and cis-4-oxocyclopentane-1,2-dicarboxylic acid gives Y.
+options: []
+answer:
+  key_text: '[4]'
+  status: ok
+  accepted:
+  - 4
+  range: null
+  integer: false
+checked_by:
+  answer: '4'
+  method: 'The first compound is a beta-keto diacid and loses both CO2 to give pentan-3-one (1 C=O). In the second the ketone is gamma to each carboxyl, so the cis diacid forms the cyclic anhydride instead (3 C=O).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  In the first compound the ketone is β to each carboxyl group (a β-keto diacid), so on heating both are lost as $\ce{CO2}$. **X** is pentan-3-one, with 1 carbonyl group.
+  In the second compound the two carboxyl groups are cis on adjacent carbons and the ketone is γ to each of them, so they cannot decarboxylate this way. Heating removes water to give a cyclic anhydride. **Y** has the ketone and the two anhydride carbonyl groups, 3 in all.
+  Sum $= 1 + 3 = 4$.
+original: null
+variant_of: null

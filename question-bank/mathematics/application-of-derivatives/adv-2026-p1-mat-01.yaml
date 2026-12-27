@@ -1,0 +1,55 @@
+id: adv-2026-p1-mat-01
+subject: Mathematics
+chapter: application-of-derivatives
+topic: monotonicity-and-extrema
+type: single
+difficulty: medium
+difficulty_reason: The sign of $f'$ must be settled with a second auxiliary function.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Consider the function $f : (0, \infty) \to (-\infty, \infty)$ given by
+  $$f(x)=\sqrt{x}\,\log_e(x)-x+1.$$
+  Then which one of the following statements is TRUE ?
+media: []
+options:
+- key: A
+  text: 'The derivative of the function $f$ is decreasing in the interval $(0,1)$'
+- key: B
+  text: 'The function $f$ has a local maximum at some point $a\in(0,\infty)$'
+- key: C
+  text: 'The function $f$ has a local minimum at some point $b\in(0,\infty)$'
+- key: D
+  text: 'The function $f$ has **NEITHER** a point of local maximum **NOR** a point of local minimum in the interval $(0,\infty)$'
+answer:
+  key_text: D
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(D)'
+  method: 'Numerator of f prime is h = ln x + 2 - 2 sqrt x; h has its maximum 0 at x = 1, so f prime is at most 0 and f has no extremum.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  $$f'(x)=\frac{\log_e x}{2\sqrt x}+\frac1{\sqrt x}-1=\frac{\log_e x+2-2\sqrt x}{2\sqrt x}.$$
+  Let $h(x)=\log_e x+2-2\sqrt x$. Then $h'(x)=\frac{1-\sqrt x}{x}$, so $h$ has its maximum at $x=1$, where $h(1)=0$.
+  Hence $f'(x)\le 0$, with equality only at $x=1$. So $f$ is strictly decreasing and has no local extremum.
+  (A) is false, since $f'(x)\to-\infty$ as $x\to0^+$ and $f'(1)=0$, while $f'$ increases on $(0,1)$. The answer is (D).
+original: null
+variant_of: null

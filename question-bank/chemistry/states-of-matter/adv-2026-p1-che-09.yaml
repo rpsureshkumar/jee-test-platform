@@ -1,0 +1,45 @@
+id: adv-2026-p1-che-09
+subject: Chemistry
+chapter: states-of-matter
+topic: ideal-gas-mixtures
+type: numerical
+difficulty: easy
+difficulty_reason: At equal volume and temperature the pressure ratio equals the ratio of total moles, which gives one linear equation.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 31
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Two cylinders, both fitted with frictionless pistons, are filled with mixtures of He and Ar gases. In the first cylinder, the masses of He and Ar are $m_1$ and $m_2$, respectively. In the second cylinder, the masses of He and Ar are $m_2$ and $m_1$, respectively. The molar mass of Ar is $10$ times the molar mass of He. The external pressure applied by the piston on the first cylinder needs to be $5$ times that on the second cylinder so that the volume of the gas mixtures in both the cylinders are equal at the same temperature. Assuming He and Ar behave like ideal gases, the value of $(m_1/m_2)$ is ______.
+media: []
+options: []
+answer:
+  key_text: '[9.80]'
+  status: ok
+  accepted:
+  - 9.8
+  range: null
+  integer: false
+checked_by:
+  answer: '9.80'
+  method: 'n1 = 5 n2: m1 + m2/10 = 5(m2 + m1/10), so m1/2 = 4.9 m2.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Let the molar mass of He be $M$, so that of Ar is $10M$. At equal $V$ and $T$, $p \propto n$.
+  $$n_1 = \frac{m_1}{M} + \frac{m_2}{10M} = \frac{10m_1 + m_2}{10M},\qquad n_2 = \frac{10m_2 + m_1}{10M}.$$
+  With $r = m_1/m_2$ and $n_1 = 5n_2$,
+  $$10r + 1 = 5(10 + r)\ \Rightarrow\ 5r = 49\ \Rightarrow\ r = 9.80.$$
+original: null
+variant_of: null

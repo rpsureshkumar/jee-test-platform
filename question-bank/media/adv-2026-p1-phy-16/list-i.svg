@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="380" viewBox="0 0 420 380" font-family="Times New Roman, serif" font-size="13" font-style="italic">
+  <title>Four rod structures P, Q, R and S with the rotation axis O C O prime</title>
+  <g stroke="#000" fill="none" stroke-width="2">
+    <path d="M80 70 H150 M80 70 V140"/>
+    <path d="M310 60 L270 129.3 H350 Z"/>
+    <path d="M100 230 L150 280 L100 330 L50 280 Z"/>
+    <path d="M310 230 L270 299.3 M310 230 L350 299.3"/>
+  </g>
+  <g stroke="#000" fill="none" stroke-dasharray="4 3">
+    <path d="M40 110 L120 30 M230 60 H390 M100 205 V360 M310 200 V320"/>
+  </g>
+  <g stroke="#000" fill="none">
+    <path d="M80 82 H92 V70 M68 82 A17 17 0 0 0 80 87"/>
+    <path d="M298 60 A12 12 0 0 0 304 70.4 M322 60 A12 12 0 0 1 316 70.4"/>
+    <path d="M93 237 L100 244 L107 237 M93 323 L100 316 L107 323 M57 273 L64 280 L57 287 M143 273 L136 280 L143 287"/>
+    <path d="M300 247.3 A20 20 0 0 0 310 250 A20 20 0 0 0 320 247.3"/>
+    <!-- rotation about the axis -->
+    <path d="M102 34 Q108 52 126 48 M119 45 L126 48 L121 53 M372 45 Q362 60 374 75 M367 72 L374 75 L373 67 M88 212 Q100 222 114 212 M106 213 L114 212 L112 219 M298 204 Q310 214 324 204 M316 205 L324 204 L322 211"/>
+  </g>
+  <circle cx="80" cy="70" r="2.5"/><circle cx="310" cy="60" r="2.5"/><circle cx="100" cy="230" r="2.5"/><circle cx="310" cy="230" r="2.5"/>
+  <text x="28" y="118">O</text><text x="124" y="30">O′</text><text x="68" y="66">C</text><text x="156" y="74">B</text><text x="76" y="156">A</text>
+  <text x="218" y="64">O</text><text x="394" y="64">O′</text><text x="306" y="52">C</text><text x="256" y="134">A</text><text x="356" y="134">B</text>
+  <text x="106" y="366">O</text><text x="106" y="206">O′</text><text x="106" y="230">C</text><text x="156" y="284">B</text><text x="106" y="343">A</text><text x="36" y="284">D</text>
+  <text x="296" y="320">O</text><text x="296" y="200">O′</text><text x="317" y="232">C</text><text x="258" y="312">A</text><text x="354" y="312">B</text>
+  <g font-style="normal"><text x="90" y="96">90°</text><text x="55" y="100">45°</text><text x="276" y="76">60°</text><text x="325" y="76">60°</text>
+  <text x="103" y="256">90°</text><text x="103" y="312">90°</text><text x="65" y="284">90°</text><text x="115" y="284">90°</text><text x="291" y="265">30°</text><text x="313" y="265">30°</text>
+  <text x="8" y="30">(P)</text><text x="200" y="30">(Q)</text><text x="8" y="200">(R)</text><text x="200" y="200">(S)</text></g>
+</svg>

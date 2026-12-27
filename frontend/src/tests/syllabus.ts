@@ -10,7 +10,8 @@ export const SYLLABUS: Record<string, string[]> = {
     "atomic-structure", "solid-state", "biomolecules", "p-block-elements", "electrochemistry",
     "aldehydes-ketones-carboxylic-acids", "surface-chemistry", "solutions", "nuclear-chemistry",
     "coordination-compounds", "alcohols-phenols-ethers", "states-of-matter", "chemical-bonding", "thermodynamics",
-    "chemical-kinetics", "d-and-f-block-elements", "organic-chemistry-basic-principles", "haloalkanes-and-haloarenes",
+    "chemical-kinetics", "d-and-f-block-elements", "organic-chemistry-basic-principles", "hydrocarbons",
+    "haloalkanes-and-haloarenes",
     "equilibrium", "polymers", "qualitative-analysis", "amines", "practical-organic-chemistry",
   ],
   Mathematics: [

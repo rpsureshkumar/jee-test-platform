@@ -1,0 +1,53 @@
+id: adv-2026-p1-mat-02
+subject: Mathematics
+chapter: circles
+topic: equation-of-a-circle
+type: single
+difficulty: easy
+difficulty_reason: Three slope conditions give the points directly and they form a right triangle.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Let $P$ be the point on the parabola $y=x^2$ such that the slope of the tangent to the parabola at the point $P$ is $4$. Let $Q$ be the point in the first quadrant lying on the circle $x^2+y^2=2$ such that the slope of the tangent to the circle at the point $Q$ is $-1$. Let $R$ be the point in the first quadrant lying on the ellipse $x^2+4y^2=8$ such that the slope of the tangent to the ellipse at the point $R$ is $-\frac12$. Then the radius of the circle passing through the points $P, Q$ and $R$ is
+media: []
+options:
+- key: A
+  text: '$\sqrt{10}$'
+- key: B
+  text: '$\sqrt{5}$'
+- key: C
+  text: '$\sqrt{\frac52}$'
+- key: D
+  text: '$2\sqrt{5}$'
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'P = (2,4), Q = (1,1), R = (2,1); right angle at R, so PQ = sqrt 10 is a diameter and the radius is sqrt(5/2).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Parabola: $2x=4$, so $P=(2,4)$.
+  Circle: $-x/y=-1$ with $x^2+y^2=2$ gives $Q=(1,1)$.
+  Ellipse: $-\frac{x}{4y}=-\frac12$ gives $x=2y$; then $8y^2=8$, so $R=(2,1)$.
+  $PR$ is vertical and $QR$ is horizontal, so the angle at $R$ is $90^\circ$ and $PQ$ is a diameter. $PQ=\sqrt{1+9}=\sqrt{10}$, so the radius is $\frac{\sqrt{10}}2=\sqrt{\frac52}$. The answer is (C).
+original: null
+variant_of: null

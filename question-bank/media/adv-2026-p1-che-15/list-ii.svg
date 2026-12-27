@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="440 195 140 725" font-family="sans-serif" font-size="13" fill="#000">
+  <rect x="440" y="195" width="140" height="725" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="1.2">
+    <!-- (1) -->
+    <path d="M503 258L486 248L469 258V277L486 287L503 277V258L520 248L537 258V277L520 287L503 277M518.5 248V233M521.5 248V233M503 258V245M503 277V290M520 287V300"/>
+    <!-- (2) -->
+    <path d="M500 394L481 388L469 403L481 418L500 413V394L515 382L534 386L544 404L534 422L515 426L500 413M513.5 382.5L510 370M516.5 381.5L513 369M500 394L496 382M500 413L496 426M515 426L512 440"/>
+    <!-- (3) -->
+    <path d="M514 551L495 545L483 560L495 577L514 571V551L529 539L549 543L557 561L549 579L529 583L514 571M527.5 539.5L524 527M530.5 538.5L527 526M514 551L510 539M495 577L491 590M514 571V590"/>
+    <!-- (4) -->
+    <path d="M515 717L497 707L480 717V736L497 746L515 736V717L532 707L550 717V736L532 746L515 736M530.5 707V695M533.5 707V695M515 717V705M497 707L492 695M515 736V749"/>
+    <!-- (5) -->
+    <path d="M503 858L486 849L469 858V878L486 888L503 878V858L521 849L538 858V878L521 888L503 878M484.5 888V903M487.5 888V903M503 858V846M521 849L526 837M503 878V894"/>
+  </g>
+  <g>
+    <text x="448" y="212">(1)</text><text x="448" y="350">(2)</text><text x="448" y="507">(3)</text><text x="448" y="674">(4)</text><text x="448" y="817">(5)</text>
+    <text x="508" y="241" text-anchor="end">H&#8323;C</text><text x="515" y="231">O</text><text x="508" y="302" text-anchor="end">HO</text><text x="516" y="313">CH&#8323;</text>
+    <text x="501" y="380" text-anchor="end">H&#8323;C</text><text x="506" y="368">O</text><text x="500" y="438" text-anchor="end">HO</text><text x="517" y="452" text-anchor="end">H&#8323;C</text>
+    <text x="514" y="537" text-anchor="end">H&#8323;C</text><text x="519" y="525">O</text><text x="494" y="602" text-anchor="end">H&#8323;C</text><text x="509" y="602">OH</text>
+    <text x="495" y="693" text-anchor="end">H&#8323;C</text><text x="499" y="702">HO</text><text x="527" y="693">O</text><text x="511" y="762">CH&#8323;</text>
+    <text x="498" y="844">OH</text><text x="521" y="835">CH&#8323;</text><text x="499" y="906">CH&#8323;</text><text x="481" y="916">O</text>
+  </g>
+</svg>

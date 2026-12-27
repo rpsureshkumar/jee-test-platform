@@ -10,6 +10,28 @@ export interface TestSummary {
   durationMinutes: number;
   questionCount: number;
   totalMarks: number;
+  sections?: TestSection[];
+}
+
+export interface PartialMark {
+  when: string;
+  marks: number;
+}
+
+export interface MarkingScheme {
+  correct: number;
+  wrong: number;
+  unattempted?: number;
+  partial?: PartialMark[];
+}
+
+export interface TestSection {
+  name: string;
+  subject: string;
+  position: number;
+  questionCount: number;
+  maxMarks: number;
+  markingScheme: MarkingScheme;
 }
 
 export interface ChapterTestRequest {

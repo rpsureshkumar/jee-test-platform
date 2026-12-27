@@ -186,6 +186,13 @@
 .nta-chip.answered-marked { background: var(--nta-answered-marked); border-radius: var(--radius-full); }
 .nta-chip.answered-marked::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--nta-answered-marked-dot); border: 1px solid var(--gray-0); }
 
+/* Test instructions. */
+.palette-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.palette-legend li { display: flex; align-items: center; gap: var(--space-3); }
+.declaration { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.check-row { display: flex; align-items: flex-start; gap: var(--space-3); }
+.check-row input { width: 20px; height: 20px; flex: none; }
+
 /* Small screens: the sidebar becomes a menu under the top bar. */
 @media (max-width: 1024px) {
   .app-shell { grid-template-columns: 1fr; }

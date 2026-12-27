@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 115 590 235" font-family="sans-serif" font-size="13" fill="#000">
+  <rect x="130" y="115" width="590" height="235" fill="#fff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1.5L10 5L0 8.5Z"/></marker>
+  </defs>
+  <!-- sodium butanoate -->
+  <path d="M167 227L182 219L197 228L213 219L224 226M211.5 219V207M214.5 219V207" fill="none" stroke="#000" stroke-width="1.2"/>
+  <text x="166" y="233" text-anchor="end">H&#8323;C</text>
+  <text x="213" y="204" text-anchor="middle">O</text>
+  <text x="225" y="233">ONa</text>
+  <!-- phthalic anhydride -->
+  <g fill="none" stroke="#000" stroke-width="1.2">
+    <path d="M457 152L474 142L491 152V172L474 182L457 172Z"/>
+    <path d="M461 154V170M474 146L487 154M487 170L474 178"/>
+    <path d="M491 152L510 146L517 157M517 167L510 178L491 172"/>
+    <path d="M508.5 146L512 134M512 146.5L515.5 135M508.5 178L512 190M512 177.5L515.5 189"/>
+  </g>
+  <g text-anchor="middle"><text x="515" y="132">O</text><text x="521" y="167">O</text><text x="515" y="202">O</text></g>
+  <!-- arrows -->
+  <g stroke="#000" stroke-width="1.2" marker-end="url(#arrow)">
+    <path d="M272 230H402"/><path d="M442 229H552"/><path d="M584 250V302"/><path d="M555 333H431"/>
+  </g>
+  <text x="270" y="184">1. Kolbe's electrolysis</text>
+  <text x="270" y="201">2. V&#8322;O&#8325;, 500 &#176;C,</text>
+  <text x="285" y="220">10-20 atm</text>
+  <text x="452" y="220">anhyd. AlCl&#8323;</text>
+  <text x="600" y="269">1. PCl&#8325;</text>
+  <text x="600" y="287">2. H&#8322;-Pd/BaSO&#8324;</text>
+  <text x="448" y="323">NH&#8322;NH&#8322;, heat</text>
+  <g font-weight="bold" font-size="18">
+    <text x="411" y="236">Q</text><text x="575" y="235">R</text><text x="576" y="339">S</text><text x="399" y="339">T</text>
+  </g>
+</svg>
