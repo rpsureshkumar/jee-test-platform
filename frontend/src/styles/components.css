@@ -284,6 +284,9 @@
 /* Test screen. */
 .test-screen { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
 .test-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); }
+.offline-banner { display: flex; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-2) var(--space-4); background: var(--amber-50); color: var(--amber-600); border-bottom: 1px solid var(--amber-600); font-size: var(--text-sm); font-weight: 600; }
+.offline-banner svg { flex: none; }
+@media (max-width: 480px) { .offline-banner { padding: var(--space-1) var(--space-3); } }
 .test-header h1 { font-size: var(--text-lg); }
 .test-header p { color: var(--text-muted); font-size: var(--text-sm); }
 .test-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); }
