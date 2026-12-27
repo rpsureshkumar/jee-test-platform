@@ -5,6 +5,12 @@ export interface Column<T> {
   header: string;
   cell: (row: T) => ReactNode;
   numeric?: boolean;
+  /** Row buttons: on narrow screens the cell shows no caption. */
+  actions?: boolean;
+}
+
+function cellClass(c: { numeric?: boolean; actions?: boolean }) {
+  return [c.numeric && "num", c.actions && "cell-actions"].filter(Boolean).join(" ") || undefined;
 }
 
 interface TableProps<T> {
@@ -25,7 +31,7 @@ export function Table<T>({ caption, columns, rows, rowKey, empty, compact }: Tab
         <thead>
           <tr>
             {columns.map((c) => (
-              <th key={c.header} scope="col" className={c.numeric ? "num" : undefined}>{c.header}</th>
+              <th key={c.header} scope="col" className={cellClass(c)}>{c.header}</th>
             ))}
           </tr>
         </thead>
@@ -33,7 +39,7 @@ export function Table<T>({ caption, columns, rows, rowKey, empty, compact }: Tab
           {rows.map((row) => (
             <tr key={rowKey(row)}>
               {columns.map((c) => (
-                <td key={c.header} data-label={c.header} className={c.numeric ? "num" : undefined}>{c.cell(row)}</td>
+                <td key={c.header} data-label={c.header} className={cellClass(c)}>{c.cell(row)}</td>
               ))}
             </tr>
           ))}

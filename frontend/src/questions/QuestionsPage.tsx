@@ -137,6 +137,7 @@ export function QuestionsPage() {
             { header: "Difficulty", cell: (q) => <Badge tone={q.difficulty === "hard" ? "danger" : q.difficulty === "medium" ? "warning" : "success"}>{q.difficulty}</Badge> },
             {
               header: "Actions",
+              actions: true,
               cell: (q) => (
                 <Button variant="ghost" aria-label={`Preview ${q.questionId}`} title="Preview" icon={<Eye size={16} aria-hidden="true" />} onClick={() => setSelected(q.id)} />
               ),
