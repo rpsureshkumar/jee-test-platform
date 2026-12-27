@@ -179,8 +179,9 @@ class LiveAttemptControllerTest {
         mockMvc.perform(post("/api/live-tests/{id}/attempts", 1)).andExpect(status().isUnauthorized());
     }
 
+    // PostgreSQL keeps microseconds; the JVM clock on Linux has nanoseconds, so compare at database precision.
     private static Instant now() {
-        return Instant.now();
+        return Instant.now().truncatedTo(ChronoUnit.MICROS);
     }
 
     private long scheduleLiveTest(Instant startsAt, Instant endsAt) {
