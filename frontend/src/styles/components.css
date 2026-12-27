@@ -268,3 +268,7 @@
   .table-compact td:first-child { grid-column: 1 / -1; width: auto; }
   .table-wrap:has(.table-compact) { overflow-x: hidden; }
 }
+.chapter-picker { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); margin: 0; }
+.chapter-picker legend { font-weight: 600; padding: 0 var(--space-2); }
+.chapter-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2) var(--space-4); max-height: 240px; overflow-y: auto; }
+.check-option { display: flex; align-items: center; gap: var(--space-2); min-height: 32px; }
