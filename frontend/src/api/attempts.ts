@@ -39,7 +39,16 @@ export interface AttemptDetail extends Attempt {
   responses: SavedResponse[];
 }
 
+export interface SubmitResult {
+  attemptId: number;
+  status: string;
+  submittedAt: string;
+  totalQuestions: number;
+  counts: Record<string, number>;
+}
+
 export const attemptsApi = {
+  submit: (attemptId: number) => api.post<SubmitResult>(`/attempts/${attemptId}/submit`),
   get: (attemptId: number) => api.get<AttemptDetail>(`/attempts/${attemptId}`),
   start: (testId: number) => api.post<Attempt>(`/tests/${testId}/attempts`),
 };

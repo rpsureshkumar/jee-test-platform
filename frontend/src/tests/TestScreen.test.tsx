@@ -157,3 +157,42 @@ it("shows a summary per section before submitting", async () => {
   const table = await screen.findByRole("table", { name: "Your answers by section" });
   expect(within(table).getByRole("rowheader", { name: "Physics: A" })).toBeInTheDocument();
 });
+
+function renderWithSubmit(submit: () => Response) {
+  vi.stubGlobal("fetch", vi.fn(async (url: string) =>
+    String(url).endsWith("/submit") ? submit() : new Response(JSON.stringify(attempt), { status: 200 })));
+  render(<ToastProvider><TestScreen attemptId={9} candidateName="Asha Rao" /></ToastProvider>);
+}
+
+it("shows the answered and marked counts in the summary", async () => {
+  renderScreen();
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("radio", { name: /A\s*one/ }));
+  await userEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+  await userEvent.click(screen.getByRole("radio", { name: /A\s*one/ }));
+  await userEvent.click(screen.getByRole("button", { name: "Save & Mark for Review" }));
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  const row = within(await screen.findByRole("table", { name: "Your answers by section" }))
+    .getByRole("rowheader", { name: "Physics: A" }).closest("tr") as HTMLElement;
+  const cells = within(row).getAllByRole("cell").map((c) => c.textContent);
+  expect(cells).toEqual(["2", "0", "1", "2"]);
+});
+
+it("keeps the test open and shows an error when the submit request fails", async () => {
+  renderWithSubmit(() => new Response("{}", { status: 500 }));
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Submit test" }));
+  expect(await screen.findByText("Could not submit. Check your connection and try again.")).toBeInTheDocument();
+  expect(screen.getByRole("timer")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Submit test" })).toBeEnabled();
+});
+
+it("goes to the result page after a successful submit", async () => {
+  renderWithSubmit(() => new Response(JSON.stringify({ attemptId: 9, status: "SUBMITTED" }), { status: 200 }));
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Submit test" }));
+  await screen.findByText("Your test is submitted");
+  expect(window.location.hash).toBe("#/student/results/9");
+});

@@ -75,6 +75,8 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   // The deadline is measured against the server clock, so a wrong clock on the device does not change the time left.
   const endsAtLocal = useMemo(() => Date.now() + (Date.parse(attempt.endsAt) - Date.parse(attempt.serverNow)), [attempt.endsAt, attempt.serverNow]);
 
@@ -84,6 +86,24 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
   useEffect(() => {
     if (current) setSession((prev) => s.visit(prev, current.id));
   }, [current]);
+
+  function closeSummary() {
+    setConfirming(false);
+    setSubmitError(null);
+  }
+
+  function confirmSubmit() {
+    setSubmitting(true);
+    setSubmitError(null);
+    attemptsApi.submit(attempt.id).then(
+      () => {
+        setConfirming(false);
+        setSubmitted(true);
+        window.location.hash = `#/student/results/${attempt.id}`;
+      },
+      () => setSubmitError("Could not submit. Check your connection and try again."),
+    ).finally(() => setSubmitting(false));
+  }
 
   const onExpire = useCallback(() => setSubmitted(true), []);
 
@@ -191,15 +211,16 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
       <Dialog
         open={confirming}
         title="Submit your test?"
-        onClose={() => setConfirming(false)}
+        onClose={closeSummary}
         actions={
           <>
-            <Button onClick={() => setConfirming(false)}>Go back to the test</Button>
-            <Button variant="danger" onClick={() => { setConfirming(false); setSubmitted(true); }}>Submit test</Button>
+            <Button disabled={submitting} onClick={closeSummary}>Go back to the test</Button>
+            <Button variant="danger" disabled={submitting} onClick={confirmSubmit}>{submitting ? "Submitting…" : "Submit test"}</Button>
           </>
         }
       >
         <SectionSummary questions={questions} session={session} />
+        {submitError && <p role="alert" className="field-error">{submitError}</p>}
       </Dialog>
     </div>
   );
