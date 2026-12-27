@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="170" viewBox="0 0 330 170" font-family="Times New Roman, serif" font-size="14">
+  <title>Main scale in millimetres with a 10-division vernier spanning 7 mm; Fig. 1 vernier zero at main zero, Fig. 2 vernier zero 1.3 mm past main zero</title>
+  <g stroke="#000" fill="none">
+    <path d="M30 40 H310 M30 40 v-16 M50 40 v-8 M70 40 v-8 M90 40 v-8 M110 40 v-8 M130 40 v-12 M150 40 v-8 M170 40 v-8 M190 40 v-8 M210 40 v-8 M230 40 v-16 M250 40 v-8 M270 40 v-8"/>
+    <path d="M30 44 H170 M30 44 v12 M44 44 v6 M58 44 v6 M72 44 v6 M86 44 v6 M100 44 v6 M114 44 v6 M128 44 v6 M142 44 v6 M156 44 v6 M170 44 v12"/>
+    <path d="M30 115 H310 M30 115 v-16 M50 115 v-8 M70 115 v-8 M90 115 v-8 M110 115 v-8 M130 115 v-12 M150 115 v-8 M170 115 v-8 M190 115 v-8 M210 115 v-8 M230 115 v-16 M250 115 v-8 M270 115 v-8"/>
+    <path d="M56 119 H196 M56 119 v12 M70 119 v6 M84 119 v6 M98 119 v6 M112 119 v6 M126 119 v6 M140 119 v6 M154 119 v6 M168 119 v6 M182 119 v6 M196 119 v12"/>
+  </g>
+  <text x="26" y="18">0</text><text x="218" y="18">1 cm</text><text x="285" y="38">……</text>
+  <text x="85" y="75">Fig. 1</text>
+  <text x="26" y="93">0</text><text x="218" y="93">1 cm</text><text x="285" y="113">……</text>
+  <text x="100" y="155">Fig. 2</text>
+</svg>

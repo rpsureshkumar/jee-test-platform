@@ -1,0 +1,64 @@
+id: adv-2025-p1-phy-16
+subject: Physics
+chapter: modern-physics
+topic: x-rays
+type: single
+difficulty: easy
+difficulty_reason: Recall of four standard dependences on $Z$ (Bohr levels, Moseley's law, Coulomb term of the binding energy, near-constant binding energy per nucleon).
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 22
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  List-I shows various functional dependencies of energy ($E$) on the atomic number ($Z$). Energies associated with certain phenomena are given in List-II.
+
+  Choose the option that describes the correct match between the entries in **List-I** to those in **List-II**.
+
+  **List-I**
+  - (P) $E\propto Z^2$
+  - (Q) $E\propto(Z-1)^2$
+  - (R) $E\propto Z(Z-1)$
+  - (S) $E$ is practically independent of $Z$
+
+  **List-II**
+  - (1) energy of characteristic x-rays
+  - (2) electrostatic part of the nuclear binding energy for stable nuclei with mass numbers in the range 30 to 170
+  - (3) energy of continuous x-rays
+  - (4) average nuclear binding energy per nucleon for stable nuclei with mass number in the range 30 to 170
+  - (5) energy of radiation due to electronic transitions from hydrogen-like atoms
+media: []
+options:
+- key: A
+  text: P $\to$ 4, Q $\to$ 3, R $\to$ 1, S $\to$ 2
+- key: B
+  text: P $\to$ 5, Q $\to$ 2, R $\to$ 1, S $\to$ 4
+- key: C
+  text: P $\to$ 5, Q $\to$ 1, R $\to$ 2, S $\to$ 4
+- key: D
+  text: P $\to$ 3, Q $\to$ 2, R $\to$ 1, S $\to$ 5
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (P) Hydrogen-like levels are $E_n=-13.6\frac{Z^2}{n^2}$ eV, so transition energies go as $Z^2$ (5).
+  (Q) Moseley's law for characteristic x-rays (K$_\alpha$): $E\propto(Z-1)^2$ (1).
+  (R) The Coulomb repulsion between the $Z$ protons counts $\frac{Z(Z-1)}2$ pairs, so the electrostatic part of the binding energy goes as $Z(Z-1)$ (2).
+  (S) Binding energy per nucleon is close to 8.5 MeV for $A$ from 30 to 170 (4).
+  The answer is (C).
+original: null
+variant_of: null

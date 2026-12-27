@@ -1,0 +1,41 @@
+id: adv-2025-p1-mat-11
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: standard-limits
+type: numerical
+difficulty: medium
+difficulty_reason: Series expansion of the integral and of $x\cos x$ up to $x^3$, then matching coefficients.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Let $\alpha$ and $\beta$ be the real numbers such that
+  $$\lim_{x\to0}\frac1{x^3}\left(\frac\alpha2\int_0^x\frac1{1-t^2}\,dt+\beta x\cos x\right)=2.$$
+  Then the value of $\alpha+\beta$ is ______.
+media: []
+options: []
+answer:
+  key_text: '[2.35 to 2.45]'
+  status: ok
+  accepted: []
+  range: {min: 2.35, max: 2.45}
+  integer: false
+checked_by: null
+solution: |
+  $\int_0^x\frac{dt}{1-t^2}=x+\frac{x^3}3+O(x^5)$ and $x\cos x=x-\frac{x^3}2+O(x^5)$.
+  The bracket is $\left(\frac\alpha2+\beta\right)x+\left(\frac\alpha6-\frac\beta2\right)x^3+O(x^5)$.
+  For the limit to be finite, $\frac\alpha2+\beta=0$; then $\frac\alpha6-\frac\beta2=2$.
+  With $\beta=-\frac\alpha2$: $\frac\alpha6+\frac\alpha4=\frac{5\alpha}{12}=2$, so $\alpha=\frac{24}5$, $\beta=-\frac{12}5$ and $\alpha+\beta=\frac{12}5=2.4$.
+original: null
+variant_of: null

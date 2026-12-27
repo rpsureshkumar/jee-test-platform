@@ -1,0 +1,52 @@
+id: adv-2025-p1-mat-04
+subject: Mathematics
+chapter: matrices-and-determinants
+topic: special-matrices
+type: single
+difficulty: medium
+difficulty_reason: Integer orthogonal matrices are signed permutation matrices; commuting with $P$ splits them into a $2\times2$ block and a $1\times1$ block.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 2
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Consider the matrix
+  $$P=\begin{pmatrix}2&0&0\\0&2&0\\0&0&3\end{pmatrix}.$$
+  Let the transpose of a matrix $X$ be denoted by $X^T$. Then the number of $3\times3$ invertible matrices $Q$ with integer entries, such that
+  $$Q^{-1}=Q^T\quad\text{and}\quad PQ=QP,$$
+  is
+media: []
+options:
+- key: A
+  text: $32$
+- key: B
+  text: $8$
+- key: C
+  text: $16$
+- key: D
+  text: $24$
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $QQ^T=I$ means every row of $Q$ is a unit vector with integer entries, so each row has one entry $\pm1$ and the rest $0$: $Q$ is a signed permutation matrix.
+  $(PQ)_{ij}=p_iq_{ij}$ and $(QP)_{ij}=q_{ij}p_j$, so $q_{ij}=0$ whenever $p_i\ne p_j$, i.e. $q_{13}=q_{23}=q_{31}=q_{32}=0$.
+  Then $q_{33}=\pm1$ (2 ways) and the top-left $2\times2$ block is a $2\times2$ signed permutation matrix ($2\cdot2^2=8$ ways).
+  Number of matrices $=8\cdot2=16$. The answer is (C).
+original: null
+variant_of: null

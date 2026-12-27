@@ -1,0 +1,40 @@
+id: adv-2025-p1-mat-08
+subject: Mathematics
+chapter: sets-and-relations
+topic: counting-relations
+type: numerical
+difficulty: easy
+difficulty_reason: Reflexivity fixes 6 pairs; the other 4 are two symmetric pairs chosen from 15.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 8
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Let the set of all relations $R$ on the set $\{a,b,c,d,e,f\}$, such that $R$ is reflexive and symmetric, and $R$ contains exactly $10$ elements, be denoted by $S$.
+
+  Then the number of elements in $S$ is ______.
+media: []
+options: []
+answer:
+  key_text: '105'
+  status: ok
+  accepted:
+  - 105
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  A reflexive relation contains the 6 pairs $(x,x)$. The remaining 4 ordered pairs must come as 2 symmetric pairs $\{(x,y),(y,x)\}$ with $x\ne y$.
+  There are $\binom62=15$ such unordered pairs, so $|S|=\binom{15}{2}=105$.
+original: null
+variant_of: null

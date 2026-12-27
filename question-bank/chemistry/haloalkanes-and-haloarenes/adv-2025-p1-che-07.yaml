@@ -1,0 +1,52 @@
+id: adv-2025-p1-che-07
+subject: Chemistry
+chapter: haloalkanes-and-haloarenes
+topic: properties-of-haloalkanes
+type: multiple
+difficulty: medium
+difficulty_reason: Identify P, Q, R as the bromide, iodide and fluoride, then apply four periodic trends; option (D) needs the pKa order HF > HBr > HI.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  For the reaction sequence given below, the correct statement(s) is(are)
+  $$\text{cyclohexene}\xrightarrow{\ \mathrm{HBr}\ }\mathbf P\xrightarrow{\ \text{Finkelstein reaction}\ }\mathbf Q,\qquad \mathbf P\xrightarrow{\ \text{Swarts reaction}\ }\mathbf R$$
+  (In the options, X is any atom other than carbon and hydrogen, and it is different in **P**, **Q** and **R**)
+media: []
+options:
+- key: A
+  text: C–X bond length in **P**, **Q** and **R** follows the order **Q** > **R** > **P**.
+- key: B
+  text: C–X bond enthalpy in **P**, **Q** and **R** follows the order **R** > **P** > **Q**.
+- key: C
+  text: Relative reactivity toward S$_\mathrm N$2 reaction in **P**, **Q** and **R** follows the order **P** > **R** > **Q**.
+- key: D
+  text: p$K_\mathrm a$ value of the conjugate acids of the leaving groups in **P**, **Q** and **R** follows the order **R** > **Q** > **P**.
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  **P** = bromocyclohexane (Markovnikov addition of HBr). Finkelstein (NaI in acetone) gives **Q** = iodocyclohexane; Swarts ($\mathrm{AgF}$ or $\mathrm{Hg_2F_2}$) gives **R** = fluorocyclohexane.
+  (A) C–X length: C–I > C–Br > C–F, i.e. **Q** > **P** > **R**. False.
+  (B) Bond enthalpy: C–F > C–Br > C–I, i.e. **R** > **P** > **Q**. True.
+  (C) S$_\mathrm N$2 reactivity follows leaving-group ability, $\mathrm{I^->Br^->F^-}$: **Q** > **P** > **R**. False.
+  (D) p$K_\mathrm a$: HF (about 3) > HBr (about $-9$) > HI (about $-10$), i.e. **R** > **P** > **Q**. False.
+  The answer is (B).
+original: null
+variant_of: null

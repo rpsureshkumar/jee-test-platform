@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190" font-family="Times New Roman, serif" font-size="15">
+  <title>Fig. 1: plates P and Q with power W0 from P to Q. Fig. 2: two more identical plates between P and Q, power Ws from P to the next plate</title>
+  <g fill="#aaa">
+    <rect x="40" y="45" width="6" height="110"/><rect x="110" y="45" width="6" height="110"/>
+    <rect x="210" y="45" width="6" height="110"/><rect x="235" y="45" width="6" height="110"/>
+    <rect x="260" y="45" width="6" height="110"/><rect x="285" y="45" width="6" height="110"/>
+  </g>
+  <g stroke="#000" fill="none"><path d="M58 100 H98 M92 96 L98 100 L92 104 M219 100 H233 M228 97 L233 100 L228 103"/></g>
+  <text x="60" y="18" font-size="12">Fig. 1</text><text x="235" y="18" font-size="12">Fig. 2</text>
+  <text x="36" y="38">P</text><text x="106" y="38">Q</text><text x="206" y="38">P</text><text x="281" y="38">Q</text>
+  <text x="64" y="90" font-style="italic" font-size="13">W₀</text><text x="216" y="90" font-style="italic" font-size="12">Wₛ</text>
+  <text x="32" y="175">T<tspan font-size="11" dy="3">P</tspan></text><text x="102" y="175">T<tspan font-size="11" dy="3">Q</tspan></text>
+  <text x="202" y="175">T<tspan font-size="11" dy="3">P</tspan></text><text x="277" y="175">T<tspan font-size="11" dy="3">Q</tspan></text>
+</svg>

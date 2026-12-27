@@ -1,0 +1,38 @@
+id: adv-2025-p1-phy-09
+subject: Physics
+chapter: electromagnetic-waves
+topic: energy-density
+type: numerical
+difficulty: medium
+difficulty_reason: The photon energy per unit volume must be equated to the total average energy density $\frac{B_0^2}{2\mu_0}$ (electric and magnetic parts together).
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  A cube of unit volume contains $35\times10^7$ photons of frequency $10^{15}$ Hz. If the energy of all the photons is viewed as the average energy being contained in the electromagnetic waves within the same volume, then the amplitude of the magnetic field is $\alpha\times10^{-9}$ T. Taking permeability of free space $\mu_0=4\pi\times10^{-7}$ Tm/A, Planck's constant $h=6\times10^{-34}$ Js and $\pi=\frac{22}7$, the value of $\alpha$ is ______
+media: []
+options: []
+answer:
+  key_text: '[21 to 25]'
+  status: ok
+  accepted: []
+  range: {min: 21, max: 25}
+  integer: false
+checked_by: null
+solution: |
+  Energy per unit volume: $u=Nhf=35\times10^7\times6\times10^{-34}\times10^{15}=2.1\times10^{-10}$ J/m$^3$.
+  Average energy density of the wave: $u=\frac{B_0^2}{2\mu_0}$, so $B_0^2=2\mu_0u=2\times4\times\frac{22}7\times10^{-7}\times2.1\times10^{-10}=5.28\times10^{-16}$ T$^2$.
+  $B_0=2.30\times10^{-8}$ T $=23\times10^{-9}$ T, so $\alpha\approx23$.
+original: null
+variant_of: null

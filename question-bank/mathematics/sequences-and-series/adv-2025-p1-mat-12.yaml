@@ -1,0 +1,46 @@
+id: adv-2025-p1-mat-12
+subject: Mathematics
+chapter: sequences-and-series
+topic: geometric-progression
+type: numerical
+difficulty: medium
+difficulty_reason: Recognising $f(x)=a^x$ turns the AP into a GP with ratio 2; the given sum then fixes the first term.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Let $\mathbb{R}$ denote the set of all real numbers. Let $f:\mathbb{R}\to\mathbb{R}$ be a function such that $f(x)>0$ for all $x\in\mathbb{R}$, and $f(x+y)=f(x)f(y)$ for all $x,y\in\mathbb{R}$.
+
+  Let the real numbers $a_1,a_2,\dots,a_{50}$ be in an arithmetic progression. If $f(a_{31})=64f(a_{25})$, and
+  $$\sum_{i=1}^{50}f(a_i)=3\left(2^{25}+1\right),$$
+  then the value of
+  $$\sum_{i=6}^{30}f(a_i)$$
+  is ______.
+media: []
+options: []
+answer:
+  key_text: '96'
+  status: ok
+  accepted:
+  - 96
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  With common difference $d$, $f(a_{i+1})=f(a_i)f(d)$, so $f(a_i)=c\,r^{i-1}$ with $c=f(a_1)>0$, $r=f(d)>0$.
+  $f(a_{31})=r^6f(a_{25})=64f(a_{25})$ gives $r=2$.
+  $\sum_{i=1}^{50}c\,2^{i-1}=c(2^{50}-1)=c(2^{25}-1)(2^{25}+1)=3(2^{25}+1)$, so $c=\frac3{2^{25}-1}$.
+  $\sum_{i=6}^{30}c\,2^{i-1}=c\,2^5(2^{25}-1)=3\cdot32=96$.
+original: null
+variant_of: null

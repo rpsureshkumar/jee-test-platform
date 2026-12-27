@@ -1,0 +1,47 @@
+id: adv-2025-p1-che-01
+subject: Chemistry
+chapter: p-block-elements
+topic: compounds-of-nitrogen
+type: single
+difficulty: easy
+difficulty_reason: Direct recall of the two standard thermal decompositions of ammonium salts with oxidising anions.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 23
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  The heating of $\mathrm{NH_4NO_2}$ at 60–70 °C and $\mathrm{NH_4NO_3}$ at 200–250 °C is associated with the formation of nitrogen containing compounds **X** and **Y**, respectively. **X** and **Y**, respectively, are
+media: []
+options:
+- key: A
+  text: $\mathrm{N_2}$ and $\mathrm{N_2O}$
+- key: B
+  text: $\mathrm{NH_3}$ and $\mathrm{NO_2}$
+- key: C
+  text: $\mathrm{NO}$ and $\mathrm{N_2O}$
+- key: D
+  text: $\mathrm{N_2}$ and $\mathrm{NH_3}$
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\mathrm{NH_4NO_2\xrightarrow{\Delta}N_2+2H_2O}$: nitrogen at $-3$ and $+3$ comproportionate to $0$, so **X** is $\mathrm{N_2}$.
+  $\mathrm{NH_4NO_3\xrightarrow{\Delta}N_2O+2H_2O}$: nitrogen at $-3$ and $+5$ meet at $+1$, so **Y** is $\mathrm{N_2O}$.
+  The answer is (A).
+original: null
+variant_of: null

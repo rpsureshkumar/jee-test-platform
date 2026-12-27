@@ -1,0 +1,62 @@
+id: adv-2025-p1-phy-15
+subject: Physics
+chapter: alternating-current
+topic: series-lcr-circuit
+type: single
+difficulty: medium
+difficulty_reason: Four impedance and phase calculations at $\omega=400$ rad/s, one of them at resonance, then matching amplitude and phase to the graphs.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  A circuit with an electrical load having impedance $Z$ is connected with an AC source as shown in the diagram. The source voltage varies in time as $V(t)=300\sin(400t)$ V, where $t$ is time in s. List-I shows various options for the load. The possible currents $i(t)$ in the circuit as a function of time are given in List-II.
+
+  Choose the option that describes the correct match between the entries in **List-I** to those in **List-II**.
+
+  **List-I** (loads drawn in the figure)
+  - (P) $30\ \Omega$ resistor
+  - (Q) $30\ \Omega$ resistor and $100$ mH inductor in series
+  - (R) $50\ \mu$F capacitor, $30\ \Omega$ resistor and $25$ mH inductor in series
+  - (S) $50\ \mu$F capacitor, $60\ \Omega$ resistor and $125$ mH inductor in series
+
+  **List-II**: graphs (1) to (5) of $i(t)$ in the figure.
+media:
+- file: media/adv-2025-p1-phy-15/setup.svg
+  alt: 'Circuit: load Z in series with an AC source V(t). List-I: (P) a 30 ohm resistor; (Q) 30 ohm and 100 mH in series; (R) 50 microfarad, 30 ohm and 25 mH in series; (S) 50 microfarad, 60 ohm and 125 mH in series. List-II, graphs of i(t) against 400t from 0 to 2 pi: (1) amplitude 5, starts at 0 rising, peak at pi/2; (2) amplitude about 6, starts positive, peak before pi/2; (3) amplitude 10, starts at 0 rising, peak at pi/2; (4) amplitude 20, starts negative, minimum before pi/2 and maximum after pi; (5) amplitude about 6, starts negative, peak between pi/2 and pi.'
+options:
+- key: A
+  text: P $\to$ 3, Q $\to$ 5, R $\to$ 2, S $\to$ 1
+- key: B
+  text: P $\to$ 1, Q $\to$ 5, R $\to$ 2, S $\to$ 3
+- key: C
+  text: P $\to$ 3, Q $\to$ 4, R $\to$ 2, S $\to$ 1
+- key: D
+  text: P $\to$ 1, Q $\to$ 4, R $\to$ 2, S $\to$ 5
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\omega=400$ rad/s. For $100$ mH, $X_L=40\ \Omega$; for $25$ mH, $X_L=10\ \Omega$; for $125$ mH, $X_L=50\ \Omega$; for $50\ \mu$F, $X_C=\frac1{400\times50\times10^{-6}}=50\ \Omega$.
+  (P) $Z=30\ \Omega$: $i=10\sin400t$, in phase (3).
+  (Q) $Z=\sqrt{30^2+40^2}=50\ \Omega$: amplitude 6 A, lagging by $\tan^{-1}\frac43\approx53^\circ$, so it starts negative and peaks after $\frac\pi2$ (5).
+  (R) $X_L-X_C=-40\ \Omega$, $Z=50\ \Omega$: amplitude 6 A, leading by $53^\circ$, so it starts positive and peaks before $\frac\pi2$ (2).
+  (S) $X_L=X_C$, resonance, $Z=60\ \Omega$: $i=5\sin400t$ (1).
+  The answer is (A).
+original: null
+variant_of: null
