@@ -28,7 +28,8 @@ options: []
 answer:
   key_text: '[-29.95 to -29.8] OR [29.8 to 29.95]'
   status: more_than_one_accepted
-  accepted: []
+  accepted:
+  - -29.88
   range: {min: -29.95, max: -29.8}
   integer: false
 checked_by:

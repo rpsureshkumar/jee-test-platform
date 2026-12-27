@@ -26,7 +26,8 @@ options: []
 answer:
   key_text: '[75 to 79] OR [94 to 95]'
   status: more_than_one_accepted
-  accepted: []
+  accepted:
+  - 75.6
   range: {min: 75, max: 79}
   integer: false
 checked_by:

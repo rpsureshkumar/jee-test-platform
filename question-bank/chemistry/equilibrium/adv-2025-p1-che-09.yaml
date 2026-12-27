@@ -28,7 +28,8 @@ options: []
 answer:
   key_text: '[2.2 to 2.3]'
   status: ok
-  accepted: []
+  accepted:
+  - 2.24
   range: {min: 2.2, max: 2.3}
   integer: false
 checked_by:

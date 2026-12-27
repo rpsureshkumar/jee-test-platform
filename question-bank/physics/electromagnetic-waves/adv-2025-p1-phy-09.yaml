@@ -26,7 +26,8 @@ options: []
 answer:
   key_text: '[21 to 25]'
   status: ok
-  accepted: []
+  accepted:
+  - 22.98
   range: {min: 21, max: 25}
   integer: false
 checked_by:
