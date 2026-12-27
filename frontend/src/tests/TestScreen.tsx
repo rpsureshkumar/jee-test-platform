@@ -121,14 +121,17 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
     persist(currentRef.current, sessionRef.current);
     const sent = await flush();
     // After the end time the server has already closed the attempt, so only a manual submit waits for the network.
-    if (!sent && kind === "manual") return;
+    if (!sent && kind === "manual") {
+      toast("Your test was not submitted. Check your connection and try again.", "error");
+      return;
+    }
     try {
       await attemptsApi.submit(attempt.id);
     } catch {
       // The server also submits an attempt at its end time, so the student is not blocked here.
     }
     setSubmitted(kind);
-  }, [attempt.id, flush, persist]);
+  }, [attempt.id, flush, persist, toast]);
 
   const onExpire = useCallback(() => void finish("expired"), [finish]);
 
@@ -178,7 +181,12 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
         </div>
         <Countdown endsAt={endsAtLocal} onExpire={onExpire} />
       </header>
-      {offline && <p className="offline-banner" role="status">Offline. Your answers will be saved when you are back online.</p>}
+      {offline && (
+        <p className="offline-banner" role="status">
+          <TriangleAlert size={16} aria-hidden="true" />
+          Offline. Your answers will be saved when you are back online.
+        </p>
+      )}
 
       <nav className="test-tabs" aria-label="Subjects">
         {subjects.map((subject) => (
