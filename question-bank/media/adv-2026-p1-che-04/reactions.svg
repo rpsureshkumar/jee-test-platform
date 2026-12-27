@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 370 450 230" font-family="sans-serif" font-size="13" fill="#000">
+  <rect x="130" y="370" width="450" height="230" fill="#fff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1.5L10 5L0 8.5Z"/></marker>
+  </defs>
+  <!-- upper substrate: methyl on a ring carbon next to the quaternary carbon -->
+  <g stroke="#000" stroke-width="1.2" fill="none">
+    <path d="M355 422L341 408L355 394L369 408Z"/>
+    <path d="M338 432L337 445M372 434V445"/>
+  </g>
+  <path d="M369 408L383 405V411Z"/>
+  <path d="M355 422L337 430L339 434Z"/>
+  <path d="M357.5 422.5L356.5 424.5M361.5 424L359.5 427.5M365.5 426L363 430.5M369.5 428L366.5 433.5M373.5 430L370.5 436" stroke="#000" stroke-width="1.2"/>
+  <text x="385" y="413">CH&#8323;</text>
+  <text x="342" y="457" text-anchor="end">EtO&#8322;C</text>
+  <text x="368" y="457">CO&#8322;H</text>
+  <!-- lower substrate: methyl on the ring carbon opposite the quaternary carbon -->
+  <g stroke="#000" stroke-width="1.2" fill="none">
+    <path d="M357 549L343 535L357 521L371 535Z"/>
+    <path d="M339 560L338 573M374 562V573"/>
+  </g>
+  <path d="M357 521L354 508H360Z"/>
+  <path d="M357 549L338 557.5L340 561.5Z"/>
+  <path d="M359.5 549.5L358.5 551.5M363.5 551.5L361.5 555M367.5 553.5L365 558M371.5 555.5L368.5 561M375.5 557.5L372.5 564" stroke="#000" stroke-width="1.2"/>
+  <text x="352" y="506">CH&#8323;</text>
+  <text x="343" y="586" text-anchor="end">EtO&#8322;C</text>
+  <text x="369" y="586">CO&#8322;H</text>
+  <!-- arrows and reagents -->
+  <g stroke="#000" stroke-width="1.2" marker-end="url(#arrow)">
+    <path d="M269 436H192"/><path d="M453 438H526"/><path d="M273 549H196"/><path d="M455 549H530"/>
+  </g>
+  <text x="212" y="405">1. LiBH&#8324;</text><text x="212" y="424">2. H&#8314;</text>
+  <text x="460" y="408">1. BH&#8323;</text><text x="460" y="427">2. H&#8314;</text>
+  <text x="216" y="518">1. LiBH&#8324;</text><text x="216" y="537">2. H&#8314;</text>
+  <text x="474" y="518">1. BH&#8323;</text><text x="474" y="538">2. H&#8314;</text>
+  <g font-weight="bold" font-size="18">
+    <text x="141" y="443">P</text><text x="548" y="445">Q</text><text x="141" y="554">R</text><text x="553" y="555">S</text>
+  </g>
+</svg>

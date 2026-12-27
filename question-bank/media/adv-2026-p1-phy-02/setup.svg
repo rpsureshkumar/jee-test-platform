@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220" viewBox="0 0 300 220" font-family="Times New Roman, serif" font-size="15" font-style="italic">
+  <title>Solenoid with capacitor and AC source, with a shorted shorter solenoid inside it</title>
+  <g stroke="#000" fill="none" stroke-width="1.5">
+    <path d="M115 20 H230 V90 M230 101 V140 M230 172 V200 H115"/>
+    <path d="M216 90 H244 M216 101 H244"/>
+    <circle cx="230" cy="156" r="16"/>
+    <path d="M220 156 Q225 147 230 156 T240 156"/>
+    <path d="M115 20 C80 20 75 56 115 56 C150 56 150 42 115 42 C80 42 75 92 115 92 C150 92 150 72 115 72 C80 72 75 128 115 128 C150 128 150 108 115 108 C80 108 75 164 115 164 C150 164 150 144 115 144 C80 144 75 200 115 200"/>
+    <g stroke-dasharray="3 2">
+      <ellipse cx="113" cy="62" rx="18" ry="6"/><ellipse cx="113" cy="78" rx="18" ry="6"/><ellipse cx="113" cy="94" rx="18" ry="6"/><ellipse cx="113" cy="110" rx="18" ry="6"/><ellipse cx="113" cy="126" rx="18" ry="6"/>
+    </g>
+    <path d="M113 56 H35 V132 H113"/>
+    <path d="M70 60 V85 M70 103 V128 M66 68 L70 58 L74 68 M66 120 L70 130 L74 120"/>
+    <path d="M160 24 V92 M160 118 V196 M156 32 L160 22 L164 32 M156 188 L160 198 L164 188"/>
+  </g>
+  <text x="56" y="99">d/2</text><text x="156" y="110">d</text><text x="203" y="100">C</text>
+</svg>

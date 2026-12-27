@@ -1,0 +1,50 @@
+id: adv-2026-p1-che-04
+subject: Chemistry
+chapter: organic-chemistry-basic-principles
+topic: stereoisomerism
+type: single
+difficulty: hard
+difficulty_reason: Needs chemoselective reduction, lactonisation in acid and the stereochemical relation between the two spiro lactones in two ring substitution patterns.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Considering $\ce{LiBH4}$ reduces an ester group to the corresponding alcohol and does not reduce a carboxylic acid group, the correct statement about the major products **P**, **Q**, **R** and **S** is
+media:
+- file: media/adv-2026-p1-che-04/reactions.svg
+  alt: Two cyclobutane substrates. Each has a ring carbon carrying CH2CO2Et on a wedge bond and CH2CO2H on a hashed bond, and a CH3 on a wedge bond, on the adjacent ring carbon in the first substrate and on the opposite ring carbon in the second. The first substrate gives P with 1. LiBH4 2. H+ and Q with 1. BH3 2. H+; the second gives R and S with the same two reagent sets.
+options:
+- key: A
+  text: '**P** & **Q** are identical, and **R** & **S** are diastereomers.'
+- key: B
+  text: '**P** & **Q** are diastereomers, and **R** & **S** are identical.'
+- key: C
+  text: '**P** & **Q** are diastereomers, and **R** & **S** are diastereomers.'
+- key: D
+  text: '**P** & **Q** are identical, and **R** & **S** are identical.'
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\ce{LiBH4}$ reduces only the ester, giving a $\ce{CH2CH2OH}$ arm beside $\ce{CH2CO2H}$. $\ce{BH3}$ reduces only the acid, giving a $\ce{CH2CH2OH}$ arm beside $\ce{CH2CO2Et}$. In acid each hydroxy compound closes to a six-membered (δ) lactone, spiro-fused to the cyclobutane ring.
+  In **P** the carbonyl group comes from the original acid arm (hashed side); the ring oxygen is on the wedge side. In **Q** the carbonyl group comes from the ester arm (wedge side); the ring oxygen is on the hashed side. So **P** and **Q** have opposite configurations at the spiro carbon relative to the methyl-bearing carbon, whose configuration is unchanged.
+  In the first pair the methyl carbon is next to the spiro carbon: **P** and **Q** are stereoisomers that are not mirror images, that is, diastereomers. In the second pair the methyl group is on the opposite ring carbon: **R** and **S** are cis and trans isomers, also diastereomers.
+  The answer is (C).
+original: null
+variant_of: null

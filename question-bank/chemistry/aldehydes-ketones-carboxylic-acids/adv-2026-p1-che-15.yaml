@@ -1,0 +1,54 @@
+id: adv-2026-p1-che-15
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: aldol-and-cannizzaro
+type: single
+difficulty: hard
+difficulty_reason: Four ring diketones must be drawn and their transannular aldol reactions followed, with the ring sizes and methyl positions kept straight.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 34
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  The **List-II** contains products obtained from the reaction of compounds in **List-I** with $\ce{O3}$/Zn-$\ce{H2O}$ followed by cyclization (via more stable enolate) in the presence of aqueous NaOH. Match each entry in **List-I** with appropriate entry in **List-II** and choose the correct option.
+media:
+- file: media/adv-2026-p1-che-15/list-i.svg
+  alt: 'List-I, four fused bicyclic alkenes with the double bond at the ring fusion. (P) two six-membered rings, methyl groups next to different fusion carbons on different rings (1,5). (Q) seven- and five-membered rings, one methyl on each ring next to different fusion carbons. (R) seven- and five-membered rings, both methyls on the seven-membered ring next to the two fusion carbons. (S) two six-membered rings, both methyls on the same ring next to the two fusion carbons (1,4).'
+- file: media/adv-2026-p1-che-15/list-ii.svg
+  alt: 'List-II, five bicyclic hydroxy ketones, each with the OH on one ring-fusion carbon. (1) 6-6 system, methyl on the other fusion carbon next to C=O, second methyl next to the C-OH on the other ring. (2) 5-7 system, C=O in the seven ring next to the methylated fusion carbon, second methyl in the seven ring next to C-OH. (3) 5-7 system, same core, second methyl in the five ring next to C-OH. (4) 6-6 system, C=O next to the C-OH carbon, methyl on the other fusion carbon and on the carbon next to C-OH in the other ring. (5) 6-6 system, C=O next to the methylated fusion carbon, second methyl next to C-OH in the other ring.'
+options:
+- key: A
+  text: P $\to$ 2; Q $\to$ 4; R $\to$ 1; S $\to$ 3
+- key: B
+  text: P $\to$ 3; Q $\to$ 4; R $\to$ 5; S $\to$ 2
+- key: C
+  text: P $\to$ 2; Q $\to$ 1; R $\to$ 5; S $\to$ 3
+- key: D
+  text: P $\to$ 3; Q $\to$ 5; R $\to$ 4; S $\to$ 2
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Ozonolysis cuts the fusion double bond to give a ten-membered ring diketone. In aqueous NaOH the more substituted enolate (at a methyl-bearing carbon) attacks the other carbonyl group across the ring. The attacking carbon becomes a fusion carbon carrying methyl next to C=O, and the attacked carbon carries OH.
+  (P) 2,7-Dimethylcyclodecane-1,6-dione closes to a five- and a seven-membered ring. The second methyl group is in the seven-membered ring next to C–OH: (2).
+  (Q) The diketone has its carbonyl groups 1,5 to each other. The enolate on the methyl carbon of the former seven-membered ring gives two six-membered rings, with the second methyl next to C–OH: (1).
+  (R) Again the carbonyl groups are 1,5 and two six-membered rings form. The enolate carbon is one methylated carbon; the other methyl ends up next to C–OH in the ring without the ketone: (5).
+  (S) 2,5-Dimethylcyclodecane-1,6-dione closes to a five- and a seven-membered ring, with the second methyl group in the five-membered ring next to C–OH: (3).
+  P $\to$ 2, Q $\to$ 1, R $\to$ 5, S $\to$ 3: option (C).
+original: null
+variant_of: null

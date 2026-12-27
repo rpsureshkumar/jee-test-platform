@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="290" viewBox="0 0 300 290" font-family="Times New Roman, serif" font-size="15" font-style="italic">
+  <title>Two small disks rolling in opposite directions on a fixed large disk</title>
+  <g stroke="#000" fill="none">
+    <circle cx="110" cy="170" r="100"/>
+    <circle cx="170" cy="74" r="13.3"/>
+    <circle cx="199" cy="100" r="13.3"/>
+    <path d="M110 170 L170 74 M110 170 L199 100" stroke-dasharray="4 3"/>
+    <path d="M110 170 H210 M202 167 L210 170 L202 173"/>
+    <path d="M129 140 A36 36 0 0 1 138 148"/>
+    <path d="M187 58 Q170 45 152 57 M153 50 L152 57 L160 57"/>
+    <path d="M214 86 Q228 100 216 118 M223 114 L216 118 L216 110"/>
+    <path d="M147 62 H132 M139 58 L132 62 L139 66"/>
+    <path d="M216 126 L222 140 M216 135 L222 140 L223 132"/>
+  </g>
+  <text x="166" y="42">ω</text><text x="230" y="94">2ω</text>
+  <text x="165" y="80">r</text><text x="194" y="106">r</text>
+  <text x="132" y="136">Δθ</text><text x="155" y="186">R</text>
+</svg>

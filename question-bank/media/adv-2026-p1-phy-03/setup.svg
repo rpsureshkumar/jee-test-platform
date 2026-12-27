@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="150" viewBox="0 0 260 150" font-family="Times New Roman, serif" font-size="16" font-style="italic">
+  <title>Cylinder rolling towards the vertical edge of a horizontal surface</title>
+  <defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000"/></pattern></defs>
+  <rect x="30" y="65" width="200" height="75" fill="url(#h)"/>
+  <path d="M30 65 H230 V140" stroke="#000" fill="none"/>
+  <circle cx="60" cy="40" r="25" fill="#ddd" stroke="#000"/>
+  <path d="M60 40 H112 M104 36 L112 40 L104 44" stroke="#000" fill="none"/>
+  <text x="118" y="45">v₀</text>
+</svg>

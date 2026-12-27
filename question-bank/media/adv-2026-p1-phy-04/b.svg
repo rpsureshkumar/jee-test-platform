@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160" font-family="Times New Roman, serif" font-size="12">
+  <title>Graph B, straight-line fall of lens power with liquid index</title>
+  <path d="M40 145 V15 M36 23 L40 15 L44 23 M40 80 H232 M224 76 L232 80 L224 84 M36 28 H40 M36 54 H40 M36 106 H40 M36 132 H40 M127 76 V84 M214 76 V84" stroke="#000" fill="none"/>
+  <path d="M40 28 L214 132" stroke="#000" stroke-width="2" fill="none"/>
+  <text x="20" y="32">5</text><text x="20" y="84">0</text><text x="16" y="136">-5</text>
+  <text x="42" y="94">1.0</text><text x="119" y="94">1.5</text><text x="206" y="94">2.0</text>
+  <text x="30" y="11">Power (D)</text><text x="238" y="84" font-style="italic">n_L</text>
+</svg>

@@ -1,0 +1,50 @@
+id: adv-2026-p1-mat-04
+subject: Mathematics
+chapter: inverse-trigonometric-functions
+topic: principal-values
+type: single
+difficulty: easy
+difficulty_reason: Direct use of the principal range of $\cot^{-1}$ and double-angle values.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 2
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Considering only the principal values of the inverse trigonometric functions, the value of
+  $$\cot^{-1}(\cot(-11))+10\,\sin\left(2\cos^{-1}\left(\frac{1}{\sqrt2}\right)\right)+10\sin\left(2\tan^{-1}(2)\right)$$
+  is
+media: []
+options:
+- key: A
+  text: '$3\pi+7$'
+- key: B
+  text: '$7$'
+- key: C
+  text: '$4\pi+7$'
+- key: D
+  text: '$3\pi-5$'
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The principal range of $\cot^{-1}$ is $(0,\pi)$ and $-11+4\pi\approx1.57$ lies in it, so the first term is $4\pi-11$.
+  The second term is $10\sin\frac{\pi}{2}=10$.
+  For the third, $\sin(2\tan^{-1}2)=\frac{2\cdot2}{1+4}=\frac45$, giving $8$.
+  The sum is $4\pi-11+10+8=4\pi+7$. The answer is (C).
+original: null
+variant_of: null

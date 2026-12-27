@@ -1,0 +1,62 @@
+id: adv-2026-p1-mat-16
+subject: Mathematics
+chapter: conic-sections
+topic: hyperbola
+type: single
+difficulty: medium
+difficulty_reason: Four standard but separate conic calculations.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Match each entry in List-I to the correct entry in List-II and choose the correct option.
+
+  **List-I**
+  - (P) The circle with centre $(1,2)$ and touching the straight line $3x+4y=1$, passes through
+  - (Q) The common tangent to the circle $x^2+y^2=2$ and the parabola $y^2=8x$ with positive slope, passes through
+  - (R) Let $M$ be the end point of the latus rectum of the ellipse $3x^2+4y^2=48$ such that $M$ lies in the first quadrant. Then the normal to the ellipse drawn at $M$ passes through
+  - (S) Let $H$ be the hyperbola whose centre is at the origin, one of the foci is at $(5,0)$, and one directrix is $5x+16=0$. Then $H$ passes through
+
+  **List-II**
+  - (1) the point $(1,1)$
+  - (2) the point $(7,9)$
+  - (3) the point $(3,2)$
+  - (4) the point $(2,5)$
+  - (5) the point $(8,3\sqrt3)$
+media: []
+options:
+- key: A
+  text: P $\to$ 3; Q $\to$ 4; R $\to$ 1; S $\to$ 2
+- key: B
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 1; S $\to$ 5
+- key: C
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 4; S $\to$ 5
+- key: D
+  text: P $\to$ 4; Q $\to$ 1; R $\to$ 2; S $\to$ 3
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (P) The radius is $\frac{|3+8-1|}{5}=2$; $(x-1)^2+(y-2)^2=4$ passes through $(3,2)$ (3).
+  (Q) The tangent $y=mx+\frac2m$ is at distance $\sqrt2$ from the origin when $m^2(1+m^2)=2$, so $m=1$: $y=x+2$ passes through $(7,9)$ (2).
+  (R) $a^2=16$, $b^2=12$, $e=\frac12$, so $M=(2,3)$. The normal is $2x-y=1$, which passes through $(1,1)$ (1).
+  (S) $ae=5$ and $\frac ae=\frac{16}5$ give $a^2=16$, $b^2=9$. The point $(8,3\sqrt3)$ satisfies $\frac{x^2}{16}-\frac{y^2}{9}=1$ (5).
+  The answer is (B).
+original: null
+variant_of: null

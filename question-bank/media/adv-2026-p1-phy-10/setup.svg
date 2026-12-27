@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="290" viewBox="0 0 200 290" font-family="Times New Roman, serif" font-size="14" font-style="italic">
+  <title>Five Carnot engines in series between six heat reservoirs</title>
+  <g fill="#ccc" stroke="#000">
+    <rect x="40" y="8" width="120" height="8"/><rect x="40" y="78" width="120" height="8"/><rect x="40" y="148" width="120" height="8"/><rect x="40" y="270" width="120" height="8"/>
+  </g>
+  <g stroke="#000" fill="none">
+    <circle cx="100" cy="47" r="13"/><circle cx="100" cy="117" r="13"/><circle cx="100" cy="239" r="13"/>
+    <path d="M100 16 V34 M100 60 V78 M100 86 V104 M100 130 V148 M100 156 V172 M100 208 V226 M100 252 V270"/>
+    <path d="M113 47 H140 M113 117 H140 M113 239 H140"/>
+  </g>
+  <path d="M96 26 L100 34 L104 26 Z M96 66 L100 74 L104 66 Z M96 96 L100 104 L104 96 Z M96 136 L100 144 L104 136 Z M96 164 L100 172 L104 164 Z M96 218 L100 226 L104 218 Z M96 260 L100 268 L104 260 Z M124 43 L132 47 L124 51 Z M124 113 L132 117 L124 121 Z M124 235 L132 239 L124 243 Z"/>
+  <circle cx="100" cy="180" r="2"/><circle cx="100" cy="190" r="2"/><circle cx="100" cy="200" r="2"/>
+  <text x="74" y="30">Q₀</text><text x="74" y="70">Q₁</text><text x="74" y="100">Q₁</text><text x="74" y="140">Q₂</text><text x="74" y="170">Q₂</text><text x="74" y="220">Q₄</text><text x="74" y="264">Q₅</text>
+  <text x="145" y="52">W₁</text><text x="145" y="122">W₂</text><text x="145" y="244">W₅</text>
+</svg>

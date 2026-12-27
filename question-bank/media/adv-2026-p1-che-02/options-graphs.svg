@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" font-family="serif" font-size="13" fill="#000">
+  <rect width="640" height="480" fill="#fff"/>
+  <!-- Each panel: plot origin (70,190), width 220, height 160 (ratio 1 = 160) -->
+  <defs>
+    <g id="axes">
+      <path d="M70 30V190H290V30Z" fill="none" stroke="#000" stroke-width="1.2"/>
+      <path d="M70 158H290M70 126H290M70 94H290M70 62H290" stroke="#bbb" stroke-dasharray="2 2" fill="none"/>
+      <g text-anchor="end">
+        <text x="64" y="194">0</text><text x="64" y="162">0.2</text><text x="64" y="130">0.4</text>
+        <text x="64" y="98">0.6</text><text x="64" y="66">0.8</text><text x="64" y="34">1</text>
+      </g>
+      <text x="68" y="208">0</text>
+      <text x="180" y="212" text-anchor="middle">time &#8594;</text>
+      <text transform="translate(30 110) rotate(-90)" text-anchor="middle">Concentration ratio &#8594;</text>
+    </g>
+  </defs>
+  <g>
+    <text x="8" y="22" font-weight="bold">(A)</text>
+    <use href="#axes"/>
+    <path d="M70 30C90 90 115 110 190 110H290" fill="none" stroke="#000" stroke-width="1.8" stroke-dasharray="7 4"/>
+    <path d="M70 190C90 130 115 110 190 110H290" fill="none" stroke="#000" stroke-width="1.8"/>
+    <text x="100" y="72">[R]/[R]&#8320;</text><text x="100" y="152">[P]/[R]&#8320;</text>
+  </g>
+  <g transform="translate(320 0)">
+    <text x="8" y="22" font-weight="bold">(B)</text>
+    <use href="#axes"/>
+    <path d="M70 30C76 130 85 158 125 158H290" fill="none" stroke="#000" stroke-width="1.8" stroke-dasharray="7 4"/>
+    <path d="M70 190C76 90 85 62 125 62H290" fill="none" stroke="#000" stroke-width="1.8"/>
+    <text x="180" y="54">[P]/[R]&#8320;</text><text x="180" y="150">[R]/[R]&#8320;</text>
+  </g>
+  <g transform="translate(0 240)">
+    <text x="8" y="22" font-weight="bold">(C)</text>
+    <use href="#axes"/>
+    <path d="M70 30C78 56 88 62 125 62H290" fill="none" stroke="#000" stroke-width="1.8" stroke-dasharray="7 4"/>
+    <path d="M70 190C78 164 88 158 125 158H290" fill="none" stroke="#000" stroke-width="1.8"/>
+    <text x="175" y="54">[R]/[R]&#8320;</text><text x="175" y="150">[P]/[R]&#8320;</text>
+  </g>
+  <g transform="translate(320 240)">
+    <text x="8" y="22" font-weight="bold">(D)</text>
+    <use href="#axes"/>
+    <path d="M70 30C110 135 180 176 290 182" fill="none" stroke="#000" stroke-width="1.8" stroke-dasharray="7 4"/>
+    <path d="M70 190C150 145 210 100 273 30" fill="none" stroke="#000" stroke-width="1.8"/>
+    <text x="100" y="66">[R]/[R]&#8320;</text><text x="200" y="120">[P]/[R]&#8320;</text>
+  </g>
+</svg>

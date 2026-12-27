@@ -1,0 +1,51 @@
+id: adv-2026-p1-phy-03
+subject: Physics
+chapter: rotational-motion
+topic: rolling-motion
+type: single
+difficulty: medium
+difficulty_reason: Combines rotation about the corner, energy conservation and the condition for losing contact.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  A solid cylinder of radius $R$ rolls without slipping with a center of mass speed $v_0=\sqrt{\dfrac{gR}{3}}$ on a horizontal surface with a vertical edge, as shown in the figure. Here, $g$ is the acceleration due to the gravity. At the moment when the cylinder loses contact with the surface due to rotation around the corner, the speed of its center of mass is:
+media:
+- file: media/adv-2026-p1-phy-03/setup.svg
+  alt: 'A cylinder rolling to the right with speed v0 on the flat top of a block that ends in a vertical edge to the right.'
+options:
+- key: A
+  text: '$0$'
+- key: B
+  text: '$\sqrt{\dfrac{5gR}{7}}$'
+- key: C
+  text: '$\sqrt{\dfrac{gR}{15}}$'
+- key: D
+  text: '$\sqrt{\dfrac{3gR}{7}}$'
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  When the cylinder reaches the edge, the corner is directly below the centre and the velocity is already perpendicular to the line joining them, so it starts turning about the corner without any impact (the corner does not slip).
+
+  About the corner $KE=\tfrac12\cdot\tfrac32 mR^2\omega^2=\tfrac34mv^2$. After turning through $\theta$:
+  $$\tfrac34mv^2=\tfrac34mv_0^2+mgR(1-\cos\theta).$$
+  Contact is lost when the normal force vanishes: $mg\cos\theta=\dfrac{mv^2}{R}$, so $v^2=gR\cos\theta$. Substituting, $\tfrac34\cos\theta=\tfrac14+1-\cos\theta$, giving $\cos\theta=\tfrac57$ and $v=\sqrt{\dfrac{5gR}{7}}$. The answer is (B).
+original: null
+variant_of: null

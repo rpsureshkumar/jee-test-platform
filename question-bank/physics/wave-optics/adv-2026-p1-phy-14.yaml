@@ -1,0 +1,62 @@
+id: adv-2026-p1-phy-14
+subject: Physics
+chapter: wave-optics
+topic: optical-phenomena
+type: single
+difficulty: easy
+difficulty_reason: Recall of the physics behind four familiar optical effects.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 23
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  In the **List-I**, four optical effects are mentioned. The physical phenomena of light which are essential to describe these optical effects are given in **List-II**. Choose the option which describes the correct match between the entries in **List-I** to those in **List-II**.
+
+  **List-I**
+  - (P) Colorful sky in north polar region (Aurora Borealis)
+  - (Q) Partially polarized sun light
+  - (R) Rainbow
+  - (S) Dark and bright fringes
+
+  **List-II**
+  - (1) Dispersion and reflection
+  - (2) Total internal reflection
+  - (3) Diffraction
+  - (4) Scattering of light by molecules in the atmosphere
+  - (5) Emission of radiation from oxygen and nitrogen atoms excited by charged particles
+media: []
+options:
+- key: A
+  text: P $\to$ 5; Q $\to$ 4; R $\to$ 1; S $\to$ 3
+- key: B
+  text: P $\to$ 4; Q $\to$ 2; R $\to$ 1; S $\to$ 3
+- key: C
+  text: P $\to$ 4; Q $\to$ 1; R $\to$ 2; S $\to$ 3
+- key: D
+  text: P $\to$ 5; Q $\to$ 4; R $\to$ 1; S $\to$ 2
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (P) The aurora is light emitted by oxygen and nitrogen excited by charged particles from the Sun (5).
+  (Q) Sunlight scattered by air molecules becomes partially polarised (4).
+  (R) A rainbow comes from dispersion on refraction together with reflection inside water drops (1).
+  (S) Dark and bright fringes are produced by diffraction (and interference) (3).
+  The answer is (A).
+original: null
+variant_of: null

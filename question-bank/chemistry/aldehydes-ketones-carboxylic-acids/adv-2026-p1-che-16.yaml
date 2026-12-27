@@ -1,0 +1,54 @@
+id: adv-2026-p1-che-16
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: oximes
+type: single
+difficulty: hard
+difficulty_reason: The outcome depends on oxime geometry, on intramolecular aromatic substitution and on the fate of the benzisoxazole in base.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 35
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Match the major products obtained in the reactions given in **List-I** with the corresponding structures in **List-II** and choose the correct option.
+media:
+- file: media/adv-2026-p1-che-16/list-i.svg
+  alt: 'List-I, all on a 2-bromo-5-nitrophenyl ring. (P) aldoxime, OH on the same side of C=N as the ring, with aqueous NaOH. (Q) the same aldoxime with 1. (CH3CO)2O 2. Na2CO3. (R) methyl ketoxime, OH on the same side as the ring, with aqueous NaOH. (S) O-acetyl methyl ketoxime, O on the same side as the methyl group, with aqueous Na2CO3.'
+- file: media/adv-2026-p1-che-16/list-ii.svg
+  alt: 'List-II, all with a nitro group para to the position of the ring substituent X. (1) 2-hydroxy-5-nitrobenzonitrile. (2) 2-bromo-5-nitrobenzonitrile. (3) N-(2-bromo-5-nitrophenyl)acetamide. (4) 3-methyl-5-nitro-1,2-benzisoxazole. (5) 1-(2-bromo-5-nitrophenyl)ethanone oxime, OH on the same side as the methyl group.'
+options:
+- key: A
+  text: P $\to$ 2; Q $\to$ 1; R $\to$ 5; S $\to$ 4
+- key: B
+  text: P $\to$ 1; Q $\to$ 2; R $\to$ 4; S $\to$ 5
+- key: C
+  text: P $\to$ 1; Q $\to$ 2; R $\to$ 3; S $\to$ 4
+- key: D
+  text: P $\to$ 2; Q $\to$ 1; R $\to$ 3; S $\to$ 5
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The bromine is para to the nitro group, so it is activated towards nucleophilic aromatic substitution.
+  (P) The oximate oxygen is on the side of the ring and displaces bromide, giving 5-nitro-1,2-benzisoxazole. With a hydrogen at C-3, base opens this ring by elimination to give the phenoxide of 2-hydroxy-5-nitrobenzonitrile (1).
+  (Q) Acetic anhydride acetylates the oxime, and base removes acetic acid to give 2-bromo-5-nitrobenzonitrile (2).
+  (R) The oximate displaces bromide to give 3-methyl-5-nitro-1,2-benzisoxazole (4). It has no hydrogen at C-3, so it stays closed.
+  (S) The oxime oxygen points away from the ring, so it cannot attack the ring. Aqueous sodium carbonate hydrolyses the ester to the oxime of the same geometry (5).
+  P $\to$ 1, Q $\to$ 2, R $\to$ 4, S $\to$ 5: option (B).
+original: null
+variant_of: null

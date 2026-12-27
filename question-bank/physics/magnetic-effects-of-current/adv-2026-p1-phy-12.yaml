@@ -1,0 +1,41 @@
+id: adv-2026-p1-phy-12
+subject: Physics
+chapter: magnetic-effects-of-current
+topic: magnetic-moment
+type: numerical
+difficulty: medium
+difficulty_reason: The magnetic moment of a rotating charged cone is found by integration and then used in the far axial field of a dipole.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  A hollow, right circular cone of base radius $R$ and height $h$, with its tip at the origin is rotating about the $Z$-axis with an angular velocity $\omega$, as shown in the figure. The cone carries a total charge $Q$ uniformly distributed on its curved surface. The magnitude of magnetic field at a point $(0,0,z)$, where $z\gg R$ and $z\gg h$, is $\dfrac{n\mu_0}{4\pi}\dfrac{QR^2\omega}{z^3}$. The value of $n$ is:
+media:
+- file: media/adv-2026-p1-phy-12/setup.svg
+  alt: 'X, Y, Z axes with a hollow cone, tip at the origin and open end upward, of height h and top radius R, rotating about the Z axis with angular velocity omega.'
+options: []
+answer:
+  key_text: '[0.50]'
+  status: ok
+  accepted:
+  - 0.5
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Surface charge is uniform, so the charge between distances $\rho$ and $\rho+d\rho$ from the axis is proportional to $\rho\,d\rho$: $dq=\dfrac{2Q\rho\,d\rho}{R^2}$. A rotating ring has moment $dm=\tfrac12\omega\rho^2\,dq$, so
+  $$m=\int_0^R\frac{\omega Q\rho^3}{R^2}\,d\rho=\frac{Q\omega R^2}{4}.$$
+  Far on the axis, $B=\dfrac{\mu_0}{4\pi}\dfrac{2m}{z^3}=\dfrac{\mu_0}{4\pi}\dfrac{QR^2\omega}{2z^3}$, so $n=0.50$.
+original: null
+variant_of: null

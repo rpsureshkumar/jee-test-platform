@@ -1,0 +1,71 @@
+id: adv-2026-p1-phy-13
+subject: Physics
+chapter: waves
+topic: interference
+type: single
+difficulty: medium
+difficulty_reason: Four path differences must be found from the geometry before matching.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 13
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 22
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  **List-I** shows four configurations made of straight and semi-circular narrow tubes containing air. A sound wave of wavelength $\lambda=0.29\,\mathrm m$ enters these structures at the point $S$ and a sound detector is placed at $D$. Between the points $S$ and $D$, the sound travels only through the tubes. **List-II** contains the possible smallest values of $l$ (refer to the figures) for which the detector $D$ records maximum amplitude. Ignore effects of sharp corners. [Given $\cos(15^\circ)=0.97$]
+  Choose the option that best describes the match between the entries in **List-I** to those in **List-II**.
+
+  **List-I** (see the figure)
+  - (P) Straight tube of length $l$ and a semicircular tube of height $0.5l$.
+  - (Q) Straight tube of length $l$ and a rectangular path of height $0.5l$.
+  - (R) Straight tube of length $l$, and a path made of a straight tube of length $l$ followed by a semicircle.
+  - (S) Straight tube of length $l$ and a two-sided triangular path.
+
+  **List-II**
+  - (1) $1.32\,\mathrm m$
+  - (2) $1.19\,\mathrm m$
+  - (3) $0.51\,\mathrm m$
+  - (4) $0.29\,\mathrm m$
+  - (5) $0.13\,\mathrm m$
+media:
+- file: media/adv-2026-p1-phy-13/list-i.svg
+  alt: 'Four tube arrangements, each with a straight tube of length l from S to D and a second path. P, semicircle on SD (height 0.5l). Q, up 0.5l, across l, down 0.5l. R, up a vertical side of length l from S, then a semicircle whose diameter is the line from the top of that side to D. S, triangle with angle 45 degrees at S and 105 degrees at the top vertex.'
+options:
+- key: A
+  text: P $\to$ 4; Q $\to$ 3; R $\to$ 5; S $\to$ 1
+- key: B
+  text: P $\to$ 4; Q $\to$ 3; R $\to$ 1; S $\to$ 5
+- key: C
+  text: P $\to$ 3; Q $\to$ 4; R $\to$ 1; S $\to$ 2
+- key: D
+  text: P $\to$ 3; Q $\to$ 4; R $\to$ 5; S $\to$ 2
+answer:
+  key_text: D
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The smallest $l$ for a maximum makes the path difference $\Delta$ equal to $\lambda=0.29$ m.
+
+  (P) $\Delta=\dfrac{\pi l}{2}-l=0.571\,l$, so $l=0.51$ m (3).
+
+  (Q) $\Delta=(0.5l+l+0.5l)-l=l$, so $l=0.29$ m (4).
+
+  (R) The semicircle has diameter $\sqrt2\,l$, so $\Delta=l+\dfrac{\pi\sqrt2\,l}{2}-l=2.22\,l$ and $l=0.13$ m (5).
+
+  (S) The angle at $D$ is $30^\circ$ and $\sin105^\circ=\cos15^\circ=0.97$. The two sides are $\dfrac{l\sin30^\circ}{0.97}=0.515\,l$ and $\dfrac{l\sin45^\circ}{0.97}=0.729\,l$, so $\Delta=0.244\,l$ and $l=1.19$ m (2).
+
+  The answer is (D).
+original: null
+variant_of: null

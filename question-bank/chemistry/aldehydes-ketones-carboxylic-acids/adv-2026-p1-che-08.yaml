@@ -1,0 +1,59 @@
+id: adv-2026-p1-che-08
+subject: Chemistry
+chapter: aldehydes-ketones-carboxylic-acids
+topic: reagents-and-sequences
+type: multiple
+difficulty: hard
+difficulty_reason: A five-step sequence (Kolbe electrolysis, aromatisation, Friedel-Crafts acylation, Rosenmund reduction, phthalazine formation) followed by four independent statements.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 30
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  In the following reaction sequence, **Q**, **R**, **S** and **T** are the major products.
+
+  The correct statement(s) about **Q**, **R**, **S** and **T** is(are)
+media:
+- file: media/adv-2026-p1-che-08/reaction-sequence.svg
+  alt: Sodium butanoate, 1. Kolbe's electrolysis 2. V2O5, 500 °C, 10-20 atm, gives Q. Q with phthalic anhydride and anhydrous AlCl3 gives R. R with 1. PCl5 2. H2-Pd/BaSO4 gives S. S with NH2NH2 and heat gives T.
+options:
+- key: A
+  text: '**S** on warming with ammoniacal $\ce{AgNO3}$ results in the formation of silver mirror.'
+- key: B
+  text: '**Q** on treatment with $\ce{Cl2}$(excess)/UV gives gammaxane.'
+- key: C
+  text: '**T** is a heterocyclic compound.'
+- key: D
+  text: '**R** on acid catalyzed intramolecular cyclization followed by treatment with Zn-Hg/HCl gives 9,10-dihydroxyanthracene.'
+answer:
+  key_text: ABC
+  status: ok
+  accepted:
+  - - A
+    - B
+    - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Kolbe electrolysis of sodium butanoate gives n-hexane, which is aromatised over $\ce{V2O5}$ to benzene: **Q**.
+  Friedel–Crafts acylation with phthalic anhydride gives 2-benzoylbenzoic acid: **R**.
+  $\ce{PCl5}$ gives the acid chloride and Rosenmund reduction gives 2-benzoylbenzaldehyde: **S**.
+  Hydrazine condenses with both carbonyl groups to give 1-phenylphthalazine: **T**.
+  (A) **S** has an aldehyde group, so it gives the silver mirror. Correct.
+  (B) Benzene adds three $\ce{Cl2}$ in UV light to give benzene hexachloride, whose γ-isomer is gammaxane. Correct.
+  (C) **T** contains two ring nitrogen atoms. Correct.
+  (D) **R** cyclises to anthraquinone; Clemmensen reduction does not give 9,10-dihydroxyanthracene. Wrong.
+  The answer is (A), (B), (C).
+original: null
+variant_of: null

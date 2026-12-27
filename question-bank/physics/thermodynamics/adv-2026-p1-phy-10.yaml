@@ -1,0 +1,40 @@
+id: adv-2026-p1-phy-10
+subject: Physics
+chapter: thermodynamics
+topic: heat-engines-and-heat-pumps
+type: numerical
+difficulty: easy
+difficulty_reason: Engines in series reduce to a geometric ratio of rejected heat.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  As shown in the figure, five Carnot engines, each with efficiency $\eta$ and same number of cycles per unit time, are operating between six heat reservoirs. The amount of heat released per cycle by one engine is completely absorbed by the next engine. Consider $Q_0$ to be the amount of heat absorbed per cycle by the first engine and $W$ as the amount of total work done by all the engines per cycle, then the net efficiency of the system is found to be $\eta_{\text{net}}=\dfrac{W}{Q_0}=\dfrac{211}{243}$. The value of $\eta$ is:
+media:
+- file: media/adv-2026-p1-phy-10/setup.svg
+  alt: 'Chain of heat reservoirs with an engine between each neighbouring pair. Engine 1 takes Q0, does work W1 and rejects Q1, which engine 2 takes; this continues to engine 5, which does W5 and rejects Q5.'
+options: []
+answer:
+  key_text: '[0.32 to 0.34]'
+  status: ok
+  accepted: []
+  range: {min: 0.32, max: 0.34}
+  integer: false
+checked_by: null
+solution: |
+  Each engine passes on a fraction $1-\eta$ of the heat it takes in, so $Q_5=Q_0(1-\eta)^5$. The total work is $W=Q_0-Q_5$, hence
+  $$1-(1-\eta)^5=\frac{211}{243}\quad\Rightarrow\quad(1-\eta)^5=\frac{32}{243}=\left(\frac23\right)^5.$$
+  Therefore $\eta=\tfrac13\approx0.33$.
+original: null
+variant_of: null

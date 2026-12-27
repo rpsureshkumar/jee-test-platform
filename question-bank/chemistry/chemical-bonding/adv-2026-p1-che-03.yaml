@@ -1,0 +1,47 @@
+id: adv-2026-p1-che-03
+subject: Chemistry
+chapter: chemical-bonding
+topic: dipole-moment
+type: single
+difficulty: easy
+difficulty_reason: Uses molecular symmetry and the standard comparison of ammonia with nitrogen trifluoride.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  The correct order of dipole moments for the given species is
+media: []
+options:
+- key: A
+  text: $\ce{BF3 = NH4+ < NF3 < NH3}$
+- key: B
+  text: $\ce{BF3 < NH4+ < NF3 < NH3}$
+- key: C
+  text: $\ce{NH4+ < BF3 < NH3 < NF3}$
+- key: D
+  text: $\ce{BF3 < NH4+ < NH3 < NF3}$
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  $\ce{BF3}$ is trigonal planar and $\ce{NH4+}$ is a regular tetrahedron, so the bond dipoles cancel in both and $\mu = 0$.
+  $\ce{NH3}$ and $\ce{NF3}$ are pyramidal. In $\ce{NH3}$ the lone pair moment adds to the resultant of the N–H bond dipoles; in $\ce{NF3}$ it opposes the resultant of the N–F bond dipoles. So $\mu(\ce{NF3}) < \mu(\ce{NH3})$.
+  Order: $\ce{BF3 = NH4+ < NF3 < NH3}$, option (A).
+original: null
+variant_of: null

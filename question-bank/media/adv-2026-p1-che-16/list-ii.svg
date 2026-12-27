@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 600" font-family="sans-serif" font-size="13" fill="#000">
+  <rect width="220" height="600" fill="#fff"/>
+  <defs>
+    <!-- benzene ring with O2N at upper left -->
+    <path id="ring" d="M-17 -10L0 -20L17 -10V10L0 20L-17 10ZM-13 -7V7M1 -15.5L13 -8.5M13 8.5L1 15.5M-17 -10L-27 -16" fill="none" stroke="#000" stroke-width="1.2"/>
+  </defs>
+  <g stroke="#000" stroke-width="1.2" fill="none">
+    <use href="#ring" x="90" y="55"/><use href="#ring" x="90" y="165"/><use href="#ring" x="90" y="290"/><use href="#ring" x="90" y="420"/><use href="#ring" x="90" y="535"/>
+    <!-- (1) and (2): nitrile and ortho substituent -->
+    <path d="M107 45L123 35M107 65L120 73"/>
+    <path d="M107 155L123 145M107 175L120 183"/>
+    <!-- (3): acetanilide -->
+    <path d="M107 280L122 271M133 270L148 279L164 271M146.5 279V293M149.5 279V293M107 300L120 308"/>
+    <!-- (4): 1,2-benzisoxazole -->
+    <path d="M107 410L129 403L139 414M128 406.5L135.5 415M139 425L134 432M126 435L107 430M129 403L134 391"/>
+    <!-- (5): ketoxime with OH on the side of the methyl group -->
+    <path d="M107 525L124 515L141 525M109 521L123 512.5M124 515V501M150 523L158 518"/>
+  </g>
+  <g>
+    <text x="8" y="22">(1)</text><text x="8" y="132">(2)</text><text x="8" y="257">(3)</text><text x="8" y="387">(4)</text><text x="8" y="502">(5)</text>
+    <g text-anchor="end"><text x="62" y="41">O&#8322;N</text><text x="62" y="151">O&#8322;N</text><text x="62" y="276">O&#8322;N</text><text x="62" y="406">O&#8322;N</text><text x="62" y="521">O&#8322;N</text></g>
+    <text x="124" y="37">CN</text><text x="121" y="84">OH</text>
+    <text x="124" y="147">CN</text><text x="121" y="194">Br</text>
+    <text x="123" y="273">N</text><text x="123" y="260">H</text><text x="165" y="273">CH&#8323;</text><text x="143" y="306">O</text><text x="121" y="319">Br</text>
+    <text x="137" y="425">N</text><text x="125" y="442">O</text><text x="130" y="388">CH&#8323;</text>
+    <text x="142" y="530">N</text><text x="159" y="520">OH</text><text x="118" y="498">CH&#8323;</text>
+  </g>
+</svg>

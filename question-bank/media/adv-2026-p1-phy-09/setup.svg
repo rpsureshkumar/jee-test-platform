@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="210" viewBox="0 0 240 210" font-family="Times New Roman, serif" font-size="15" font-style="italic">
+  <title>Hinged rod immersed in two liquid layers</title>
+  <rect x="40" y="15" width="135" height="92" fill="#e6e6e6"/>
+  <rect x="40" y="107" width="135" height="83" fill="#888"/>
+  <path d="M40 10 V190 H175 V10" stroke="#000" fill="none"/>
+  <rect x="105" y="30" width="5" height="160" fill="#fff" stroke="#000"/>
+  <rect x="105" y="186" width="5" height="5"/>
+  <path d="M97 24 Q107 18 118 24 M101 19 L97 24 L104 24 M114 19 L118 24 L111 24" stroke="#000" fill="none"/>
+  <path d="M125 32 V188 M121 40 L125 30 L129 40 M121 180 L125 190 L129 180 M188 109 V188 M184 117 L188 107 L192 117 M184 180 L188 190 L192 180" stroke="#000" fill="none"/>
+  <text x="131" y="82">L</text><text x="196" y="153">L/2</text>
+</svg>

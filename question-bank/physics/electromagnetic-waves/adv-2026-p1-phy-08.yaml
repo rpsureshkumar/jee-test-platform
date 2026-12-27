@@ -1,0 +1,53 @@
+id: adv-2026-p1-phy-08
+subject: Physics
+chapter: electromagnetic-waves
+topic: plane-waves
+type: multiple
+difficulty: easy
+difficulty_reason: Reads the wave vector from the phase and uses the cross product for the magnetic field.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  The electric field associated with an electromagnetic wave travelling in vacuum is given by $E_0\sin(3y+4z+\omega t)\,\hat i$, where $\omega$ is the angular frequency. All quantities are in SI units. The correct statement(s) about this wave is/are:
+  [Given: speed of light in vacuum $c=3\times10^8\ \mathrm{m\,s^{-1}}$.]
+media: []
+options:
+- key: A
+  text: 'The wave is travelling in $-\dfrac15\left(3\hat j+4\hat k\right)$ direction.'
+- key: B
+  text: 'The magnitude of the wave vector is $0.5\ \mathrm{m^{-1}}$.'
+- key: C
+  text: 'The value of $\omega$ is $1.5\times10^9\ \mathrm{rad\,s^{-1}}$.'
+- key: D
+  text: 'The magnetic field associated with this wave is given by $\dfrac{E_0}{c}\sin(3y+4z+\omega t)(4\hat j-3\hat k)$.'
+answer:
+  key_text: AC
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  The phase is $\vec k'\cdot\vec r+\omega t$ with $\vec k'=3\hat j+4\hat k$, so the wave travels along $\hat n=-\tfrac15(3\hat j+4\hat k)$ (A true) with $|\vec k'|=5\ \mathrm{m^{-1}}$ (B false).
+
+  $\omega=c|\vec k'|=1.5\times10^9\ \mathrm{rad\,s^{-1}}$ (C true).
+
+  $\vec B=\dfrac{\hat n\times\vec E}{c}=\dfrac{E_0}{5c}\sin(3y+4z+\omega t)(-4\hat j+3\hat k)$. The expression in (D) has the opposite sign and lacks the factor $1/5$ (D false).
+
+  The answer is (A), (C).
+original: null
+variant_of: null

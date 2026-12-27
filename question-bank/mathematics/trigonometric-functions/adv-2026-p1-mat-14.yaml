@@ -1,0 +1,62 @@
+id: adv-2026-p1-mat-14
+subject: Mathematics
+chapter: trigonometric-functions
+topic: trigonometric-equations
+type: single
+difficulty: medium
+difficulty_reason: Four separate equations, each needing careful counting within its interval.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 9
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Match each entry in List-I to the correct entry in List-II and choose the correct option.
+
+  **List-I**
+  - (P) The number of elements in the set $\{x\in[-\pi,\pi] : \sin^6x+\cos^4x=1\}$
+  - (Q) The number of elements in the set $\left\{x\in\left[-\frac{\pi}{2},\frac{\pi}{2}\right] : \sin^2x+\cos^6x=1\right\}$
+  - (R) The number of elements in the set $\left\{x\in[-\pi,\pi] : \cos^2\left(\frac{x}{2}\right)-\sin^2x=\frac12\right\}$
+  - (S) The number of elements in the set $\left\{x\in[-2\pi,2\pi] : 6\sin^2\left(\frac{x}{2}\right)-\cos3x=3\right\}$
+
+  **List-II**
+  - (1) is $1$
+  - (2) is $2$
+  - (3) is $3$
+  - (4) is $4$
+  - (5) is $5$
+media: []
+options:
+- key: A
+  text: P $\to$ 2; Q $\to$ 5; R $\to$ 3; S $\to$ 4
+- key: B
+  text: P $\to$ 5; Q $\to$ 3; R $\to$ 2; S $\to$ 4
+- key: C
+  text: P $\to$ 5; Q $\to$ 4; R $\to$ 1; S $\to$ 3
+- key: D
+  text: P $\to$ 4; Q $\to$ 3; R $\to$ 2; S $\to$ 5
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  (P) $\sin^6x\le\sin^2x$ and $\cos^4x\le\cos^2x$, so both must be equalities: $x=0,\pm\frac{\pi}{2},\pm\pi$. Five (5).
+  (Q) The equation is $\cos^6x=\cos^2x$, so $\cos x=0$ or $1$: $x=0,\pm\frac{\pi}{2}$. Three (3).
+  (R) With $c=\cos x$: $\frac{1+c}{2}-(1-c^2)=\frac12$, so $2c^2+c-2=0$ and $c=\frac{\sqrt{17}-1}{4}$ (the other root is below $-1$). Two solutions (2).
+  (S) $3(1-\cos x)-\cos3x=3$ gives $4\cos^3x=0$, so $x=\pm\frac{\pi}{2},\pm\frac{3\pi}{2}$. Four (4).
+  The answer is (B).
+original: null
+variant_of: null

@@ -1,0 +1,56 @@
+id: adv-2026-p1-phy-05
+subject: Physics
+chapter: modern-physics
+topic: bohr-model
+type: multiple
+difficulty: medium
+difficulty_reason: Each expression has to be rebuilt from the Bohr relations in terms of the quantities named.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Consider a hydrogen atom with $v_k$, $r_k$, and $K_k$ denoting the velocity, orbital radius and kinetic energy of the electron in the $k^{\text{th}}$ orbit, respectively. The electron undergoes a transition from the $n^{\text{th}}$ orbit, emitting radiation corresponding to the Lyman series. Considering $h$ to be the Planck's constant and $\epsilon_0$ the permittivity of the free space, the correct statement(s) is/are:
+media: []
+options:
+- key: A
+  text: 'Magnitude of change in kinetic energy of electron can be expressed as $\dfrac{h}{4\pi}\left|\dfrac{nv_n}{r_n}-\dfrac{v_1}{r_1}\right|$.'
+- key: B
+  text: 'Magnitude of change in de Broglie wavelength of the electron can be expressed as $\dfrac{e^2}{4\epsilon_0}\left|\dfrac{1}{K_n}-\dfrac{1}{K_1}\right|$.'
+- key: C
+  text: 'Frequency of the radiation emitted can be expressed as $\dfrac{e^2}{8\pi\epsilon_0h}\left(\dfrac{1}{r_1}-\dfrac{1}{r_n}\right)$.'
+- key: D
+  text: 'Magnitude of change in total energy of the electron can be expressed as $\dfrac{h}{2\pi}\left|\dfrac{v_1}{r_1}-\dfrac{nv_n}{r_n}\right|$.'
+answer:
+  key_text: AC
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Bohr's condition is $mv_kr_k=\dfrac{kh}{2\pi}$, and for the orbit $K_k=\dfrac{e^2}{8\pi\epsilon_0r_k}$, with total energy $E_k=-K_k$. The transition is $n\to1$.
+
+  (A) $K_k=\tfrac12mv_k^2=\tfrac12(mv_kr_k)\dfrac{v_k}{r_k}=\dfrac{h}{4\pi}\dfrac{kv_k}{r_k}$. True.
+
+  (B) $\lambda_k=\dfrac{2\pi r_k}{k}=\dfrac{e^2}{4\epsilon_0kK_k}$, so $|\Delta\lambda|=\dfrac{e^2}{4\epsilon_0}\left|\dfrac1{nK_n}-\dfrac1{K_1}\right|$. The factor $1/n$ is missing. False.
+
+  (C) $h\nu=E_n-E_1=\dfrac{e^2}{8\pi\epsilon_0}\left(\dfrac1{r_1}-\dfrac1{r_n}\right)$. True.
+
+  (D) $|\Delta E|=|\Delta K|$, which has $h/4\pi$, not $h/2\pi$. False.
+
+  The answer is (A), (C).
+original: null
+variant_of: null

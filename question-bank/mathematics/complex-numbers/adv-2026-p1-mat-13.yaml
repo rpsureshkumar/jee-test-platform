@@ -1,0 +1,63 @@
+id: adv-2026-p1-mat-13
+subject: Mathematics
+chapter: complex-numbers
+topic: cube-roots-of-unity
+type: single
+difficulty: medium
+difficulty_reason: Three entries use cube roots of unity and the fourth a transformed quadratic.
+status: draft
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 13
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Match each entry in List-I to the correct entry in List-II and choose the correct option.
+
+  **List-I**
+  - (P) If $\alpha$ and $\beta$ are the distinct roots of the equation $x^2+x+1=0$, then the quadratic equation with roots $\dfrac{1}{(\alpha+1)^{2026}}$ and $\dfrac{1}{(\beta+1)^{2026}}$ is
+  - (Q) If $\alpha$ and $\beta$ are the distinct roots of the equation $x^2+x+1=0$, then the quadratic equation with roots $\dfrac{1}{(\alpha+1)^{2027}}$ and $\dfrac{1}{(\beta+1)^{2027}}$ is
+  - (R) If $\gamma$ and $\delta$ are the distinct roots of the equation $x^2-x+1=0$, then the value of $\dfrac{1}{(\gamma-1)^{2026}}+\dfrac{1}{(\delta-1)^{2026}}$ is
+  - (S) If $p$ and $r$ are the distinct roots of the equation $x^2+x-1=0$, then the value of $\dfrac{1}{(p+1)^3}+\dfrac{1}{(r+1)^3}$ is
+
+  **List-II**
+  - (1) $x^2+x+1=0$
+  - (2) $x^2-x+1=0$
+  - (3) $x^2+x-1=0$
+  - (4) $-1$
+  - (5) $-4$
+media: []
+options:
+- key: A
+  text: P $\to$ 1; Q $\to$ 2; R $\to$ 5; S $\to$ 4
+- key: B
+  text: P $\to$ 3; Q $\to$ 1; R $\to$ 4; S $\to$ 5
+- key: C
+  text: P $\to$ 1; Q $\to$ 2; R $\to$ 4; S $\to$ 5
+- key: D
+  text: P $\to$ 2; Q $\to$ 3; R $\to$ 5; S $\to$ 4
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by: null
+solution: |
+  Take $\alpha=\omega$, $\beta=\omega^2$. Then $\frac1{\alpha+1}=-\omega$ and $\frac1{\beta+1}=-\omega^2$.
+  (P) The even power gives roots $\omega,\omega^2$: $x^2+x+1=0$ (1).
+  (Q) The odd power gives roots $-\omega^2,-\omega$: $x^2-x+1=0$ (2).
+  (R) $\gamma,\delta=-\omega,-\omega^2$, so $\frac1{\gamma-1}=\omega$ and $\frac1{\delta-1}=\omega^2$. The sum is $\omega+\omega^2=-1$ (4).
+  (S) $z=\frac1{p+1}$ satisfies $z^2+z-1=0$, so $z_1+z_2=-1$, $z_1z_2=-1$ and $z_1^3+z_2^3=(-1)^3-3(-1)(-1)=-4$ (5).
+  The answer is (C).
+original: null
+variant_of: null
