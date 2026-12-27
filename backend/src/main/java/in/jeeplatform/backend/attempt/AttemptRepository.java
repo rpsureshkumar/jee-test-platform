@@ -4,7 +4,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -119,6 +121,46 @@ class AttemptRepository {
                 timeSpentSeconds, Timestamp.from(savedAt));
         return new SavedResponse(questionId, response == null || response.isNull() ? null : response, state,
                 timeSpentSeconds, savedAt);
+    }
+
+    Optional<AttemptRow> findForUpdate(long attemptId) {
+        return jdbc.query(ATTEMPT_SELECT + " where a.id = ? for update of a", this::mapAttempt, attemptId).stream()
+                .findFirst();
+    }
+
+    List<Long> findInProgressEndedBefore(Instant moment) {
+        return jdbc.queryForList("select id from attempts where status = 'IN_PROGRESS' and ends_at <= ? order by id",
+                Long.class, Timestamp.from(moment));
+    }
+
+    /** Only moves an attempt that is still running, so a second call changes nothing. */
+    boolean markSubmitted(long attemptId, String status, Instant submittedAt) {
+        return jdbc.update("""
+                update attempts set status = ?, submitted_at = ?, updated_at = now()
+                where id = ? and status = 'IN_PROGRESS'
+                """, status, Timestamp.from(submittedAt), attemptId) == 1;
+    }
+
+    Instant findSubmittedAt(long attemptId) {
+        return jdbc.queryForObject("select submitted_at from attempts where id = ?", Timestamp.class, attemptId)
+                .toInstant();
+    }
+
+    int countQuestions(long testId) {
+        return jdbc.queryForObject("""
+                select count(*) from test_questions tq join test_sections s on s.id = tq.test_section_id
+                where s.test_id = ?
+                """, Integer.class, testId);
+    }
+
+    /** Saved answers grouped by state; questions never saved are not in the result. */
+    Map<String, Integer> countSavedByState(long attemptId) {
+        Map<String, Integer> counts = new HashMap<>();
+        jdbc.query("select state, count(*) as total from attempt_answers where attempt_id = ? group by state",
+                rs -> {
+                    counts.put(rs.getString("state"), rs.getInt("total"));
+                }, attemptId);
+        return counts;
     }
 
     private AttemptRow mapAttempt(ResultSet rs, int row) throws SQLException {

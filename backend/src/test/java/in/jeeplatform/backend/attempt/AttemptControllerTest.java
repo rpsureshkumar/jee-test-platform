@@ -48,6 +48,9 @@ class AttemptControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+    @Autowired
+    private AttemptAutoSubmitJob autoSubmitJob;
+
     private long studentId;
     private long testId;
     private long questionRowId;
@@ -272,6 +275,86 @@ class AttemptControllerTest {
         mockMvc.perform(put("/api/attempts/{id}/answers/{questionId}", attemptId, questionRowId)
                         .contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void submitReturnsCountsByStateAndClosesTheAttempt() throws Exception {
+        useFourOptions();
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+        putAnswer(session, attemptId, "{\"response\":{\"selected\":[\"A\"]},\"state\":\"ANSWERED\",\"timeSpentSeconds\":4}")
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/attempts/{id}/submit", attemptId).session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("SUBMITTED"))
+                .andExpect(jsonPath("$.totalQuestions").value(1))
+                .andExpect(jsonPath("$.counts.ANSWERED").value(1))
+                .andExpect(jsonPath("$.counts.NOT_VISITED").value(0));
+
+        putAnswer(session, attemptId, "{\"response\":null,\"state\":\"MARKED\",\"timeSpentSeconds\":1}")
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void submittingAgainReturnsTheSameResultAndChangesNothing() throws Exception {
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+        String first = mockMvc.perform(post("/api/attempts/{id}/submit", attemptId).session(session))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        var submittedAtBefore = jdbc.queryForObject("select submitted_at from attempts where id = ?",
+                java.sql.Timestamp.class, attemptId);
+
+        String second = mockMvc.perform(post("/api/attempts/{id}/submit", attemptId).session(session))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+
+        assertEquals(first, second);
+        assertEquals(submittedAtBefore, jdbc.queryForObject("select submitted_at from attempts where id = ?",
+                java.sql.Timestamp.class, attemptId));
+    }
+
+    @Test
+    void anotherStudentCannotSubmitAndAnonymousIsRefused() throws Exception {
+        long attemptId = startAttempt(signIn(EMAIL));
+        createStudent(OTHER_EMAIL);
+
+        mockMvc.perform(post("/api/attempts/{id}/submit", attemptId).session(signIn(OTHER_EMAIL)))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(post("/api/attempts/{id}/submit", attemptId)).andExpect(status().isUnauthorized());
+        assertEquals("IN_PROGRESS", jdbc.queryForObject("select status from attempts where id = ?", String.class,
+                attemptId));
+    }
+
+    @Test
+    void theJobAutoSubmitsAnAttemptPastItsEndWithTheSavedAnswers() throws Exception {
+        useFourOptions();
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+        putAnswer(session, attemptId, "{\"response\":{\"selected\":[\"B\"]},\"state\":\"ANSWERED\",\"timeSpentSeconds\":4}")
+                .andExpect(status().isOk());
+        jdbc.update("update attempts set started_at = now() - interval '3 hours', "
+                + "ends_at = now() - interval '1 minute' where id = ?", attemptId);
+
+        autoSubmitJob.runOnce();
+
+        assertEquals("AUTO_SUBMITTED", jdbc.queryForObject("select status from attempts where id = ?", String.class,
+                attemptId));
+        assertEquals(1, jdbc.queryForObject("select count(*) from attempt_answers where attempt_id = ? "
+                + "and response = '{\"selected\":[\"B\"]}'::jsonb", Integer.class, attemptId));
+        mockMvc.perform(post("/api/attempts/{id}/submit", attemptId).session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("AUTO_SUBMITTED"))
+                .andExpect(jsonPath("$.counts.ANSWERED").value(1));
+    }
+
+    @Test
+    void theJobLeavesAnAttemptThatIsStillRunning() throws Exception {
+        long attemptId = startAttempt(signIn(EMAIL));
+
+        autoSubmitJob.runOnce();
+
+        assertEquals("IN_PROGRESS", jdbc.queryForObject("select status from attempts where id = ?", String.class,
+                attemptId));
     }
 
     private org.springframework.test.web.servlet.ResultActions putAnswer(MockHttpSession session, long attemptId,
