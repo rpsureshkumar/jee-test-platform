@@ -1,0 +1,44 @@
+id: adv-2025-p2-phy-10
+subject: Physics
+chapter: modern-physics
+topic: bohr-model
+type: numerical
+difficulty: medium
+difficulty_reason: Energy bookkeeping across two processes plus the reduced-mass binding energy of positronium.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  A hydrogen atom, initially at rest in its ground state, absorbs a photon of frequency $\nu_1$ and ejects the electron with a kinetic energy of 10 eV. The electron then combines with a positron at rest to form a positronium atom in its ground state and simultaneously emits a photon of frequency $\nu_2$. The center of mass of the resulting positronium atom moves with a kinetic energy of 5 eV. It is given that positron has the same mass as that of electron and the positronium atom can be considered as a Bohr atom, in which the electron and the positron orbit around their center of mass. Considering no other energy loss during the whole process, the difference between the two photon energies (in eV) is ______.
+media: []
+answer:
+  key_text: '[11.7 to 11.9]'
+  status: ok
+  accepted: []
+  range: {min: 11.7, max: 11.9}
+  integer: false
+checked_by:
+  answer: '11.8'
+  method: 'h nu1 = 13.6 + 10 = 23.6 eV; positronium ground state -6.8 eV; 10 = 5 - 6.8 + h nu2 gives h nu2 = 11.8 eV; difference 11.8 eV.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  - First photon: $h\nu_1=13.6+10=23.6$ eV.
+  - Positronium has reduced mass $\frac{m_e}{2}$, so its ground-state energy is $-\frac{13.6}{2}=-6.8$ eV.
+  - Energy balance for the capture: $10=5+(-6.8)+h\nu_2\Rightarrow h\nu_2=11.8$ eV. (Consistent with momentum: an electron of momentum $p$ with $\frac{p^2}{2m}=10$ eV gives an atom of mass $2m$ with $\frac{p^2}{4m}=5$ eV.)
+
+  $h\nu_1-h\nu_2=23.6-11.8=11.8$ eV.
+original: null
+variant_of: null

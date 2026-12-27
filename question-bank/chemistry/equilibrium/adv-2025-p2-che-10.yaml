@@ -1,0 +1,45 @@
+id: adv-2025-p2-che-10
+subject: Chemistry
+chapter: equilibrium
+topic: solubility-product
+type: numerical
+difficulty: medium
+difficulty_reason: The precipitation must be completed first; the common ion is the iodate left over.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The solubility of barium iodate in an aqueous solution prepared by mixing 200 mL of 0.010 M barium nitrate with 100 mL of 0.10 M sodium iodate is $X\times10^{-6}$ mol dm$^{-3}$. The value of $X$ is ______.
+
+  Use: Solubility product constant ($K_{sp}$) of barium iodate $=1.58\times10^{-9}$
+media: []
+answer:
+  key_text: '[3.85 to 4.15]'
+  status: ok
+  accepted: []
+  range: {min: 3.85, max: 4.15}
+  integer: false
+checked_by:
+  answer: '3.95'
+  method: 'Ba2+ 2 mmol, IO3- 10 mmol in 300 mL; after precipitation [IO3-] = 0.020 M; s = 1.58e-9/(0.020)^2.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $\ce{Ba^{2+}}$: 2 mmol; $\ce{IO3-}$: 10 mmol; total volume 300 mL. Precipitating $\ce{Ba(IO3)2}$ uses 2 mmol $\ce{Ba^{2+}}$ and 4 mmol $\ce{IO3-}$, leaving 6 mmol $\ce{IO3-}$: $[\ce{IO3-}]=0.020$ M.
+
+  Solubility $s$ in this solution: $K_{sp}=s(0.020+2s)^2\approx s(0.020)^2$, so
+  $$s=\frac{1.58\times10^{-9}}{4\times10^{-4}}=3.95\times10^{-6}\ \text{mol dm}^{-3},\qquad X=3.95.$$
+original: null
+variant_of: null

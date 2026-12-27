@@ -1,0 +1,49 @@
+id: adv-2025-p2-phy-16
+subject: Physics
+chapter: waves
+topic: doppler-effect
+type: numerical
+difficulty: medium
+difficulty_reason: Source and observer both move, symmetrically; the speed at the lowest point comes from energy conservation.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 16
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  An audio transmitter (T) and a receiver (R) are hung vertically from two identical massless strings of length 8 m with their pivots well separated along the $X$ axis. They are pulled from the equilibrium position in opposite directions along the $X$ axis by a small angular amplitude $\theta_0=\cos^{-1}(0.9)$ and released simultaneously. If the natural frequency of the transmitter is 660 Hz and the speed of sound in air is 330 m/s, the maximum variation in the frequency (in Hz) as measured by the receiver (Take the acceleration due to gravity $g=10\ \text{m/s}^2$) is ______.
+media:
+- file: media/adv-2025-p2-phy-16/setup.svg
+  alt: Two pendulums hanging from a horizontal ceiling with pivots apart along X (Y up, g down). The left bob T is pulled to the left by angle θ0 from its vertical dashed line; the right bob R is pulled to the right by θ0.
+answer:
+  key_text: '[26 to 33]'
+  status: ok
+  accepted: []
+  range: {min: 26, max: 33}
+  integer: false
+checked_by:
+  answer: '32'
+  method: 'Lowest-point speed sqrt(2 g L (1 - cos theta0)) = 4 m/s each, moving towards or away from each other: 660(334/326) = 676.2 Hz and 660(326/334) = 644.2 Hz.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Speed at the lowest point: $v=\sqrt{2gL(1-\cos\theta_0)}=\sqrt{2\times10\times8\times0.1}=4$ m/s, along $X$.
+
+  The two bobs move as mirror images, so at the lowest point they approach (or recede from) each other, each at 4 m/s.
+
+  - Approaching: $f=660\cdot\frac{330+4}{330-4}\approx676.2$ Hz.
+  - Receding: $f=660\cdot\frac{330-4}{330+4}\approx644.2$ Hz.
+
+  Maximum variation $\approx676.2-644.2=32$ Hz.
+original: null
+variant_of: null

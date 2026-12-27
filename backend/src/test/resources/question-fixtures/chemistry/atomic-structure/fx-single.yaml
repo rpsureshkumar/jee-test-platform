@@ -1,0 +1,15 @@
+id: fx-single
+subject: Chemistry
+chapter: atomic-structure
+topic: bohr-model
+type: single
+difficulty: easy
+status: approved
+source: {exam: JEE Advanced, year: 2023, paper: 1, question_number: 3}
+stem: Stem of the single-choice fixture.
+options:
+  - {key: A, text: first}
+  - {key: B, text: second}
+answer:
+  accepted: [[B]]
+solution: Worked solution of the single-choice fixture.

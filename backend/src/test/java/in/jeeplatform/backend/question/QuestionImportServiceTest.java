@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import in.jeeplatform.backend.paper.PaperBuildService;
+import in.jeeplatform.backend.paper.PaperBuildSummary;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -22,13 +24,16 @@ class QuestionImportServiceTest {
     Path bank;
 
     private QuestionRepository repository;
+    private PaperBuildService paperBuildService;
     private QuestionImportService service;
 
     @BeforeEach
     void setUp() throws IOException {
         repository = mock(QuestionRepository.class);
+        paperBuildService = mock(PaperBuildService.class);
+        when(paperBuildService.buildAll(any())).thenReturn(PaperBuildSummary.none());
         service = new QuestionImportService(new QuestionBankProperties(bank.toString(), false),
-                new QuestionFileParser(), repository);
+                new QuestionFileParser(), repository, paperBuildService);
         Files.createDirectories(bank.resolve("templates"));
         Files.writeString(bank.resolve("templates/syllabus-chapters.yaml"), """
                 Physics:
@@ -100,10 +105,19 @@ class QuestionImportServiceTest {
     }
 
     @Test
+    void thePaperBuildResultIsPartOfTheImportSummary() {
+        PaperBuildSummary papers = new PaperBuildSummary(0, 0, java.util.List.of("2024 Paper 1 is missing 1 approved question"));
+        when(paperBuildService.buildAll(any())).thenReturn(papers);
+
+        assertThat(service.importAll().papers().problems())
+                .containsExactly("2024 Paper 1 is missing 1 approved question");
+    }
+
+    @Test
     void aMissingQuestionBankIsReportedAsFailedWithoutThrowing() {
         QuestionImportService missing = new QuestionImportService(
                 new QuestionBankProperties(bank.resolve("nowhere").toString(), false), new QuestionFileParser(),
-                repository);
+                repository, paperBuildService);
 
         assertThat(missing.importAll().failed()).isEqualTo(1);
     }
@@ -118,6 +132,33 @@ class QuestionImportServiceTest {
         assertThat(summary.imported()).isEqualTo(1);
         assertThat(summary.failures()).containsExactly(
                 new ImportIssue("physics/kinematics/broken.yaml", "file is not valid YAML"));
+    }
+
+    @Test
+    void aNumericalAnswerGivenOnlyAsARangeImports() throws IOException {
+        writeRange("ranged", "{min: 26, max: 33}");
+
+        QuestionImportSummary summary = service.importAll();
+
+        assertThat(summary.imported()).isEqualTo(1);
+        assertThat(summary.failed()).isZero();
+    }
+
+    @Test
+    void aNumericalAnswerWithNeitherValuesNorARangeFails() throws IOException {
+        writeRange("empty", "null");
+
+        QuestionImportSummary summary = service.importAll();
+
+        assertThat(summary.failures()).containsExactly(
+                new ImportIssue("physics/kinematics/empty.yaml", "answer does not match type numerical"));
+    }
+
+    private void writeRange(String id, String range) throws IOException {
+        Path file = bank.resolve("physics/kinematics/" + id + ".yaml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, content(id, "approved", "[]").replace("  integer: true",
+                "  range: " + range + "\n  integer: false"));
     }
 
     private String sha256Of(String id) throws IOException {
