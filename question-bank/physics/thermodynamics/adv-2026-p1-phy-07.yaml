@@ -1,0 +1,65 @@
+id: adv-2026-p1-phy-07
+subject: Physics
+chapter: thermodynamics
+topic: cyclic-processes
+type: multiple
+difficulty: medium
+difficulty_reason: Heat in each process and the adiabatic relation are combined to test four statements about the cycle.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  A quasi-static cycle of a monoatomic ideal gas contains an isothermal process ($ab$), followed by an isochoric process ($bc$) and an adiabatic process ($ca$) as shown in the figure. The volumes of the gas are $V_1$ and $V_2$ at $a$ and $b$, respectively. If the cycle has heat input $Q_{\text{in}}$ and output $Q_{\text{out}}$, then the efficiency of the cycle is defined as $\eta=\dfrac{Q_{\text{in}}-Q_{\text{out}}}{Q_{\text{in}}}$. The correct statement(s) is/are:
+  [Given: $\ln2\approx0.7$]
+media:
+- file: media/adv-2026-p1-phy-07/setup.svg
+  alt: 'P-V diagram. From a (volume V1, high pressure) an isotherm falls to b (volume V2), a vertical line drops to c at the same volume, and a curve below the isotherm returns from c to a.'
+options:
+- key: A
+  text: 'If $V_2/V_1=8$, the heat released in the process $bc$ is smaller than the heat absorbed in the process $ab$.'
+- key: B
+  text: 'For a given value of $V_2/V_1$, $\eta$ does not depend on the temperature of the isothermal process.'
+- key: C
+  text: 'If $V_2/V_1=8$, then the temperature of the gas at $a$ is 4 times the temperature of the gas at $c$.'
+- key: D
+  text: 'If $V_2/V_1=8$, then the pressure of the gas at $a$ is 4 times the pressure of the gas at $b$.'
+answer:
+  key_text: ABC
+  status: ok
+  accepted:
+  - - A
+    - B
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Adiabat gives T_c = T (V1/V2)^(2/3) = T/4 for ratio 8; Q_ab = 2.1 nRT, Q_bc = 1.125 nRT; efficiency depends only on the ratio; P_a/P_b = 8.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Let $T$ be the isothermal temperature and $x=V_2/V_1$. Along the adiabat $ca$ ($\gamma=5/3$), $T_cV_2^{2/3}=TV_1^{2/3}$, so $T_c=Tx^{-2/3}$.
+
+  Heat absorbed in $ab$: $Q_{\text{in}}=nRT\ln x$. Heat released in $bc$: $Q_{\text{out}}=\tfrac32nR(T-T_c)=\tfrac32nRT\left(1-x^{-2/3}\right)$.
+
+  For $x=8$: $T_c=T/4$ (C true), $Q_{\text{in}}=2.1\,nRT$ and $Q_{\text{out}}=1.125\,nRT$ (A true).
+
+  $\eta=1-\dfrac{3\left(1-x^{-2/3}\right)}{2\ln x}$ does not contain $T$ (B true).
+
+  On the isotherm $P_a/P_b=V_2/V_1=8$, not 4 (D false).
+
+  The answer is (A), (B), (C).
+original: null
+variant_of: null

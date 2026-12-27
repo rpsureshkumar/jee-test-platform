@@ -1,0 +1,67 @@
+id: adv-2026-p1-che-13
+subject: Chemistry
+chapter: thermodynamics
+topic: entropy-and-spontaneity
+type: single
+difficulty: medium
+difficulty_reason: Signs of both enthalpy and entropy changes are needed for four unrelated processes, including diamond to graphite.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 13
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 32
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  **List-I** contains various physical/chemical processes, and **List-II** contains combinations of changes in enthalpy ($\Delta H$) and entropy ($\Delta S$). Match each entry in **List-I** to the appropriate entry in **List-II**, and choose the correct option.
+
+  **List-I**
+  - (P) Physisorption
+  - (Q) Diamond $\longrightarrow$ Graphite
+  - (R) Denaturation of protein
+  - (S) Propene $\longrightarrow$ Cyclopropane
+
+  **List-II**
+  - (1) $\Delta H > 0$ and $\Delta S > 0$
+  - (2) $\Delta H < 0$ and $\Delta S < 0$
+  - (3) $\Delta H < 0$ and $\Delta S = 0$
+  - (4) $\Delta H > 0$ and $\Delta S < 0$
+  - (5) $\Delta H < 0$ and $\Delta S > 0$
+media: []
+options:
+- key: A
+  text: P $\to$ 2; Q $\to$ 3; R $\to$ 5; S $\to$ 4
+- key: B
+  text: P $\to$ 4; Q $\to$ 3; R $\to$ 5; S $\to$ 1
+- key: C
+  text: P $\to$ 2; Q $\to$ 5; R $\to$ 1; S $\to$ 4
+- key: D
+  text: P $\to$ 2; Q $\to$ 5; R $\to$ 1; S $\to$ 3
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Physisorption -,- (2); diamond to graphite -,+ (5); denaturation +,+ (1); propene to cyclopropane +,- (4).'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  (P) Physisorption is exothermic and the adsorbed gas loses freedom of movement: $\Delta H < 0$, $\Delta S < 0$ (2).
+  (Q) Graphite is the more stable form and has the higher molar entropy than diamond: $\Delta H < 0$, $\Delta S > 0$ (5).
+  (R) Denaturation needs heat to break the interactions holding the folded structure, and the unfolded chain is more disordered: $\Delta H > 0$, $\Delta S > 0$ (1).
+  (S) Cyclopropane is strained and higher in enthalpy than propene, and a ring has less conformational freedom: $\Delta H > 0$, $\Delta S < 0$ (4).
+  The answer is (C).
+original: null
+variant_of: null

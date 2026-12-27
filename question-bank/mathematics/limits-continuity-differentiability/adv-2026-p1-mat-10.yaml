@@ -1,0 +1,49 @@
+id: adv-2026-p1-mat-10
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: differentiability
+type: numerical
+difficulty: medium
+difficulty_reason: Modulus and greatest integer terms each need their own critical points checked.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Consider the function $f:\left(-\frac{\pi}{2},\frac{\pi}{2}\right)\to(-\infty,\infty)$ defined by
+  $$f(x)=(|x|+|x-1|)\sin x+[x\sin x],$$
+  where $[x\sin x]$ is the greatest integer less than or equal to $x\sin x$.
+
+  Let $\alpha$ be the total number of points in the interval $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ at which $f$ is **NOT** continuous, and let $\beta$ be the total number of points in the interval $\left(-\frac{\pi}{2},\frac{\pi}{2}\right)$ at which $f$ is **NOT** differentiable.
+
+  Then the value of $\alpha+\beta$ is ______.
+media: []
+answer:
+  key_text: '[5]'
+  status: ok
+  accepted:
+  - 5
+  range: null
+  integer: false
+checked_by:
+  answer: '5'
+  method: 'x sin x reaches 1 at x = +-1.114 only, so 2 jumps; non-differentiable there and at x = 1 (corner of |x-1| sin x); 2 + 3.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  $x\sin x$ is even, increases from $0$ to $\frac{\pi}{2}$ on $[0,\frac{\pi}{2})$, and equals $1$ at one point $x_0\approx1.11$. So $[x\sin x]$ jumps at $x=\pm x_0$ only (it is $0$ around $x=0$). Hence $\alpha=2$.
+  $f$ is not differentiable at $\pm x_0$. At $x=1$, $|x-1|\sin x$ has a corner because $\sin1\ne0$. At $x=0$, $|x|\sin x$ is differentiable and the other terms are smooth there.
+  So $\beta=3$ and $\alpha+\beta=5$.
+original: null
+variant_of: null

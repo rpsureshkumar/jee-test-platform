@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="380" viewBox="0 0 440 380" font-family="Times New Roman, serif" font-size="13" font-style="italic">
+  <title>Four loops P, Q, R and S rotating clockwise about O, magnetic field in the region x greater than 0</title>
+  <g fill="#ddd"><rect x="100" y="25" width="75" height="140"/><rect x="320" y="25" width="75" height="140"/><rect x="100" y="215" width="75" height="140"/><rect x="320" y="215" width="75" height="140"/></g>
+  <g stroke="#000" fill="none" stroke-dasharray="3 3">
+    <path d="M100 95 H190 M100 25 V12 M320 95 H410 M320 25 V12 M100 285 H190 M100 215 V202 M320 285 H410 M320 215 V202"/>
+  </g>
+  <g stroke="#000" fill="none" stroke-width="1.5">
+    <!-- P: left semicircle -->
+    <path d="M100 55 A40 40 0 0 0 100 135 Z"/>
+    <!-- Q: sectors 90-150 and 210-270 degrees -->
+    <path d="M320 95 V55 A40 40 0 0 0 285.4 75 Z M320 95 L285.4 115 A40 40 0 0 0 320 135 Z"/>
+    <!-- R: sector 90-150 degrees -->
+    <path d="M100 285 V245 A40 40 0 0 0 65.4 265 Z"/>
+    <!-- S: sectors 30-90 and 210-270 degrees -->
+    <path d="M320 285 V245 A40 40 0 0 1 354.6 265 Z M320 285 L285.4 305 A40 40 0 0 0 320 325 Z"/>
+  </g>
+  <g stroke="#000" fill="none">
+    <!-- rotation sense (clockwise) -->
+    <path d="M52 72 Q56 58 70 50 M62 50 L70 50 L68 58 M272 72 Q276 58 290 50 M282 50 L290 50 L288 58 M52 262 Q56 248 70 240 M62 240 L70 240 L68 248 M285 332 Q274 326 270 314 M269 322 L270 314 L277 318"/>
+    <!-- positive current sense -->
+    <path d="M72 52 L84 48 M78 46 L84 48 L80 53 M300 49 L312 48 M306 44 L312 48 L306 52 M80 242 L92 238 M86 236 L92 238 L88 243 M312 334 L300 331 M305 328 L300 331 L304 336"/>
+  </g>
+  <text x="80" y="42">i</text><text x="308" y="42">i</text><text x="88" y="232">i</text><text x="298" y="346">i</text>
+  <g font-style="normal"><text x="135" y="50">⊙ B</text><text x="355" y="50">⊙ B</text><text x="135" y="240">⊙ B</text><text x="355" y="240">⊙ B</text>
+  <text x="298" y="72">60°</text><text x="78" y="262">60°</text><text x="326" y="264">60°</text>
+  <text x="10" y="30">(P)</text><text x="230" y="30">(Q)</text><text x="10" y="220">(R)</text><text x="230" y="220">(S)</text></g>
+  <text x="102" y="108">O</text><text x="322" y="108">O</text><text x="102" y="298">O</text><text x="322" y="298">O</text>
+  <text x="194" y="99">x</text><text x="414" y="99">x</text><text x="194" y="289">x</text><text x="414" y="289">x</text>
+  <text x="105" y="16">y</text><text x="325" y="16">y</text><text x="105" y="206">y</text><text x="325" y="206">y</text>
+</svg>

@@ -1,0 +1,72 @@
+id: adv-2026-p1-che-14
+subject: Chemistry
+chapter: chemical-bonding
+topic: vsepr-theory
+type: single
+difficulty: medium
+difficulty_reason: The shape of eight species must be found with lone pairs counted correctly and then tallied by shape.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 33
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Consider the following species:
+
+  $\ce{SOCl2}$, $\ce{XeOF4}$, $\ce{ClF3}$, $\ce{ClF5}$, $\ce{XeF5+}$, $\ce{SO3^2-}$, $\ce{XeF3+}$, $\ce{SF4}$
+
+  **List-I** contains different molecular shapes and **List-II** contains total number of species with the same molecular shapes from the given species. Match each entry in **List-I** with the appropriate entry in **List-II** and choose the correct option.
+
+  **List-I**
+  - (P) See-saw
+  - (Q) T-Shaped
+  - (R) Trigonal Planar
+  - (S) Square Pyramidal
+
+  **List-II**
+  - (1) one
+  - (2) two
+  - (3) three
+  - (4) four
+  - (5) zero
+media: []
+options:
+- key: A
+  text: P $\to$ 1; Q $\to$ 2; R $\to$ 5; S $\to$ 3
+- key: B
+  text: P $\to$ 5; Q $\to$ 4; R $\to$ 2; S $\to$ 3
+- key: C
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 1; S $\to$ 4
+- key: D
+  text: P $\to$ 1; Q $\to$ 3; R $\to$ 5; S $\to$ 4
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: '(A)'
+  method: 'VSEPR: SF4 see-saw (1); ClF3, XeF3+ T-shaped (2); none trigonal planar (5); XeOF4, ClF5, XeF5+ square pyramidal (3).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Count bond pairs (bp) and lone pairs (lp) on the central atom.
+  - $\ce{SOCl2}$ and $\ce{SO3^2-}$: 3 bonded atoms, 1 lp: pyramidal.
+  - $\ce{XeOF4}$, $\ce{ClF5}$, $\ce{XeF5+}$: 5 bonded atoms, 1 lp: square pyramidal (three species).
+  - $\ce{ClF3}$, $\ce{XeF3+}$: 3 bp, 2 lp: T-shaped (two species).
+  - $\ce{SF4}$: 4 bp, 1 lp: see-saw (one species).
+  No species is trigonal planar. So P $\to$ 1, Q $\to$ 2, R $\to$ 5, S $\to$ 3: option (A).
+original: null
+variant_of: null
