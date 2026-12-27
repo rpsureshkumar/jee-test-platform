@@ -61,6 +61,12 @@ class LiveTestRepository {
         return jdbc.query(SELECT + " where l.id = ?", MAPPER, id).stream().findFirst();
     }
 
+    /** Live tests whose window has not closed, soonest first. */
+    List<LiveTestRecord> findEndingAfter(Instant moment) {
+        return jdbc.query(SELECT + " where l.ends_at > ? order by l.starts_at, l.id", MAPPER,
+                Timestamp.from(moment));
+    }
+
     List<LiveTestRecord> findAll() {
         return jdbc.query(SELECT + " order by l.starts_at desc, l.id desc", MAPPER);
     }

@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 import in.jeeplatform.backend.attempt.AttemptClosedException;
 import in.jeeplatform.backend.attempt.AttemptNotFoundException;
 import in.jeeplatform.backend.attempt.InvalidAnswerException;
+import in.jeeplatform.backend.attempt.LiveTestWindowException;
 import in.jeeplatform.backend.auth.InvalidCredentialsException;
 import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.PasswordChangeException;
@@ -97,6 +98,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AttemptClosedException.class)
     public ResponseEntity<ErrorResponse> handleAttemptClosed(AttemptClosedException exception) {
         return build(HttpStatus.CONFLICT, "ATTEMPT_CLOSED", exception.getMessage());
+    }
+
+    @ExceptionHandler(LiveTestWindowException.class)
+    public ResponseEntity<ErrorResponse> handleLiveTestWindow(LiveTestWindowException exception) {
+        return build(HttpStatus.CONFLICT, "LIVE_TEST_WINDOW", exception.getMessage());
     }
 
     @ExceptionHandler(InvalidAnswerException.class)

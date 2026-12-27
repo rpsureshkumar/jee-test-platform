@@ -3,6 +3,8 @@ package in.jeeplatform.backend.attempt;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,6 +29,11 @@ public class AttemptService {
     static final String TIME_IS_UP_MESSAGE = "Time is up. Your test has been submitted.";
     private static final List<String> ANSWER_STATES = List.of("NOT_VISITED", "NOT_ANSWERED", "ANSWERED", "MARKED",
             "ANSWERED_MARKED");
+    static final String ALREADY_WRITTEN_MESSAGE = "You have already submitted this test";
+    private static final String ENDED_MESSAGE = "This test has ended";
+    // Start times are shown on the schedule the admin set, which is in Indian time.
+    private static final ZoneId DISPLAY_ZONE = ZoneId.of("Asia/Kolkata");
+    private static final DateTimeFormatter CLOCK_TIME = DateTimeFormatter.ofPattern("HH:mm");
     private static final Duration SAVE_GRACE = Duration.ofSeconds(30);
 
     private final AttemptRepository repository;
@@ -44,9 +51,7 @@ public class AttemptService {
 
     @Transactional
     public StartResult startOrResume(long studentId, long testId) {
-        if (!consentService.hasActiveConsent(studentId)) {
-            throw new ConsentException(HttpStatus.FORBIDDEN, "CONSENT_REQUIRED", CONSENT_NEEDED_MESSAGE);
-        }
+        requireConsent(studentId);
         AttemptRepository.TestRow test = repository.findTest(testId)
                 .orElseThrow(() -> new AttemptNotFoundException("Test not found"));
 
@@ -60,6 +65,52 @@ public class AttemptService {
         Instant endsAt = startedAt.plus(Duration.ofMinutes(test.durationMinutes()));
         long attemptId = repository.insert(studentId, testId, startedAt, endsAt);
         return new StartResult(load(repository.findOwned(attemptId, studentId).orElseThrow()), true);
+    }
+
+    /**
+     * Starts a live test inside its window. Everyone's attempt ends when the window ends, so a late start gets
+     * less time than the test's duration.
+     */
+    @Transactional
+    public StartResult startLive(long studentId, long liveTestId) {
+        requireConsent(studentId);
+        AttemptRepository.LiveTestRow liveTest = repository.findLiveTest(liveTestId)
+                .orElseThrow(() -> new AttemptNotFoundException("Live test not found"));
+
+        repository.lockStudent(studentId);
+        var existing = repository.findByLiveTest(studentId, liveTestId);
+        if (existing.isPresent()) {
+            return resumeLive(existing.get());
+        }
+        Instant startedAt = clock.instant();
+        requireInsideWindow(liveTest, startedAt);
+        long attemptId = repository.insertLive(studentId, liveTest.testId(), liveTestId, startedAt,
+                liveTest.endsAt());
+        return new StartResult(load(repository.findOwned(attemptId, studentId).orElseThrow()), true);
+    }
+
+    // Opening the test again after a drop must work even once the window has closed; the job submits it.
+    private StartResult resumeLive(AttemptRepository.AttemptRow attempt) {
+        if (!attempt.status().equals("IN_PROGRESS")) {
+            throw new AttemptClosedException(ALREADY_WRITTEN_MESSAGE);
+        }
+        return new StartResult(load(attempt), false);
+    }
+
+    private static void requireInsideWindow(AttemptRepository.LiveTestRow liveTest, Instant now) {
+        if (now.isBefore(liveTest.startsAt())) {
+            String startTime = CLOCK_TIME.format(liveTest.startsAt().atZone(DISPLAY_ZONE));
+            throw new LiveTestWindowException("This test starts at " + startTime);
+        }
+        if (!now.isBefore(liveTest.endsAt())) {
+            throw new LiveTestWindowException(ENDED_MESSAGE);
+        }
+    }
+
+    private void requireConsent(long studentId) {
+        if (!consentService.hasActiveConsent(studentId)) {
+            throw new ConsentException(HttpStatus.FORBIDDEN, "CONSENT_REQUIRED", CONSENT_NEEDED_MESSAGE);
+        }
     }
 
     @Transactional(readOnly = true)
