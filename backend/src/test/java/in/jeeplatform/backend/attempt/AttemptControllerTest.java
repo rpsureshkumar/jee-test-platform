@@ -56,7 +56,7 @@ class AttemptControllerTest {
         clean();
         studentId = createStudent(EMAIL);
         jdbc.update("insert into consents (student_id, parent_name, notice_version, method) "
-                + "values (?, 'Parent', 'v1', 'EMAIL_LINK')", studentId);
+                + "select ?, 'Parent', max(version), 'EMAIL_LINK' from consent_notices", studentId);
         questionRowId = jdbc.queryForObject("""
                 insert into questions (question_id, version, exam, year, paper, number, subject, chapter, topic,
                     difficulty, type, stem, options, answer, solution, status)
