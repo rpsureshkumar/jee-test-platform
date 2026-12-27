@@ -5,7 +5,7 @@ topic: properties-of-haloalkanes
 type: multiple
 difficulty: medium
 difficulty_reason: Identify P, Q, R as the bromide, iodide and fluoride, then apply four periodic trends; option (D) needs the pKa order HF > HBr > HI.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: B
+  method: 'P bromo-, Q iodo-, R fluorocyclohexane; bond enthalpy C-F > C-Br > C-I; the other three orders are wrong.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   **P** = bromocyclohexane (Markovnikov addition of HBr). Finkelstein (NaI in acetone) gives **Q** = iodocyclohexane; Swarts ($\mathrm{AgF}$ or $\mathrm{Hg_2F_2}$) gives **R** = fluorocyclohexane.
   (A) C–X length: C–I > C–Br > C–F, i.e. **Q** > **P** > **R**. False.

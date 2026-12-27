@@ -5,7 +5,7 @@ topic: aldol-and-cannizzaro
 type: numerical
 difficulty: hard
 difficulty_reason: A five-step sequence (Wurtz–Fittig coupling with acetal removal, intramolecular Cannizzaro, decarboxylation, bromination, Williamson ether) where the 2:1 coupling stoichiometry and the yields must be tracked to the end.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -37,7 +37,12 @@ answer:
   - 175
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '175'
+  method: 'Wurtz-Fittig and deprotection give biphenyl-2,2''-dicarbaldehyde (210), 8 mol; intramolecular Cannizzaro 4 mol; decarboxylation to biphenyl-2-ylmethanol 2 mol; bromide 1 mol; Williamson ether C26H22O (350), 0.5 mol.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   **X** is the ethylene acetal of 2-bromobenzaldehyde.
   **P**: Na couples two aryl bromides (Wurtz–Fittig) and $\mathrm{H_3O^+}$ removes the acetals: biphenyl-2,2'-dicarbaldehyde, $\mathrm{C_{14}H_{10}O_2}$, molar mass $210$ (matches). 16 mol **X** gives 8 mol **P**.

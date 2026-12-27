@@ -5,7 +5,7 @@ topic: small-oscillations
 type: single
 difficulty: hard
 difficulty_reason: The energy method must combine rolling kinetic energy ($\tfrac34mv^2$), the gravity term on a circular track of radius $R-r$ and the spring term.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A
+  method: 'Energy: KE = (3/4) m (R-r)^2 phidot^2, PE = (1/2)[mg(R-r) + k(R-r)^2] phi^2 with the spring stretched by the arc (R-r) phi.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Let the line from the ring's centre to the disk's centre turn through a small angle $\phi$. The disk's centre moves on a circle of radius $R-r$, so its speed is $v=(R-r)\dot\phi$ and the spring's extension is $x=(R-r)\phi$.
   Rolling without slipping: $KE=\tfrac12mv^2+\tfrac12\left(\tfrac12mr^2\right)\left(\tfrac vr\right)^2=\tfrac34m(R-r)^2\dot\phi^2$.

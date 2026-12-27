@@ -5,7 +5,7 @@ topic: radiation
 type: numerical
 difficulty: medium
 difficulty_reason: In steady state the same flux crosses every gap, so the $T^4$ differences add up across the gaps; two shields split the total into three equal parts.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   - 3
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '3'
+  method: 'Same flux across each of the three gaps; the T^4 differences add to T_P^4 - T_Q^4.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Without shields: $W_0=\sigma(T_P^4-T_Q^4)$.
   With plates at $T_1$ and $T_2$ in between, the steady flux is the same across each gap:

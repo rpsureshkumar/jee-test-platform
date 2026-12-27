@@ -5,7 +5,7 @@ topic: cation-groups
 type: single
 difficulty: easy
 difficulty_reason: Recall of the group reagents for analytical groups II to V and one typical cation of each.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A
+  method: 'Group IV MnS, group V BaCO3, group III Al(OH)3, group II CuS.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (S) $\mathrm{H_2S}$ in dilute HCl (group II) precipitates sulphides with very low $K_{sp}$: $\mathrm{CuS}$ (1).
   (R) $\mathrm{NH_4OH/NH_4Cl}$ (group III) precipitates hydroxides of trivalent ions: $\mathrm{Al(OH)_3}$ (2).

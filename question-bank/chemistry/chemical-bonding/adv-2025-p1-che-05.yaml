@@ -5,7 +5,7 @@ topic: molecular-orbital-theory
 type: multiple
 difficulty: medium
 difficulty_reason: Four separate MO configurations, with the trap that the question asks for the incorrect statements and that the HOMO of $\mathrm{F_2}$ is $\pi^*$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: B, C
+  method: 'HOMO of F2 is pi*, so B is wrong; O2+ has bond order 2.5 > 2, so C is wrong; A and D are true.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (A) $\mathrm{Ne_2}$ has 8 bonding and 8 antibonding valence electrons: bond order 0. Correct statement.
   (B) $\mathrm{F_2}$: $\ldots\sigma_{2p_z}^2\,\pi_{2p}^4\,\pi_{2p}^{*4}$. The HOMO is $\pi^*$, not $\sigma$. Incorrect.

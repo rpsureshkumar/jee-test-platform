@@ -5,7 +5,7 @@ topic: variable-separable
 type: numerical
 difficulty: medium
 difficulty_reason: The $\sin^2$ and $\cos^2$ integrals cannot be done separately but combine to $x-1$ in the product.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -36,7 +36,12 @@ answer:
   - 2
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '2'
+  method: 'y_1 y_2 = (5/3) e^(x-1), y_3 = (3e/5) e^(-x - 1/x^2), product e^(-1/x^2) which vanishes faster than x; limit of 2x/(e^(3x) sin x) = 2.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $y_1=5\exp\int_1^x\sin^2t\,dt$ and $y_2=\frac13\exp\int_1^x\cos^2t\,dt$, so $y_1y_2=\frac53e^{x-1}$.
   $\frac{dy_3}{y_3}=\left(\frac2{x^3}-1\right)dx$ gives $\ln y_3=-\frac1{x^2}-x+C$; $y_3(1)=\frac3{5e}$ gives $C=\ln\frac35+1$, so $y_3=\frac35e^{1-x-1/x^2}$.

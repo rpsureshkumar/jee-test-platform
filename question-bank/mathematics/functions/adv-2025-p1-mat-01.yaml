@@ -5,7 +5,7 @@ topic: equations-and-roots
 type: single
 difficulty: medium
 difficulty_reason: The key step is seeing that $f-g$ has no real root only if its degree is even, which forces $a_3=b_3$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: C
+  method: 'f - g is a polynomial with x-coefficient 7, so it can have no real root only if its degree is even: a_3 = b_3. Then (4 + a_3) - (8 + b_3) = -4.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $f(x)-g(x)=(a_1-b_1)+7x+(a_2-b_2)x^2+(a_3-b_3)x^3$. If $a_3\ne b_3$ this is a cubic, and every real cubic has a real root, so $f=g$ somewhere. Hence $a_3=b_3$.
   The $x^3$ coefficient of $f(x+1)$ is $\binom43\cdot1+a_3=4+a_3$; that of $g(x+2)$ is $\binom43\cdot2+b_3=8+b_3$.

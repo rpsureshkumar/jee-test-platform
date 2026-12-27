@@ -5,7 +5,7 @@ topic: special-matrices
 type: single
 difficulty: medium
 difficulty_reason: Integer orthogonal matrices are signed permutation matrices; commuting with $P$ splits them into a $2\times2$ block and a $1\times1$ block.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: C
+  method: 'Orthogonal with integer entries means a signed permutation matrix; commuting with diag(2,2,3) keeps the blocks, so 8 choices for the 2x2 block times 2 for the corner: 16.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $QQ^T=I$ means every row of $Q$ is a unit vector with integer entries, so each row has one entry $\pm1$ and the rest $0$: $Q$ is a signed permutation matrix.
   $(PQ)_{ij}=p_iq_{ij}$ and $(QP)_{ij}=q_{ij}p_j$, so $q_{ij}=0$ whenever $p_i\ne p_j$, i.e. $q_{13}=q_{23}=q_{31}=q_{32}=0$.

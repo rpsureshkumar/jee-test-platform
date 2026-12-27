@@ -5,7 +5,7 @@ topic: apparent-weight
 type: numerical
 difficulty: easy
 difficulty_reason: Differentiate the position twice for the acceleration amplitude, then apparent weight $m(g+a)$ varies by $2ma_{max}$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   - 2
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '2'
+  method: 'omega = 1/20 s^-1, a_max = 8/400 = 0.02 m/s^2; apparent weight runs from m(g - a) to m(g + a), a spread of 2ma = 2 N.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $a=\ddot y=-8\left(\frac{2\pi}T\right)^2\sin\frac{2\pi t}T$, and $\frac{2\pi}T=\frac{2\pi}{40\pi}=\frac1{20}$ s$^{-1}$, so $a_{max}=\frac8{400}=0.02$ m/s$^2$.
   The observed weight $m(g+a)$ ranges from $50(10-0.02)$ to $50(10+0.02)$ N.

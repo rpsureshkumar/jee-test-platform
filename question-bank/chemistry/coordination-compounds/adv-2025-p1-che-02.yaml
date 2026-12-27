@@ -5,7 +5,7 @@ topic: crystal-field-theory
 type: single
 difficulty: easy
 difficulty_reason: Needs the spectrochemical series $\mathrm{Cl^-<H_2O<NH_3<CN^-}$ and the inverse link between $\Delta_o$ and absorbed wavelength.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A
+  method: 'All Co(III); splitting follows CN- > NH3 > H2O > Cl-, and lambda_max runs the other way.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   All four are Co(III) complexes, so the splitting $\Delta_o$ follows the ligand field strength: $\mathrm{CN^-}$ (six) $>$ $\mathrm{NH_3}$ (six) $>$ five $\mathrm{NH_3}$ + $\mathrm{H_2O}$ $>$ five $\mathrm{NH_3}$ + $\mathrm{Cl^-}$.
   Absorbed energy is $\Delta_o=\frac{hc}{\lambda}$, so a larger $\Delta_o$ means a shorter $\lambda_{max}$:

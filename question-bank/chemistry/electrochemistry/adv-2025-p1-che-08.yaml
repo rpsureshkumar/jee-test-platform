@@ -5,7 +5,7 @@ topic: faradays-laws
 type: numerical
 difficulty: easy
 difficulty_reason: One application of $Q=nF$ with $n=3$ electrons per $\mathrm{Cr^{3+}}$ and a minutes-to-seconds conversion.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   - 100
   range: null
   integer: true
-checked_by: null
+checked_by:
+  answer: '100'
+  method: '3 F per mol Cr3+ = 289500 C over 2895 s.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\mathrm{Cr_2O_7^{2-}+14H^++6e^-\to2Cr^{3+}+7H_2O}$: 3 electrons per $\mathrm{Cr^{3+}}$ (Cr goes from $+6$ to $+3$).
   Charge for 1 mol $\mathrm{Cr^{3+}}$: $3\times96500=289500$ C. Time: $48.25\times60=2895$ s.

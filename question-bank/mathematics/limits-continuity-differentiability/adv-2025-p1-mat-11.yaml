@@ -5,7 +5,7 @@ topic: standard-limits
 type: numerical
 difficulty: medium
 difficulty_reason: Series expansion of the integral and of $x\cos x$ up to $x^3$, then matching coefficients.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -31,7 +31,12 @@ answer:
   accepted: []
   range: {min: 2.35, max: 2.45}
   integer: false
-checked_by: null
+checked_by:
+  answer: '2.4'
+  method: 'Series: alpha/2 + beta = 0 and alpha/6 - beta/2 = 2, so alpha = 4.8, beta = -2.4.'
+  minutes: 3
+  result: 'Within the official range [2.35 to 2.45].'
+  date: 2026-12-27
 solution: |
   $\int_0^x\frac{dt}{1-t^2}=x+\frac{x^3}3+O(x^5)$ and $x\cos x=x-\frac{x^3}2+O(x^5)$.
   The bracket is $\left(\frac\alpha2+\beta\right)x+\left(\frac\alpha6-\frac\beta2\right)x^3+O(x^5)$.

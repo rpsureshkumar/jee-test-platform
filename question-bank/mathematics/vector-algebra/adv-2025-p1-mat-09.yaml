@@ -5,7 +5,7 @@ topic: section-formula
 type: numerical
 difficulty: medium
 difficulty_reason: Writing $S$ as a weighted mean of the vertices shows $\vec{ES}$ is parallel to $\vec{PQ}$, after which the ratio is immediate.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -33,7 +33,12 @@ answer:
   accepted: []
   range: {min: 1.15, max: 1.25}
   integer: false
-checked_by: null
+checked_by:
+  answer: '1.2'
+  method: 'S = (P + 5Q + 6R)/12; EF = (Q - P)/2 and ES = 5(Q - P)/12, ratio 6/5.'
+  minutes: 3
+  result: 'Within the official range [1.15 to 1.25].'
+  date: 2026-12-27
 solution: |
   With position vectors, $(\vec p-\vec s)+5(\vec q-\vec s)+6(\vec r-\vec s)=\vec0$ gives $\vec s=\frac{\vec p+5\vec q+6\vec r}{12}$.
   $\vec e=\frac{\vec p+\vec r}2$, $\vec f=\frac{\vec q+\vec r}2$, so $\vec{EF}=\frac{\vec q-\vec p}2$ and

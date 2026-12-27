@@ -5,7 +5,7 @@ topic: reflection-and-transmission
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the phase change on reflection from a denser string and the change of wave number $k\propto\sqrt\mu$ in each string, applied at two junctions.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A, D
+  method: 'Same tension, so k is proportional to sqrt(mu): k, 2k, 4k. Phase pi on reflection into a denser string; transmitted waves keep their phase.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The tension $T$ is the same in all strings, so the wave speed is $v=\sqrt{T/\mu}$ and, with $\omega$ fixed, $k=\omega/v\propto\sqrt\mu$: the wave numbers are $k$, $2k$ and $4k$ in $S_1$, $S_2$, $S_3$.
   (A) At $P$ the wave goes into a denser string, so the reflected wave is inverted (phase $\pi$) and travels in $-x$ in $S_1$: $\alpha_1y_0\cos(\omega t+kx+\pi)$. True.

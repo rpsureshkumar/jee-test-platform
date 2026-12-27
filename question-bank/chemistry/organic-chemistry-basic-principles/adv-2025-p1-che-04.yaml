@@ -5,7 +5,7 @@ topic: acidity-and-basicity
 type: single
 difficulty: hard
 difficulty_reason: Each conjugate base has to be followed through resonance to see which one alone can put the charge into a fully conjugated five-membered ring and become an aromatic cyclopentadienyl anion.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: B
+  method: 'Only in (B) does removing the marked H let the charge move into a ring that already has two C=C bonds, giving an aromatic cyclopentadienyl anion. Structures checked on page 24 of the paper.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The most acidic H gives the most stable carbanion.
   (B) The H is on a methyl group of the exocyclic isopropylidene carbon of a fulvene. After it is removed, the lone pair pushes the exocyclic $\pi$ bond into the ring: $\mathrm{^-CH_2{-}C(CH_3){=}C_{ring}\longleftrightarrow CH_2{=}C(CH_3){-}\overset{-}{C}_{ring}}$. The ring now has two C=C bonds and a carbanion, i.e. an aromatic cyclopentadienyl anion with 6 $\pi$ electrons.

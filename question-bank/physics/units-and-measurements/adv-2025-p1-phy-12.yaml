@@ -5,7 +5,7 @@ topic: errors
 type: numerical
 difficulty: medium
 difficulty_reason: The relative errors of $D$ and $d$ add, and the small value of $d$ (5 mm with a 1 mm least count) dominates; units must be kept straight to get the error in micrometres.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   accepted: []
   range: {min: 75, max: 79}
   integer: false
-checked_by: null
+checked_by:
+  answer: '75.6'
+  method: 'b = m lambda D/d = 360 um; relative error 0.01/1 + 1/5 = 0.21 with full least counts.'
+  minutes: 4
+  result: 'Within the first official range [75 to 79]; the key also accepts [94 to 95].'
+  date: 2026-12-27
 solution: |
   $b=\frac{m\lambda D}d=\frac{3\times600\times10^{-9}\times1}{5\times10^{-3}}=3.6\times10^{-4}$ m $=360$ $\mu$m.
   $\frac{\Delta b}b=\frac{\Delta D}D+\frac{\Delta d}d=\frac{0.01}{1}+\frac15=0.21$, so $\Delta b=0.21\times360\approx75.6$ $\mu$m.

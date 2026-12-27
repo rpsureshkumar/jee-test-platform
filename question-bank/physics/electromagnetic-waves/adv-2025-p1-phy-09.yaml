@@ -5,7 +5,7 @@ topic: energy-density
 type: numerical
 difficulty: medium
 difficulty_reason: The photon energy per unit volume must be equated to the total average energy density $\frac{B_0^2}{2\mu_0}$ (electric and magnetic parts together).
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   accepted: []
   range: {min: 21, max: 25}
   integer: false
-checked_by: null
+checked_by:
+  answer: '22.98'
+  method: 'u = N h f = 2.1e-10 J/m^3 = B_0^2/(2 mu_0); B_0^2 = 5.28e-16 T^2, B_0 = 2.298e-8 T.'
+  minutes: 4
+  result: 'Within the official range [21 to 25].'
+  date: 2026-12-27
 solution: |
   Energy per unit volume: $u=Nhf=35\times10^7\times6\times10^{-34}\times10^{15}=2.1\times10^{-10}$ J/m$^3$.
   Average energy density of the wave: $u=\frac{B_0^2}{2\mu_0}$, so $B_0^2=2\mu_0u=2\times4\times\frac{22}7\times10^{-7}\times2.1\times10^{-10}=5.28\times10^{-16}$ T$^2$.

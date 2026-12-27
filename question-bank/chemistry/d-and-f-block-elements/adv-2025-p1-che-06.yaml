@@ -5,7 +5,7 @@ topic: lanthanoids
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the ground-state configurations of La, Ce, Yb and Lu and their ions, including the less common $+2$ and $+4$ states.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
     - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A, B
+  method: 'La3+ and Ce4+ are f0; Yb2+ and Lu3+ are f14; the other ions have one unpaired electron or f13.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   La $[\mathrm{Xe}]5d^16s^2$, Ce $[\mathrm{Xe}]4f^15d^16s^2$, Yb $[\mathrm{Xe}]4f^{14}6s^2$, Lu $[\mathrm{Xe}]4f^{14}5d^16s^2$.
   (A) $\mathrm{La^{3+}}$ $4f^0$ and $\mathrm{Ce^{4+}}$ $4f^0$: both diamagnetic.

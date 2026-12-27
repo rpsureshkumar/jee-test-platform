@@ -5,7 +5,7 @@ topic: x-rays
 type: single
 difficulty: easy
 difficulty_reason: Recall of four standard dependences on $Z$ (Bohr levels, Moseley's law, Coulomb term of the binding energy, near-constant binding energy per nucleon).
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -53,7 +53,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: C
+  method: 'Z^2 hydrogen-like lines, (Z-1)^2 Moseley, Z(Z-1) Coulomb term of binding energy, binding energy per nucleon nearly constant.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (P) Hydrogen-like levels are $E_n=-13.6\frac{Z^2}{n^2}$ eV, so transition energies go as $Z^2$ (5).
   (Q) Moseley's law for characteristic x-rays (K$_\alpha$): $E\propto(Z-1)^2$ (1).

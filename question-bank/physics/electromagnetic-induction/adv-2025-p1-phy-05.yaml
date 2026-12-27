@@ -5,7 +5,7 @@ topic: motional-emf
 type: multiple
 difficulty: medium
 difficulty_reason: Writing the braking force as $Mv\,dv/dx=-MKv$ gives $v$ linear in distance, which settles (A) and (C); (D) then needs the exponential in time.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: B, D
+  method: 'While entering dv/dt = -Kv and v = v_0 - Kx; full entry needs v_0 > KL; no force once fully inside; for v_0 = 3KL, e^(-Kt) = 2/3.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   While entering, the leading edge cuts the field: emf $B_0Lv$, current $\frac{B_0Lv}R$, retarding force $\frac{B_0^2L^2v}R=MKv$.
   So $\frac{dv}{dt}=-Kv$, giving $v=v_0e^{-Kt}$, and $v\frac{dv}{dx}=-Kv$, giving $v=v_0-Kx$.

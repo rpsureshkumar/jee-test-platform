@@ -5,7 +5,7 @@ topic: named-reactions
 type: single
 difficulty: medium
 difficulty_reason: Five multi-step sequences must be worked out to their products (benzaldehyde, benzonitrile, benzenediazonium chloride, benzamide, p-nitroaniline) and each matched to the substrate of a named reaction.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: B
+  method: 'Benzonitrile (2) for Stephen, benzenediazonium chloride (3) for Sandmeyer, benzamide (4) for Hoffmann, benzaldehyde (1) for Cannizzaro.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (1) Étard reaction: toluene gives benzaldehyde, which has no $\alpha$-H and undergoes the Cannizzaro reaction (S).
   (2) $\mathrm{PhCOOH\to PhCOCl\to PhCONH_2\xrightarrow{P_4O_{10}}PhCN}$; a nitrile is the substrate of the Stephen reaction (P).

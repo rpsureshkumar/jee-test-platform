@@ -5,7 +5,7 @@ topic: counting-relations
 type: numerical
 difficulty: easy
 difficulty_reason: Reflexivity fixes 6 pairs; the other 4 are two symmetric pairs chosen from 15.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   - 105
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '105'
+  method: '6 diagonal pairs are forced; the other 4 elements are 2 of the 15 symmetric pairs: C(15,2).'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   A reflexive relation contains the 6 pairs $(x,x)$. The remaining 4 ordered pairs must come as 2 symmetric pairs $\{(x,y),(y,x)\}$ with $x\ne y$.
   There are $\binom62=15$ such unordered pairs, so $|S|=\binom{15}{2}=105$.

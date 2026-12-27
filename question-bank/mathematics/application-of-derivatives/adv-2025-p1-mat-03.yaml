@@ -5,7 +5,7 @@ topic: monotonicity-and-extrema
 type: single
 difficulty: medium
 difficulty_reason: The derivative exists at $0$ but $\cos(1/x)$ makes it change sign in every neighbourhood, so monotonicity fails on both sides.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: C
+  method: 'f''(0) = 0 and f(x) - 2 = -x^2(2 + sin(1/x)) < 0, so A and D fail; f''(x) = -4x - 2x sin(1/x) + cos(1/x) changes sign in every interval next to 0, so B fails and C holds.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\frac{f(x)-f(0)}{x}=-2x-x\sin\frac1x\to0$, so $f'(0)=0$ and (A) is false.
   $f(x)-2=-x^2\left(2+\sin\frac1x\right)<0$ for $x\ne0$, so $x=0$ is a local maximum and (D) is false.

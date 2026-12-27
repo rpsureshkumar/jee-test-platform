@@ -5,7 +5,7 @@ topic: vector-product
 type: single
 difficulty: hard
 difficulty_reason: The cross-product conditions give $|\vec v|=1$ and $|\vec u|^2=6$; the linear system then splits into the cases $t=-1$ and $\alpha=\beta=\gamma$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -53,7 +53,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A
+  method: 'u, v, w mutually perpendicular with |v| = 1, |u| = |w| = sqrt6; the system needs t = 2 (u along (1,1,1), alpha = sqrt2) or t = -1 (gamma = 0, beta = -alpha, alpha = sqrt3).'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\vec w=\vec u\times\vec v$ is perpendicular to $\vec u,\vec v$, and $\vec u=\vec v\times\vec w$ is perpendicular to $\vec v$. So the three are mutually perpendicular and $|\vec w|=|\vec u||\vec v|$, $|\vec u|=|\vec v||\vec w|$, giving $|\vec v|^2=1$ (P $\to$ 2) and $|\vec u|^2=|\vec w|^2=6$. Also $\vec u\cdot\vec w=0$: $\alpha+\beta-2\gamma=0$.
   Subtracting the given equations in pairs: $(1+t)(\beta-\alpha)=0$ and $(1+t)(\gamma-\beta)=0$.

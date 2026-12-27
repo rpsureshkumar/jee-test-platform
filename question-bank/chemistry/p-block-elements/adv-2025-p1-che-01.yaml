@@ -5,7 +5,7 @@ topic: compounds-of-nitrogen
 type: single
 difficulty: easy
 difficulty_reason: Direct recall of the two standard thermal decompositions of ammonium salts with oxidising anions.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A
+  method: 'NH4NO2 gives N2 + 2H2O; NH4NO3 gives N2O + 2H2O.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\mathrm{NH_4NO_2\xrightarrow{\Delta}N_2+2H_2O}$: nitrogen at $-3$ and $+3$ comproportionate to $0$, so **X** is $\mathrm{N_2}$.
   $\mathrm{NH_4NO_3\xrightarrow{\Delta}N_2O+2H_2O}$: nitrogen at $-3$ and $+5$ meet at $+1$, so **Y** is $\mathrm{N_2O}$.

@@ -5,7 +5,7 @@ topic: one-one-and-onto
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the images of odd and even $n$ under $f$ listed and checked against the range of $g$ for both compositions.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -45,7 +45,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A, D
+  method: 'f(1) = f(2) = 1 and f covers Z; g is one-one with range N without 1; so g o f is neither one-one nor onto, and f o g is one-one because f is one-one on {2,3,4,...}.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $f$: odd $n=1,3,5,\dots$ give $1,2,3,\dots$; even $n=2,4,6,\dots$ give $1,0,-1,\dots$. So $f(1)=f(2)=1$ (not one-one) and every integer is reached (onto). (D) true.
   $g$: $n\ge0$ gives $3,5,7,\dots$; $n<0$ gives $2,4,6,\dots$. All distinct, so $g$ is one-one, but $1$ is never reached, so $g$ is not onto. (C) false.

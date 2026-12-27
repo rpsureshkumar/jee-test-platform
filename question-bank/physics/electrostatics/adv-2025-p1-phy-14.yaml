@@ -5,7 +5,7 @@ topic: field-of-dipole
 type: single
 difficulty: medium
 difficulty_reason: Each case needs the right axial ($\frac{2kp}{r^3}$ along $\vec p$) or equatorial ($\frac{kp}{r^3}$ against $\vec p$) field and a vector sum.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: C
+  method: 'Axial field 2kp/r^3 along p, equatorial kp/r^3 against p, summed for each pair.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Let $k=\frac1{4\pi\epsilon_0}$; $X$ is at distance $r$ from each dipole. On a dipole's axis the field is $\frac{2kp}{r^3}$ along $\vec p$; on its equatorial line it is $\frac{kp}{r^3}$ opposite to $\vec p$.
   (P) $X$ is on the equatorial line of both: $\vec E=-\frac{2kp}{r^3}\hat j=-\frac p{2\pi\epsilon_0r^3}\hat j$ (2).

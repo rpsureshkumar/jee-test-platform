@@ -5,7 +5,7 @@ topic: independent-events
 type: single
 difficulty: medium
 difficulty_reason: Needs the events read as independent and three conditions turned into equations in $p_1,p_2,p_3$.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -47,7 +47,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: A
+  method: 'Independent solvers: P(V) = p_1 = 1/10; q_1 q_2 q_3 = 1/2 gives q_2 q_3 = 5/9; p_2 q_3 = 1/12, so q_3 = 5/9 + 1/12 = 23/36 and p_3 = 13/36.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Let $p_i$ be the probability that $S_i$ solves the problem, the students working independently.
   $P(V)=p_1=\frac1{10}$ (independence removes the condition).
