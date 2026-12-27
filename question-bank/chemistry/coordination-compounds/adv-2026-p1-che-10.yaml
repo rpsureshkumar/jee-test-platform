@@ -1,0 +1,47 @@
+id: adv-2026-p1-che-10
+subject: Chemistry
+chapter: coordination-compounds
+topic: isomerism
+type: numerical
+difficulty: medium
+difficulty_reason: Geometrical isomerism with an unsymmetrical chelate has to be combined with linkage isomerism of two ambidentate ligands.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 31
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  The total number of all possible isomers for the square planar complex with formula $\ce{K[M(NCS)(NO2)(gly)]}$ is ______.
+
+  (M = metal ion and gly = $\ce{NH2CH2COO-}$)
+media: []
+options: []
+answer:
+  key_text: '[8]'
+  status: ok
+  accepted:
+  - 8
+  range: null
+  integer: false
+checked_by:
+  answer: '8'
+  method: 'M(AB)cd square planar has 2 geometric isomers; NCS/SCN and NO2/ONO linkage give 2 x 2; no optical isomers.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Glycinate is an unsymmetrical bidentate ligand (N and O donors) occupying two adjacent sites. The two monodentate ligands take the other two sites, giving 2 geometrical arrangements (the first ligand trans to N or trans to O of glycinate).
+  Thiocyanate can bind through N or S, and nitrite through N or O: $2 \times 2 = 4$ linkage forms.
+  A square planar complex of this kind has a plane of symmetry, so there are no optical isomers.
+  Total $= 2 \times 4 = 8$.
+original: null
+variant_of: null

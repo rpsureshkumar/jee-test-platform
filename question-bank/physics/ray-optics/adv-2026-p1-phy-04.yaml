@@ -1,0 +1,67 @@
+id: adv-2026-p1-phy-04
+subject: Physics
+chapter: ray-optics
+topic: thin-lenses
+type: single
+difficulty: easy
+difficulty_reason: Direct use of the lens maker's formula in a medium, then matching the shape of the graph.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  A double convex lens made of glass of refractive index $1.5$ and radii of curvature of the curved surfaces $20\,\mathrm{cm}$ each is immersed in a liquid of refractive index $n_L$. The correct plot showing the variation of the power, in the units of diopter $(D)$, as a function of $n_L$ is:
+media:
+- file: media/adv-2026-p1-phy-04/a.svg
+  alt: 'Graph (A). Power against n_L from 1.0 to 2.0, a curve concave upward falling from +5 D at 1.0 through zero at 1.5 to -2.5 D at 2.0.'
+- file: media/adv-2026-p1-phy-04/b.svg
+  alt: 'Graph (B). Power against n_L, a straight line falling from +5 D at 1.0 through zero at 1.5 to -5 D at 2.0.'
+- file: media/adv-2026-p1-phy-04/c.svg
+  alt: 'Graph (C). Power rises from +20 D at 1.0 towards plus infinity at 1.5, then comes up from minus infinity to about -10 D at 2.0.'
+- file: media/adv-2026-p1-phy-04/d.svg
+  alt: 'Graph (D). Power falls from about -13 D at 1.0 towards minus infinity at 1.5, then comes down from plus infinity to about +20 D at 2.0.'
+options:
+- key: A
+  text: 'Graph (A): curve from $+5$ D at $n_L=1.0$, zero at $1.5$, $-2.5$ D at $2.0$'
+- key: B
+  text: 'Graph (B): straight line from $+5$ D at $n_L=1.0$, zero at $1.5$, $-5$ D at $2.0$'
+- key: C
+  text: 'Graph (C): from $+20$ D rising to $+\infty$ at $n_L=1.5$, then from $-\infty$ up to about $-10$ D'
+- key: D
+  text: 'Graph (D): from about $-13$ D falling to $-\infty$ at $n_L=1.5$, then from $+\infty$ down to about $+20$ D'
+answer:
+  key_text: A or B
+  status: more_than_one_accepted
+  accepted:
+  - - A
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(A) or (B)'
+  method: '1/f = 10(1.5/n_L - 1); P = 1/f gives the curve 5, 0, -2.5 (A); P = n_L/f gives the line 5, 0, -5 (B). Both definitions are in use.'
+  minutes: 4
+  result: 'Matches the official final key, which accepts A or B.'
+  date: 2026-12-27
+solution: |
+  With $R_1=0.2$ m and $R_2=-0.2$ m,
+  $$\frac1f=\left(\frac{1.5}{n_L}-1\right)\frac{2}{0.2}=10\left(\frac{1.5}{n_L}-1\right)\ \mathrm{m^{-1}}.$$
+  Two definitions of power in a medium are in use.
+
+  If $P=1/f$: $P=15/n_L-10$, a curve with values $+5$, $0$, $-2.5$ D at $n_L=1,\,1.5,\,2$. This is graph (A).
+
+  If $P=n_L/f$: $P=10(1.5-n_L)$, a straight line with values $+5$, $0$, $-5$ D. This is graph (B).
+
+  Graphs (C) and (D) diverge at $n_L=1.5$, where the power must be zero. The official key accepts (A) or (B).
+original: null
+variant_of: null

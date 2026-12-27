@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="150" viewBox="0 0 260 150" font-family="Times New Roman, serif" font-size="16" font-style="italic">
+  <title>Insulated container with fixed conducting partition P1 and movable piston P2</title>
+  <path d="M240 24 H20 V112 H240" stroke="#000" fill="none"/>
+  <rect x="88" y="24" width="6" height="88" fill="#999" stroke="#000"/>
+  <rect x="198" y="24" width="3" height="88" fill="#ddd" stroke="#000"/>
+  <rect x="201" y="66" width="18" height="4" fill="#ddd" stroke="#000"/>
+  <path d="M70 16 H87 M80 12 L87 16 L80 20 M112 16 H95 M102 12 L95 16 L102 20" stroke="#000" fill="none"/>
+  <text x="87" y="12">x</text><text x="45" y="72">S₁</text><text x="135" y="72">S₂</text><text x="83" y="132">P₁</text><text x="192" y="132">P₂</text>
+</svg>

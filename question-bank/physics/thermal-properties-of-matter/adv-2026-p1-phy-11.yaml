@@ -1,0 +1,46 @@
+id: adv-2026-p1-phy-11
+subject: Physics
+chapter: thermal-properties-of-matter
+topic: conduction
+type: numerical
+difficulty: medium
+difficulty_reason: One gas is at constant volume and the other at constant pressure, so their heat capacities differ in the cooling equation.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 19
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  As shown in the figure, an insulated container is fitted with a thermally conducting but immovable partition ($P_1$) and a freely movable but thermally insulated piston ($P_2$). The partition $P_1$ with thermal conductivity $K$, cross sectional area $A$ and width $x$ divides the container into two sections, $S_1$ and $S_2$, each containing one mole of a monoatomic gas. The piston $P_2$ moves freely such that the gas in $S_2$ is always at the atmospheric pressure. Initially, the difference between the temperatures of $S_1$ and $S_2$ is $\Delta T_0$. The time it takes for the temperature difference to become $\dfrac{\Delta T_0}{2}$ is $nxR/KA$, where $R$ is the universal gas constant. The value of $n$ is:
+  [Given: $\ln2\approx0.7$]
+media:
+- file: media/adv-2026-p1-phy-11/setup.svg
+  alt: 'A horizontal container with a fixed conducting partition P1 of width x separating section S1 on the left from section S2, which is closed on the right by the movable piston P2.'
+options: []
+answer:
+  key_text: '[0.63 to 0.70]'
+  status: ok
+  accepted: []
+  range: {min: 0.63, max: 0.70}
+  integer: false
+checked_by:
+  answer: '0.66'
+  method: 'S1 at constant volume (3R/2), S2 at constant pressure (5R/2); d(dT)/dt = -(16 KA/15 xR) dT; halving time (15/16)(0.7) xR/KA.'
+  minutes: 4
+  result: 'Matches the official final key (range 0.63 to 0.70).'
+  date: 2026-12-27
+solution: |
+  $S_1$ is at constant volume ($C_V=\tfrac32R$) and $S_2$ at constant pressure ($C_P=\tfrac52R$). The heat current is $H=\dfrac{KA\,\Delta T}{x}$, so
+  $$\frac{d(\Delta T)}{dt}=-H\left(\frac1{C_V}+\frac1{C_P}\right)=-\frac{KA}{xR}\left(\frac23+\frac25\right)\Delta T=-\frac{16KA}{15xR}\Delta T.$$
+  Halving takes $t=\dfrac{15}{16}\ln2\,\dfrac{xR}{KA}$, so $n=\dfrac{15}{16}(0.7)\approx0.66$.
+original: null
+variant_of: null

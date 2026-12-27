@@ -1,0 +1,55 @@
+id: adv-2026-p1-che-01
+subject: Chemistry
+chapter: thermodynamics
+topic: work-in-expansion
+type: single
+difficulty: medium
+difficulty_reason: The two-step irreversible work must be written as a function of the intermediate pressure and then minimised.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  An ideal gas ($0.5$ mol), initially at $2$ bar pressure, is compressed at a constant temperature of $600$ K in two steps: first, against a constant external pressure of $P$ bar ($2 < P < 8$), and then against constant external pressure of $8$ bar. At each step, the compression is stopped only when the pressure of the gas becomes equal to the external pressure. The total work done on the gas in these steps is $W$. Considering all possible values of $P$ ($2 < P < 8$) and taking the gas constant as $R$ (in J K$^{-1}$ mol$^{-1}$), the minimum value of $|W|$ (in J) is
+media: []
+options:
+- key: A
+  text: $207R$
+- key: B
+  text: $600R$
+- key: C
+  text: $630R$
+- key: D
+  text: $900R$
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: '(B)'
+  method: 'W = nRT(P/2 + 8/P - 2) with nRT = 300R; minimum at P = 4 bar gives 600R.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  For a single isothermal step against a constant pressure $p_f$ from pressure $p_i$,
+  $$W = p_f(V_i - V_f) = nRT\left(\frac{p_f}{p_i} - 1\right).$$
+  Here $nRT = 0.5 \times R \times 600 = 300R$, so
+  $$W = 300R\left[\left(\frac{P}{2}-1\right)+\left(\frac{8}{P}-1\right)\right] = 300R\left(\frac{P}{2}+\frac{8}{P}-2\right).$$
+  By the AM-GM inequality, $\dfrac{P}{2}+\dfrac{8}{P}\ge 2\sqrt{4}=4$, with equality at $P = 4$ bar.
+  Hence $|W|_{\min} = 300R \times 2 = 600R$. The answer is (B).
+original: null
+variant_of: null

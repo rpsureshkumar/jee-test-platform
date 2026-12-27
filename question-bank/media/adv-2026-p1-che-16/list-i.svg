@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 500" font-family="sans-serif" font-size="13" fill="#000">
+  <rect width="280" height="500" fill="#fff"/>
+  <defs>
+    <!-- benzene ring with O2N at upper left and the bonds to the two ortho-side substituents -->
+    <path id="ring" d="M-17 -10L0 -20L17 -10V10L0 20L-17 10ZM-13 -7V7M1 -15.5L13 -8.5M13 8.5L1 15.5M-17 -10L-27 -16M17 10L30 18" fill="none" stroke="#000" stroke-width="1.2"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1.5L10 5L0 8.5Z"/></marker>
+  </defs>
+  <g stroke="#000" stroke-width="1.2" fill="none">
+    <use href="#ring" x="80" y="60"/><use href="#ring" x="80" y="180"/><use href="#ring" x="80" y="305"/><use href="#ring" x="80" y="430"/>
+    <!-- (P), (Q): aldoximes with OH on the side of the ring -->
+    <path d="M97 50L114 40L131 50M99 46L113 37.5M137 57V66"/>
+    <path d="M97 170L114 160L131 170M99 166L113 157.5M137 177V186"/>
+    <!-- (R): ketoxime with OH on the side of the ring -->
+    <path d="M97 295L114 285L131 295M99 291L113 282.5M114 285V271M137 302V311"/>
+    <!-- (S): oxime acetate with O on the side of the methyl group -->
+    <path d="M97 420L114 410L131 420M99 416L113 407.5M114 410V396M140 418L147 413M157 412L170 420L184 412M168.5 420V434M171.5 420V434"/>
+  </g>
+  <g stroke="#000" stroke-width="1.2" marker-end="url(#arrow)">
+    <path d="M165 55H265"/><path d="M165 180H265"/><path d="M165 300H265"/><path d="M210 440H275"/>
+  </g>
+  <g>
+    <text x="8" y="22">(P)</text><text x="8" y="142">(Q)</text><text x="8" y="262">(R)</text><text x="8" y="382">(S)</text>
+    <g text-anchor="end"><text x="52" y="46">O&#8322;N</text><text x="52" y="166">O&#8322;N</text><text x="52" y="291">O&#8322;N</text><text x="52" y="416">O&#8322;N</text></g>
+    <text x="111" y="87">Br</text><text x="111" y="207">Br</text><text x="111" y="332">Br</text><text x="111" y="457">Br</text>
+    <text x="132" y="55">N</text><text x="132" y="78">OH</text>
+    <text x="132" y="175">N</text><text x="132" y="198">OH</text>
+    <text x="132" y="300">N</text><text x="132" y="323">OH</text><text x="108" y="268">CH&#8323;</text>
+    <text x="132" y="425">N</text><text x="147" y="415">O</text><text x="185" y="415">CH&#8323;</text><text x="165" y="447">O</text><text x="108" y="393">CH&#8323;</text>
+    <text x="170" y="46">aqueous NaOH</text>
+    <text x="175" y="171">1. (CH&#8323;CO)&#8322;O</text><text x="175" y="197">2. Na&#8322;CO&#8323;</text>
+    <text x="170" y="291">aqueous NaOH</text>
+    <text x="216" y="457">aqueous</text><text x="216" y="473">Na&#8322;CO&#8323;</text>
+  </g>
+</svg>

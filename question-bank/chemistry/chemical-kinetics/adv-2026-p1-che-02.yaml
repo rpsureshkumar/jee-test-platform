@@ -1,0 +1,54 @@
+id: adv-2026-p1-che-02
+subject: Chemistry
+chapter: chemical-kinetics
+topic: reversible-reactions
+type: single
+difficulty: easy
+difficulty_reason: The equilibrium composition follows directly from the ratio of the two rate constants and only one graph matches it.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 26
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  For a reversible reaction $\mathbf{R} \rightleftharpoons \mathbf{P}$, at constant temperature, both the forward and the backward reactions are first order elementary reactions with rate constants $k_f$ and $k_b$, respectively. At time zero, the concentration of **R** is $[\mathbf{R}]_0$ and the concentration of **P** is zero. At any given time, $[\mathbf{R}]$ and $[\mathbf{P}]$ are the concentrations of **R** and **P**, respectively. If $k_b = 4k_f$, the correct graphical representation of the reaction is
+media:
+- file: media/adv-2026-p1-che-02/options-graphs.svg
+  alt: Four graphs, (A) to (D), of concentration ratio against time, with [R]/[R]0 dashed starting at 1 and [P]/[R]0 solid starting at 0. In (A) both level off at 0.5. In (B) P levels off at 0.8 and R at 0.2. In (C) R levels off at 0.8 and P at 0.2. In (D) R decays towards 0 while P keeps rising to 1 without levelling off.
+options:
+- key: A
+  text: Graph (A)
+- key: B
+  text: Graph (B)
+- key: C
+  text: Graph (C)
+- key: D
+  text: Graph (D)
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Equilibrium [P]/[R] = kf/kb = 1/4, so R levels at 0.8 and P at 0.2.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  At equilibrium the forward and backward rates are equal, $k_f[\mathbf R] = k_b[\mathbf P]$, so $\dfrac{[\mathbf P]}{[\mathbf R]} = \dfrac{k_f}{k_b} = \dfrac14$.
+  With $[\mathbf R] + [\mathbf P] = [\mathbf R]_0$, this gives $[\mathbf R]_{eq} = 0.8[\mathbf R]_0$ and $[\mathbf P]_{eq} = 0.2[\mathbf R]_0$.
+  The curves approach these values exponentially with rate constant $k_f + k_b$. Only graph (C) shows this. The answer is (C).
+original: null
+variant_of: null

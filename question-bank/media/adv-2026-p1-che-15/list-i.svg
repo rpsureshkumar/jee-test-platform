@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 195 160 585" font-family="sans-serif" font-size="13" fill="#000">
+  <rect x="120" y="195" width="160" height="585" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="1.2">
+    <!-- P: bicyclo[4.4.0], 1,5-dimethyl -->
+    <path d="M195 256L177 245L160 256V275L177 285L195 275V256L212 245L229 256V275L212 285L195 275M191 258V273M177 245V233M212 285V298"/>
+    <!-- Q: seven-membered ring fused to five-membered ring, methyl on each ring -->
+    <path d="M204 395L188 383L169 387L160 405L169 423L188 427L204 414V395L223 389L235 404L223 421L204 414M200 397V412M188 383L191 370M223 421L227 434"/>
+    <!-- R: seven-membered ring fused to five-membered ring, both methyls on the seven ring -->
+    <path d="M208 551L192 539L173 542L164 560L173 579L192 582L208 571V551L227 545L239 560L227 576L208 571M204 553V569M192 539L195 527M192 582L195 595"/>
+    <!-- S: bicyclo[4.4.0], 1,4-dimethyl -->
+    <path d="M199 718L181 708L164 718V737L181 747L199 737V718L216 708L233 718V737L216 747L199 737M195 720V735M181 708V696M181 747V761"/>
+  </g>
+  <g>
+    <text x="128" y="212">(P)</text><text x="128" y="350">(Q)</text><text x="128" y="507">(R)</text><text x="128" y="674">(S)</text>
+    <text x="173" y="230">CH&#8323;</text><text x="208" y="311">CH&#8323;</text>
+    <text x="189" y="368">CH&#8323;</text><text x="224" y="447">CH&#8323;</text>
+    <text x="193" y="525">CH&#8323;</text><text x="193" y="608">CH&#8323;</text>
+    <text x="177" y="693">CH&#8323;</text><text x="177" y="774">CH&#8323;</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+id: adv-2026-p1-mat-09
+subject: Mathematics
+chapter: sets-and-relations
+topic: counting-relations
+type: numerical
+difficulty: medium
+difficulty_reason: Turns into finding class sizes with a fixed sum of squares and counting the partitions.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Let $S=\{1,2,3,\ldots,10\}$. Consider the set
+  $$X=\{R : R \text{ is an equivalence relation on the set } S \text{ such that } R \text{ has exactly } 42 \text{ elements}\}.$$
+  Then the number of elements in $X$ is ______.
+media: []
+answer:
+  key_text: '[2520]'
+  status: ok
+  accepted:
+  - 2520
+  range: null
+  integer: false
+checked_by:
+  answer: '2520'
+  method: 'Class sizes sum to 10 with squares summing to 42: only {6,2,1,1} and {5,4,1}; 1260 partitions each.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  If the equivalence classes have sizes $n_i$, then $\sum n_i=10$ and $|R|=\sum n_i^2=42$.
+  The only solutions are $\{6,2,1,1\}$ and $\{5,4,1\}$.
+  Number of partitions of type $\{6,2,1,1\}$: $\binom{10}{6}\binom42=1260$.
+  Number of type $\{5,4,1\}$: $\binom{10}{5}\binom54=1260$.
+  So $|X|=2520$.
+original: null
+variant_of: null
