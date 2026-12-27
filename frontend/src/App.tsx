@@ -17,6 +17,7 @@ import { SignIn } from "./pages/SignIn";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
 import { InstructionsPage } from "./tests/InstructionsPage";
+import { TestScreen } from "./tests/TestScreen";
 import { TestsPage } from "./tests/TestsPage";
 
 const LANDING: Record<Role, string> = { admin: "students", student: "home" };
@@ -94,7 +95,12 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
   }
 
   if (role === "student" && page === "tests") {
-    const testId = Number(window.location.hash.split("/")[3]);
+    const [, , , testPart, kind, attemptPart] = window.location.hash.split("/");
+    const attemptId = Number(attemptPart);
+    if (kind === "attempt" && Number.isInteger(attemptId) && attemptId > 0) {
+      return <TestScreen attemptId={attemptId} candidateName={user.displayName} />;
+    }
+    const testId = Number(testPart);
     return (
       <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
         {Number.isInteger(testId) && testId > 0 ? <InstructionsPage testId={testId} /> : <TestsPage />}

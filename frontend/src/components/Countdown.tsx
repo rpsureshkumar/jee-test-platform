@@ -7,6 +7,8 @@ interface CountdownProps {
   onExpire?: () => void;
   /** Seconds left at which the timer turns red. */
   warnAtSeconds?: number;
+  /** Seconds left at which the timer turns amber. */
+  cautionAtSeconds?: number;
 }
 
 export function formatRemaining(totalSeconds: number): string {
@@ -17,7 +19,7 @@ export function formatRemaining(totalSeconds: number): string {
 
 const secondsLeft = (endsAt: number) => Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
 
-export function Countdown({ endsAt, onExpire, warnAtSeconds = 300 }: CountdownProps) {
+export function Countdown({ endsAt, onExpire, warnAtSeconds = 300, cautionAtSeconds = 600 }: CountdownProps) {
   const [seconds, setSeconds] = useState(() => secondsLeft(endsAt));
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function Countdown({ endsAt, onExpire, warnAtSeconds = 300 }: CountdownPr
   }, [endsAt, onExpire]);
 
   return (
-    <span className={`countdown${seconds <= warnAtSeconds ? " low" : ""}`} role="timer" aria-label="Time left">
+    <span className={`countdown${seconds <= warnAtSeconds ? " low" : seconds <= cautionAtSeconds ? " caution" : ""}`} role="timer" aria-label="Time left">
       <Clock size={18} aria-hidden="true" />
       {formatRemaining(seconds)}
     </span>
