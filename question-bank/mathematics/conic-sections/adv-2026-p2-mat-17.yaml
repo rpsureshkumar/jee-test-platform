@@ -1,0 +1,46 @@
+id: adv-2026-p2-mat-17
+subject: Mathematics
+chapter: conic-sections
+topic: ellipse
+type: numerical
+difficulty: easy
+difficulty_reason: 'Intersection point by symmetry, two implicit slopes, angle formula.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 9
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Consider the ellipses given by
+  $$x^2+4y^2=1\qquad\text{and}\qquad 4x^2+y^2=1.$$
+stem: |
+  Let $P$ be the point in the first quadrant where the given ellipses intersect. If $\theta$ is the acute angle between the tangents to the given ellipses at the point $P$, then the value of $4\tan\theta$ is ______.
+media: []
+answer:
+  key_text: '[7.4 to 7.6]'
+  status: ok
+  accepted: []
+  range: {min: 7.4, max: 7.6}
+  integer: false
+checked_by:
+  answer: '7.5'
+  method: 'P = (1/sqrt5, 1/sqrt5), slopes -1/4 and -4, tan theta = 15/8.'
+  minutes: 3
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  Subtracting the equations gives $x^2=y^2$, so $P=\left(\frac1{\sqrt5},\frac1{\sqrt5}\right)$.
+
+  Slopes at $P$: for $x^2+4y^2=1$, $y'=-\frac{x}{4y}=-\frac14$; for $4x^2+y^2=1$, $y'=-\frac{4x}{y}=-4$.
+
+  $\tan\theta=\left|\dfrac{-4+\frac14}{1+1}\right|=\dfrac{15}8$, so $4\tan\theta=7.5$.
+original: null
+variant_of: null

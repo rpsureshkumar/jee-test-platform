@@ -1,0 +1,60 @@
+id: adv-2026-p2-phy-06
+subject: Physics
+chapter: magnetic-effects-of-current
+topic: charged-particle-in-magnetic-field
+type: multiple
+difficulty: medium
+difficulty_reason: 'Two stages; the key observation is that $\vec B\parallel\hat j$ leaves the vertical motion to gravity alone.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 13
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  In a vacuum chamber, a particle of charge $1\ \mu$C and mass $1$ mg is projected with a velocity $(\hat i+2\hat j)\ \text{m s}^{-1}$ from the $XZ$ plane at time $t=0$ in an electric field of $1\,\hat i\ \text{V m}^{-1}$. At $t=0.2$ s, the electric field is switched off and a magnetic field of $6\,\hat j$ T is switched on. The acceleration due to gravity is $-10\,\hat j\ \text{m s}^{-2}$. Correct option(s) is/are:
+media: []
+options:
+- key: A
+  text: 'The vertical distance of the particle from the $XZ$ plane at $t=0.3$ s is $15$ cm.'
+- key: B
+  text: 'The vertical distance of the particle from the $XZ$ plane at $t=0.4$ s is $10$ cm.'
+- key: C
+  text: 'The radius of the trajectory of the particle for $t>0.2$ s is $20$ cm.'
+- key: D
+  text: 'The particle will be in the $XZ$ plane at $t=0.35$ s.'
+answer:
+  key_text: 'AC'
+  status: ok
+  accepted:
+  - [A, C]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (C)'
+  method: 'Kinematics to t = 0.2 s (v = 1.2 i, y = 0.2 m); then circle r = mv/qB = 0.2 m in XZ with free fall along y.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  $q/m=10^{-6}/10^{-6}=1$ C/kg.
+
+  $0\le t\le0.2$ s: $a_x=qE/m=1\ \text{m s}^{-2}$, $a_y=-10\ \text{m s}^{-2}$. At $t=0.2$ s: $v_x=1.2$, $v_y=2-2=0$, $y=2(0.2)-5(0.2)^2=0.2$ m.
+
+  $t>0.2$ s: $\vec B=6\hat j$ acts only on the velocity in the $XZ$ plane: circular motion there with $r=\dfrac{mv}{qB}=\dfrac{1.2}{6}=0.2$ m $=20$ cm. (C) true.
+
+  Vertically only gravity acts, from rest: $y=0.2-5(t-0.2)^2$.
+  At $t=0.3$ s: $y=0.15$ m $=15$ cm. (A) true.
+  At $t=0.4$ s: $y=0$, not $10$ cm. (B) false. The particle reaches the $XZ$ plane at $t=0.4$ s, not $0.35$ s. (D) false.
+
+  The answer is (A), (C).
+original: null
+variant_of: null

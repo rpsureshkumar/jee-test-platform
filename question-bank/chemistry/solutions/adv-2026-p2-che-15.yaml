@@ -1,0 +1,54 @@
+id: adv-2026-p2-che-15
+subject: Chemistry
+chapter: solutions
+topic: raoults-law
+type: numerical
+difficulty: medium
+difficulty_reason: 'Find $p^\circ_B$ from Raoult''s law first, then compare ideal-gas and liquid molar volumes.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 29
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Two volatile liquids A and B form an ideal solution. Consider a 5 molal solution of B in A inside a closed container having a total vapour pressure of 100 mm Hg at 300 K. The vapour pressure of pure A at 300 K is 105 mm Hg. Assume that A and B behave as ideal gases in the vapour phase.
+
+  Given:
+  The gas constant $R=0.08\ \text{L atm K}^{-1}\text{mol}^{-1}$
+  Molar mass of A is $50\ \text{g mol}^{-1}$
+  Molar mass of B is $57\ \text{g mol}^{-1}$
+  Density of liquid B at 300 K is $0.5$ g/mL
+  $1\ \text{atm}=760$ mm Hg
+stem: |
+  At 300 K, the ratio of the molar volume of pure B in vapour phase to its molar volume in liquid phase is ____.
+media: []
+answer:
+  key_text: '[1991 to 2053]'
+  status: ok
+  accepted: []
+  range: {min: 1991, max: 2053}
+  integer: false
+checked_by:
+  answer: '2000'
+  method: 'x_B = 0.2, p_B = 80 mm Hg; RT/p = 228 L against 0.114 L.'
+  minutes: 4
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  5 mol of B per 1000 g of A (20 mol): $x_B=\frac5{25}=0.2$, $x_A=0.8$.
+
+  $100=0.8\times105+0.2\,p^\circ_B\Rightarrow p^\circ_B=80$ mm Hg.
+
+  Vapour of pure B at 300 K is at its vapour pressure: $V_{\text{vap}}=\dfrac{RT}{p}=\dfrac{0.08\times300}{80/760}=228$ L/mol. Liquid: $V_{\text{liq}}=\dfrac{57}{0.5}=114$ mL $=0.114$ L.
+
+  Ratio $=\dfrac{228}{0.114}=2000$.
+original: null
+variant_of: null

@@ -1,0 +1,50 @@
+id: adv-2026-p2-che-12
+subject: Chemistry
+chapter: solutions
+topic: colligative-properties
+type: numerical
+difficulty: hard
+difficulty_reason: '$K_b$ must be built from $T_b$, $\Delta H_{\text{vap}}$ and an unknown solvent molar mass that cancels; then the van ''t Hoff factor for a 1-to-4 dissociation.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 28
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  In a solvent **S**, a compound **B** is partially dissociated into **C** and **D** as given below:
+  $$\ce{B <=> 2C + 2D}$$
+  **B**, **C** and **D** are non-volatile in nature. The molar mass of **B** is 10 times the molar mass of **S**. The standard boiling point and the standard enthalpy of vaporization of **S** are 400 K and $10R\ \text{J mol}^{-1}$, respectively ($R$ is the gas constant in $\text{J K}^{-1}\text{mol}^{-1}$). A solution of **B** in **S** with an initial concentration of **B** as 0.25% (mass/mass) has a boiling point of 408 K at 1 bar pressure. In this solution, the mole percent of **B** that has been dissociated is ____.
+media: []
+answer:
+  key_text: '[31.60 to 33.33]'
+  status: ok
+  accepted: []
+  range: {min: 31.6, max: 33.33}
+  integer: false
+checked_by:
+  answer: '33'
+  method: 'Delta Tb = i Kb m with Kb = R Tb^2 M / Delta H; i = 1 + 3 alpha = 2.0, alpha about 33%.'
+  minutes: 7
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  Let the molar mass of **S** be $M$ (kg/mol); then **B** is $10M$.
+
+  $K_b=\dfrac{RT_b^2M}{\Delta_{\text{vap}}H}=\dfrac{R(400)^2M}{10R}=16000\,M$.
+
+  Molality of **B**: $\dfrac{0.25\times10^{-3}/(10M)}{99.75\times10^{-3}}=\dfrac{2.506\times10^{-4}}{M}$.
+
+  $\Delta T_b=iK_bm$: $8=i\times16000M\times\dfrac{2.506\times10^{-4}}{M}=4.01\,i$, so $i\approx2.0$.
+
+  $\ce{B <=> 2C + 2D}$ gives $i=1+4\alpha-\alpha=1+3\alpha$, so $\alpha\approx\frac13$: about $33\%$ of **B** is dissociated.
+original: null
+variant_of: null

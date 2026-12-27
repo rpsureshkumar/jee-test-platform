@@ -1,0 +1,52 @@
+id: adv-2026-p2-phy-17
+subject: Physics
+chapter: rotational-motion
+topic: conservation-of-angular-momentum
+type: numerical
+difficulty: hard
+difficulty_reason: 'Angular momentum about the pivot with the particle''s position worked out from the 45° geometry, then energy for the rise.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 17
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  A uniform circular disk of radius $0.2$ m and mass $1$ kg is pivoted at its top point $C$ such that it can rotate freely around $C$ in the $XY$ plane, as shown in the figure. Initially, when the disk is at rest, a particle of mass $20$ g, travelling along negative $x$ direction in the $XY$ plane with speed $100\ \text{m s}^{-1}$, hits the circumference of the disk at a point $P$. After collision the particle moves along negative $y$ direction at a speed of $90\ \text{m s}^{-1}$.
+
+  [Given: the acceleration due to gravity $(\vec g)=-10\,\hat j\ \text{m s}^{-2}$]
+stem: |
+  After the collision the disk starts to rotate around point $C$ in the $XY$ plane. The maximum change in the height (in m) of its center $O$ is:
+media:
+- file: media/adv-2026-p2-phy-17/disk.svg
+  alt: 'A disk with centre O hangs from the pivot C at its top point. The radius OP makes 45 degrees with the downward vertical through O, with P on the lower right of the rim. A particle m approaches P moving in the negative x direction and leaves moving in the negative y direction. Axes: x to the right, y upward.'
+answer:
+  key_text: '[0.14 to 0.16]'
+  status: ok
+  accepted: []
+  range: {min: 0.14, max: 0.16}
+  integer: false
+checked_by:
+  answer: '0.153'
+  method: 'Angular momentum about C: disk gets 0.428, I_C = 0.06, K = 1.53 J, h = K/Mg.'
+  minutes: 7
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  Take $C$ as origin. $O=(0,-0.2)$ and $P=O+0.2(\sin45^\circ,-\cos45^\circ)=(0.1414,-0.3414)$ m.
+
+  The pivot's impulse passes through $C$, so angular momentum about $C$ is conserved ($L_z=xp_y-yp_x$):
+  before, particle $\vec p=(-2,0)$: $L=-(-0.3414)(-2)=-0.683$; after, particle $\vec p=(0,-1.8)$: $L=0.1414\times(-1.8)=-0.255$.
+
+  Disk: $L=-0.428\ \text{kg m}^2\text{s}^{-1}$. $I_C=\frac12MR^2+MR^2=0.06\ \text{kg m}^2$, so $\omega=7.14$ rad/s and $K=\frac{L^2}{2I}=1.53$ J.
+
+  Rise of $O$: $h=\dfrac{K}{Mg}=0.153$ m (less than $2R$, so the disk swings back).
+original: null
+variant_of: null
