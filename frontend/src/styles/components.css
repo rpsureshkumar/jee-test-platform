@@ -238,8 +238,8 @@
 .nav-button { width: 100%; background: none; border: 0; font: inherit; cursor: pointer; text-align: left; }
 
 /* Question browser. */
-.questions-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
-.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.questions-layout { margin-top: var(--space-5); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-5); align-items: start; }
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
 .question-preview-pane { position: sticky; top: var(--space-4); max-height: calc(100vh - var(--space-8)); overflow-y: auto; outline: none; }
 .table-compact td { height: auto; vertical-align: top; }
 .table-compact td:first-child { width: 100%; }
@@ -260,5 +260,11 @@
   .question-preview-pane { position: static; max-height: none; }
 }
 @media (max-width: 640px) {
-  .table-compact th, .table-compact td { padding: var(--space-2) var(--space-3); }
+  .filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .table-compact, .table-compact tbody { display: block; width: 100%; }
+  .table-compact thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-compact tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-bottom: 1px solid var(--gray-100); padding: var(--space-2) var(--space-3); gap: var(--space-1) var(--space-2); }
+  .table-compact td { display: block; padding: 0; border: 0; height: auto; }
+  .table-compact td:first-child { grid-column: 1 / -1; width: auto; }
+  .table-wrap:has(.table-compact) { overflow-x: hidden; }
 }

@@ -161,15 +161,17 @@ export function QuestionsPage() {
         description="Browse the question bank and check how each question reads."
         actions={<Button variant="primary" loading={importing} icon={<Download size={16} aria-hidden="true" />} onClick={() => void runImport()}>Import questions</Button>}
       />
+      <Card>
+        <div className="filter-grid">
+          <Select label="Subject" options={SUBJECTS} value={filters.subject} onChange={(e) => change("subject", e.target.value)} />
+          <Select label="Chapter" options={chapterOptions} value={filters.chapter} onChange={(e) => change("chapter", e.target.value)} />
+          <Select label="Type" options={TYPES} value={filters.type} onChange={(e) => change("type", e.target.value)} />
+          <Select label="Difficulty" options={DIFFICULTIES} value={filters.difficulty} onChange={(e) => change("difficulty", e.target.value)} />
+          <Select label="Exam" options={EXAMS} value={filters.exam} onChange={(e) => change("exam", e.target.value)} />
+        </div>
+      </Card>
       <div className="questions-layout">
         <Card>
-          <div className="filter-grid">
-            <Select label="Subject" options={SUBJECTS} value={filters.subject} onChange={(e) => change("subject", e.target.value)} />
-            <Select label="Chapter" options={chapterOptions} value={filters.chapter} onChange={(e) => change("chapter", e.target.value)} />
-            <Select label="Type" options={TYPES} value={filters.type} onChange={(e) => change("type", e.target.value)} />
-            <Select label="Difficulty" options={DIFFICULTIES} value={filters.difficulty} onChange={(e) => change("difficulty", e.target.value)} />
-            <Select label="Exam" options={EXAMS} value={filters.exam} onChange={(e) => change("exam", e.target.value)} />
-          </div>
           {body}
         </Card>
         <div className="question-preview-pane" ref={previewRef} tabIndex={-1} aria-label="Question preview">

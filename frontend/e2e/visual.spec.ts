@@ -269,6 +269,12 @@ for (const size of sizes) {
     await openQuestions(page, questionPage);
     await expect(page.getByText(questionRows[0].questionId).first()).toBeVisible();
     await page.screenshot({ path: `../.screenshots/questions-${size.suffix}.png`, fullPage: true });
+    const noScroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(noScroll).toBe(true);
+    const eye = await page.getByRole("button", { name: `Preview ${questionRows[0].questionId}` }).boundingBox();
+    expect(eye!.x + eye!.width).toBeLessThanOrEqual(size.width);
+    const tops = await page.locator(".filter-grid > *").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    if (size.width >= 1024) expect(new Set(tops).size).toBe(1);
     await page.getByRole("button", { name: `Preview ${questionRows[0].questionId}` }).click();
     const preview = page.getByRole("article", { name: `Question ${questionRows[0].questionId}` });
     await expect(preview.locator(".katex").first()).toBeVisible();
