@@ -10,6 +10,36 @@ export interface Attempt {
   secondsRemaining: number;
 }
 
+export interface AttemptOption {
+  key: string;
+  text: string;
+}
+
+export interface AttemptQuestion {
+  id: number;
+  questionId: string;
+  section: string;
+  position: number;
+  subject: string;
+  type: string;
+  stem: string;
+  options: AttemptOption[] | null;
+}
+
+export interface SavedResponse {
+  questionId: number;
+  response: string | string[] | number | null;
+  state: string;
+  timeSpentSeconds: number;
+  savedAt: string;
+}
+
+export interface AttemptDetail extends Attempt {
+  questions: AttemptQuestion[];
+  responses: SavedResponse[];
+}
+
 export const attemptsApi = {
+  get: (attemptId: number) => api.get<AttemptDetail>(`/attempts/${attemptId}`),
   start: (testId: number) => api.post<Attempt>(`/tests/${testId}/attempts`),
 };
