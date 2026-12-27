@@ -373,3 +373,19 @@ for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "
     }
   });
 }
+
+for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "mobile", width: 375, height: 812 }]) {
+  test(`numerical keypad ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/attempts/7", (route) => route.fulfill({ json: attemptDetail }));
+    await page.goto("/#/student/tests/1/attempt/7");
+    await expect(page.locator(".question-scroll .katex").first()).toBeVisible();
+    await page.getByRole("button", { name: "Section Numerical value" }).click();
+    await expect(page.getByLabel("Your answer")).toBeVisible();
+    const keypad = page.getByRole("group", { name: "Number keypad" });
+    for (const key of ["2", ".", ".", "5"]) await keypad.getByRole("button", { name: key, exact: true }).click();
+    await expect(page.getByLabel("Your answer")).toHaveValue("2.5");
+    await page.screenshot({ path: `../.screenshots/numerical-keypad-${size.suffix}.png` });
+  });
+}
