@@ -134,6 +134,33 @@ class QuestionImportServiceTest {
                 new ImportIssue("physics/kinematics/broken.yaml", "file is not valid YAML"));
     }
 
+    @Test
+    void aNumericalAnswerGivenOnlyAsARangeImports() throws IOException {
+        writeRange("ranged", "{min: 26, max: 33}");
+
+        QuestionImportSummary summary = service.importAll();
+
+        assertThat(summary.imported()).isEqualTo(1);
+        assertThat(summary.failed()).isZero();
+    }
+
+    @Test
+    void aNumericalAnswerWithNeitherValuesNorARangeFails() throws IOException {
+        writeRange("empty", "null");
+
+        QuestionImportSummary summary = service.importAll();
+
+        assertThat(summary.failures()).containsExactly(
+                new ImportIssue("physics/kinematics/empty.yaml", "answer does not match type numerical"));
+    }
+
+    private void writeRange(String id, String range) throws IOException {
+        Path file = bank.resolve("physics/kinematics/" + id + ".yaml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, content(id, "approved", "[]").replace("  integer: true",
+                "  range: " + range + "\n  integer: false"));
+    }
+
     private String sha256Of(String id) throws IOException {
         byte[] bytes = Files.readAllBytes(bank.resolve("physics/kinematics/" + id + ".yaml"));
         try {
