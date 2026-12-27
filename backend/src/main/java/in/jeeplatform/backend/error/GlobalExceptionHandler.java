@@ -10,6 +10,7 @@ import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.PasswordChangeException;
 import in.jeeplatform.backend.auth.SignInLockedException;
 import in.jeeplatform.backend.consent.ConsentException;
+import in.jeeplatform.backend.livetest.LiveTestException;
 import in.jeeplatform.backend.paper.InsufficientQuestionsException;
 import in.jeeplatform.backend.question.QuestionNotFoundException;
 import in.jeeplatform.backend.student.StudentConfirmationException;
@@ -58,6 +59,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ConsentException.class)
     public ResponseEntity<ErrorResponse> handleConsent(ConsentException exception) {
+        return ResponseEntity.status(exception.status())
+                .body(new ErrorResponse(exception.code(), exception.getMessage()));
+    }
+
+    @ExceptionHandler(LiveTestException.class)
+    public ResponseEntity<ErrorResponse> handleLiveTest(LiveTestException exception) {
         return ResponseEntity.status(exception.status())
                 .body(new ErrorResponse(exception.code(), exception.getMessage()));
     }
