@@ -1,4 +1,4 @@
-import type { AttemptQuestion, SavedResponse } from "../api/attempts";
+import type { AnswerBody, AttemptQuestion, SavedResponse } from "../api/attempts";
 
 export type Answer = string | string[];
 export type PaletteStatus = "not-visited" | "not-answered" | "answered" | "marked" | "answered-marked";
@@ -35,7 +35,7 @@ export const hasUnsavedChange = (state: QuestionState): boolean =>
 export function sessionFromResponses(responses: SavedResponse[]): Session {
   const session: Session = {};
   for (const r of responses) {
-    const saved = r.response === null || r.response === undefined ? null : Array.isArray(r.response) ? r.response : String(r.response);
+    const saved: Answer | null = r.response?.selected ?? (r.response?.value !== undefined ? String(r.response.value) : null);
     session[r.questionId] = {
       visited: true,
       saved,
@@ -44,6 +44,26 @@ export function sessionFromResponses(responses: SavedResponse[]): Session {
     };
   }
   return session;
+}
+
+export function toAnswerBody(question: AttemptQuestion, state: QuestionState, timeSpentSeconds: number): AnswerBody {
+  const answered = !isEmpty(state.saved);
+  const status = !state.visited ? "NOT_VISITED"
+    : answered && state.marked ? "ANSWERED_MARKED"
+    : state.marked ? "MARKED"
+    : answered ? "ANSWERED" : "NOT_ANSWERED";
+  let response: AnswerBody["response"] = null;
+  if (answered) {
+    response = question.type.toLowerCase().startsWith("num")
+      ? { value: String(state.saved) }
+      : { selected: Array.isArray(state.saved) ? state.saved : [String(state.saved)] };
+  }
+  return { response, state: status, timeSpentSeconds };
+}
+
+/** The question the student saved last, so reopening the test lands where they left off. */
+export function lastSavedQuestion(responses: SavedResponse[]): number | undefined {
+  return [...responses].sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt))[0]?.questionId;
 }
 
 export function visit(session: Session, id: number): Session {
