@@ -196,6 +196,21 @@ class AttemptServiceTest {
     }
 
     @Test
+    void submitStoresTheTimeAtTheDatabasePrecisionSoARepeatSubmitReturnsTheSameTime() {
+        Instant withNanos = NOW.plusNanos(123_456_789);
+        AttemptService nanoService = new AttemptService(repository, consentService, new AnswerValidator(),
+                Clock.fixed(withNanos, ZoneOffset.UTC));
+        givenAttemptEndingAt(NOW.plusSeconds(600), "IN_PROGRESS");
+        when(repository.countSavedByState(50)).thenReturn(Map.of());
+
+        SubmitResponse result = nanoService.submit(7, 50);
+
+        Instant stored = NOW.plusNanos(123_456_000);
+        verify(repository).markSubmitted(50, "SUBMITTED", stored);
+        assertEquals(stored, result.submittedAt());
+    }
+
+    @Test
     void submittingAnotherStudentsAttemptIsNotFound() {
         when(repository.findOwnedForUpdate(50, 8)).thenReturn(Optional.empty());
 

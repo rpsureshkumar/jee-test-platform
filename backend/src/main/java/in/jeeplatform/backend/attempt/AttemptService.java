@@ -3,6 +3,7 @@ package in.jeeplatform.backend.attempt;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -115,7 +116,8 @@ public class AttemptService {
         String status = attempt.status();
         Instant submittedAt;
         if (status.equals("IN_PROGRESS")) {
-            submittedAt = clock.instant();
+            // PostgreSQL keeps microseconds; a repeat submit reads the stored value and must return the same time.
+            submittedAt = clock.instant().truncatedTo(ChronoUnit.MICROS);
             repository.markSubmitted(attempt.id(), finalStatus, submittedAt);
             status = finalStatus;
         } else {
