@@ -12,14 +12,15 @@ interface TableProps<T> {
   columns: Column<T>[];
   rows: T[];
   rowKey: (row: T) => string;
+  compact?: boolean;
   empty: { icon: ReactNode; title: string; description: string; action?: ReactNode };
 }
 
-export function Table<T>({ caption, columns, rows, rowKey, empty }: TableProps<T>) {
+export function Table<T>({ caption, columns, rows, rowKey, empty, compact }: TableProps<T>) {
   if (rows.length === 0) return <EmptyState {...empty} />;
   return (
     <div className="table-wrap">
-      <table className="table table-stacked">
+      <table className={compact ? "table table-compact" : "table table-stacked"}>
         <caption className="visually-hidden-caption">{caption}</caption>
         <thead>
           <tr>
