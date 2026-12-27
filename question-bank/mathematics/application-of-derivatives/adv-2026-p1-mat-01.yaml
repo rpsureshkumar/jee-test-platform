@@ -5,7 +5,7 @@ topic: monotonicity-and-extrema
 type: single
 difficulty: medium
 difficulty_reason: The sign of $f'$ must be settled with a second auxiliary function.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(D)'
+  method: 'Numerator of f prime is h = ln x + 2 - 2 sqrt x; h has its maximum 0 at x = 1, so f prime is at most 0 and f has no extremum.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $$f'(x)=\frac{\log_e x}{2\sqrt x}+\frac1{\sqrt x}-1=\frac{\log_e x+2-2\sqrt x}{2\sqrt x}.$$
   Let $h(x)=\log_e x+2-2\sqrt x$. Then $h'(x)=\frac{1-\sqrt x}{x}$, so $h$ has its maximum at $x=1$, where $h(1)=0$.

@@ -5,7 +5,7 @@ topic: grouping-with-restrictions
 type: numerical
 difficulty: easy
 difficulty_reason: Reduces to one bounded integer equation solved by inclusion and exclusion.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -29,7 +29,12 @@ answer:
   - 206
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '206'
+  method: 'Red counts r1 + ... + r4 = 10 with each at most 6 fix the blue pens; C(13,3) - 4 C(6,3) = 286 - 80.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Once the red pens $r_i$ of each person are fixed, the blue pens are $6-r_i$, and these automatically total $14$. So count solutions of $r_1+r_2+r_3+r_4=10$ with $0\le r_i\le6$.
   Without the upper bound there are $\binom{13}{3}=286$. Those with a given $r_i\ge7$ number $\binom63=20$, and two cannot exceed $6$ together.

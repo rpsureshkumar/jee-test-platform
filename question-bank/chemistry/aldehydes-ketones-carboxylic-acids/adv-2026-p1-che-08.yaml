@@ -5,7 +5,7 @@ topic: reagents-and-sequences
 type: multiple
 difficulty: hard
 difficulty_reason: A five-step sequence (Kolbe electrolysis, aromatisation, Friedel-Crafts acylation, Rosenmund reduction, phthalazine formation) followed by four independent statements.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Kolbe gives hexane, aromatised to benzene (Q); 2-benzoylbenzoic acid (R); Rosenmund gives 2-benzoylbenzaldehyde (S); hydrazine gives 1-phenylphthalazine (T). R cyclises to anthraquinone, and Clemmensen does not give a diol.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Kolbe electrolysis of sodium butanoate gives n-hexane, which is aromatised over $\ce{V2O5}$ to benzene: **Q**.
   Friedel–Crafts acylation with phthalic anhydride gives 2-benzoylbenzoic acid: **R**.

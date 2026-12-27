@@ -5,7 +5,7 @@ topic: optical-phenomena
 type: single
 difficulty: easy
 difficulty_reason: Recall of the physics behind four familiar optical effects.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Aurora is emission from excited O and N (5); skylight polarisation is molecular scattering (4); rainbow is dispersion with reflection (1); fringes need diffraction (3).'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (P) The aurora is light emitted by oxygen and nitrogen excited by charged particles from the Sun (5).
   (Q) Sunlight scattered by air molecules becomes partially polarised (4).

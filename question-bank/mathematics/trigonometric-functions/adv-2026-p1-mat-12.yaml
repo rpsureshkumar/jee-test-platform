@@ -5,7 +5,7 @@ topic: trigonometric-identities
 type: numerical
 difficulty: hard
 difficulty_reason: Requires spotting the identity that makes the product telescope.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   accepted: []
   range: {min: 3.9, max: 4.1}
   integer: false
-checked_by: null
+checked_by:
+  answer: '4'
+  method: 'The angles reduce to odd multiples of pi/11; 1 - 2 cos t = 1 + 2 cos(pi - t) = sin(3u/2)/sin(u/2) with u = pi - t; the product of sines cancels to alpha = 1.'
+  minutes: 7
+  result: 'Matches the official final key (range 3.9 to 4.1).'
+  date: 2026-12-27
 solution: |
   From $\cos3x=\cos x\,(2\cos2x-1)$ with $x=\theta/2$,
   $$1-2\cos\theta=-\frac{\cos(3\theta/2)}{\cos(\theta/2)}.$$

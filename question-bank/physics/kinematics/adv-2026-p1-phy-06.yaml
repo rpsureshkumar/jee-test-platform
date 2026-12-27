@@ -5,7 +5,7 @@ topic: projectile-motion
 type: multiple
 difficulty: easy
 difficulty_reason: Direct use of the trajectory equation and the position of the highest point.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B)'
+  method: 'Trajectory through (5,1). At 45 degrees v^2 = 25g/4 and the top is at x = 25/8. At 30 degrees v^2 = 8.83g and the top is at x = 3.8, before P. tan theta = 1/5 points straight at P, so no speed works.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Trajectory through $P(5,1)$:
   $$1=5\tan\theta-\frac{25g}{2v^2\cos^2\theta}.$$

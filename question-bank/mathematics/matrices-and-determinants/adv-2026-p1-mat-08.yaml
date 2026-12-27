@@ -5,7 +5,7 @@ topic: matrix-powers
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the nilpotent split of $M$ and then four separate checks.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -44,7 +44,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C), (D)'
+  method: 'M = I + K with K^2 = 0, so M^k = I + kK and M is similar to the Jordan block; a = 26 + 351 = 377; det M^26 = 1; the D determinant is (t+26)^2.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Write $M=I+K$ with $K=\begin{bmatrix}1&-1\\1&-1\end{bmatrix}$ and $K^2=0$. Then $M^k=I+kK$.
   (A) $K\ne0$ and $K^2=0$. Take $v$ with $Kv\ne0$ and $N=[\,Kv\;\;v\,]$; this $N$ is invertible and $MN=N\begin{bmatrix}1&1\\0&1\end{bmatrix}$. True.

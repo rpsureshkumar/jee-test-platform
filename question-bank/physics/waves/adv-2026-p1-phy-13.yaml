@@ -5,7 +5,7 @@ topic: interference
 type: single
 difficulty: medium
 difficulty_reason: Four path differences must be found from the geometry before matching.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -54,7 +54,12 @@ answer:
   - - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(D)'
+  method: 'Path difference equal to lambda = 0.29 m: P 0.571 l gives 0.51; Q l gives 0.29; R 2.221 l gives 0.13; S, sine rule with 45, 105, 30 degrees, 0.244 l gives 1.19.'
+  minutes: 7
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The smallest $l$ for a maximum makes the path difference $\Delta$ equal to $\lambda=0.29$ m.
 

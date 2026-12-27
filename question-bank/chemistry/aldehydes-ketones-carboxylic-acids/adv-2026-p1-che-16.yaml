@@ -5,7 +5,7 @@ topic: oximes
 type: single
 difficulty: hard
 difficulty_reason: The outcome depends on oxime geometry, on intramolecular aromatic substitution and on the fate of the benzisoxazole in base.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Br is para to NO2 and activated. P: SNAr to the 3H-benzisoxazole, then base ring opening to 2-hydroxy-5-nitrobenzonitrile (1). Q: the oxime acetate eliminates to the nitrile (2). R: SNAr to 3-methyl-5-nitro-1,2-benzisoxazole (4). S: the O points away from the ring, so mild base only hydrolyses the acetate (5).'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The bromine is para to the nitro group, so it is activated towards nucleophilic aromatic substitution.
   (P) The oximate oxygen is on the side of the ring and displaces bromide, giving 5-nitro-1,2-benzisoxazole. With a hydrogen at C-3, base opens this ring by elimination to give the phenoxide of 2-hydroxy-5-nitrobenzonitrile (1).

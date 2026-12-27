@@ -5,7 +5,7 @@ topic: work-in-expansion
 type: single
 difficulty: medium
 difficulty_reason: The two-step irreversible work must be written as a function of the intermediate pressure and then minimised.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'W = nRT(P/2 + 8/P - 2) with nRT = 300R; minimum at P = 4 bar gives 600R.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   For a single isothermal step against a constant pressure $p_f$ from pressure $p_i$,
   $$W = p_f(V_i - V_f) = nRT\left(\frac{p_f}{p_i} - 1\right).$$

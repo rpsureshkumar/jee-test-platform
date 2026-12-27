@@ -5,7 +5,7 @@ topic: cyclic-processes
 type: multiple
 difficulty: medium
 difficulty_reason: Heat in each process and the adiabatic relation are combined to test four statements about the cycle.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -43,7 +43,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Adiabat gives T_c = T (V1/V2)^(2/3) = T/4 for ratio 8; Q_ab = 2.1 nRT, Q_bc = 1.125 nRT; efficiency depends only on the ratio; P_a/P_b = 8.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Let $T$ be the isothermal temperature and $x=V_2/V_1$. Along the adiabat $ca$ ($\gamma=5/3$), $T_cV_2^{2/3}=TV_1^{2/3}$, so $T_c=Tx^{-2/3}$.
 

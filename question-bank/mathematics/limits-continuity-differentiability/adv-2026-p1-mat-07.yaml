@@ -5,7 +5,7 @@ topic: differentiability
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the definition of the derivative and counterexamples for an arbitrary function.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (D)'
+  method: 'g prime at 0 equals the limit of f at 0 when it exists. Counterexamples: f = 1/x^2 off 0 breaks A; f = 1 off 0 with f(0) = 0 breaks C.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Since $g(0)=0$, the derivative at $0$, if it exists, is $g'(0)=\lim_{x\to0}\frac{g(x)-g(0)}{x}=\lim_{x\to0}f(x)$. So $g$ is differentiable at $0$ exactly when this limit exists: (D) is true.
   If $f$ is continuous at $0$ the limit exists, so (B) is true.

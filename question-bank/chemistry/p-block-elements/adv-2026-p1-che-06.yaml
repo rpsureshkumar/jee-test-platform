@@ -5,7 +5,7 @@ topic: interhalogen-compounds
 type: multiple
 difficulty: medium
 difficulty_reason: Three reactions of chlorine have to be identified, including the effect of which reagent is in excess, before the statements are judged.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -43,7 +43,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'X = Cl2 (water sterilisation); Y = NCl3, pyramidal and a weaker base than NH3; Z = ClF3, used to make UF6 for 235U enrichment.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\ce{MnO2 + 4HCl -> MnCl2 + Cl2 + 2H2O}$, so **X** is $\ce{Cl2}$, which is used to sterilise drinking water. (A) is correct.
   With excess chlorine, $\ce{NH3 + 3Cl2 -> NCl3 + 3HCl}$, so **Y** is $\ce{NCl3}$. Nitrogen has three bond pairs and one lone pair: the molecule is pyramidal, so (B) is wrong. The electronegative chlorine atoms make the lone pair less available than in $\ce{NH3}$, so (D) is wrong.

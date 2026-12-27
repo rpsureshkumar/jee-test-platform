@@ -5,7 +5,7 @@ topic: bohr-model
 type: multiple
 difficulty: medium
 difficulty_reason: Each expression has to be rebuilt from the Bohr relations in terms of the quantities named.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'K_k = (h/4 pi) k v_k / r_k from m v r = kh/2 pi; lambda_k = e^2/(4 eps0 k K_k) so B lacks 1/n; h nu = E_n - E_1 gives C; D has h/2 pi instead of h/4 pi.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Bohr's condition is $mv_kr_k=\dfrac{kh}{2\pi}$, and for the orbit $K_k=\dfrac{e^2}{8\pi\epsilon_0r_k}$, with total energy $E_k=-K_k$. The transition is $n\to1$.
 

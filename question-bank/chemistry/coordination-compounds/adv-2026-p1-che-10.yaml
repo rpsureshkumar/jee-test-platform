@@ -5,7 +5,7 @@ topic: isomerism
 type: numerical
 difficulty: medium
 difficulty_reason: Geometrical isomerism with an unsymmetrical chelate has to be combined with linkage isomerism of two ambidentate ligands.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -32,7 +32,12 @@ answer:
   - 8
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '8'
+  method: 'M(AB)cd square planar has 2 geometric isomers; NCS/SCN and NO2/ONO linkage give 2 x 2; no optical isomers.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Glycinate is an unsymmetrical bidentate ligand (N and O donors) occupying two adjacent sites. The two monodentate ligands take the other two sites, giving 2 geometrical arrangements (the first ligand trans to N or trans to O of glycinate).
   Thiocyanate can bind through N or S, and nitrite through N or O: $2 \times 2 = 4$ linkage forms.

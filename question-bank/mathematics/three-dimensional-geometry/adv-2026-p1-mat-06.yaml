@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: multiple
 difficulty: easy
 difficulty_reason: One cross product gives the plane and the rest are standard formulas.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (D)'
+  method: 'Normal (2,3,1) x (1,2,3) = (7,-5,1); P is 7x-5y+z = -10, P1 is 7x-5y+z = 20; distances 2 sqrt 3 and 2/sqrt 3; cosine 5/(5 sqrt 3 x 3).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The normal of $P$ is $(2,3,1)\times(1,2,3)=(7,-5,1)$. Through $(1,3,-2)$ this gives $7x-5y+z=-10$: (A) is true.
   $P_1$ is $7x-5y+z=20$, so the distance between the planes is $\frac{30}{\sqrt{75}}=2\sqrt3$: (B) is false.

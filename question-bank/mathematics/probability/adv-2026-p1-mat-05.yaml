@@ -5,7 +5,7 @@ topic: independent-events
 type: multiple
 difficulty: easy
 difficulty_reason: Both boxes have the same colour ratio, so every check is a single fraction.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'Both boxes are 40 percent red, so P(F1|E1) = P(F1|E2) = P(F1) = 2/5 and every E, F pair is independent; 2/5 < 3/5 rules out D.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   There are $35$ balls, of which $14$ are red. $P(F_1)=\frac{14}{35}=\frac25$ and $P(F_1\mid E_1)=\frac{6}{15}=\frac25$, so $E_1,F_1$ are independent: (A) is true.
   $P(F_2\mid E_2)=\frac{12}{20}=\frac35=P(F_2)$, so $E_2,F_2$ are independent: (B) is false.

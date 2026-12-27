@@ -5,7 +5,7 @@ topic: entropy-and-spontaneity
 type: single
 difficulty: medium
 difficulty_reason: Signs of both enthalpy and entropy changes are needed for four unrelated processes, including diamond to graphite.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Physisorption -,- (2); diamond to graphite -,+ (5); denaturation +,+ (1); propene to cyclopropane +,- (4).'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (P) Physisorption is exothermic and the adsorbed gas loses freedom of movement: $\Delta H < 0$, $\Delta S < 0$ (2).
   (Q) Graphite is the more stable form and has the higher molar entropy than diamond: $\Delta H < 0$, $\Delta S > 0$ (5).

@@ -5,7 +5,7 @@ topic: equation-of-a-circle
 type: single
 difficulty: easy
 difficulty_reason: Three slope conditions give the points directly and they form a right triangle.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -38,7 +38,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'P = (2,4), Q = (1,1), R = (2,1); right angle at R, so PQ = sqrt 10 is a diameter and the radius is sqrt(5/2).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Parabola: $2x=4$, so $P=(2,4)$.
   Circle: $-x/y=-1$ with $x^2+y^2=2$ gives $Q=(1,1)$.

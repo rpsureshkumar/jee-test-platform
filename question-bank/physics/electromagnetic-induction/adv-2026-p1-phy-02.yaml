@@ -5,7 +5,7 @@ topic: self-and-mutual-inductance
 type: single
 difficulty: medium
 difficulty_reason: Needs the self and mutual inductances of coaxial coils and the reduced effective inductance caused by the shorted inner coil.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Inner coil L2 = L, mutual M = L/2; shorted ideal coil leaves L - M^2/L2 = 3L/4; omega = 2/sqrt(3LC).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Larger coil: $L=\mu_0N^2Sd$. Inner coil: $L_2=\mu_0(2N)^2\dfrac S2\dfrac d2=L$. Mutual inductance (flux of the large coil's field through the inner coil): $M=\mu_0N(2N)\dfrac S2\dfrac d2=\dfrac L2$.
 

@@ -5,7 +5,7 @@ topic: molecular-orbital-theory
 type: multiple
 difficulty: medium
 difficulty_reason: Combines the identification of dioxygenyl hexafluoroplatinate with bond order, d-electron count and the redox role of the reagent.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -39,7 +39,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B), (C)'
+  method: 'O2+[PtF6]-: O2+ bond order 2.5; Pt(V) is 5d5; PtF6 oxidises O2 and transfers no fluorine.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\ce{O2 + PtF6 -> O2+[PtF6]-}$, so $\mathbf X^+$ is $\ce{O2+}$ and $\mathbf Y^-$ is $\ce{[PtF6]-}$.
   $\ce{O2+}$ has 15 electrons, one fewer antibonding electron than $\ce{O2}$, so its bond order is $2.5$. (A) is wrong.

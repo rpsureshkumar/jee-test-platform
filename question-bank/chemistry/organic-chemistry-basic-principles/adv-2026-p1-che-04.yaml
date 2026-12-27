@@ -5,7 +5,7 @@ topic: stereoisomerism
 type: single
 difficulty: hard
 difficulty_reason: Needs chemoselective reduction, lactonisation in acid and the stereochemical relation between the two spiro lactones in two ring substitution patterns.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'LiBH4 reduces the ester arm, BH3 the acid arm; in acid each hydroxy compound closes to the same spiro delta-lactone but with the ring O and C=O swapped at the spiro carbon. With the 2-methyl that is an epimer; with the 3-methyl it is the cis/trans partner. Diastereomers in both pairs.'
+  minutes: 8
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   $\ce{LiBH4}$ reduces only the ester, giving a $\ce{CH2CH2OH}$ arm beside $\ce{CH2CO2H}$. $\ce{BH3}$ reduces only the acid, giving a $\ce{CH2CH2OH}$ arm beside $\ce{CH2CO2Et}$. In acid each hydroxy compound closes to a six-membered (δ) lactone, spiro-fused to the cyclobutane ring.
   In **P** the carbonyl group comes from the original acid arm (hashed side); the ring oxygen is on the wedge side. In **Q** the carbonyl group comes from the ester arm (wedge side); the ring oxygen is on the hashed side. So **P** and **Q** have opposite configurations at the spiro carbon relative to the methyl-bearing carbon, whose configuration is unchanged.

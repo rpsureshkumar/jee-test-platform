@@ -5,7 +5,7 @@ topic: special-matrices
 type: single
 difficulty: medium
 difficulty_reason: Needs the rows and columns of an orthogonal matrix read as orthonormal vectors.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'M is orthogonal: alpha = 0, beta = 1/sqrt 3; columns give gamma^2 = 2/3, delta^2 = 1/6 (5/6); u, v, w orthonormal so x = 1/sqrt 3, triple product 1, u x (v x w) = 0.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The rows of $M$ are orthonormal. Row 1 gives $\alpha^2+1=1$, so $\alpha=0$. Rows 1 and 2 are perpendicular, so $\frac{\beta}{\sqrt2}-\frac1{\sqrt6}=0$ and $\beta=\frac1{\sqrt3}$.
   Row 3 is $\pm$ (row 1 $\times$ row 2) $=\pm\frac1{\sqrt6}(2,-1,-1)$.

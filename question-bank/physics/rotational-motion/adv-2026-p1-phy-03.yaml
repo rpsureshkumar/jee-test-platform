@@ -5,7 +5,7 @@ topic: rolling-motion
 type: single
 difficulty: medium
 difficulty_reason: Combines rotation about the corner, energy conservation and the condition for losing contact.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'Pivot about the corner with I = 3mR^2/2; energy plus v^2 = gR cos theta at loss of contact gives cos theta = 5/7, v = sqrt(5gR/7).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   When the cylinder reaches the edge, the corner is directly below the centre and the velocity is already perpendicular to the line joining them, so it starts turning about the corner without any impact (the corner does not slip).
 

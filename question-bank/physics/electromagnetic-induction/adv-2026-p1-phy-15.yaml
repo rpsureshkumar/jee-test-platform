@@ -5,7 +5,7 @@ topic: faraday-law
 type: single
 difficulty: medium
 difficulty_reason: The rate of change of flux must be tracked over a full rotation for four loop shapes.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Tracked the area inside x > 0 as each sector turns clockwise: semicircle gives a square wave (3); two sectors on the same side give the stepped pattern (2); one sector gives two pulses (1); opposite sectors keep the flux constant (4).'
+  minutes: 7
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The loop turns uniformly, so while an edge sweeps into or out of the field region the area in the field changes at a constant rate and the current is constant in size. Otherwise it is zero.
 

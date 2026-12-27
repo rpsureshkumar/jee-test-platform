@@ -5,7 +5,7 @@ topic: thin-lenses
 type: single
 difficulty: easy
 difficulty_reason: Direct use of the lens maker's formula in a medium, then matching the shape of the graph.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -47,7 +47,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A) or (B)'
+  method: '1/f = 10(1.5/n_L - 1); P = 1/f gives the curve 5, 0, -2.5 (A); P = n_L/f gives the line 5, 0, -5 (B). Both definitions are in use.'
+  minutes: 4
+  result: 'Matches the official final key, which accepts A or B.'
+  date: 2026-12-27
 solution: |
   With $R_1=0.2$ m and $R_2=-0.2$ m,
   $$\frac1f=\left(\frac{1.5}{n_L}-1\right)\frac{2}{0.2}=10\left(\frac{1.5}{n_L}-1\right)\ \mathrm{m^{-1}}.$$

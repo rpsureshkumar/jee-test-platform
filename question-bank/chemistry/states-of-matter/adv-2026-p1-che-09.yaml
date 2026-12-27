@@ -5,7 +5,7 @@ topic: ideal-gas-mixtures
 type: numerical
 difficulty: easy
 difficulty_reason: At equal volume and temperature the pressure ratio equals the ratio of total moles, which gives one linear equation.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   - 9.8
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '9.80'
+  method: 'n1 = 5 n2: m1 + m2/10 = 5(m2 + m1/10), so m1/2 = 4.9 m2.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Let the molar mass of He be $M$, so that of Ar is $10M$. At equal $V$ and $T$, $p \propto n$.
   $$n_1 = \frac{m_1}{M} + \frac{m_2}{10M} = \frac{10m_1 + m_2}{10M},\qquad n_2 = \frac{10m_2 + m_1}{10M}.$$

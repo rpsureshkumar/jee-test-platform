@@ -5,7 +5,7 @@ topic: vsepr-theory
 type: single
 difficulty: medium
 difficulty_reason: The shape of eight species must be found with lone pairs counted correctly and then tallied by shape.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -55,7 +55,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'VSEPR: SF4 see-saw (1); ClF3, XeF3+ T-shaped (2); none trigonal planar (5); XeOF4, ClF5, XeF5+ square pyramidal (3).'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Count bond pairs (bp) and lone pairs (lp) on the central atom.
   - $\ce{SOCl2}$ and $\ce{SO3^2-}$: 3 bonded atoms, 1 lp: pyramidal.

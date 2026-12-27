@@ -5,7 +5,7 @@ topic: rolling-motion
 type: single
 difficulty: medium
 difficulty_reason: The orbital angular speed of a disk rolling outside a fixed disk and the finite angular width of the two disks must both be handled.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -41,7 +41,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Orbital rates omega/51 and 2 omega/51 in opposite senses; contact angle 2/51; relative angle 2 pi - 4/51 covered at 3 omega/51.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The centre of each small disk moves on a circle of radius $R+r=51r$. Rolling without slipping on the fixed disk gives a centre speed $\omega' r$ for spin $\omega'$, so the orbital angular speed is $\omega' r/(R+r)=\omega'/51$. The two orbital speeds are $\omega/51$ and $2\omega/51$, in opposite senses.
 

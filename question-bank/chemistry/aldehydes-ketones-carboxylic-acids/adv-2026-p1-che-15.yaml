@@ -5,7 +5,7 @@ topic: aldol-and-cannizzaro
 type: single
 difficulty: hard
 difficulty_reason: Four ring diketones must be drawn and their transannular aldol reactions followed, with the ring sizes and methyl positions kept straight.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -42,7 +42,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Ozonolysis gives a cyclodecanedione; the methyl-bearing enolate attacks the other C=O across the ring. 6-6 substrates close to 5-7 rings (P 2, S 3); 7-5 substrates close to 6-6 rings, with the second methyl in the ketone ring (Q 1) or the other ring (R 5).'
+  minutes: 12
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Ozonolysis cuts the fusion double bond to give a ten-membered ring diketone. In aqueous NaOH the more substituted enolate (at a methyl-bearing carbon) attacks the other carbonyl group across the ring. The attacking carbon becomes a fusion carbon carrying methyl next to C=O, and the attacked carbon carries OH.
   (P) 2,7-Dimethylcyclodecane-1,6-dione closes to a five- and a seven-membered ring. The second methyl group is in the seven-membered ring next to C–OH: (2).

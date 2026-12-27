@@ -5,7 +5,7 @@ topic: trigonometric-equations
 type: single
 difficulty: medium
 difficulty_reason: Four separate equations, each needing careful counting within its interval.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - B
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(B)'
+  method: 'P: s^3 + s^2 - 2s = 0 with s = sin^2 x gives 5 points; Q: cos x = 0 or +-1 gives 3; R: 2c^2 + c - 2 = 0 gives 2; S: 4 cos^3 x = 0 gives 4.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   (P) $\sin^6x\le\sin^2x$ and $\cos^4x\le\cos^2x$, so both must be equalities: $x=0,\pm\frac{\pi}{2},\pm\pi$. Five (5).
   (Q) The equation is $\cos^6x=\cos^2x$, so $\cos x=0$ or $1$: $x=0,\pm\frac{\pi}{2}$. Three (3).

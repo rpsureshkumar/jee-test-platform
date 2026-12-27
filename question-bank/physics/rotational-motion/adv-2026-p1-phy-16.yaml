@@ -5,7 +5,7 @@ topic: moment-of-inertia
 type: single
 difficulty: easy
 difficulty_reason: Repeated use of the moment of inertia of a rod about an inclined or parallel axis.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -54,7 +54,12 @@ answer:
   - - A
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A)'
+  method: 'Rod from the axis at angle a: (ml^2/3) sin^2 a. P 1/3; Q 1/2 + 3/4 (AB parallel at distance sqrt 3 l/2) = 5/4; R 4 x 1/6 = 2/3; S 1/6.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   A rod with one end on the axis, at angle $\alpha$ to it, has $I=\dfrac{ml^2}{3}\sin^2\alpha$.
 

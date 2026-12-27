@@ -5,7 +5,7 @@ topic: cube-roots-of-unity
 type: single
 difficulty: medium
 difficulty_reason: Three entries use cube roots of unity and the fourth a transformed quadratic.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -51,7 +51,12 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'With omega: alpha + 1 = -omega^2 gives roots omega, omega^2 (P1) and -omega, -omega^2 (Q2); R sum omega + omega^2 = -1 (4); S with z = 1/(p+1), z^2 + z - 1 = 0, cube sum -4 (5).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Take $\alpha=\omega$, $\beta=\omega^2$. Then $\frac1{\alpha+1}=-\omega$ and $\frac1{\beta+1}=-\omega^2$.
   (P) The even power gives roots $\omega,\omega^2$: $x^2+x+1=0$ (1).

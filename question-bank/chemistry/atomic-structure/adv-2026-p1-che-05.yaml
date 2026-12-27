@@ -5,7 +5,7 @@ topic: orbital-energies
 type: multiple
 difficulty: medium
 difficulty_reason: Needs degeneracy in one-electron atoms, penetration in multi-electron atoms and the effect of nuclear charge across two elements.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
     - D
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (B), (D)'
+  method: 'H levels depend only on n (-3.4 eV); Li 2s penetrates more than 2p; Li 2s is about -5.4 eV, below H 2s and 2p.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   In hydrogen (one electron) the energy depends only on $n$, so $E_{2s} = E_{2p} = -3.4$ eV. (B) is correct.
   In lithium the $2s$ electron penetrates the $1s^2$ core more than a $2p$ electron and feels a larger effective nuclear charge, so $E_{2s} < E_{2p}$. (A) is correct.

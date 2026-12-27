@@ -5,7 +5,7 @@ topic: reversible-reactions
 type: single
 difficulty: easy
 difficulty_reason: The equilibrium composition follows directly from the ratio of the two rate constants and only one graph matches it.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,10 +40,15 @@ answer:
   - - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(C)'
+  method: 'Equilibrium [P]/[R] = kf/kb = 1/4, so R levels at 0.8 and P at 0.2.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   At equilibrium the forward and backward rates are equal, $k_f[\mathbf R] = k_b[\mathbf P]$, so $\dfrac{[\mathbf P]}{[\mathbf R]} = \dfrac{k_f}{k_b} = \dfrac14$.
   With $[\mathbf R] + [\mathbf P] = [\mathbf R]_0$, this gives $[\mathbf R]_{eq} = 0.8[\mathbf R]_0$ and $[\mathbf P]_{eq} = 0.2[\mathbf R]_0$.
-  The curves approach these values exponentially with rate constant $k_f + k_b$. Only graph (C) shows this.
+  The curves approach these values exponentially with rate constant $k_f + k_b$. Only graph (C) shows this. The answer is (C).
 original: null
 variant_of: null

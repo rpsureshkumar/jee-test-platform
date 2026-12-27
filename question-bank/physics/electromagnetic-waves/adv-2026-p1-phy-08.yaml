@@ -5,7 +5,7 @@ topic: plane-waves
 type: multiple
 difficulty: easy
 difficulty_reason: Reads the wave vector from the phase and uses the cross product for the magnetic field.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -40,7 +40,12 @@ answer:
     - C
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '(A), (C)'
+  method: 'Phase 3y + 4z + omega t travels along -(3j + 4k)/5 with k = 5; omega = ck = 1.5e9; B = n x E / c = (E0/5c)(3k - 4j) sin(...), so D is wrong in sign and size.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   The phase is $\vec k'\cdot\vec r+\omega t$ with $\vec k'=3\hat j+4\hat k$, so the wave travels along $\hat n=-\tfrac15(3\hat j+4\hat k)$ (A true) with $|\vec k'|=5\ \mathrm{m^{-1}}$ (B false).
 

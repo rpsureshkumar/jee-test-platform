@@ -5,7 +5,7 @@ topic: alkynes
 type: numerical
 difficulty: medium
 difficulty_reason: The double alkylation product must be drawn and the linear diyne unit extended to the two attached saturated carbons.
-status: draft
+status: checked
 source:
   kind: past_paper
   exam: JEE Advanced
@@ -30,7 +30,12 @@ answer:
   - 6
   range: null
   integer: false
-checked_by: null
+checked_by:
+  answer: '6'
+  method: 'Double alkylation gives CH3CH=CHCH2-C#C-C#C-CH2CH=CHCH3; the four sp carbons and the two CH2 carbons lie on one line.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
 solution: |
   Both terminal hydrogens are removed and the diacetylide is alkylated twice.
   **X** is $\ce{CH3CH=CHCH2-C#C-C#C-CH2CH=CHCH3}$.
