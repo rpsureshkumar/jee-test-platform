@@ -20,13 +20,19 @@ public class AttemptService {
     public record StartResult(AttemptResponse attempt, boolean created) {
     }
 
+    static final String TIME_IS_UP_MESSAGE = "Time is up. Your test has been submitted.";
+    private static final Duration SAVE_GRACE = Duration.ofSeconds(30);
+
     private final AttemptRepository repository;
     private final ConsentService consentService;
+    private final AnswerValidator answerValidator;
     private final Clock clock;
 
-    AttemptService(AttemptRepository repository, ConsentService consentService, Clock clock) {
+    AttemptService(AttemptRepository repository, ConsentService consentService, AnswerValidator answerValidator,
+            Clock clock) {
         this.repository = repository;
         this.consentService = consentService;
+        this.answerValidator = answerValidator;
         this.clock = clock;
     }
 
@@ -54,6 +60,24 @@ public class AttemptService {
     public AttemptResponse getAttempt(long studentId, long attemptId) {
         return load(repository.findOwned(attemptId, studentId)
                 .orElseThrow(() -> new AttemptNotFoundException("Attempt not found")));
+    }
+
+    /** Saving is idempotent: the same request twice leaves the same stored answer. */
+    @Transactional
+    public SavedResponse saveAnswer(long studentId, long attemptId, long questionId, AnswerRequest request) {
+        AttemptRepository.AttemptRow attempt = repository.findOwnedForUpdate(attemptId, studentId)
+                .orElseThrow(() -> new AttemptNotFoundException("Attempt not found"));
+        Instant now = clock.instant();
+        // The grace covers a save that was sent just before the end but arrived late on a slow connection.
+        boolean timeIsUp = now.isAfter(attempt.endsAt().plus(SAVE_GRACE));
+        if (!attempt.status().equals("IN_PROGRESS") || timeIsUp) {
+            throw new AttemptClosedException(TIME_IS_UP_MESSAGE);
+        }
+        AttemptRepository.QuestionShape question = repository.findQuestionInTest(attempt.testId(), questionId)
+                .orElseThrow(() -> new AttemptNotFoundException("Question not found in this test"));
+        answerValidator.validate(question.type(), question.options(), request.state(), request.response());
+        return repository.saveResponse(attemptId, questionId, request.response(), request.state(),
+                request.timeSpentSeconds(), now);
     }
 
     private AttemptResponse load(AttemptRepository.AttemptRow attempt) {

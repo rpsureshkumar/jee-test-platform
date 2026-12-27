@@ -19,6 +19,9 @@ class AttemptRepository {
             Instant endsAt) {
     }
 
+    record QuestionShape(String type, JsonNode options) {
+    }
+
     record TestRow(long id, int durationMinutes) {
     }
 
@@ -84,6 +87,38 @@ class AttemptRepository {
                 """, (rs, row) -> new SavedResponse(rs.getLong("question_id"), parse(rs.getString("response")),
                 rs.getString("state"), rs.getInt("time_spent_seconds"), rs.getTimestamp("saved_at").toInstant()),
                 attemptId);
+    }
+
+    /** The type and options of a question, only if it is part of the given test. */
+    Optional<QuestionShape> findQuestionInTest(long testId, long questionId) {
+        return jdbc.query("""
+                select q.type, q.options
+                from test_questions tq
+                join test_sections s on s.id = tq.test_section_id
+                join questions q on q.id = tq.question_row_id
+                where s.test_id = ? and q.id = ?
+                """, (rs, row) -> new QuestionShape(rs.getString("type"), parse(rs.getString("options"))), testId,
+                questionId).stream().findFirst();
+    }
+
+    /** Locks the attempt row so a save and a later submit cannot interleave. */
+    Optional<AttemptRow> findOwnedForUpdate(long attemptId, long studentId) {
+        return jdbc.query(ATTEMPT_SELECT + " where a.id = ? and a.student_id = ? for update of a", this::mapAttempt,
+                attemptId, studentId).stream().findFirst();
+    }
+
+    SavedResponse saveResponse(long attemptId, long questionId, JsonNode response, String state,
+            int timeSpentSeconds, Instant savedAt) {
+        jdbc.update("""
+                insert into attempt_answers (attempt_id, question_id, response, state, time_spent_seconds, saved_at)
+                values (?, ?, ?::jsonb, ?, ?, ?)
+                on conflict (attempt_id, question_id) do update set response = excluded.response,
+                    state = excluded.state, time_spent_seconds = excluded.time_spent_seconds,
+                    saved_at = excluded.saved_at, updated_at = now()
+                """, attemptId, questionId, response == null || response.isNull() ? null : response.toString(), state,
+                timeSpentSeconds, Timestamp.from(savedAt));
+        return new SavedResponse(questionId, response == null || response.isNull() ? null : response, state,
+                timeSpentSeconds, savedAt);
     }
 
     private AttemptRow mapAttempt(ResultSet rs, int row) throws SQLException {
