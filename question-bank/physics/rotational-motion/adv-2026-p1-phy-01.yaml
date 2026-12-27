@@ -1,0 +1,59 @@
+id: adv-2026-p1-phy-01
+subject: Physics
+chapter: rotational-motion
+topic: rolling-motion
+type: single
+difficulty: medium
+difficulty_reason: The orbital angular speed of a disk rolling outside a fixed disk and the finite angular width of the two disks must both be handled.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 12
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Consider a large disk of radius $R$ and two smaller disks, each of radius $r=R/50$, lying on its circumference, as shown in the figure. The smaller disks are initially in contact with each other, with an angular separation $\Delta\theta$ between their centers. They are made to roll without slipping in opposite directions, with constant angular velocities $\omega$ and $2\omega$ while the large disk is held stationary. The time $\tau$ at which the smaller disks are again in contact is:
+  [Use $\sin(\Delta\theta)=\Delta\theta$ and ignore gravity.]
+media:
+- file: media/adv-2026-p1-phy-01/setup.svg
+  alt: 'A large disk of radius R with two equal small disks of radius r touching it from outside and touching each other. Dashed lines from the large centre to the small centres make an angle delta theta. The upper disk spins anticlockwise with omega and moves anticlockwise round the large disk; the lower one spins clockwise with 2 omega and moves clockwise.'
+options:
+- key: A
+  text: '$\tau=51\times\left(2\pi-\dfrac{4}{51}\right)/\omega$'
+- key: B
+  text: '$\tau=51\times\left(2\pi-\dfrac{2}{51}\right)/3\omega$'
+- key: C
+  text: '$\tau=51\times\left(2\pi-\dfrac{4}{51}\right)/3\omega$'
+- key: D
+  text: '$\tau=51\times\left(2\pi-\dfrac{2}{51}\right)/\omega$'
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Orbital rates omega/51 and 2 omega/51 in opposite senses; contact angle 2/51; relative angle 2 pi - 4/51 covered at 3 omega/51.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  The centre of each small disk moves on a circle of radius $R+r=51r$. Rolling without slipping on the fixed disk gives a centre speed $\omega' r$ for spin $\omega'$, so the orbital angular speed is $\omega' r/(R+r)=\omega'/51$. The two orbital speeds are $\omega/51$ and $2\omega/51$, in opposite senses.
+
+  When the disks touch, their centres are $2r$ apart, so $\Delta\theta\approx\dfrac{2r}{51r}=\dfrac{2}{51}$.
+
+  They start $\Delta\theta$ apart and move away from each other. They touch again when the angle between them on the other side is $\Delta\theta$, that is, after a relative angle $2\pi-2\Delta\theta$:
+  $$\frac{3\omega}{51}\,\tau=2\pi-\frac{4}{51}\quad\Rightarrow\quad\tau=\frac{51}{3\omega}\left(2\pi-\frac{4}{51}\right).$$
+  The answer is (C).
+original: null
+variant_of: null

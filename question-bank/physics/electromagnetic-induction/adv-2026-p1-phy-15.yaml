@@ -1,0 +1,64 @@
+id: adv-2026-p1-phy-15
+subject: Physics
+chapter: electromagnetic-induction
+topic: faraday-law
+type: single
+difficulty: medium
+difficulty_reason: The rate of change of flux must be tracked over a full rotation for four loop shapes.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 24
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  **List-I** contains four conducting loops lying in the $XY$ plane, as shown in the figures. The loops are rotating about $Z$ axis passing through the point $O$ with time period $T$ in clockwise direction. The region $x>0$ contains a uniform magnetic field $B$ in the $+z$ direction. **List-II** contains the qualitative variation of the induced current $i(t)$ for each of these loops. Choose the option which describes the correct match between the entries in **List-I** to those in **List-II**.
+media:
+- file: media/adv-2026-p1-phy-15/list-i.svg
+  alt: 'Loops at t = 0, field out of the page for x > 0. P, a semicircle in x < 0 with its diameter on the y axis. Q, two 60 degree sectors in x < 0, one next to the +y axis and one next to the -y axis. R, a single 60 degree sector in x < 0 next to the +y axis. S, two diametrically opposite 60 degree sectors, one in x > 0 next to +y and one in x < 0 next to -y.'
+- file: media/adv-2026-p1-phy-15/list-ii.svg
+  alt: 'Current against time over one period. (1) positive pulse for 0 to T/6, zero, negative pulse for T/2 to 2T/3, zero. (2) positive in the first and third sixths, zero in the second; negative in the fourth and sixth, zero in the fifth. (3) constant positive up to T/2, then constant negative. (4) zero throughout. (5) rises linearly from zero to T/2, then jumps negative and grows linearly in magnitude.'
+options:
+- key: A
+  text: P $\to$ 5; Q $\to$ 4; R $\to$ 1; S $\to$ 3
+- key: B
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 5; S $\to$ 4
+- key: C
+  text: P $\to$ 3; Q $\to$ 2; R $\to$ 1; S $\to$ 4
+- key: D
+  text: P $\to$ 5; Q $\to$ 1; R $\to$ 2; S $\to$ 3
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(C)'
+  method: 'Tracked the area inside x > 0 as each sector turns clockwise: semicircle gives a square wave (3); two sectors on the same side give the stepped pattern (2); one sector gives two pulses (1); opposite sectors keep the flux constant (4).'
+  minutes: 7
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  The loop turns uniformly, so while an edge sweeps into or out of the field region the area in the field changes at a constant rate and the current is constant in size. Otherwise it is zero.
+
+  (P) The semicircle enters during $0$ to $T/2$ and leaves during $T/2$ to $T$: constant current of one sign, then the other (3).
+
+  (Q) One sector enters during $0$ to $T/6$; both are stationary in flux terms during $T/6$ to $T/3$ (one wholly inside, one wholly outside); the second enters during $T/3$ to $T/2$. The same happens with exits in the second half (2).
+
+  (R) The single sector enters during $0$ to $T/6$, stays inside until $T/2$, leaves during $T/2$ to $2T/3$ and stays outside (1).
+
+  (S) As one sector leaves the field the opposite one enters at the same rate, so the flux is constant and $i=0$ (4).
+
+  The answer is (C).
+original: null
+variant_of: null

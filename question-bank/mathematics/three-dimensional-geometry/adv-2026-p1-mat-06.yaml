@@ -1,0 +1,56 @@
+id: adv-2026-p1-mat-06
+subject: Mathematics
+chapter: three-dimensional-geometry
+topic: lines-and-planes
+type: multiple
+difficulty: easy
+difficulty_reason: One cross product gives the plane and the rest are standard formulas.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 4
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Let $P$ be the plane such that it contains the straight line $\dfrac{x-1}{2}=\dfrac{y-3}{3}=\dfrac{z+2}{1}$ and is perpendicular to the plane $x+2y+3z=4$. Let $P_1$ be the plane which passes through the point $(4,2,2)$ and is parallel to $P$.
+
+  Then which of the following statements is (are) TRUE ?
+media: []
+options:
+- key: A
+  text: 'The equation of the plane $P$ is $7x-5y+z=-10$'
+- key: B
+  text: 'The distance between the planes $P$ and $P_1$ is $30$'
+- key: C
+  text: 'The distance of the plane $P$ from the origin is $2\sqrt3$'
+- key: D
+  text: 'The acute angle between the plane $P$ and the plane $2x+2y+z=3$ is $\cos^{-1}\left(\frac{1}{3\sqrt3}\right)$'
+answer:
+  key_text: AD
+  status: ok
+  accepted:
+  - - A
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (D)'
+  method: 'Normal (2,3,1) x (1,2,3) = (7,-5,1); P is 7x-5y+z = -10, P1 is 7x-5y+z = 20; distances 2 sqrt 3 and 2/sqrt 3; cosine 5/(5 sqrt 3 x 3).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  The normal of $P$ is $(2,3,1)\times(1,2,3)=(7,-5,1)$. Through $(1,3,-2)$ this gives $7x-5y+z=-10$: (A) is true.
+  $P_1$ is $7x-5y+z=20$, so the distance between the planes is $\frac{30}{\sqrt{75}}=2\sqrt3$: (B) is false.
+  The distance of $P$ from the origin is $\frac{10}{\sqrt{75}}=\frac{2}{\sqrt3}$: (C) is false.
+  $\cos\theta=\frac{|14-10+1|}{\sqrt{75}\cdot3}=\frac{1}{3\sqrt3}$: (D) is true. The answer is (A), (D).
+original: null
+variant_of: null

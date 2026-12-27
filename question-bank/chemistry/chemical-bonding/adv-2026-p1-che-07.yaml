@@ -1,0 +1,55 @@
+id: adv-2026-p1-che-07
+subject: Chemistry
+chapter: chemical-bonding
+topic: molecular-orbital-theory
+type: multiple
+difficulty: medium
+difficulty_reason: Combines the identification of dioxygenyl hexafluoroplatinate with bond order, d-electron count and the redox role of the reagent.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 29
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  Reaction of $\ce{PtF6}$ with oxygen ($\ce{O2}$) gas results in the formation of an ionic compound, $\mathbf{X}^+\mathbf{Y}^-$. Correct statement(s) is(are)
+media: []
+options:
+- key: A
+  text: The bond order of $\mathbf{X}^+$ is $1.5$.
+- key: B
+  text: Valence $d$-orbitals of the metal ion in $\mathbf{X}^+\mathbf{Y}^-$ has 5 electrons.
+- key: C
+  text: $\ce{PtF6}$ acts as an oxidant in this reaction.
+- key: D
+  text: $\ce{PtF6}$ acts as a fluorinating agent in this reaction.
+answer:
+  key_text: BC
+  status: ok
+  accepted:
+  - - B
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: '(B), (C)'
+  method: 'O2+[PtF6]-: O2+ bond order 2.5; Pt(V) is 5d5; PtF6 oxidises O2 and transfers no fluorine.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  $\ce{O2 + PtF6 -> O2+[PtF6]-}$, so $\mathbf X^+$ is $\ce{O2+}$ and $\mathbf Y^-$ is $\ce{[PtF6]-}$.
+  $\ce{O2+}$ has 15 electrons, one fewer antibonding electron than $\ce{O2}$, so its bond order is $2.5$. (A) is wrong.
+  Platinum in $\ce{[PtF6]-}$ is $+5$. Pt is $[\mathrm{Xe}]4f^{14}5d^96s^1$, so Pt(V) is $5d^5$. (B) is correct.
+  Pt goes from $+6$ to $+5$ while $\ce{O2}$ loses an electron, so $\ce{PtF6}$ is the oxidant (C). No fluorine is transferred to oxygen, so (D) is wrong.
+  The answer is (B), (C).
+original: null
+variant_of: null

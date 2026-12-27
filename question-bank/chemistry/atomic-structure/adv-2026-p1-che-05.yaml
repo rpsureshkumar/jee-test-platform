@@ -1,0 +1,55 @@
+id: adv-2026-p1-che-05
+subject: Chemistry
+chapter: atomic-structure
+topic: orbital-energies
+type: multiple
+difficulty: medium
+difficulty_reason: Needs degeneracy in one-electron atoms, penetration in multi-electron atoms and the effect of nuclear charge across two elements.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 28
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  The $2s$ and the $2p$ orbital energies of hydrogen atom are $E_{2s}$(H) and $E_{2p}$(H), respectively. The $2s$ and the $2p$ orbital energies of lithium atom are $E_{2s}$(Li) and $E_{2p}$(Li), respectively. The correct option(s) about the orbital energies is(are)
+media: []
+options:
+- key: A
+  text: $E_{2s}(\mathrm{Li}) < E_{2p}(\mathrm{Li})$
+- key: B
+  text: $E_{2s}(\mathrm{H}) = E_{2p}(\mathrm{H})$
+- key: C
+  text: $E_{2p}(\mathrm{H}) < E_{2s}(\mathrm{Li})$
+- key: D
+  text: $E_{2s}(\mathrm{H}) > E_{2s}(\mathrm{Li})$
+answer:
+  key_text: ABD
+  status: ok
+  accepted:
+  - - A
+    - B
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (D)'
+  method: 'H levels depend only on n (-3.4 eV); Li 2s penetrates more than 2p; Li 2s is about -5.4 eV, below H 2s and 2p.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  In hydrogen (one electron) the energy depends only on $n$, so $E_{2s} = E_{2p} = -3.4$ eV. (B) is correct.
+  In lithium the $2s$ electron penetrates the $1s^2$ core more than a $2p$ electron and feels a larger effective nuclear charge, so $E_{2s} < E_{2p}$. (A) is correct.
+  The $2s$ energy of Li is about $-5.4$ eV (from its first ionisation enthalpy), lower than $-3.4$ eV. So $E_{2s}(\mathrm H) > E_{2s}(\mathrm{Li})$: (D) is correct and (C) is wrong.
+  The answer is (A), (B), (D).
+original: null
+variant_of: null

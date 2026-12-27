@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="130 745 300 170" font-family="sans-serif" font-size="13" fill="#000">
+  <rect x="130" y="745" width="300" height="170" fill="#fff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1.5L10 5L0 8.5Z"/></marker>
+  </defs>
+  <!-- 2,4-dimethyl-3-oxopentanedioic acid -->
+  <path d="M168 775L180 784L198 774L216 784L229 776M196.5 774V762M199.5 774V762M180 784V798M216 784V798" fill="none" stroke="#000" stroke-width="1.2"/>
+  <text x="198" y="759" text-anchor="middle">O</text>
+  <text x="167" y="779" text-anchor="end">H&#8323;C</text>
+  <text x="230" y="779">CH&#8323;</text>
+  <text x="185" y="810" text-anchor="end">HO&#8322;C</text>
+  <text x="212" y="810">CO&#8322;H</text>
+  <!-- cis-4-oxocyclopentane-1,2-dicarboxylic acid: both acid groups on the same face -->
+  <path d="M166 880L177 863L196 870V890L177 897L166 880M166 878.5H153M166 882H153" fill="none" stroke="#000" stroke-width="1.2"/>
+  <path d="M175.8 861.5L196 870L194.8 873L178 864.8Z"/>
+  <path d="M175.8 898.5L196 890L194.8 887L178 895.2Z"/>
+  <path d="M196 870L208 861M196 890L208 899" stroke="#000" stroke-width="1.2"/>
+  <text x="152" y="885" text-anchor="end">O</text>
+  <text x="209" y="865">CO&#8322;H</text>
+  <text x="209" y="905">CO&#8322;H</text>
+  <g stroke="#000" stroke-width="1.2" marker-end="url(#arrow)"><path d="M286 793H361"/><path d="M284 883H362"/></g>
+  <g text-anchor="middle"><text x="323" y="781">heat</text><text x="323" y="872">heat</text></g>
+  <g font-weight="bold" font-size="18"><text x="404" y="797">X</text><text x="404" y="890">Y</text></g>
+</svg>

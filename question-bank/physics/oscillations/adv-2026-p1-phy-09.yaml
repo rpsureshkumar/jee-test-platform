@@ -1,0 +1,47 @@
+id: adv-2026-p1-phy-09
+subject: Physics
+chapter: oscillations
+topic: small-oscillations
+type: numerical
+difficulty: medium
+difficulty_reason: Buoyant torques from two liquid layers and gravity act on a hinged rod.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2026/2026_1_English.pdf
+  page: 18
+  answer_key_file: sources/jee-advanced/2026/2026_1_English.pdf
+paragraph: null
+stem: |
+  A tank contains two immiscible liquids of densities $6\rho$ and $2\rho$. The higher density liquid is filled up to a height $L/2$ from the bottom. A thin rod of density $\rho$ and length $L$ is fully immersed and hinged at the bottom so that it can oscillate freely, as shown in the figure. If the rod is slightly disturbed from its equilibrium, the time period of small oscillations is $\dfrac{2\pi}{n}\sqrt{\dfrac Lg}$, where $g$ is the acceleration due to the gravity. The value of $n$ is:
+media:
+- file: media/adv-2026-p1-phy-09/setup.svg
+  alt: 'A tank with a dense liquid up to height L/2 and a lighter liquid above. A vertical thin rod of length L is hinged at the bottom, fully immersed, and can swing sideways.'
+options: []
+answer:
+  key_text: '[1.70 to 1.75]'
+  status: ok
+  accepted: []
+  range: {min: 1.70, max: 1.75}
+  integer: false
+checked_by:
+  answer: '1.73'
+  method: 'Torque about the hinge: buoyancy 3 rho A L g at L/4 and rho A L g at 3L/4 against weight at L/2 gives rho A L^2 g theta; I = rho A L^3/3; n = sqrt 3.'
+  minutes: 5
+  result: 'Matches the official final key (range 1.70 to 1.75).'
+  date: 2026-12-27
+solution: |
+  Let $A$ be the cross-section. Buoyant forces: lower half $6\rho A\dfrac L2g=3\rho ALg$ acting at $L/4$; upper half $2\rho A\dfrac L2g=\rho ALg$ acting at $3L/4$. Weight $\rho ALg$ acts downward at $L/2$.
+
+  For a small tilt $\theta$ the net torque about the hinge is restoring (opposite to it):
+  $$\tau=\rho AL^2g\left(\tfrac34+\tfrac34-\tfrac12\right)\theta=\rho AL^2g\,\theta.$$
+  With $I=\dfrac{\rho AL^3}{3}$ (drag and the inertia of the displaced liquid are neglected), $\omega^2=\dfrac{3g}{L}$. So $T=\dfrac{2\pi}{\sqrt3}\sqrt{\dfrac Lg}$ and $n=\sqrt3\approx1.73$.
+original: null
+variant_of: null

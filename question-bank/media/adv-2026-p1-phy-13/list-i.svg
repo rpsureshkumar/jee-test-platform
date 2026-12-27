@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="360" viewBox="0 0 440 360" font-family="Times New Roman, serif" font-size="14" font-style="italic">
+  <title>Four tube arrangements P, Q, R and S between source S and detector D</title>
+  <g stroke="#000" fill="none" stroke-width="1.5">
+    <!-- P -->
+    <path d="M40 110 A70 70 0 0 1 180 110 M52 110 A58 58 0 0 1 168 110 M52 110 H168 M40 122 H180"/>
+    <path d="M40 134 H180 M110 54 V72 M110 94 V108"/>
+    <!-- Q -->
+    <path d="M260 122 V40 H400 V122 M272 110 V52 H388 V110 H272 M260 122 H400 M260 134 H400 M330 54 V70 M330 92 V108"/>
+    <!-- R: outer and inner walls of side and semicircle -->
+    <path d="M40 310 V210 A70.7 70.7 0 1 1 140 310 M52 298 V220 A57 57 0 0 1 132 298 H52 M40 310 H140 M40 322 H140"/>
+    <path d="M52 220 L132 298" stroke-dasharray="4 3"/>
+    <path d="M25 212 V308"/>
+    <!-- S -->
+    <path d="M250 290 L322 220 L432 286 M265 290 L323 234 L417 290 H265 M250 302 H432 M250 314 H432"/>
+    <path d="M281 290 A16 16 0 0 0 276 279 M312 244 A15 15 0 0 0 335 241"/>
+  </g>
+  <g stroke="#000" fill="none">
+    <path d="M100 116 H120 M115 113 L120 116 L115 119 M100 46 H120 M115 43 L120 46 L115 49 M320 116 H340 M335 113 L340 116 L335 119 M320 46 H340 M335 43 L340 46 L335 49 M80 316 H100 M95 313 L100 316 L95 319 M46 276 V256 M43 261 L46 256 L49 261 M330 296 H350 M345 293 L350 296 L345 299"/>
+  </g>
+  <g>
+    <circle cx="42" cy="116" r="2"/><circle cx="178" cy="116" r="2"/><circle cx="262" cy="116" r="2"/><circle cx="398" cy="116" r="2"/><circle cx="42" cy="316" r="2"/><circle cx="138" cy="316" r="2"/><circle cx="252" cy="296" r="2"/><circle cx="430" cy="296" r="2"/>
+  </g>
+  <text x="28" y="120">S</text><text x="184" y="120">D</text><text x="248" y="120">S</text><text x="404" y="120">D</text><text x="28" y="320">S</text><text x="144" y="320">D</text><text x="238" y="300">S</text><text x="434" y="300">D</text>
+  <text x="100" y="86">0.5l</text><text x="320" y="84">0.5l</text><text x="108" y="148">l</text><text x="328" y="148">l</text><text x="14" y="264">l</text><text x="88" y="336">l</text><text x="338" y="328">l</text>
+  <text x="284" y="286" font-style="normal">45°</text><text x="312" y="264" font-style="normal">105°</text>
+  <g font-style="normal"><text x="10" y="30">(P)</text><text x="230" y="30">(Q)</text><text x="10" y="180">(R)</text><text x="230" y="180">(S)</text></g>
+</svg>
