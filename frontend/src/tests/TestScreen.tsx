@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ListChecks, TriangleAlert } from "lucide-react";
 import { attemptsApi } from "../api/attempts";
 import type { AttemptDetail, AttemptQuestion } from "../api/attempts";
@@ -75,6 +75,8 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  // The deadline is measured against the server clock, so a wrong clock on the device does not change the time left.
+  const endsAtLocal = useMemo(() => Date.now() + (Date.parse(attempt.endsAt) - Date.parse(attempt.serverNow)), [attempt.endsAt, attempt.serverNow]);
 
   const current = questions.find((q) => q.id === currentId);
   const subjects = [...new Set(sections.map((x) => x.subject))];
@@ -118,7 +120,7 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
           <h1>{attempt.testTitle}</h1>
           <p>{candidateName}</p>
         </div>
-        <Countdown endsAt={Date.parse(attempt.endsAt)} onExpire={onExpire} />
+        <Countdown endsAt={endsAtLocal} onExpire={onExpire} />
       </header>
 
       <nav className="test-tabs" aria-label="Subjects">
