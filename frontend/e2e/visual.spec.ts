@@ -334,3 +334,61 @@ test("questions empty", async ({ page }) => {
   await expect(page.getByText("No questions found")).toBeVisible();
   await page.screenshot({ path: "../.screenshots/questions-empty-desktop.png", fullPage: true });
 });
+
+const liveBase = { testId: 7, testKind: "FULL_PAPER", durationMinutes: 180, invitedStudentCount: 6 };
+const liveTests = [
+  { ...liveBase, id: 1, title: "Sunday mock", startTime: "2026-12-27T09:00:00+05:30", endTime: "2026-12-27T13:00:00+05:30", status: "LIVE" },
+  { ...liveBase, id: 2, title: "Next week mock", startTime: "2027-01-03T09:00:00+05:30", endTime: "2027-01-03T13:00:00+05:30", status: "SCHEDULED" },
+  { ...liveBase, id: 3, title: "Last week mock", startTime: "2026-12-20T09:00:00+05:30", endTime: "2026-12-20T13:00:00+05:30", status: "ENDED" },
+];
+const participants = names.map((displayName, i) => ({
+  studentId: i + 1,
+  displayName,
+  status: (["SUBMITTED", "SUBMITTED", "IN_PROGRESS", "IN_PROGRESS", "NOT_STARTED", "NOT_STARTED"] as const)[i],
+}));
+
+async function openLiveTests(page: Page, list: unknown) {
+  await page.route("**/api/**", (route) => {
+    const { pathname, search } = new URL(route.request().url());
+    if (pathname === "/api/auth/me") return route.fulfill({ json: person("ADMIN") });
+    if (pathname === "/api/admin/live-tests") return route.fulfill({ json: list });
+    if (pathname === "/api/admin/live-tests/1/participants") return route.fulfill({ json: participants });
+    if (pathname === "/api/tests" && search.includes("FULL_PAPER"))
+      return route.fulfill({ json: [{ id: 7, kind: "FULL_PAPER", examPattern: "MAIN", title: "JEE Main Paper", durationMinutes: 180, questionCount: 75, totalMarks: 300 }] });
+    return route.fulfill({ status: 404, json: { message: "No fixture for " + pathname } });
+  });
+  await page.goto("/#/admin/live-tests");
+}
+
+for (const size of sizes) {
+  test(`live tests ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await openLiveTests(page, liveTests);
+    await expect(page.getByText("Sunday mock")).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/live-tests-${size.suffix}.png`, fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.getByRole("button", { name: "View students for Sunday mock" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByText("Asha Rao")).toBeVisible();
+    await expect(dialog.getByText("Submitted").first()).toBeVisible();
+    await expect(dialog.getByText("In progress").first()).toBeVisible();
+    await expect(dialog.getByText("Not started").first()).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/live-tests-students-${size.suffix}.png` });
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: /Schedule/ }).first().click();
+    const form = page.getByRole("dialog");
+    await form.getByLabel("Title").fill("Past mock");
+    await form.getByLabel("Start time").fill("2020-01-01T09:00");
+    await form.getByLabel("End time").fill("2020-01-01T12:00");
+    await form.getByRole("button", { name: "Schedule" }).click();
+    await expect(form.getByText("Start time must be in the future")).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/live-tests-form-error-${size.suffix}.png` });
+  });
+}
+
+test("live tests empty", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openLiveTests(page, []);
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: "../.screenshots/live-tests-empty-desktop.png", fullPage: true });
+});
