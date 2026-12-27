@@ -1,0 +1,15 @@
+id: fx-draft
+subject: Physics
+chapter: kinematics
+topic: projectile-motion
+type: numerical
+difficulty: medium
+status: draft
+source: {exam: JEE Advanced, year: 2024, paper: 1, question_number: 5}
+stem: Stem of the draft fixture.
+media: []
+answer:
+  accepted: [9]
+  range: null
+  integer: true
+solution: Worked solution of the draft fixture.
