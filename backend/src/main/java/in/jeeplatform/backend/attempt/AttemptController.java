@@ -1,6 +1,7 @@
 package in.jeeplatform.backend.attempt;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 
 import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.SessionUserAccess;
@@ -9,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -30,6 +33,12 @@ public class AttemptController {
     @GetMapping("/api/attempts/{attemptId}")
     public AttemptResponse get(@PathVariable long attemptId, HttpServletRequest http) {
         return attemptService.getAttempt(studentId(http), attemptId);
+    }
+
+    @PutMapping("/api/attempts/{attemptId}/answers/{questionId}")
+    public SavedResponse saveAnswer(@PathVariable long attemptId, @PathVariable long questionId,
+            @Valid @RequestBody AnswerRequest request, HttpServletRequest http) {
+        return attemptService.saveAnswer(studentId(http), attemptId, questionId, request);
     }
 
     private static long studentId(HttpServletRequest http) {
