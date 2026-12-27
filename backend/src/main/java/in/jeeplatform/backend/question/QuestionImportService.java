@@ -17,6 +17,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
+import in.jeeplatform.backend.paper.PaperBuildService;
+import in.jeeplatform.backend.paper.PaperBuildSummary;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -36,12 +39,14 @@ public class QuestionImportService {
     private final QuestionBankProperties properties;
     private final QuestionFileParser parser;
     private final QuestionRepository questionRepository;
+    private final PaperBuildService paperBuildService;
 
     QuestionImportService(QuestionBankProperties properties, QuestionFileParser parser,
-            QuestionRepository questionRepository) {
+            QuestionRepository questionRepository, PaperBuildService paperBuildService) {
         this.properties = properties;
         this.parser = parser;
         this.questionRepository = questionRepository;
+        this.paperBuildService = paperBuildService;
     }
 
     /** One run at a time, so the startup import and an admin request cannot add the same version twice. */
@@ -56,7 +61,7 @@ public class QuestionImportService {
         } catch (IOException | RuntimeException unreadable) {
             LOG.warn("Question bank at {} cannot be read: {}", root, unreadable.toString());
             result.failures.add(new ImportIssue(root.toString(), "question bank cannot be read"));
-            return result.toSummary();
+            return result.toSummary(PaperBuildSummary.none());
         }
         Set<String> seenIds = new HashSet<>();
         for (Path file : files) {
@@ -70,7 +75,8 @@ public class QuestionImportService {
                 result.failures.add(new ImportIssue(name, "file cannot be read or stored"));
             }
         }
-        QuestionImportSummary summary = result.toSummary();
+        // Built after the files are stored, so a paper completed by this very import is built in the same run.
+        QuestionImportSummary summary = result.toSummary(paperBuildService.buildAll(root));
         LOG.info("Question import: {} imported, {} unchanged, {} skipped, {} failed", summary.imported(),
                 summary.unchanged(), summary.skipped(), summary.failed());
         return summary;
@@ -153,8 +159,9 @@ public class QuestionImportService {
         final List<ImportIssue> skipped = new ArrayList<>();
         final List<ImportIssue> failures = new ArrayList<>();
 
-        QuestionImportSummary toSummary() {
-            return new QuestionImportSummary(imported, unchanged, skipped.size(), failures.size(), skipped, failures);
+        QuestionImportSummary toSummary(PaperBuildSummary papers) {
+            return new QuestionImportSummary(imported, unchanged, skipped.size(), failures.size(), skipped, failures,
+                    papers);
         }
     }
 }
