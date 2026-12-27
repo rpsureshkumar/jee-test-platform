@@ -2,6 +2,7 @@ package in.jeeplatform.backend.error;
 
 import java.util.stream.Collectors;
 
+import in.jeeplatform.backend.attempt.AttemptNotFoundException;
 import in.jeeplatform.backend.auth.InvalidCredentialsException;
 import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.PasswordChangeException;
@@ -76,6 +77,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(QuestionNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleQuestionNotFound(QuestionNotFoundException exception) {
+        return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
+    }
+
+    @ExceptionHandler(AttemptNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleAttemptNotFound(AttemptNotFoundException exception) {
         return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
     }
 
