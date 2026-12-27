@@ -14,6 +14,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import in.jeeplatform.backend.consent.ConsentException;
@@ -161,6 +162,68 @@ class AttemptServiceTest {
         when(repository.findOwned(50, 8)).thenReturn(Optional.empty());
 
         assertThrows(AttemptNotFoundException.class, () -> service.getAttempt(8, 50));
+    }
+
+    @Test
+    void submittingClosesTheAttemptAndCountsUnsavedQuestionsAsNotVisited() {
+        givenAttemptEndingAt(NOW.plusSeconds(600), "IN_PROGRESS");
+        when(repository.countQuestions(1)).thenReturn(5);
+        when(repository.countSavedByState(50)).thenReturn(Map.of("ANSWERED", 2, "MARKED", 1));
+
+        SubmitResponse result = service.submit(7, 50);
+
+        verify(repository).markSubmitted(50, "SUBMITTED", NOW);
+        assertEquals("SUBMITTED", result.status());
+        assertEquals(5, result.totalQuestions());
+        assertEquals(2, result.counts().get("ANSWERED"));
+        assertEquals(1, result.counts().get("MARKED"));
+        assertEquals(2, result.counts().get("NOT_VISITED"));
+    }
+
+    @Test
+    void submittingAnAlreadySubmittedAttemptChangesNothingAndReturnsTheFirstResult() {
+        givenAttemptEndingAt(NOW.plusSeconds(600), "SUBMITTED");
+        Instant firstSubmittedAt = NOW.minusSeconds(100);
+        when(repository.findSubmittedAt(50)).thenReturn(firstSubmittedAt);
+        when(repository.countQuestions(1)).thenReturn(1);
+        when(repository.countSavedByState(50)).thenReturn(Map.of("ANSWERED", 1));
+
+        SubmitResponse result = service.submit(7, 50);
+
+        assertEquals("SUBMITTED", result.status());
+        assertEquals(firstSubmittedAt, result.submittedAt());
+        verify(repository, never()).markSubmitted(anyLong(), any(), any());
+    }
+
+    @Test
+    void submittingAnotherStudentsAttemptIsNotFound() {
+        when(repository.findOwnedForUpdate(50, 8)).thenReturn(Optional.empty());
+
+        assertThrows(AttemptNotFoundException.class, () -> service.submit(8, 50));
+    }
+
+    @Test
+    void autoSubmitClosesAnAttemptPastItsEnd() {
+        when(repository.findForUpdate(50)).thenReturn(Optional.of(new AttemptRepository.AttemptRow(50, 7, 1, "Paper",
+                "IN_PROGRESS", NOW.minusSeconds(3600), NOW.minusSeconds(1))));
+        when(repository.countSavedByState(50)).thenReturn(Map.of());
+
+        assertTrue(service.autoSubmit(50));
+
+        verify(repository).markSubmitted(50, "AUTO_SUBMITTED", NOW);
+    }
+
+    @Test
+    void autoSubmitLeavesARunningOrClosedAttemptAlone() {
+        when(repository.findForUpdate(50)).thenReturn(Optional.of(new AttemptRepository.AttemptRow(50, 7, 1, "Paper",
+                "IN_PROGRESS", NOW.minusSeconds(60), NOW.plusSeconds(60))));
+        when(repository.findForUpdate(51)).thenReturn(Optional.of(new AttemptRepository.AttemptRow(51, 7, 1, "Paper",
+                "SUBMITTED", NOW.minusSeconds(3600), NOW.minusSeconds(1))));
+
+        assertFalse(service.autoSubmit(50));
+        assertFalse(service.autoSubmit(51));
+
+        verify(repository, never()).markSubmitted(anyLong(), any(), any());
     }
 
     private static long anyLong() {

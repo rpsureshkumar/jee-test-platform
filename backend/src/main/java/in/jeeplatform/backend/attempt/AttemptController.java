@@ -41,6 +41,11 @@ public class AttemptController {
         return attemptService.saveAnswer(studentId(http), attemptId, questionId, request);
     }
 
+    @PostMapping("/api/attempts/{attemptId}/submit")
+    public SubmitResponse submit(@PathVariable long attemptId, HttpServletRequest http) {
+        return attemptService.submit(studentId(http), attemptId);
+    }
+
     private static long studentId(HttpServletRequest http) {
         return SessionUserAccess.find(http).orElseThrow(NotSignedInException::new).id();
     }

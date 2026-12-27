@@ -3,6 +3,9 @@ package in.jeeplatform.backend.attempt;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.consent.ConsentService;
@@ -21,6 +24,8 @@ public class AttemptService {
     }
 
     static final String TIME_IS_UP_MESSAGE = "Time is up. Your test has been submitted.";
+    private static final List<String> ANSWER_STATES = List.of("NOT_VISITED", "NOT_ANSWERED", "ANSWERED", "MARKED",
+            "ANSWERED_MARKED");
     private static final Duration SAVE_GRACE = Duration.ofSeconds(30);
 
     private final AttemptRepository repository;
@@ -78,6 +83,58 @@ public class AttemptService {
         answerValidator.validate(question.type(), question.options(), request.state(), request.response());
         return repository.saveResponse(attemptId, questionId, request.response(), request.state(),
                 request.timeSpentSeconds(), now);
+    }
+
+    /** Submitting twice returns the first result and changes nothing. */
+    @Transactional
+    public SubmitResponse submit(long studentId, long attemptId) {
+        AttemptRepository.AttemptRow attempt = repository.findOwnedForUpdate(attemptId, studentId)
+                .orElseThrow(() -> new AttemptNotFoundException("Attempt not found"));
+        return closeAttempt(attempt, "SUBMITTED");
+    }
+
+    @Transactional(readOnly = true)
+    public List<Long> findAttemptIdsPastEnd() {
+        return repository.findInProgressEndedBefore(clock.instant());
+    }
+
+    /** Returns true only when this call was the one that closed the attempt. */
+    @Transactional
+    public boolean autoSubmit(long attemptId) {
+        // Locking first means a student's own submit and the job cannot both close the attempt.
+        return repository.findForUpdate(attemptId)
+                .filter(attempt -> attempt.status().equals("IN_PROGRESS"))
+                .filter(attempt -> !attempt.endsAt().isAfter(clock.instant()))
+                .map(attempt -> {
+                    closeAttempt(attempt, "AUTO_SUBMITTED");
+                    return true;
+                }).orElse(false);
+    }
+
+    private SubmitResponse closeAttempt(AttemptRepository.AttemptRow attempt, String finalStatus) {
+        String status = attempt.status();
+        Instant submittedAt;
+        if (status.equals("IN_PROGRESS")) {
+            submittedAt = clock.instant();
+            repository.markSubmitted(attempt.id(), finalStatus, submittedAt);
+            status = finalStatus;
+        } else {
+            submittedAt = repository.findSubmittedAt(attempt.id());
+        }
+        return summarise(attempt, status, submittedAt);
+    }
+
+    private SubmitResponse summarise(AttemptRepository.AttemptRow attempt, String status, Instant submittedAt) {
+        int total = repository.countQuestions(attempt.testId());
+        Map<String, Integer> saved = repository.countSavedByState(attempt.id());
+        int savedTotal = saved.values().stream().mapToInt(Integer::intValue).sum();
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (String state : ANSWER_STATES) {
+            counts.put(state, saved.getOrDefault(state, 0));
+        }
+        // A question with no saved row was never opened.
+        counts.merge("NOT_VISITED", Math.max(0, total - savedTotal), Integer::sum);
+        return new SubmitResponse(attempt.id(), status, submittedAt, total, counts);
     }
 
     private AttemptResponse load(AttemptRepository.AttemptRow attempt) {
