@@ -119,7 +119,9 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
 
   const finish = useCallback(async (kind: "manual" | "expired") => {
     persist(currentRef.current, sessionRef.current);
-    await flush();
+    const sent = await flush();
+    // After the end time the server has already closed the attempt, so only a manual submit waits for the network.
+    if (!sent && kind === "manual") return;
     try {
       await attemptsApi.submit(attempt.id);
     } catch {

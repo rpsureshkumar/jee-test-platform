@@ -145,6 +145,55 @@ it("submits and says time is up when the timer reaches zero", async () => {
   expect(fetchMock.mock.calls.some((c) => c[1]?.method === "POST")).toBe(true);
 });
 
+it("submits only after a slow save has reached the server", async () => {
+  let open = false;
+  const waiting: Array<() => void> = [];
+  const releasePut = () => { open = true; waiting.forEach((w) => w()); };
+  const order: string[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => {
+    if (init?.method === "PUT") {
+      if (!open) await new Promise<void>((resolve) => waiting.push(resolve));
+      order.push("PUT");
+      return new Response("{}", { status: 200 });
+    }
+    if (init?.method === "POST") {
+      order.push("POST");
+      return new Response("{}", { status: 200 });
+    }
+    return new Response(JSON.stringify(attempt), { status: 200 });
+  }));
+  render(<ToastProvider><TestScreen attemptId={9} candidateName="Asha Rao" /></ToastProvider>);
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("radio", { name: /A\s*one/ }));
+  await userEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Submit test" }));
+  await new Promise((r) => setTimeout(r, 50));
+  expect(order).toEqual([]);
+  releasePut();
+  await screen.findByText("Your test is submitted");
+  expect(order.length).toBeGreaterThanOrEqual(2);
+  expect(order.filter((o) => o === "POST")).toHaveLength(1);
+  expect(order[order.length - 1]).toBe("POST");
+});
+
+it("does not submit while saves are still queued because the network is down", async () => {
+  const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+    if (init?.method === "PUT") throw new TypeError("Failed to fetch");
+    return new Response(JSON.stringify(attempt), { status: 200 });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  render(<ToastProvider><TestScreen attemptId={9} candidateName="Asha Rao" /></ToastProvider>);
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("radio", { name: /A\s*one/ }));
+  await userEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  await userEvent.click(await screen.findByRole("button", { name: "Submit test" }));
+  expect(await screen.findByText(/^Offline\./)).toBeInTheDocument();
+  expect(fetchMock.mock.calls.some((c) => c[1]?.method === "POST")).toBe(false);
+  expect(screen.queryByText("Your test is submitted")).toBeNull();
+});
+
 it("reopens on the last saved question with its answer", async () => {
   openWith({
     ...attempt,

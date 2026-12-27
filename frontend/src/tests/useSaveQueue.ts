@@ -11,13 +11,12 @@ const RETRY_MS = 5000;
  */
 export function useSaveQueue(attemptId: number) {
   const pending = useRef(new Map<number, AnswerBody>());
-  const running = useRef(false);
+  const inFlight = useRef<Promise<boolean> | null>(null);
   const [offline, setOffline] = useState(false);
 
-  const flush = useCallback(async () => {
-    if (running.current) return;
-    running.current = true;
-    try {
+  const drain = useCallback(async (): Promise<boolean> => {
+    // Saves queued while a request is in flight are picked up by the next pass.
+    while (pending.current.size > 0) {
       for (const [questionId, body] of [...pending.current]) {
         try {
           await attemptsApi.saveAnswer(attemptId, questionId, body);
@@ -28,15 +27,25 @@ export function useSaveQueue(attemptId: number) {
             continue;
           }
           setOffline(true);
-          return;
+          return false;
         }
         if (pending.current.get(questionId) === body) pending.current.delete(questionId);
       }
-      setOffline(false);
-    } finally {
-      running.current = false;
     }
+    setOffline(false);
+    return true;
   }, [attemptId]);
+
+  /** Resolves true once every queued save has been sent, or false if the network failed and some remain. */
+  const flush = useCallback(async (): Promise<boolean> => {
+    while (inFlight.current) {
+      if (!(await inFlight.current)) return false;
+    }
+    if (pending.current.size === 0) return true;
+    const run = drain().finally(() => { inFlight.current = null; });
+    inFlight.current = run;
+    return run;
+  }, [drain]);
 
   const enqueue = useCallback((questionId: number, body: AnswerBody) => {
     pending.current.set(questionId, body);
