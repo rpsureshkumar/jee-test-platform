@@ -1,0 +1,16 @@
+id: fx-multiple
+subject: Mathematics
+chapter: logarithms
+topic: laws-of-logarithms
+type: multiple
+difficulty: hard
+status: published
+source: {exam: JEE Advanced, year: 2024, paper: 2, question_number: 7}
+stem: Stem of the multiple-choice fixture.
+options:
+  - {key: A, text: first}
+  - {key: B, text: second}
+  - {key: C, text: third}
+answer:
+  accepted: [[A, C]]
+solution: Worked solution of the multiple-choice fixture.
