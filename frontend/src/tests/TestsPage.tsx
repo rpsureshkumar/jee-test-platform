@@ -15,6 +15,7 @@ const columns: Column<TestSummary>[] = [
   { header: "Exam", cell: (p) => (p.examPattern === "ADVANCED" ? "JEE Advanced" : "JEE Main") },
   { header: "Duration", cell: (p) => `${p.durationMinutes} min`, numeric: true },
   { header: "Total marks", cell: (p) => String(p.totalMarks), numeric: true },
+  { header: "Instructions", cell: (p) => <a href={`#/student/tests/${p.id}`}>Open {p.title}</a>, actions: true },
 ];
 
 // Newest papers first: titles carry the exam and year, so a reverse title sort groups by exam then year.

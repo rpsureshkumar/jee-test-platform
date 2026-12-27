@@ -119,6 +119,28 @@ for (const size of sizes) {
       await expect(page.getByText("Only 6 questions are available for these chapters")).toBeVisible();
       await page.screenshot({ path: `../.screenshots/tests-error-${size.suffix}.png`, fullPage: true });
     });
+
+    test(`instructions ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      const sections = ["Physics", "Chemistry", "Mathematics"].flatMap((subject, i) => [
+        { name: "Single correct", subject, position: i * 2 + 1, questionCount: 20, maxMarks: 80,
+          markingScheme: { correct: 4, wrong: -1, unattempted: 0 } },
+        { name: "Numerical value", subject, position: i * 2 + 2, questionCount: 5, maxMarks: 20,
+          markingScheme: { correct: 4, wrong: 0, unattempted: 0 } },
+      ]);
+      const paper = { id: 1, kind: "FULL_PAPER", examPattern: "MAIN", title: "JEE Main 2024 Paper 1",
+        durationMinutes: 180, questionCount: 75, totalMarks: 300, sections };
+      await page.route("**/api/tests?kind=FULL_PAPER", (route) => route.fulfill({ json: [paper] }));
+      await page.route("**/api/tests/1/attempts", (route) =>
+        route.fulfill({ status: 403, json: { status: 403, message: "Consent needed" } }));
+      await page.goto("/#/student/tests/1");
+      await expect(page.getByRole("heading", { name: "JEE Main 2024 Paper 1" })).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/instructions-${size.suffix}.png`, fullPage: true });
+      await page.getByRole("checkbox").check();
+      await page.getByRole("button", { name: "Start test" }).click();
+      await expect(page.getByText("Your parent's consent is needed before your first test")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/instructions-consent-${size.suffix}.png`, fullPage: true });
+    });
   });
 }
 
