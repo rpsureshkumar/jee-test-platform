@@ -94,6 +94,54 @@ it("takes a typed value and keypad input on a numerical question", async () => {
   expect(screen.getByLabelText("Your answer")).toHaveValue("7.5");
 });
 
+async function openNumerical() {
+  renderScreen();
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("button", { name: "Section B" }));
+  const keypad = within(screen.getByRole("group", { name: "Number keypad" }));
+  return (key: string) => userEvent.click(keypad.getByRole("button", { name: key }));
+}
+
+it("saves 2.5 typed on the keypad of a numerical question", async () => {
+  const press = await openNumerical();
+  await press("2");
+  await press(".");
+  await press("5");
+  expect(screen.getByLabelText("Your answer")).toHaveValue("2.5");
+  await userEvent.click(screen.getByRole("button", { name: "Save & Next" }));
+  await userEvent.click(screen.getByRole("button", { name: "Physics" }));
+  await userEvent.click(screen.getByRole("button", { name: "Section B" }));
+  expect(chip(5)).toHaveClass("answered");
+  await userEvent.click(chip(5));
+  expect(screen.getByLabelText("Your answer")).toHaveValue("2.5");
+});
+
+it("ignores a second decimal point on the keypad", async () => {
+  const press = await openNumerical();
+  await press("2");
+  await press(".");
+  await press(".");
+  await press("5");
+  expect(screen.getByLabelText("Your answer")).toHaveValue("2.5");
+});
+
+it("empties a numerical answer with Clear Response", async () => {
+  const press = await openNumerical();
+  await press("7");
+  await userEvent.click(screen.getByRole("button", { name: "Clear Response" }));
+  expect(screen.getByLabelText("Your answer")).toHaveValue("");
+});
+
+it("shows check boxes for a multiple-correct question", async () => {
+  const body = { ...attempt, questions: [question(1, { type: "multiple" })] };
+  vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })));
+  render(<ToastProvider><TestScreen attemptId={9} candidateName="Asha Rao" /></ToastProvider>);
+  await userEvent.click(await screen.findByRole("checkbox", { name: /A\s*one/ }));
+  await userEvent.click(screen.getByRole("checkbox", { name: /B\s*two/ }));
+  expect(screen.getByRole("checkbox", { name: /A\s*one/ })).toBeChecked();
+  expect(screen.getByRole("checkbox", { name: /B\s*two/ })).toBeChecked();
+});
+
 it("lists the sections of the current subject and switches subject", async () => {
   renderScreen();
   await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });

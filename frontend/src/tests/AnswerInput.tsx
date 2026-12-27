@@ -22,7 +22,7 @@ function NumberAnswer({ question, value, onChange }: AnswerInputProps) {
       <input
         id={`answer-${question.id}`}
         className="number-box"
-        inputMode="decimal"
+        inputMode="none"
         autoComplete="off"
         value={text}
         onChange={(e) => set(e.target.value)}
