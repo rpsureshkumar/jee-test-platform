@@ -1,0 +1,55 @@
+id: adv-2025-p1-che-05
+subject: Chemistry
+chapter: chemical-bonding
+topic: molecular-orbital-theory
+type: multiple
+difficulty: medium
+difficulty_reason: Four separate MO configurations, with the trap that the question asks for the incorrect statements and that the HOMO of $\mathrm{F_2}$ is $\pi^*$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 25
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Regarding the molecular orbital (MO) energy levels for homonuclear diatomic molecules, the **INCORRECT** statement(s) is(are)
+media: []
+options:
+- key: A
+  text: Bond order of $\mathrm{Ne_2}$ is zero.
+- key: B
+  text: The highest occupied molecular orbital (HOMO) of $\mathrm{F_2}$ is $\sigma$-type.
+- key: C
+  text: Bond energy of $\mathrm{O_2^+}$ is smaller than the bond energy of $\mathrm{O_2}$.
+- key: D
+  text: Bond length of $\mathrm{Li_2}$ is larger than the bond length of $\mathrm{B_2}$.
+answer:
+  key_text: B, C
+  status: ok
+  accepted:
+  - - B
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: B, C
+  method: 'HOMO of F2 is pi*, so B is wrong; O2+ has bond order 2.5 > 2, so C is wrong; A and D are true.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  (A) $\mathrm{Ne_2}$ has 8 bonding and 8 antibonding valence electrons: bond order 0. Correct statement.
+  (B) $\mathrm{F_2}$: $\ldots\sigma_{2p_z}^2\,\pi_{2p}^4\,\pi_{2p}^{*4}$. The HOMO is $\pi^*$, not $\sigma$. Incorrect.
+  (C) $\mathrm{O_2^+}$ loses a $\pi^*$ electron: bond order 2.5 against 2 for $\mathrm{O_2}$, so its bond is stronger. Incorrect.
+  (D) $\mathrm{Li_2}$ (bond order 1, 2s overlap of large atoms, about 267 pm) is longer than $\mathrm{B_2}$ (bond order 1, about 159 pm). Correct statement.
+  The incorrect statements are (B) and (C).
+original: null
+variant_of: null

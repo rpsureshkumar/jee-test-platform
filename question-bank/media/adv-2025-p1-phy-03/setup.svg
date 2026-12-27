@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200" font-family="Times New Roman, serif" font-size="16">
+  <title>Square loop hinged on the X axis, turned by angle omega t from the XZ plane towards +Y; field B(t) along Z only for y at least 0</title>
+  <g stroke="#000" fill="none">
+    <path d="M110 120 V15 M106 23 l4 -8 4 8"/>
+    <path d="M110 120 H200 M192 116 l8 4 -8 4"/>
+    <path d="M110 120 L45 185 M47 175 l-2 10 9 -3"/>
+    <path d="M110 120 V60 L70 100 V160" stroke-dasharray="4 3"/>
+    <path d="M110 120 L135 55 L95 95 L70 160 Z" fill="#eee"/>
+    <path d="M88 108 A30 30 0 0 0 100 90"/>
+  </g>
+  <path d="M150 140 V90 h-6 l10 -16 10 16 h-6 V140 z" fill="#aaa"/>
+  <text x="116" y="22" font-style="italic">Z</text>
+  <text x="188" y="140" font-style="italic">Y</text>
+  <text x="40" y="198" font-style="italic">X</text>
+  <text x="48" y="108"><tspan font-style="italic">ωt</tspan></text>
+  <text x="172" y="72"><tspan font-style="italic">B</tspan>(<tspan font-style="italic">t</tspan>)</text>
+  <path d="M172 56 h10 M179 53 l3 3 -3 3" fill="none" stroke="#000"/>
+</svg>

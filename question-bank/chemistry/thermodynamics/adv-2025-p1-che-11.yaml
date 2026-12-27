@@ -1,0 +1,46 @@
+id: adv-2025-p1-che-11
+subject: Chemistry
+chapter: thermodynamics
+topic: work-in-expansion
+type: numerical
+difficulty: easy
+difficulty_reason: Count the moles of gas formed ($\mathrm{H_2}$ and $\mathrm{O_2}$ from 8 mol of liquid water) and use $w=-\Delta n_gRT$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Considering ideal gas behavior, the expansion work done (in kJ) when $144$ g of water is electrolyzed completely under constant pressure at $300$ K is ______.
+
+  **Use:** Universal gas constant (R) $=8.3$ J K$^{-1}$ mol$^{-1}$; Atomic mass (in amu): H $=1$, O $=16$
+media: []
+options: []
+answer:
+  key_text: '[-29.95 to -29.8] OR [29.8 to 29.95]'
+  status: more_than_one_accepted
+  accepted:
+  - -29.88
+  range: {min: -29.95, max: -29.8}
+  integer: false
+checked_by:
+  answer: '-29.88'
+  method: '8 mol water gives 8 mol H2 + 4 mol O2; w = -(12)(8.3)(300) J.'
+  minutes: 2
+  result: 'Within the official range [-29.95 to -29.8]; the key also accepts the positive range.'
+  date: 2026-12-27
+solution: |
+  $144$ g of water is $8$ mol. $\mathrm{2H_2O(l)\to2H_2(g)+O_2(g)}$, so 8 mol of water gives 8 mol $\mathrm{H_2}$ and 4 mol $\mathrm{O_2}$: $\Delta n_g=12$ (the liquid's volume is negligible).
+  $w=-P\Delta V=-\Delta n_gRT=-12\times8.3\times300=-29880$ J $=-29.88$ kJ.
+  The work done by the system is $+29.88$ kJ, which is why the key accepts both signs.
+original: null
+variant_of: null

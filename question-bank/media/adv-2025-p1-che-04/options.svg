@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="250" viewBox="0 0 320 250" font-family="Arial, sans-serif" font-size="12">
+  <title>Options A to D: four methylene or alkylidene cyclopentadiene hydrocarbons, each with one marked hydrogen H</title>
+  <defs>
+    <path id="ring" d="M50 33 L71 48 L63 73 L37 73 L29 48 Z"/>
+  </defs>
+  <g stroke="#000" fill="none" stroke-width="1.3">
+    <g transform="translate(10 10)">
+      <use href="#ring"/>
+      <path d="M50 33 L58 13 M54 35 L62 15 M33 50 L40 69 M67 50 L60 70"/>
+      <path d="M63 73 L76 88 L92 90 M76 88 L66 104 M76 88 L80 80"/>
+    </g>
+    <g transform="translate(170 10)">
+      <use href="#ring"/>
+      <path d="M50 33 L58 13 M54 35 L62 15 M33 50 L40 69 M67 50 L60 70 M63 73 L68 96"/>
+      <path d="M58 13 L46 0 M58 13 L76 18 L86 26"/>
+    </g>
+    <g transform="translate(10 130)">
+      <use href="#ring"/>
+      <path d="M50 33 L58 13 M54 35 L62 15 M33 50 L40 69 M67 50 L60 70"/>
+      <path d="M71 48 L88 42 L100 30 M88 42 L100 62 M88 42 L86 34"/>
+    </g>
+    <g transform="translate(170 130)">
+      <use href="#ring"/>
+      <path d="M50 33 L58 13 M54 35 L62 15 M33 50 L40 69"/>
+      <path d="M63 73 L72 92 M67 71 L76 90 M72 92 L60 106 M72 92 L90 96 L98 88"/>
+    </g>
+  </g>
+  <g font-weight="bold">
+    <text x="88" y="92">H</text><text x="258" y="40">H</text><text x="92" y="166">H</text><text x="270" y="222">H</text>
+  </g>
+  <text x="0" y="12">(A)</text><text x="160" y="12">(B)</text><text x="0" y="132">(C)</text><text x="160" y="132">(D)</text>
+</svg>

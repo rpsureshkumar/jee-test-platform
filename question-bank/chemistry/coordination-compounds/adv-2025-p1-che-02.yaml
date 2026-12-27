@@ -1,0 +1,53 @@
+id: adv-2025-p1-che-02
+subject: Chemistry
+chapter: coordination-compounds
+topic: crystal-field-theory
+type: single
+difficulty: easy
+difficulty_reason: Needs the spectrochemical series $\mathrm{Cl^-<H_2O<NH_3<CN^-}$ and the inverse link between $\Delta_o$ and absorbed wavelength.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 23
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  The correct order of the wavelength maxima of the absorption band in the ultraviolet-visible region for the given complexes is
+media: []
+options:
+- key: A
+  text: $\mathrm{[Co(CN)_6]^{3-}<[Co(NH_3)_6]^{3+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_5(Cl)]^{2+}}$
+- key: B
+  text: $\mathrm{[Co(NH_3)_5(Cl)]^{2+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_6]^{3+}<[Co(CN)_6]^{3-}}$
+- key: C
+  text: $\mathrm{[Co(CN)_6]^{3-}<[Co(NH_3)_5(Cl)]^{2+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_6]^{3+}}$
+- key: D
+  text: $\mathrm{[Co(NH_3)_6]^{3+}<[Co(CN)_6]^{3-}<[Co(NH_3)_5(Cl)]^{2+}<[Co(NH_3)_5(H_2O)]^{3+}}$
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: A
+  method: 'All Co(III); splitting follows CN- > NH3 > H2O > Cl-, and lambda_max runs the other way.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  All four are Co(III) complexes, so the splitting $\Delta_o$ follows the ligand field strength: $\mathrm{CN^-}$ (six) $>$ $\mathrm{NH_3}$ (six) $>$ five $\mathrm{NH_3}$ + $\mathrm{H_2O}$ $>$ five $\mathrm{NH_3}$ + $\mathrm{Cl^-}$.
+  Absorbed energy is $\Delta_o=\frac{hc}{\lambda}$, so a larger $\Delta_o$ means a shorter $\lambda_{max}$:
+  $\mathrm{[Co(CN)_6]^{3-}<[Co(NH_3)_6]^{3+}<[Co(NH_3)_5(H_2O)]^{3+}<[Co(NH_3)_5Cl]^{2+}}$.
+  The answer is (A).
+original: null
+variant_of: null

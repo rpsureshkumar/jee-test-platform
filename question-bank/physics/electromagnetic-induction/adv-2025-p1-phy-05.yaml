@@ -1,0 +1,59 @@
+id: adv-2025-p1-phy-05
+subject: Physics
+chapter: electromagnetic-induction
+topic: motional-emf
+type: multiple
+difficulty: medium
+difficulty_reason: Writing the braking force as $Mv\,dv/dx=-MKv$ gives $v$ linear in distance, which settles (A) and (C); (D) then needs the exponential in time.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  A conducting square loop of side $L$, mass $M$ and resistance $R$ is moving in the $XY$ plane with its edges parallel to the $X$ and $Y$ axes. The region $y\ge0$ has a uniform magnetic field, $\vec B=B_0\hat k$. The magnetic field is zero everywhere else. At time $t=0$, the loop starts to enter the magnetic field with an initial velocity $v_0\hat j$ m/s, as shown in the figure. Considering the quantity $K=\frac{B_0^2L^2}{RM}$ in appropriate units, ignoring self-inductance of the loop and gravity, which of the following statements is/are correct:
+media:
+- file: media/adv-2025-p1-phy-05/setup.svg
+  alt: Axes X, Y, Z. The shaded region y at least 0 carries field B along Z. A square loop of side L in the XY plane, just outside the region, moves with velocity v0 towards it along +Y.
+options:
+- key: A
+  text: If $v_0=1.5KL$, the loop will stop before it enters completely inside the region of magnetic field.
+- key: B
+  text: When the complete loop is inside the region of magnetic field, the net force acting on the loop is zero.
+- key: C
+  text: If $v_0=\frac{KL}{10}$, the loop comes to rest at $t=\left(\frac1K\right)\ln\left(\frac52\right)$.
+- key: D
+  text: If $v_0=3KL$, the complete loop enters inside the region of magnetic field at time $t=\left(\frac1K\right)\ln\left(\frac32\right)$.
+answer:
+  key_text: B, D
+  status: ok
+  accepted:
+  - - B
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: B, D
+  method: 'While entering dv/dt = -Kv and v = v_0 - Kx; full entry needs v_0 > KL; no force once fully inside; for v_0 = 3KL, e^(-Kt) = 2/3.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  While entering, the leading edge cuts the field: emf $B_0Lv$, current $\frac{B_0Lv}R$, retarding force $\frac{B_0^2L^2v}R=MKv$.
+  So $\frac{dv}{dt}=-Kv$, giving $v=v_0e^{-Kt}$, and $v\frac{dv}{dx}=-Kv$, giving $v=v_0-Kx$.
+  (A) The loop is fully in when $x=L$, which needs $v_0>KL$. With $v_0=1.5KL$ it enters fully with $v=0.5KL$. False.
+  (B) Fully inside, the flux is constant, no current flows and the net force is zero. True.
+  (C) $v=v_0e^{-Kt}$ never reaches zero in finite time (with $v_0<KL$ it stops only as $t\to\infty$, after $x=v_0/K=L/10$). False.
+  (D) At $x=L$, $v=3KL-KL=2KL$; $3KLe^{-Kt}=2KL$ gives $t=\frac1K\ln\frac32$. True.
+  The answer is (B), (D).
+original: null
+variant_of: null
