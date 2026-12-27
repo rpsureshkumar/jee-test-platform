@@ -88,13 +88,13 @@ class PaperBuildServiceTest {
 
         service.buildAll(bank);
 
-        List<String> firstSectionQuestions = jdbc.queryForList("""
-                select cq.question_id from test_questions q join test_sections s on s.id = q.test_section_id
-                join questions cq on cq.id = q.question_row_id
-                where s.position = 2 order by q.position
-                """, String.class);
-        assertThat(firstSectionQuestions).containsExactly("adv-2024-p1-phy-01", "adv-2024-p1-phy-02",
+        List<String> physicsSectionOne = sectionQuestionIds("Physics Section 1");
+        List<String> physicsSectionTwo = sectionQuestionIds("Physics Section 2");
+
+        assertThat(physicsSectionOne).containsExactly("adv-2024-p1-phy-01", "adv-2024-p1-phy-02",
                 "adv-2024-p1-phy-03", "adv-2024-p1-phy-04");
+        assertThat(physicsSectionTwo).containsExactly("adv-2024-p1-phy-05", "adv-2024-p1-phy-06",
+                "adv-2024-p1-phy-07");
     }
 
     @Test
@@ -161,6 +161,14 @@ class PaperBuildServiceTest {
         assertThat(summary.built()).isZero();
         assertThat(summary.problems()).hasSize(1);
         assertThat(summary.problems().get(0)).startsWith("2024 Paper 1 is not built");
+    }
+
+    private List<String> sectionQuestionIds(String sectionName) {
+        return jdbc.queryForList("""
+                select cq.question_id from test_questions q join test_sections s on s.id = q.test_section_id
+                join questions cq on cq.id = q.question_row_id
+                where s.name = ? order by q.position
+                """, String.class, sectionName);
     }
 
     /** Inserts every question of 2024 Paper 1 as approved, then leaves the given number of draft questions out. */
