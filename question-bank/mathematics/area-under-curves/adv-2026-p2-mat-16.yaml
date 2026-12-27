@@ -1,0 +1,56 @@
+id: adv-2026-p2-mat-16
+subject: Mathematics
+chapter: area-under-curves
+topic: area-between-curves
+type: numerical
+difficulty: medium
+difficulty_reason: 'The antiderivative $e^{-x}(1-\cos x)$ handles all pieces, but the sign changes between the intersection points must be tracked.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 8
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: |
+  Consider the curve $C_1$ given by
+  $$y=e^{-x}\qquad\text{for } x\in[0,10\pi],$$
+  and the curve $C_2$ given by
+  $$y=e^{-x}(\sin x+\cos x)\qquad\text{for } x\in[0,10\pi].$$
+  Let $n$ be the total number of points of intersection of the curves $C_1$ and $C_2$.
+
+  Suppose that $\alpha_1,\alpha_2,\dots,\alpha_n\in[0,10\pi]$ are the $x$-coordinates of the points of intersection of the curves $C_1$ and $C_2$ such that
+  $$\alpha_1<\alpha_2<\cdots<\alpha_n.$$
+stem: |
+  Let $\beta$ be the area of the region enclosed between the curves $C_1$, $C_2$, and the lines $x=\alpha_1$ and $x=\alpha_4$. Then the value of
+  $$-\frac1\pi\log_e\left(\beta-2e^{-\frac\pi2}\right)$$
+  is ______.
+media: []
+answer:
+  key_text: '[2.4 to 2.6]'
+  status: ok
+  accepted: []
+  range: {min: 2.4, max: 2.6}
+  integer: false
+checked_by:
+  answer: '2.5'
+  method: 'Antiderivative e^{-x}(1 - cos x) of the difference, split at pi/2 and 2 pi.'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  $\alpha_1=0,\ \alpha_2=\frac\pi2,\ \alpha_3=2\pi,\ \alpha_4=\frac{5\pi}2$.
+
+  Since $\frac{d}{dx}\left(-e^{-x}\cos x\right)=e^{-x}(\sin x+\cos x)$, an antiderivative of $e^{-x}(\sin x+\cos x-1)$ is $F(x)=e^{-x}(1-\cos x)$.
+
+  $\sin x+\cos x-1$ is $\ge0$ on $[0,\frac\pi2]$, $\le0$ on $[\frac\pi2,2\pi]$ and $\ge0$ on $[2\pi,\frac{5\pi}2]$. With $F(0)=F(2\pi)=0$, $F(\frac\pi2)=e^{-\pi/2}$, $F(\frac{5\pi}2)=e^{-5\pi/2}$:
+  $$\beta=e^{-\pi/2}+e^{-\pi/2}+e^{-5\pi/2}.$$
+  So $\beta-2e^{-\pi/2}=e^{-5\pi/2}$ and $-\frac1\pi\log_e\left(e^{-5\pi/2}\right)=\frac52=2.5$.
+original: null
+variant_of: null

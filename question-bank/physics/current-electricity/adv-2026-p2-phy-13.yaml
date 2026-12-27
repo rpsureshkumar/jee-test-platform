@@ -1,0 +1,48 @@
+id: adv-2026-p2-phy-13
+subject: Physics
+chapter: current-electricity
+topic: galvanometer-and-meters
+type: numerical
+difficulty: hard
+difficulty_reason: 'The usual approximation $G=R_2$ does not hold; the exact half-deflection condition must be solved for $R_1$ first.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  As shown in the figure, the resistance of a galvanometer $G$ can be found by the half-deflection method. Here the resistance $R_2$ is adjusted such that when the key $K$ is closed the deflection in the galvanometer becomes half of the value as compared to when $K$ is open. Half-deflection is obtained at $R_2=4\ \Omega$ and thus the galvanometer resistance is found to be $6\ \Omega$. In this half-deflection condition the current (in mA) through the resistor $R_1$ is:
+media:
+- file: media/adv-2026-p2-phy-13/circuit.svg
+  alt: 'A 10 V cell in series with resistor R1 and galvanometer G. The variable resistor R2 in series with key K is connected in parallel with G.'
+answer:
+  key_text: '[690 to 710]'
+  status: ok
+  accepted: []
+  range: {min: 690, max: 710}
+  integer: false
+checked_by:
+  answer: '694.4'
+  method: 'Half deflection gives R1 = 12 ohm; current 10/(12 + 2.4) A.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  Key open: $I_g=\dfrac{E}{R_1+G}$.
+
+  Key closed: $I_g'=\dfrac{E}{R_1+\frac{R_2G}{R_2+G}}\cdot\dfrac{R_2}{R_2+G}=\dfrac{ER_2}{R_1(R_2+G)+R_2G}$.
+
+  $I_g'=\frac12I_g$: $2R_2(R_1+G)=R_1(R_2+G)+R_2G\Rightarrow R_1(G-R_2)=R_2G\Rightarrow R_1=\dfrac{4\times6}{6-4}=12\ \Omega$.
+
+  With $K$ closed the parallel pair is $\dfrac{24}{10}=2.4\ \Omega$, so the current through $R_1$ is $\dfrac{10}{12+2.4}=0.694$ A $\approx694$ mA.
+original: null
+variant_of: null

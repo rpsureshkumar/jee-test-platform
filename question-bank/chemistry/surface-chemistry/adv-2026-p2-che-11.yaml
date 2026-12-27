@@ -1,0 +1,53 @@
+id: adv-2026-p2-che-11
+subject: Chemistry
+chapter: surface-chemistry
+topic: adsorption
+type: numerical
+difficulty: medium
+difficulty_reason: 'Equilibrium concentration comes from the pH through $K_a$; then a mass balance gives $x$.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  At a given temperature, 0.45 g of acetic acid in 50 mL of water is shaken with 1.0 g of charcoal and the pH of the resulting solution is 3.0. Assume, the adsorption of acetic acid from the aqueous solution by charcoal follows Freundlich isotherm,
+  $$\frac xm=kC^{1/n}$$
+  If the plot of $\log_{10}(x/m)$ against $\log_{10}C$ gives a straight line with slope 1, the value of $k$ in $\text{L mol}^{-1}$ is ____.
+
+  Given: The molar mass of acetic acid is $60\ \text{g mol}^{-1}$.
+  The acid dissociation constant of acetic acid is $1.0\times10^{-5}$ at the given temperature.
+  $x$ is the mass (in grams) of acetic acid adsorbed.
+  $m$ is the mass (in grams) of charcoal.
+  $C$ is the equilibrium concentration of acetic acid in the solution after the adsorption is complete.
+  $k$ and $n$ are constants for acetic acid–charcoal system at the given temperature.
+media: []
+answer:
+  key_text: '[1.45 to 1.52]'
+  status: ok
+  accepted: []
+  range: {min: 1.45, max: 1.52}
+  integer: false
+checked_by:
+  answer: '1.47'
+  method: 'C from pH and Ka (about 0.10 M); adsorbed 0.147 to 0.15 g; n = 1, k = (x/m)/C.'
+  minutes: 5
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  Slope 1 means $n=1$, so $\dfrac xm=kC$.
+
+  Initially $\frac{0.45}{60}=7.5\times10^{-3}$ mol in $0.050$ L. At pH 3, $[\ce{H+}]=10^{-3}$, so $C\approx\dfrac{[\ce{H+}]^2}{K_a}=\dfrac{10^{-6}}{10^{-5}}=0.10\ \text{mol L}^{-1}$.
+
+  Left in solution: $0.10\times0.050=5.0\times10^{-3}$ mol; adsorbed $2.5\times10^{-3}$ mol $=0.15$ g. So $\dfrac xm=0.15$ and $k=\dfrac{0.15}{0.10}=1.5$. (Counting the ionised $10^{-3}$ M as well, $C=0.101$ and $k=1.46$; both lie in the accepted range.)
+original: null
+variant_of: null

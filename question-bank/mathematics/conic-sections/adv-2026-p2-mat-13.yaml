@@ -1,0 +1,51 @@
+id: adv-2026-p2-mat-13
+subject: Mathematics
+chapter: conic-sections
+topic: hyperbola
+type: numerical
+difficulty: medium
+difficulty_reason: 'Build the hyperbola from the ellipse''s foci and eccentricity, then solve a quadratic in $y$ with surds.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 7
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Consider the ellipse $E$ given by $\dfrac{x^2}{18}+\dfrac{y^2}{12}=1$. Let $H$ be the hyperbola whose eccentricity is the reciprocal of the eccentricity of $E$ and whose foci are the same as that of $E$. Let $P$ and $Q$ be the points of intersection of $H$ and the parabola $\sqrt5\,y=x^2$ in the first quadrant. Let $d$ be the distance between $P$ and $Q$.
+
+  If $a$ and $b$ are the integers such that $d^2=a+b\sqrt5$, then the value of $a-b$ is ______.
+media: []
+answer:
+  key_text: '[18]'
+  status: ok
+  accepted:
+  - 18
+  range: null
+  integer: false
+checked_by:
+  answer: '18'
+  method: 'Hyperbola x^2/2 - y^2/4 = 1; intersect with x^2 = sqrt5 y; d^2 = 14 - 4 sqrt5.'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  For $E$: $e^2=1-\frac{12}{18}=\frac13$, foci $(\pm\sqrt6,0)$.
+
+  $H$: $e=\sqrt3$ and $Ae=\sqrt6$, so $A^2=2$ and $B^2=A^2(e^2-1)=4$: $\dfrac{x^2}2-\dfrac{y^2}4=1$.
+
+  Substituting $x^2=\sqrt5y$: $\frac{\sqrt5y}2-\frac{y^2}4=1\iff y^2-2\sqrt5y+4=0$, so $y=\sqrt5\pm1$ and $x^2=5\pm\sqrt5$.
+
+  $d^2=(x_1-x_2)^2+(y_1-y_2)^2=\left(10-2\sqrt{20}\right)+4=14-4\sqrt5$.
+
+  $a=14$, $b=-4$, $a-b=18$.
+original: null
+variant_of: null

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" width="320" height="230" font-family="serif" font-size="15">
+  <title>Half-deflection circuit: cell, R1 and galvanometer G in series; R2 and key K in series across G</title>
+  <g fill="none" stroke="#000" stroke-width="1.5">
+    <!-- top wire with cell -->
+    <path d="M40,40 H150 M164,40 H280"/>
+    <path d="M150,26 V54" stroke-width="2"/>
+    <path d="M164,32 V48" stroke-width="3"/>
+    <!-- left side with R1 -->
+    <path d="M40,40 V70 l8,5 l-16,10 l16,10 l-16,10 l16,10 l-8,5 V130"/>
+    <!-- right side -->
+    <path d="M280,40 V130"/>
+    <!-- galvanometer branch -->
+    <path d="M40,130 H150 M190,130 H280"/>
+    <circle cx="170" cy="130" r="20"/>
+    <path d="M160,140 L180,120"/>
+    <path d="M174,120 H180 V126"/>
+    <!-- R2 and K branch -->
+    <path d="M90,130 V195 H120"/>
+    <path d="M120,195 l5,-8 l10,16 l10,-16 l10,16 l10,-16 l5,8 H210"/>
+    <path d="M128,212 L170,180"/>
+    <path d="M164,180 H170 V186"/>
+    <circle cx="214" cy="195" r="3"/>
+    <path d="M216,193 L240,184"/>
+    <circle cx="244" cy="195" r="3"/>
+    <path d="M247,195 H260 V130"/>
+  </g>
+  <text x="145" y="18">10 V</text>
+  <text x="8" y="92" font-style="italic">R<tspan font-size="11" dy="4">1</tspan></text>
+  <text x="163" y="100" font-style="italic">G</text>
+  <text x="135" y="226" font-style="italic">R<tspan font-size="11" dy="4">2</tspan></text>
+  <text x="225" y="222" font-style="italic">K</text>
+</svg>

@@ -1,0 +1,64 @@
+id: adv-2026-p2-mat-05
+subject: Mathematics
+chapter: binomial-theorem
+topic: general-term
+type: multiple
+difficulty: medium
+difficulty_reason: 'Needs the binomial expansion differentiated term by term, and $f(\pm1)$ from Leibniz''s rule on $(x-1)^{10}(x+1)^{10}$.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 3
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Let $\mathbb R$ denote the set of all real numbers. Consider the polynomial function $f:\mathbb R\to\mathbb R$ defined by
+  $$f(x)=\frac{d^{10}}{dx^{10}}\left((x^2-1)^{10}\right),\qquad\text{for all } x\in\mathbb R.$$
+  Here $\frac{d^{10}}{dx^{10}}\left((x^2-1)^{10}\right)$ is the $10^{\text{th}}$ order derivative of the function $(x^2-1)^{10}$.
+
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: 'The coefficient of $x^8$ in the polynomial $f(x)$ is $(-10)\left(\dfrac{18!}{8!}\right)$'
+- key: B
+  text: 'The value of $f(1)+f(-1)$ is equal to $10!\,2^{11}$'
+- key: C
+  text: 'The degree of the polynomial $f(x)$ is $10$'
+- key: D
+  text: 'The constant term of the polynomial $f(x)$ is $-\left(\dfrac{10!}{5!}\right)$'
+answer:
+  key_text: 'ABC'
+  status: ok
+  accepted:
+  - [A, B, C]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Differentiate the binomial expansion term by term; f(1) and f(-1) via Rodrigues (Legendre P10 = 1 at +1 and -1).'
+  minutes: 6
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  $(x^2-1)^{10}=\sum_{k=0}^{10}\binom{10}{k}(-1)^kx^{20-2k}$, and $\frac{d^{10}}{dx^{10}}x^{m}=\frac{m!}{(m-10)!}x^{m-10}$ for $m\ge10$.
+
+  (C) The degree drops from $20$ to $10$. True.
+
+  (A) $x^8$ in $f$ comes from $x^{18}$ ($k=1$, coefficient $-10$): $-10\cdot\frac{18!}{8!}$. True.
+
+  (D) The constant term comes from $x^{10}$ ($k=5$, coefficient $-\binom{10}5=-252$): $-252\cdot10!$, not $-\frac{10!}{5!}$. False.
+
+  (B) Write $(x^2-1)^{10}=(x-1)^{10}(x+1)^{10}$. By Leibniz's rule, at $x=1$ only the term with all ten derivatives on $(x-1)^{10}$ survives: $f(1)=10!\cdot2^{10}$. By symmetry ($f$ is even) $f(-1)=10!\cdot2^{10}$. So $f(1)+f(-1)=10!\,2^{11}$. True.
+
+  The answer is (A), (B), (C).
+original: null
+variant_of: null

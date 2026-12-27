@@ -1,0 +1,52 @@
+id: adv-2026-p2-che-02
+subject: Chemistry
+chapter: chemical-bonding
+topic: vsepr-theory
+type: single
+difficulty: easy
+difficulty_reason: 'Standard VSEPR comparison: lone pair versus single electron versus none.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 21
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  The correct order of ONO bond angle in the given species is
+media: []
+options:
+- key: A
+  text: '$\ce{NO2+ < NO2 < NO3- < NO2-}$'
+- key: B
+  text: '$\ce{NO2- < NO3- < NO2 < NO2+}$'
+- key: C
+  text: '$\ce{NO3- < NO2- < NO2 < NO2+}$'
+- key: D
+  text: '$\ce{NO2- < NO3- < NO2+ < NO2}$'
+answer:
+  key_text: 'B'
+  status: ok
+  accepted:
+  - [B]
+  range: null
+  integer: false
+checked_by:
+  answer: '(B)'
+  method: 'VSEPR: NO2- about 115, NO3- 120, NO2 about 134, NO2+ 180 degrees.'
+  minutes: 2
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  $\ce{NO2+}$ is linear ($180^\circ$). $\ce{NO3-}$ is trigonal planar ($120^\circ$). $\ce{NO2}$ has one unpaired electron on N, which repels less than a lone pair, so the angle opens to about $134^\circ$. $\ce{NO2-}$ has a full lone pair on N, about $115^\circ$.
+
+  $\ce{NO2- < NO3- < NO2 < NO2+}$. The answer is (B).
+original: null
+variant_of: null

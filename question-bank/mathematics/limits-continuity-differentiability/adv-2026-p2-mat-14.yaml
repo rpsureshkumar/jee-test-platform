@@ -1,0 +1,57 @@
+id: adv-2026-p2-mat-14
+subject: Mathematics
+chapter: limits-continuity-differentiability
+topic: continuity
+type: numerical
+difficulty: hard
+difficulty_reason: 'Count the jumps of $[x^3]$ and of $\{x\}$, then remove the points where the other factor vanishes.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 14
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 7
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  For a real number $\alpha$, let $[\alpha]$ denote the greatest integer less than or equal to $\alpha$. For a finite set $S$, let $|S|$ denote the number of elements in the set $S$.
+
+  Consider the functions $f:(-3,3)\to(-\infty,\infty)$ and $g:(-3,3)\to(-\infty,\infty)$ defined by
+  $$f(x)=[x^3]\log_e\left(1+\sin^2\left(\pi(x-[x])\right)\right)$$
+  and
+  $$g(x)=x^3\sin^2\left(\pi\log_e(1+x-[x])\right).$$
+  Let
+  $$A=\{x\in(-3,3):\ f\text{ is discontinuous at }x\}$$
+  and
+  $$B=\{x\in(-3,3):\ g\text{ is discontinuous at }x\}.$$
+  Then the value of $|A|+2|B|-|A\cap B|$ is ______.
+media: []
+answer:
+  key_text: '[56]'
+  status: ok
+  accepted:
+  - 56
+  range: null
+  integer: false
+checked_by:
+  answer: '56'
+  method: '|A| = 53 - 5 = 48 (jumps of [x^3] off the integers), |B| = 4, A and B disjoint.'
+  minutes: 8
+  result: 'Agrees with the official key.'
+  date: 2026-12-26
+solution: |
+  $f$: $\sin^2(\pi(x-[x]))=\sin^2(\pi x)$, so $h(x)=\log_e(1+\sin^2\pi x)$ is continuous and vanishes exactly at integers. $[x^3]$ jumps where $x^3\in\{-26,\dots,26\}$: $53$ points. At such a point $f$ is discontinuous unless $h=0$ there, i.e. unless $x$ is an integer. The integers with $x^3$ an integer in range are $-2,-1,0,1,2$. So $|A|=53-5=48$.
+
+  $g$: $x-[x]$ jumps only at integers $n$, from $1^-$ to $0$, so $\sin^2(\pi\log_e(1+\{x\}))$ goes from $\sin^2(\pi\log_e2)\ne0$ to $0$. Then $g$ jumps unless $n^3=0$. Integers in $(-3,3)$ other than $0$: $\pm1,\pm2$, so $|B|=4$.
+
+  $A$ has no integers, so $A\cap B=\varnothing$.
+
+  $|A|+2|B|-|A\cap B|=48+8-0=56$.
+original: null
+variant_of: null

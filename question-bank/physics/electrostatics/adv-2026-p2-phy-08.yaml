@@ -1,0 +1,61 @@
+id: adv-2026-p2-phy-08
+subject: Physics
+chapter: electrostatics
+topic: dipole-in-field
+type: multiple
+difficulty: hard
+difficulty_reason: 'Energy conservation for a rotating dipole, plus noticing that the same angular speed recurs at a second angle.'
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2026
+  date: '2026-05-17'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 8
+  file: sources/jee-advanced/2026/2026_2_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2026/2026_2_English.pdf
+paragraph: null
+stem: |
+  Consider an electric dipole comprising two charges $+q$ and $-q$ each with mass $m$, separated by a fixed distance $d$ and initially at rest with its dipole moment pointing along $\hat i$. A uniform electric field $E\hat j$ is turned on at time $t=0$ and it is turned off at $t=t_f$, when the dipole moment makes an angle $\theta_f$ with $\hat i$. Neglecting any sources of energy loss, correct option(s) is/are:
+media: []
+options:
+- key: A
+  text: 'The center of mass of the dipole is deflected towards $\hat j$ in the presence of the field.'
+- key: B
+  text: 'If the magnitude of the final angular velocity $\omega_f=\sqrt{\dfrac{2qE}{md}}$, then $\theta_f=\dfrac\pi6$.'
+- key: C
+  text: 'If $\theta_f=\pi/3$, then the change in kinetic energy of the dipole is given by $2\sqrt3\,qEd$.'
+- key: D
+  text: 'For $\theta_f=\pi/4$, the dipole rotates around its center of mass with a constant angular velocity after $t>t_f$.'
+answer:
+  key_text: 'BD or D'
+  status: more_than_one_accepted
+  accepted:
+  - [B, D]
+  - [D]
+  range: null
+  integer: false
+checked_by:
+  answer: '(D); (B) holds only for the first pass through 30 degrees'
+  method: 'Zero net force; energy qEd sin theta with I = md^2/2; no torque after switch-off.'
+  minutes: 5
+  result: 'Matches the key BD or D.'
+  date: 2026-12-26
+solution: |
+  (A) The net force in a uniform field is zero, so the centre of mass stays at rest. False.
+
+  With $\theta$ measured from $\hat i$ towards $\hat j$, $U=-\vec p\cdot\vec E=-qEd\sin\theta$, so the kinetic energy gained is $qEd\sin\theta_f$. The moment of inertia about the centre is $I=2m\left(\frac d2\right)^2=\frac{md^2}2$.
+
+  (C) $\theta_f=\frac\pi3$: $\Delta K=\frac{\sqrt3}2qEd$, not $2\sqrt3\,qEd$. False.
+
+  (B) $\frac12\cdot\frac{md^2}2\omega_f^2=qEd\sin\theta_f$ gives $\omega_f^2=\frac{4qE\sin\theta_f}{md}$. With $\omega_f^2=\frac{2qE}{md}$, $\sin\theta_f=\frac12$, so $\theta_f=\frac\pi6$. The dipole swings between $0$ and $\pi$, though, so the same speed occurs at $\theta_f=\frac{5\pi}6$; the statement holds only on the first approach.
+
+  (D) After the field is off there is no torque, so the angular velocity stays constant. True.
+
+  The official key accepts "BD or D", which reflects the ambiguity in (B).
+original: null
+variant_of: null
