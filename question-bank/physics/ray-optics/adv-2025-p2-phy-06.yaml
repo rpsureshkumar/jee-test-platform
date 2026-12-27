@@ -1,0 +1,52 @@
+id: adv-2025-p2-phy-06
+subject: Physics
+chapter: ray-optics
+topic: reflection-at-spherical-mirrors
+type: multiple
+difficulty: hard
+difficulty_reason: Two distinct ways of imaging S onto itself must both be found, each with the apparent shift due to the slab.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Two identical concave mirrors each of focal length $f$ are facing each other as shown in the schematic diagram. The focal length $f$ is much larger than the size of the mirrors. A glass slab of thickness $t$ and refractive index $n_0$ is kept equidistant from the mirrors and perpendicular to their common principal axis. A monochromatic point light source $S$ is embedded at the center of the slab on the principal axis, as shown in the schematic diagram. For the image to be formed on $S$ itself, which of the following distances between the two mirrors is/are correct:
+media:
+- file: media/adv-2025-p2-phy-06/setup.svg
+  alt: Two concave mirrors of focal length f facing each other on a common horizontal principal axis (dashed). Midway between them stands a vertical glass slab of thickness t and refractive index n0, with the point source S on the axis at the centre of the slab.
+options:
+- {key: A, text: '$4f+\left(1-\dfrac{1}{n_0}\right)t$'}
+- {key: B, text: '$2f+\left(1-\dfrac{1}{n_0}\right)t$'}
+- {key: C, text: '$4f+(n_0-1)t$'}
+- {key: D, text: '$2f+(n_0-1)t$'}
+answer:
+  key_text: A, B
+  status: ok
+  accepted: [[A, B]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B)'
+  method: 'S appears (t/2)(1 - 1/n0) nearer each mirror. Apparent distance 2f (centre of curvature) or f (parallel beam refocused by the other mirror) gives D = 4f or 2f plus (1 - 1/n0)t.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Let the mirror separation be $D$. Seen from outside, S lies at depth $\frac t2$ in glass, so it appears $\frac t2\left(1-\frac{1}{n_0}\right)$ closer to each mirror: the apparent distance from either mirror is $u=\frac D2-\frac t2\left(1-\frac1{n_0}\right)$. Light coming back into the slab undergoes the same shift, so an image formed at the apparent position lands on S.
+
+  - Each mirror sends the light back onto S when $u=2f$ (centre of curvature): $D=4f+\left(1-\frac1{n_0}\right)t$.
+  - If $u=f$, light leaves one mirror parallel to the axis, crosses the slab undeviated, and the other mirror focuses it at its focus, which by symmetry appears at S: $D=2f+\left(1-\frac1{n_0}\right)t$.
+
+  (A) and (B).
+original: null
+variant_of: null

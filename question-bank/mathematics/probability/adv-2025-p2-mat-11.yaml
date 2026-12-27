@@ -1,0 +1,48 @@
+id: adv-2025-p2-mat-11
+subject: Mathematics
+chapter: probability
+topic: bayes-theorem
+type: numerical
+difficulty: easy
+difficulty_reason: Direct use of total probability and Bayes theorem with three sources.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 11
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  A factory has a total of three manufacturing units, $M_1$, $M_2$, and $M_3$, which produce bulbs independent of each other. The units $M_1$, $M_2$, and $M_3$ produce bulbs in the proportions of $2:2:1$, respectively. It is known that $20\%$ of the bulbs produced in the factory are defective. It is also known that, of all the bulbs produced by $M_1$, $15\%$ are defective. Suppose that, if a randomly chosen bulb produced in the factory is found to be defective, the probability that it was produced by $M_2$ is $\frac25$.
+
+  If a bulb is chosen randomly from the bulbs produced by $M_3$, then the probability that it is defective is ______.
+media: []
+answer:
+  key_text: '[0.27 to 0.33]'
+  status: ok
+  accepted: []
+  range: {min: 0.27, max: 0.33}
+  integer: false
+checked_by:
+  answer: '0.30'
+  method: '0.2 = 0.4(0.15) + 0.4 p2 + 0.2 p3 and 0.4 p2/0.2 = 2/5 give p2 = 0.2, p3 = 0.3.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $P(M_1)=P(M_2)=\frac25$, $P(M_3)=\frac15$, $P(D)=0.2$.
+
+  - $P(D\cap M_1)=\frac25\cdot0.15=0.06$.
+  - $P(D\cap M_2)=P(M_2\mid D)\,P(D)=\frac25\cdot0.2=0.08$.
+  - $P(D\cap M_3)=0.2-0.06-0.08=0.06$.
+
+  $P(D\mid M_3)=\dfrac{0.06}{0.2}=0.3$.
+original: null
+variant_of: null

@@ -1,0 +1,49 @@
+id: adv-2025-p1-mat-09
+subject: Mathematics
+chapter: vector-algebra
+topic: section-formula
+type: numerical
+difficulty: medium
+difficulty_reason: Writing $S$ as a weighted mean of the vertices shows $\vec{ES}$ is parallel to $\vec{PQ}$, after which the ratio is immediate.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 9
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 5
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  For any two points $M$ and $N$ in the $XY$-plane, let $\overrightarrow{MN}$ denote the vector from $M$ to $N$, and $\vec 0$ denote the zero vector. Let $P$, $Q$ and $R$ be three distinct points in the $XY$-plane. Let $S$ be a point inside the triangle $\Delta PQR$ such that
+  $$\overrightarrow{SP}+5\,\overrightarrow{SQ}+6\,\overrightarrow{SR}=\vec0.$$
+  Let $E$ and $F$ be the mid-points of the sides $PR$ and $QR$, respectively. Then the value of
+  $$\frac{\text{length of the line segment } EF}{\text{length of the line segment } ES}$$
+  is ______.
+media: []
+options: []
+answer:
+  key_text: '[1.15 to 1.25]'
+  status: ok
+  accepted:
+  - 1.2
+  range: {min: 1.15, max: 1.25}
+  integer: false
+checked_by:
+  answer: '1.2'
+  method: 'S = (P + 5Q + 6R)/12; EF = (Q - P)/2 and ES = 5(Q - P)/12, ratio 6/5.'
+  minutes: 3
+  result: 'Within the official range [1.15 to 1.25].'
+  date: 2026-12-27
+solution: |
+  With position vectors, $(\vec p-\vec s)+5(\vec q-\vec s)+6(\vec r-\vec s)=\vec0$ gives $\vec s=\frac{\vec p+5\vec q+6\vec r}{12}$.
+  $\vec e=\frac{\vec p+\vec r}2$, $\vec f=\frac{\vec q+\vec r}2$, so $\vec{EF}=\frac{\vec q-\vec p}2$ and
+  $\vec{ES}=\frac{\vec p+5\vec q+6\vec r-6\vec p-6\vec r}{12}=\frac5{12}(\vec q-\vec p)$.
+  Ratio $=\frac{1/2}{5/12}=\frac65=1.2$.
+original: null
+variant_of: null

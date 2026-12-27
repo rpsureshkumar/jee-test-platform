@@ -7,11 +7,16 @@ const securityHeaders = {
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
 };
 
+const backendProxy = {
+  "/api": "http://localhost:8080",
+  "/question-media": "http://localhost:8080",
+};
+
 export default defineConfig({
   plugins: [react()],
   build: { assetsInlineLimit: 0, modulePreload: { polyfill: false } },
-  server: { headers: securityHeaders, proxy: { "/api": "http://localhost:8080" } },
-  preview: { headers: securityHeaders, proxy: { "/api": "http://localhost:8080" } },
+  server: { headers: securityHeaders, proxy: backendProxy },
+  preview: { headers: securityHeaders, proxy: backendProxy },
   test: {
     environment: "jsdom",
     globals: true,

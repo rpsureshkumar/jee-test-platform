@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="180" viewBox="0 0 340 180" font-family="Times New Roman, serif" font-size="16">
+  <title>Mass 2m moving towards mass m at rest; after the collision 2m moves at angle theta above the line and m moves below it</title>
+  <line x1="20" y1="70" x2="320" y2="70" stroke="#000" stroke-dasharray="1 2"/>
+  <circle cx="25" cy="70" r="4" fill="#000"/>
+  <path d="M30 70 h14 M38 66 l6 4 -6 4" fill="none" stroke="#000"/>
+  <text x="15" y="55"><tspan>2</tspan><tspan font-style="italic">m</tspan></text>
+  <circle cx="210" cy="70" r="4" fill="#fff" stroke="#000"/>
+  <text x="195" y="55" font-style="italic">m</text>
+  <line x1="210" y1="70" x2="300" y2="18" stroke="#000" stroke-dasharray="5 3"/>
+  <path d="M300 18 l-9 1 4 7 z"/>
+  <circle cx="285" cy="27" r="4" fill="#000"/>
+  <text x="290" y="15"><tspan>2</tspan><tspan font-style="italic">m</tspan></text>
+  <path d="M245 70 A35 35 0 0 0 240 52" fill="none" stroke="#000"/>
+  <text x="250" y="62" font-style="italic">θ</text>
+  <line x1="210" y1="70" x2="285" y2="155" stroke="#000" stroke-dasharray="5 3"/>
+  <path d="M290 161 l-8 -3 5 -5 z"/>
+  <circle cx="278" cy="148" r="4" fill="#fff" stroke="#000"/>
+  <text x="255" y="160" font-style="italic">m</text>
+</svg>

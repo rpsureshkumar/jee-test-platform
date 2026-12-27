@@ -1,0 +1,54 @@
+id: adv-2025-p2-mat-05
+subject: Mathematics
+chapter: matrices-and-determinants
+topic: determinants
+type: multiple
+difficulty: medium
+difficulty_reason: Reading QR = RP column by column shows that Q must have characteristic roots 2 and 3.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 3
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let $I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ and $P=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Let $Q=\begin{pmatrix}x&y\\z&4\end{pmatrix}$ for some non-zero real numbers $x$, $y$, and $z$, for which there is a $2\times2$ matrix $R$ with all entries being non-zero real numbers, such that
+  $$QR=RP.$$
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- {key: A, text: 'The determinant of $Q-2I$ is zero'}
+- {key: B, text: 'The determinant of $Q-6I$ is 12'}
+- {key: C, text: 'The determinant of $Q-3I$ is 15'}
+- {key: D, text: '$yz=2$'}
+answer:
+  key_text: A, B
+  status: ok
+  accepted: [[A, B]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B)'
+  method: 'Columns of R are eigenvectors of Q for 2 and 3, so x + 4 = 5 and 4x - yz = 6: x = 1, yz = -2. det(Q-2I) = 0, det(Q-6I) = (-4)(-3) = 12, det(Q-3I) = 0.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Let $r_1,r_2$ be the columns of $R$. $QR=RP$ means $Qr_1=2r_1$ and $Qr_2=3r_2$ with non-zero vectors, so $\det(Q-2I)=\det(Q-3I)=0$ and the characteristic polynomial of $Q$ is $(\lambda-2)(\lambda-3)$.
+
+  Trace: $x+4=5\Rightarrow x=1$. Determinant: $4x-yz=6\Rightarrow yz=-2$. (Then $r_1\propto(y,1)^T$ and $r_2\propto(y,2)^T$, both with non-zero entries, so such an $R$ exists.)
+
+  - (A) $\det(Q-2I)=0$: true.
+  - (B) $\det(Q-6I)=(2-6)(3-6)=12$: true.
+  - (C) $\det(Q-3I)=0\ne15$: false.
+  - (D) $yz=-2$: false.
+original: null
+variant_of: null

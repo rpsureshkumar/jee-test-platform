@@ -1,0 +1,62 @@
+id: adv-2025-p1-mat-02
+subject: Mathematics
+chapter: probability
+topic: independent-events
+type: single
+difficulty: medium
+difficulty_reason: Needs the events read as independent and three conditions turned into equations in $p_1,p_2,p_3$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Three students $S_1, S_2$, and $S_3$ are given a problem to solve. Consider the following events:
+
+  - $U$: At least one of $S_1, S_2$, and $S_3$ can solve the problem,
+  - $V$: $S_1$ can solve the problem, given that neither $S_2$ nor $S_3$ can solve the problem,
+  - $W$: $S_2$ can solve the problem and $S_3$ cannot solve the problem,
+  - $T$: $S_3$ can solve the problem.
+
+  For any event $E$, let $P(E)$ denote the probability of $E$. If
+  $$P(U)=\frac12,\qquad P(V)=\frac1{10},\qquad\text{and}\qquad P(W)=\frac1{12},$$
+  then $P(T)$ is equal to
+media: []
+options:
+- key: A
+  text: $\frac{13}{36}$
+- key: B
+  text: $\frac13$
+- key: C
+  text: $\frac{19}{60}$
+- key: D
+  text: $\frac14$
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: A
+  method: 'Independent solvers: P(V) = p_1 = 1/10; q_1 q_2 q_3 = 1/2 gives q_2 q_3 = 5/9; p_2 q_3 = 1/12, so q_3 = 5/9 + 1/12 = 23/36 and p_3 = 13/36.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Let $p_i$ be the probability that $S_i$ solves the problem, the students working independently.
+  $P(V)=p_1=\frac1{10}$ (independence removes the condition).
+  $P(U)=1-(1-p_1)(1-p_2)(1-p_3)=\frac12$, so $(1-p_2)(1-p_3)=\frac12\cdot\frac{10}{9}=\frac59$.
+  $P(W)=p_2(1-p_3)=\frac1{12}$. Adding, $(1-p_3)=\frac59+\frac1{12}=\frac{23}{36}$, so $P(T)=p_3=\frac{13}{36}$. The answer is (A).
+original: null
+variant_of: null

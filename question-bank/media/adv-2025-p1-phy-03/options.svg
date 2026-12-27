@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="0 0 520 260" font-family="Times New Roman, serif" font-size="13">
+  <title>Four plots of V against t for options A to D; the t axis is marked at pi/omega, 2pi/omega and 3pi/omega</title>
+  <g fill="none" stroke="#000">
+    <path d="M30 60 H250 M270 60 H490 M30 190 H250 M270 190 H490" stroke-dasharray="3 2"/>
+    <path d="M30 10 V115 M270 10 V115 M30 140 V245 M270 140 V245"/>
+    <path d="M30 105 C45 105 50 15 65 15 S85 105 100 105 V60 H170 V105 C185 105 190 15 205 15 S225 105 240 105"/>
+    <path d="M270 60 C300 120 340 120 370 60 S440 0 470 60"/>
+    <path d="M30 190 C40 245 60 145 100 145 S160 245 170 245"/>
+    <path d="M270 190 C285 245 290 135 305 135 S325 245 340 190 H410 C425 245 430 135 445 135 S465 245 480 190"/>
+  </g>
+  <text x="5" y="20">(A)</text><text x="34" y="20" font-style="italic">V</text>
+  <text x="93" y="52">π/ω</text><text x="163" y="52">2π/ω</text><text x="233" y="75">3π/ω</text>
+  <text x="245" y="57" font-style="italic">t</text>
+  <text x="245" y="20">(B)</text><text x="274" y="20" font-style="italic">V</text>
+  <text x="358" y="52">π/ω</text><text x="458" y="75">2π/ω</text><text x="485" y="57" font-style="italic">t</text>
+  <text x="5" y="150">(C)</text><text x="34" y="150" font-style="italic">V</text>
+  <text x="90" y="205">π/ω</text><text x="160" y="205">2π/ω</text><text x="245" y="187" font-style="italic">t</text>
+  <text x="245" y="150">(D)</text><text x="274" y="150" font-style="italic">V</text>
+  <text x="330" y="205">π/ω</text><text x="400" y="205">2π/ω</text><text x="470" y="150">3π/ω</text><text x="490" y="187" font-style="italic">t</text>
+  <text x="20" y="64">0</text><text x="260" y="64">0</text><text x="20" y="194">0</text><text x="260" y="194">0</text>
+</svg>

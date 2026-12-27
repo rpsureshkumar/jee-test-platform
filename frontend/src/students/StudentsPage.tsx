@@ -112,6 +112,7 @@ export function StudentsPage() {
           { header: "Consent", cell: (s) => <ConsentBadge student={s} /> },
           {
             header: "Actions",
+            actions: true,
             cell: (s) => (
               <div className="row-actions">
                 {s.consentStatus !== "GIVEN" && (

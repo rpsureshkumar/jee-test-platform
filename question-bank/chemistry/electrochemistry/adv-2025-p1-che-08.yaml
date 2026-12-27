@@ -1,0 +1,46 @@
+id: adv-2025-p1-che-08
+subject: Chemistry
+chapter: electrochemistry
+topic: faradays-laws
+type: numerical
+difficulty: easy
+difficulty_reason: One application of $Q=nF$ with $n=3$ electrons per $\mathrm{Cr^{3+}}$ and a minutes-to-seconds conversion.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 8
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  In an electrochemical cell, dichromate ions in aqueous acidic medium are reduced to $\mathrm{Cr^{3+}}$. The current (in amperes) that flows through the cell for $48.25$ minutes to produce $1$ mole of $\mathrm{Cr^{3+}}$ is ______.
+
+  **Use:** $1$ Faraday $=96500$ C mol$^{-1}$
+media: []
+options: []
+answer:
+  key_text: '100'
+  status: ok
+  accepted:
+  - 100
+  range: null
+  integer: true
+checked_by:
+  answer: '100'
+  method: '3 F per mol Cr3+ = 289500 C over 2895 s.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  $\mathrm{Cr_2O_7^{2-}+14H^++6e^-\to2Cr^{3+}+7H_2O}$: 3 electrons per $\mathrm{Cr^{3+}}$ (Cr goes from $+6$ to $+3$).
+  Charge for 1 mol $\mathrm{Cr^{3+}}$: $3\times96500=289500$ C. Time: $48.25\times60=2895$ s.
+  $I=\frac{289500}{2895}=100$ A.
+original: null
+variant_of: null

@@ -1,0 +1,56 @@
+id: adv-2025-p1-che-06
+subject: Chemistry
+chapter: d-and-f-block-elements
+topic: lanthanoids
+type: multiple
+difficulty: medium
+difficulty_reason: Needs the ground-state configurations of La, Ce, Yb and Lu and their ions, including the less common $+2$ and $+4$ states.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 25
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  The pair(s) of diamagnetic ions is(are)
+media: []
+options:
+- key: A
+  text: $\mathrm{La^{3+}}$, $\mathrm{Ce^{4+}}$
+- key: B
+  text: $\mathrm{Yb^{2+}}$, $\mathrm{Lu^{3+}}$
+- key: C
+  text: $\mathrm{La^{2+}}$, $\mathrm{Ce^{3+}}$
+- key: D
+  text: $\mathrm{Yb^{3+}}$, $\mathrm{Lu^{2+}}$
+answer:
+  key_text: A, B
+  status: ok
+  accepted:
+  - - A
+    - B
+  range: null
+  integer: false
+checked_by:
+  answer: A, B
+  method: 'La3+ and Ce4+ are f0; Yb2+ and Lu3+ are f14; the other ions have one unpaired electron or f13.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  La $[\mathrm{Xe}]5d^16s^2$, Ce $[\mathrm{Xe}]4f^15d^16s^2$, Yb $[\mathrm{Xe}]4f^{14}6s^2$, Lu $[\mathrm{Xe}]4f^{14}5d^16s^2$.
+  (A) $\mathrm{La^{3+}}$ $4f^0$ and $\mathrm{Ce^{4+}}$ $4f^0$: both diamagnetic.
+  (B) $\mathrm{Yb^{2+}}$ $4f^{14}$ and $\mathrm{Lu^{3+}}$ $4f^{14}$: both diamagnetic.
+  (C) $\mathrm{La^{2+}}$ has one unpaired electron and $\mathrm{Ce^{3+}}$ is $4f^1$: paramagnetic.
+  (D) $\mathrm{Yb^{3+}}$ is $4f^{13}$ and $\mathrm{Lu^{2+}}$ has one electron beyond $4f^{14}$: paramagnetic.
+  The answer is (A), (B).
+original: null
+variant_of: null

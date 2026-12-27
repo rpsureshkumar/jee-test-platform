@@ -1,0 +1,54 @@
+id: adv-2025-p1-phy-02
+subject: Physics
+chapter: work-energy-and-power
+topic: collisions
+type: single
+difficulty: medium
+difficulty_reason: Needs the known result $\sin\theta_{max}=m_2/m_1$ for an elastic collision of a heavier particle with a lighter one at rest, or a short derivation in the centre-of-mass frame.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 11
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  In a scattering experiment, a particle of mass $2m$ collides with another particle of mass $m$, which is initially at rest. Assuming the collision to be perfectly elastic, the maximum angular deviation $\theta$ of the heavier particle, as shown in the figure, in radians is:
+media:
+- file: media/adv-2025-p1-phy-02/setup.svg
+  alt: Particle 2m moves to the right towards particle m at rest. After the collision 2m moves up and to the right at angle theta to the original line, and m moves down and to the right.
+options:
+- key: A
+  text: $\pi$
+- key: B
+  text: $\tan^{-1}\left(\frac12\right)$
+- key: C
+  text: $\frac{\pi}{3}$
+- key: D
+  text: $\frac{\pi}{6}$
+answer:
+  key_text: D
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by:
+  answer: D
+  method: 'Elastic collision of a heavier particle with a lighter one at rest: sin theta_max = m_2/m_1 = 1/2.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Let $2m$ arrive with speed $u$. The centre of mass moves with $V=\frac{2m\,u}{3m}=\frac{2u}3$. In the centre-of-mass frame the heavier particle has speed $u-V=\frac u3$ before and, the collision being elastic, also $\frac u3$ after, in any direction.
+  In the lab frame its velocity is $\vec V+\vec w$ with $|\vec V|=\frac{2u}3$ and $|\vec w|=\frac u3$. The angle with $\vec V$ is largest when $\vec w$ is perpendicular to the final velocity, giving $\sin\theta_{max}=\frac{u/3}{2u/3}=\frac12$.
+  $\theta_{max}=\frac\pi6$. The answer is (D).
+original: null
+variant_of: null

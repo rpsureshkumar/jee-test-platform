@@ -1,0 +1,50 @@
+id: adv-2025-p2-phy-05
+subject: Physics
+chapter: electrostatics
+topic: conductors-and-induced-charges
+type: multiple
+difficulty: medium
+difficulty_reason: Needs the potential at the centre of a conducting sphere at each stage, and care with the direction of charge flow.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 10
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  A positive point charge of $10^{-8}$ C is kept at a distance of 20 cm from the center of a neutral conducting sphere of radius 10 cm. The sphere is then grounded and the charge on the sphere is measured. The grounding is then removed and subsequently the point charge is moved by a distance of 10 cm further away from the center of the sphere along the radial direction. Taking $\frac{1}{4\pi\epsilon_0}=9\times10^9\ \text{N m}^2/\text{C}^2$ (where $\epsilon_0$ is the permittivity of free space), which of the following statements is/are correct:
+media: []
+options:
+- {key: A, text: 'Before the grounding, the electrostatic potential of the sphere is 450 V.'}
+- {key: B, text: 'Charge flowing from the sphere to the ground because of grounding is $5\times10^{-9}$ C.'}
+- {key: C, text: 'After the grounding is removed, the charge on the sphere is $-5\times10^{-9}$ C.'}
+- {key: D, text: 'The final electrostatic potential of the sphere is 300 V.'}
+answer:
+  key_text: A, B, C
+  status: ok
+  accepted: [[A, B, C]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A), (B), (C)'
+  method: 'Potential at the centre: neutral sphere kq/d = 450 V; grounded, kQs/0.1 + kq/0.2 = 0 gives Qs = -5e-9 C; finally 9e9(-5e-9/0.1 + 1e-8/0.3) = -150 V.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  The potential of the conductor equals the potential at its centre, where the surface charge $Q_s$ contributes $kQ_s/R$.
+
+  - (A) Neutral sphere: $V=\frac{kq}{d}=\frac{9\times10^9\times10^{-8}}{0.2}=450$ V. True.
+  - Grounded: $\frac{kQ_s}{0.1}+\frac{kq}{0.2}=0\Rightarrow Q_s=-5\times10^{-9}$ C. The sphere goes from 0 to $-5\times10^{-9}$ C, i.e. $5\times10^{-9}$ C of positive charge passes from the sphere to the ground. (B) true.
+  - (C) The isolated sphere keeps $-5\times10^{-9}$ C. True.
+  - (D) With the charge at 0.3 m: $V=9\times10^9\left(\frac{-5\times10^{-9}}{0.1}+\frac{10^{-8}}{0.3}\right)=-150$ V. False.
+original: null
+variant_of: null

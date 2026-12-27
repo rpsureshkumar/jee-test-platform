@@ -1,0 +1,49 @@
+id: adv-2025-p2-che-02
+subject: Chemistry
+chapter: p-block-elements
+topic: interhalogen-compounds
+type: single
+difficulty: easy
+difficulty_reason: The central halogen keeps its oxidation state on hydrolysis, so the answer is read off the formula.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 1
+  question_number: 2
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 16
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  The complete hydrolysis of $\ce{ICl}$, $\ce{ClF3}$ and $\ce{BrF5}$, respectively, gives
+media: []
+options:
+- {key: A, text: '$\ce{IO-}$, $\ce{ClO2-}$ and $\ce{BrO3-}$'}
+- {key: B, text: '$\ce{IO3-}$, $\ce{ClO2-}$ and $\ce{BrO3-}$'}
+- {key: C, text: '$\ce{IO-}$, $\ce{ClO-}$ and $\ce{BrO2-}$'}
+- {key: D, text: '$\ce{IO3-}$, $\ce{ClO4-}$ and $\ce{BrO2-}$'}
+answer:
+  key_text: A
+  status: ok
+  accepted: [[A]]
+  range: null
+  integer: false
+checked_by:
+  answer: '(A)'
+  method: 'Hydrolysis keeps the oxidation state of the central halogen: I(+1) to IO-, Cl(+3) to ClO2-, Br(+5) to BrO3-.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  Hydrolysis is not a redox change: the less electronegative halogen keeps its oxidation state and ends up in an oxoanion, and the more electronegative one becomes halide.
+
+  - $\ce{ICl}$: I is $+1$, giving $\ce{IO-}$ (from $\ce{HOI}$).
+  - $\ce{ClF3}$: Cl is $+3$, giving $\ce{ClO2-}$.
+  - $\ce{BrF5}$: Br is $+5$, giving $\ce{BrO3-}$.
+original: null
+variant_of: null

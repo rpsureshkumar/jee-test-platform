@@ -1,0 +1,50 @@
+id: adv-2025-p2-mat-15
+subject: Mathematics
+chapter: trigonometric-functions
+topic: trigonometric-series
+type: numerical
+difficulty: medium
+difficulty_reason: The terms alternate rather than telescope; pairing cot(180° - k) = -cot k is the key step.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 2
+  section: 3
+  question_number: 15
+  file: sources/jee-advanced/2025/2025_2_English.pdf
+  page: 6
+  answer_key_file: sources/jee-advanced/2025/2025_2_English.pdf
+paragraph: null
+stem: |
+  Let
+  $$\alpha=\frac{1}{\sin60^\circ\sin61^\circ}+\frac{1}{\sin62^\circ\sin63^\circ}+\cdots+\frac{1}{\sin118^\circ\sin119^\circ}.$$
+  Then the value of
+  $$\left(\frac{\operatorname{cosec}1^\circ}{\alpha}\right)^2$$
+  is ______.
+media: []
+answer:
+  key_text: '3'
+  status: ok
+  accepted: [3]
+  range: null
+  integer: false
+checked_by:
+  answer: '3'
+  method: 'Each term is (cot a - cot(a+1))/sin 1; the cotangents cancel in pairs k, 180 - k, leaving cot 60. alpha = 1/(sqrt3 sin 1).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-26
+solution: |
+  $\dfrac{1}{\sin a\sin(a+1^\circ)}=\dfrac{\sin\left((a+1^\circ)-a\right)}{\sin1^\circ\sin a\sin(a+1^\circ)}=\dfrac{\cot a-\cot(a+1^\circ)}{\sin1^\circ}$.
+
+  So $\alpha\sin1^\circ=\cot60^\circ-\cot61^\circ+\cot62^\circ-\cot63^\circ+\cdots+\cot118^\circ-\cot119^\circ$.
+
+  For $61^\circ\le k\le119^\circ$, $k$ and $180^\circ-k$ have the same parity, so they carry the same sign, and $\cot k+\cot(180^\circ-k)=0$. All terms cancel except $\cot60^\circ$ and $\cot90^\circ=0$.
+
+  $\alpha\sin1^\circ=\frac{1}{\sqrt3}$, so $\left(\frac{\operatorname{cosec}1^\circ}{\alpha}\right)^2=(\sqrt3)^2=3$.
+original: null
+variant_of: null

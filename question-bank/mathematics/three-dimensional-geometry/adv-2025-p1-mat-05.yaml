@@ -1,0 +1,62 @@
+id: adv-2025-p1-mat-05
+subject: Mathematics
+chapter: three-dimensional-geometry
+topic: lines-and-planes
+type: multiple
+difficulty: medium
+difficulty_reason: Routine line-plane intersection and foot of perpendicular, then noticing $\angle PRQ=90^\circ$ for the area and angle.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 5
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 3
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Let $L_1$ be the line of intersection of the planes given by the equations
+  $$2x+3y+z=4\quad\text{and}\quad x+2y+z=5.$$
+  Let $L_2$ be the line passing through the point $P(2,-1,3)$ and parallel to $L_1$. Let $M$ denote the plane given by the equation
+  $$2x+y-2z=6.$$
+  Suppose that the line $L_2$ meets the plane $M$ at the point $Q$. Let $R$ be the foot of the perpendicular drawn from $P$ to the plane $M$.
+
+  Then which of the following statements is (are) TRUE?
+media: []
+options:
+- key: A
+  text: The length of the line segment $PQ$ is $9\sqrt3$
+- key: B
+  text: The length of the line segment $QR$ is $15$
+- key: C
+  text: The area of $\Delta PQR$ is $\frac32\sqrt{234}$
+- key: D
+  text: The acute angle between the line segments $PQ$ and $PR$ is $\cos^{-1}\left(\frac{1}{2\sqrt3}\right)$
+answer:
+  key_text: A, C
+  status: ok
+  accepted:
+  - - A
+    - C
+  range: null
+  integer: false
+checked_by:
+  answer: A, C
+  method: 'Direction (1,-1,1); Q = (-7,8,-6), PQ = 9 sqrt3; R = (4,0,1), PR = 3, QR = sqrt234; right angle at R gives area (3/2) sqrt234; cos QPR = 1/(3 sqrt3).'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Direction of $L_1$: $(2,3,1)\times(1,2,1)=(1,-1,1)$. $L_2$: $(2+t,\,-1-t,\,3+t)$.
+  In $M$: $2(2+t)+(-1-t)-2(3+t)=6\Rightarrow -3-t=6\Rightarrow t=-9$, so $Q=(-7,8,-6)$ and $PQ=9\sqrt3$. (A) true.
+  For $P$, $2x+y-2z-6=-9$, so $R=P+\frac{9}{9}(2,1,-2)=(4,0,1)$ and $PR=3$.
+  $\vec{RQ}=(-11,8,-7)$, $QR=\sqrt{234}\ne15$. (B) false.
+  $PR\perp M$ and $QR$ lies in $M$, so the right angle is at $R$: area $=\frac12\cdot3\cdot\sqrt{234}=\frac32\sqrt{234}$. (C) true.
+  $\cos\angle QPR=\frac{PR}{PQ}=\frac{3}{9\sqrt3}=\frac1{3\sqrt3}$. (D) false. The answer is (A), (C).
+original: null
+variant_of: null

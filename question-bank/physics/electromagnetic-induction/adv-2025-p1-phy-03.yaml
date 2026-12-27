@@ -1,0 +1,57 @@
+id: adv-2025-p1-phy-03
+subject: Physics
+chapter: electromagnetic-induction
+topic: faraday-law
+type: single
+difficulty: hard
+difficulty_reason: The flux has two time-varying factors, $\cos\omega t$ from the field and $\sin\omega t$ from the projected area, and is zero for half of each turn when the loop is in $y<0$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 3
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 12
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  A conducting square loop initially lies in the $XZ$ plane with its lower edge hinged along the $X$-axis. Only in the region $y\ge0$, there is a time dependent magnetic field pointing along the $Z$-direction, $\vec B(t)=B_0(\cos\omega t)\hat k$, where $B_0$ is a constant. The magnetic field is zero everywhere else. At time $t=0$, the loop starts rotating with constant angular speed $\omega$ about the $X$ axis in the clockwise direction as viewed from the $+X$ axis (as shown in the figure). Ignoring self-inductance of the loop and gravity, which of the following plots correctly represents the induced e.m.f. ($V$) in the loop as a function of time:
+media:
+- file: media/adv-2025-p1-phy-03/setup.svg
+  alt: Axes X, Y, Z. A square loop hinged on the X axis is tilted from the XZ plane towards +Y by angle omega t. An arrow marks B(t) along Z in the region y at least 0.
+- file: media/adv-2025-p1-phy-03/options.svg
+  alt: Four plots of V against t. (A) From 0 to pi/omega, V starts at a minimum, rises to a maximum at pi/(2 omega) and returns to a minimum at pi/omega; V is zero from pi/omega to 2pi/omega; the same shape repeats from 2pi/omega to 3pi/omega. (B) One sine-like cycle from 0 to 2pi/omega, starting at zero and going negative first. (C) A single positive hump from 0 to 2pi/omega. (D) A sine-like cycle from 0 to pi/omega starting at zero, zero from pi/omega to 2pi/omega, then a sine-like cycle again.
+options:
+- key: A
+  text: Plot (A)
+- key: B
+  text: Plot (B)
+- key: C
+  text: Plot (C)
+- key: D
+  text: Plot (D)
+answer:
+  key_text: A
+  status: ok
+  accepted:
+  - - A
+  range: null
+  integer: false
+checked_by:
+  answer: A
+  method: 'Flux (B_0 a^2/2) sin 2wt while the loop is in y >= 0 (first half turn), zero otherwise; V = -B_0 a^2 w cos 2wt starts at a minimum. Checked the plots on page 12 of the paper.'
+  minutes: 6
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Let the side be $a$. After turning through $\omega t$ the loop's normal makes angle $\frac\pi2-\omega t$ with $\hat k$, so its projected area on the $XY$ plane is $a^2\sin\omega t$. For $0<\omega t<\pi$ the loop lies in $y\ge0$; for $\pi<\omega t<2\pi$ it lies in $y<0$, where $B=0$.
+  For $0<t<\frac\pi\omega$: $\Phi=B_0a^2\cos\omega t\sin\omega t=\tfrac12B_0a^2\sin2\omega t$, so $V=-\frac{d\Phi}{dt}=-B_0a^2\omega\cos2\omega t$: a minimum at $t=0$, a maximum at $t=\frac\pi{2\omega}$, a minimum again at $t=\frac\pi\omega$.
+  For $\frac\pi\omega<t<\frac{2\pi}\omega$: $\Phi=0$ and $V=0$. The pattern then repeats.
+  Only plot (A) has this shape. The answer is (A).
+original: null
+variant_of: null

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="230" viewBox="0 0 300 230" font-family="Times New Roman, serif" font-size="15">
+  <title>Glass sphere of radius R and index root 3 with an air cavity of radius R/2 touching it at the bottom point O; source S inside the glass sends a ray to the sphere surface at incidence theta</title>
+  <circle cx="150" cy="110" r="90" fill="#bbb"/>
+  <circle cx="150" cy="155" r="45" fill="#fff"/>
+  <circle cx="150" cy="110" r="2.5"/>
+  <g stroke="#000" fill="none">
+    <path d="M150 110 L184 27" stroke-dasharray="4 3"/>
+    <path d="M150 155 L172 177" stroke-dasharray="3 3"/>
+    <path d="M114 46 L118 30 M114 36 L118 30 L121 37"/>
+    <path d="M118 30 L132 46" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="108" y="48" width="7" height="12" transform="rotate(15 111 54)"/>
+  <text x="96" y="62" font-style="italic">S</text>
+  <text x="121" y="50" font-style="italic">θ</text>
+  <text x="171" y="62" font-style="italic">R</text>
+  <text x="190" y="104" font-style="italic">n = √3</text>
+  <text x="20" y="115" font-size="18">air</text>
+  <text x="134" y="150" font-size="18">air</text>
+  <text x="176" y="172" font-style="italic" font-size="13">R/2</text>
+  <text x="145" y="222">O</text>
+</svg>

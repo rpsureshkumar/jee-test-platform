@@ -99,6 +99,26 @@ for (const size of sizes) {
       await expect(page.getByText("Waiting for your parent's consent")).toBeVisible();
       await page.screenshot({ path: `../.screenshots/student-home-${size.suffix}.png`, fullPage: true });
     });
+
+    test(`tests page ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      const papers = [2024, 2023, 2022].flatMap((year, i) =>
+        ["MAIN", "ADVANCED"].map((exam, j) => ({
+          id: i * 2 + j + 1, kind: "FULL_PAPER", examPattern: exam,
+          title: `JEE ${exam === "MAIN" ? "Main" : "Advanced"} ${year} Paper 1`,
+          durationMinutes: 180, questionCount: exam === "MAIN" ? 75 : 54, totalMarks: exam === "MAIN" ? 300 : 180,
+        })));
+      await page.route("**/api/tests?kind=FULL_PAPER", (route) => route.fulfill({ json: papers }));
+      await page.route("**/api/tests/chapter", (route) =>
+        route.fulfill({ status: 422, json: { code: "NOT_ENOUGH_QUESTIONS", message: "Only 6 questions are available for these chapters" } }));
+      await page.goto("/#/student/tests");
+      await expect(page.getByText("JEE Main 2024 Paper 1")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/tests-${size.suffix}.png`, fullPage: true });
+      await page.getByRole("checkbox", { name: "Kinematics" }).check();
+      await page.getByRole("button", { name: "Create test" }).click();
+      await expect(page.getByText("Only 6 questions are available for these chapters")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/tests-error-${size.suffix}.png`, fullPage: true });
+    });
   });
 }
 
@@ -203,4 +223,92 @@ test("students temporary password", async ({ page }) => {
   await page.getByRole("button", { name: "Add student" }).last().click();
   await expect(page.getByText("Temp-Pass-123")).toBeVisible();
   await page.screenshot({ path: "../.screenshots/students-password-mobile.png" });
+});
+
+const subjects = ["Physics", "Chemistry", "Mathematics"];
+const questionRows = Array.from({ length: 20 }, (_, i) => ({
+  id: i + 1,
+  questionId: `adv-2024-p1-${subjects[i % 3].slice(0, 3).toLowerCase()}-${String(i + 1).padStart(2, "0")}`,
+  exam: "JEE Advanced",
+  year: 2024,
+  subject: subjects[i % 3],
+  chapter: ["ray-optics", "phenols", "calculus"][i % 3],
+  topic: "topic",
+  difficulty: (["easy", "medium", "hard"] as const)[i % 3],
+  type: (["single", "multiple", "numerical"] as const)[i % 3],
+  status: "approved",
+  stem: "A particle of mass $m$ moves along a line with velocity $v$ and the ratio $\\frac{a}{b}$ is measured at each step of the experiment",
+}));
+const questionPage = {
+  questions: questionRows, page: 1, pageSize: 20, total: 46,
+  chapterCounts: [
+    { subject: "Physics", chapter: "ray-optics", count: 16 },
+    { subject: "Chemistry", chapter: "phenols", count: 15 },
+    { subject: "Mathematics", chapter: "calculus", count: 15 },
+  ],
+};
+const questionDetail = {
+  ...questionRows[0], paper: 1, number: 7,
+  stem: "A ray enters a prism as shown. Find $\\frac{\\sin i}{\\sin r}$ for the list shown, given $$n = \\sqrt{2}$$ and $\\ce{H2SO4}$.",
+  options: [{ key: "A", text: "$\\sqrt{2}$" }, { key: "B", text: "$\\frac{3}{2}$" }, { key: "C", text: "2" }, { key: "D", text: "1" }],
+  answer: { accepted: [["B"]], range: null, integer: false, keyText: "(B)" },
+  solution: "By Snell's law, $n=\\frac{\\sin i}{\\sin r}$, so the answer is (B).",
+  media: [{ url: "/question-media/prism.svg", altText: "Ray passing through a prism" }],
+};
+const importSummary = {
+  imported: 3, unchanged: 40, skipped: 1, failed: 2,
+  skippedFiles: [{ file: "physics/old.yaml", reason: "draft status" }],
+  failures: [
+    { file: "physics/ray-optics/adv-2024-p1-phy-07.yaml", reason: "chapter foo is not in the chapter list for Physics" },
+    { file: "maths/calculus/adv-2024-p1-mat-08.yaml", reason: "answer does not match type single" },
+  ],
+};
+
+async function openQuestions(page: Page, list: unknown) {
+  await page.route("**/question-media/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#eef"/><polygon points="110,150 160,30 210,150" fill="none" stroke="#223" stroke-width="3"/><line x1="20" y1="90" x2="135" y2="90" stroke="#c33" stroke-width="3"/></svg>',
+    }),
+  );
+  await page.route("**/api/**", (route) => {
+    const { pathname } = new URL(route.request().url());
+    const method = route.request().method();
+    if (pathname === "/api/auth/me") return route.fulfill({ json: person("ADMIN") });
+    if (pathname === "/api/admin/questions" && method === "GET") return route.fulfill({ json: list });
+    if (pathname === "/api/admin/questions/1") return route.fulfill({ json: questionDetail });
+    if (pathname === "/api/admin/questions/import") return route.fulfill({ json: importSummary });
+    return route.fulfill({ status: 404, json: { message: "No fixture for " + pathname } });
+  });
+  await page.goto("/#/admin/questions");
+}
+
+for (const size of sizes) {
+  test(`questions ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await openQuestions(page, questionPage);
+    await expect(page.getByText(questionRows[0].questionId).first()).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/questions-${size.suffix}.png`, fullPage: true });
+    const noScroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(noScroll).toBe(true);
+    const eye = await page.getByRole("button", { name: `Preview ${questionRows[0].questionId}` }).boundingBox();
+    expect(eye!.x + eye!.width).toBeLessThanOrEqual(size.width);
+    const tops = await page.locator(".filter-grid > *").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    if (size.width >= 1024) expect(new Set(tops).size).toBe(1);
+    await page.getByRole("button", { name: `Preview ${questionRows[0].questionId}` }).click();
+    const preview = page.getByRole("article", { name: `Question ${questionRows[0].questionId}` });
+    await expect(preview.locator(".katex").first()).toBeVisible();
+    await expect(preview.getByRole("img", { name: "Ray passing through a prism" })).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/questions-preview-${size.suffix}.png`, fullPage: true });
+    await page.getByRole("button", { name: "Import questions" }).click();
+    await expect(page.getByRole("dialog", { name: "Import finished" })).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/questions-import-${size.suffix}.png` });
+  });
+}
+
+test("questions empty", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openQuestions(page, { ...questionPage, questions: [], total: 0, chapterCounts: [] });
+  await expect(page.getByText("No questions found")).toBeVisible();
+  await page.screenshot({ path: "../.screenshots/questions-empty-desktop.png", fullPage: true });
 });
