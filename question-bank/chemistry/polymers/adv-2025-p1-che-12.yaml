@@ -1,0 +1,45 @@
+id: adv-2025-p1-che-12
+subject: Chemistry
+chapter: polymers
+topic: condensation-polymers
+type: numerical
+difficulty: easy
+difficulty_reason: Pick the amine monomer of Nylon 6,6 from the carbylamine clue, then note it has two nitrogen atoms per molecule.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  The monomer (**X**) involved in the synthesis of Nylon 6,6 gives positive carbylamine test. If $10$ moles of **X** are analyzed using Dumas method, the amount (in grams) of nitrogen gas evolved is ______.
+
+  **Use:** Atomic mass of N (in amu) $=14$
+media: []
+options: []
+answer:
+  key_text: '280'
+  status: ok
+  accepted:
+  - 280
+  range: null
+  integer: true
+checked_by:
+  answer: '280'
+  method: 'X is hexamethylenediamine (2 N); 10 mol gives 10 mol N2 = 280 g.'
+  minutes: 1
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Nylon 6,6 is made from adipic acid and hexamethylenediamine. Only the primary amine gives the carbylamine test, so **X** is $\mathrm{H_2N(CH_2)_6NH_2}$, with 2 N atoms per molecule.
+  Dumas method converts all the nitrogen to $\mathrm{N_2}$: 10 mol **X** gives 10 mol $\mathrm{N_2}$ $=10\times28=280$ g.
+original: null
+variant_of: null

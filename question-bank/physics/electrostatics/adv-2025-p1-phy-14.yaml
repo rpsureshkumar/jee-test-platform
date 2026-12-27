@@ -1,0 +1,72 @@
+id: adv-2025-p1-phy-14
+subject: Physics
+chapter: electrostatics
+topic: field-of-dipole
+type: single
+difficulty: medium
+difficulty_reason: Each case needs the right axial ($\frac{2kp}{r^3}$ along $\vec p$) or equatorial ($\frac{kp}{r^3}$ against $\vec p$) field and a vector sum.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 14
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 20
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  List-I shows four configurations, each consisting of a pair of ideal electric dipoles. Each dipole has a dipole moment of magnitude $p$, oriented as marked by arrows in the figures. In all the configurations the dipoles are fixed such that they are at a distance $2r$ apart along the $x$ direction. The midpoint of the line joining the two dipoles is $X$. The possible resultant electric fields $\vec E$ at $X$ are given in List-II.
+
+  Choose the option that describes the correct match between the entries in **List-I** to those in **List-II**.
+
+  **List-I** (configurations in the figure)
+  - (P) both dipoles along $+\hat j$
+  - (Q) left dipole along $+\hat j$, right dipole along $-\hat j$
+  - (R) left dipole along $+\hat j$, right dipole along $+\hat i$
+  - (S) both dipoles along $+\hat i$
+
+  **List-II**
+  - (1) $\vec E=0$
+  - (2) $\vec E=-\dfrac{p}{2\pi\epsilon_0r^3}\hat j$
+  - (3) $\vec E=-\dfrac{p}{4\pi\epsilon_0r^3}(\hat i-\hat j)$
+  - (4) $\vec E=\dfrac{p}{4\pi\epsilon_0r^3}(2\hat i-\hat j)$
+  - (5) $\vec E=\dfrac{p}{\pi\epsilon_0r^3}\hat i$
+media:
+- file: media/adv-2025-p1-phy-14/configurations.svg
+  alt: Four rows, each with two dipoles 2r apart on a horizontal line and the midpoint X between them; unit vectors i to the right and j up. (P) both arrows point up. (Q) left arrow up, right arrow down. (R) left arrow up, right arrow to the right. (S) both arrows to the right.
+options:
+- key: A
+  text: P $\to$ 3, Q $\to$ 1, R $\to$ 2, S $\to$ 4
+- key: B
+  text: P $\to$ 4, Q $\to$ 5, R $\to$ 3, S $\to$ 1
+- key: C
+  text: P $\to$ 2, Q $\to$ 1, R $\to$ 4, S $\to$ 5
+- key: D
+  text: P $\to$ 2, Q $\to$ 1, R $\to$ 3, S $\to$ 5
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: C
+  method: 'Axial field 2kp/r^3 along p, equatorial kp/r^3 against p, summed for each pair.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Let $k=\frac1{4\pi\epsilon_0}$; $X$ is at distance $r$ from each dipole. On a dipole's axis the field is $\frac{2kp}{r^3}$ along $\vec p$; on its equatorial line it is $\frac{kp}{r^3}$ opposite to $\vec p$.
+  (P) $X$ is on the equatorial line of both: $\vec E=-\frac{2kp}{r^3}\hat j=-\frac p{2\pi\epsilon_0r^3}\hat j$ (2).
+  (Q) The two equatorial fields are equal and opposite: $\vec E=0$ (1).
+  (R) Left: $-\frac{kp}{r^3}\hat j$; right (axial): $+\frac{2kp}{r^3}\hat i$. $\vec E=\frac p{4\pi\epsilon_0r^3}(2\hat i-\hat j)$ (4).
+  (S) Both axial: $\vec E=\frac{4kp}{r^3}\hat i=\frac p{\pi\epsilon_0r^3}\hat i$ (5).
+  The answer is (C).
+original: null
+variant_of: null

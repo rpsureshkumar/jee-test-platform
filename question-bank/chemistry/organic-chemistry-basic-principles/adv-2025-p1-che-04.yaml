@@ -1,0 +1,56 @@
+id: adv-2025-p1-che-04
+subject: Chemistry
+chapter: organic-chemistry-basic-principles
+topic: acidity-and-basicity
+type: single
+difficulty: hard
+difficulty_reason: Each conjugate base has to be followed through resonance to see which one alone can put the charge into a fully conjugated five-membered ring and become an aromatic cyclopentadienyl anion.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 4
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 24
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Consider the depicted hydrogen (**H**) in the hydrocarbons given below. The most acidic hydrogen (**H**) is
+media:
+- file: media/adv-2025-p1-che-04/options.svg
+  alt: (A) 5-methylenecyclopenta-1,3-diene (fulvene) with an isopropyl group on the ring carbon two positions from the methylene carbon; H marked on the isopropyl CH. (B) A cyclopentadiene ring with a methyl group, carrying an exocyclic C=C to a carbon that bears two methyl groups; H marked on one of these methyl groups. (C) Fulvene with an isopropyl group on the ring carbon next to the methylene carbon; H marked on the isopropyl CH. (D) A five-membered ring with one ring CH2, one ring C=C, an exocyclic methylene and a second exocyclic C=C to a carbon bearing two methyl groups; H marked on one of these methyl groups.
+options:
+- key: A
+  text: Structure (A)
+- key: B
+  text: Structure (B)
+- key: C
+  text: Structure (C)
+- key: D
+  text: Structure (D)
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: B
+  method: 'Only in (B) does removing the marked H let the charge move into a ring that already has two C=C bonds, giving an aromatic cyclopentadienyl anion. Structures checked on page 24 of the paper.'
+  minutes: 5
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  The most acidic H gives the most stable carbanion.
+  (B) The H is on a methyl group of the exocyclic isopropylidene carbon of a fulvene. After it is removed, the lone pair pushes the exocyclic $\pi$ bond into the ring: $\mathrm{^-CH_2{-}C(CH_3){=}C_{ring}\longleftrightarrow CH_2{=}C(CH_3){-}\overset{-}{C}_{ring}}$. The ring now has two C=C bonds and a carbanion, i.e. an aromatic cyclopentadienyl anion with 6 $\pi$ electrons.
+  (A) and (C) The anion on the isopropyl carbon can only form a second exocyclic double bond; the ring keeps its exocyclic $\mathrm{=CH_2}$ and cannot become aromatic.
+  (D) The H is again on a methyl of an isopropylidene group, but the ring has an $sp^3$ $\mathrm{CH_2}$ and keeps its exocyclic $\mathrm{=CH_2}$, so moving the charge into the ring does not give a cyclopentadienyl anion.
+  Only (B) gains aromatic stabilisation. The answer is (B).
+original: null
+variant_of: null

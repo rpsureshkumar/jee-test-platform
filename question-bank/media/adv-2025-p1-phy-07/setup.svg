@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="110" viewBox="0 0 420 110" font-family="Times New Roman, serif" font-size="15" font-style="italic">
+  <title>Strings S1, S2 and S3 of linear densities mu, 4 mu and 16 mu joined at P and Q, from the generator at O to a wall</title>
+  <g stroke="#000" fill="none">
+    <path d="M20 70 V30 M20 70 H55"/>
+    <path d="M16 34 L20 26 L24 34 M51 66 L59 70 L51 74"/>
+    <path d="M100 48 L112 48 L100 72 L112 72 Z"/>
+    <rect x="370" y="20" width="18" height="80" fill="#ddd"/>
+  </g>
+  <line x1="106" y1="60" x2="200" y2="60" stroke="#aaa" stroke-width="3"/>
+  <line x1="200" y1="60" x2="290" y2="60" stroke="#666" stroke-width="4"/>
+  <line x1="290" y1="60" x2="370" y2="60" stroke="#000" stroke-width="5"/>
+  <circle cx="200" cy="60" r="3"/><circle cx="290" cy="60" r="3"/>
+  <text x="12" y="22">Y</text><text x="62" y="75">X</text>
+  <text x="100" y="92" font-style="normal">O</text>
+  <text x="145" y="40">S₁</text><text x="235" y="40">S₂</text><text x="322" y="40">S₃</text>
+  <text x="148" y="85">μ</text><text x="195" y="85">P</text><text x="232" y="85">4μ</text>
+  <text x="285" y="85">Q</text><text x="318" y="85">16μ</text>
+</svg>

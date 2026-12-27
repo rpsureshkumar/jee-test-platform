@@ -1,0 +1,56 @@
+id: adv-2025-p1-mat-01
+subject: Mathematics
+chapter: functions
+topic: equations-and-roots
+type: single
+difficulty: medium
+difficulty_reason: The key step is seeing that $f-g$ has no real root only if its degree is even, which forces $a_3=b_3$.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 1
+  question_number: 1
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 1
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Let $\mathbb{R}$ denote the set of all real numbers. Let $a_i, b_i \in \mathbb{R}$ for $i \in \{1,2,3\}$. Define the functions $f:\mathbb{R}\to\mathbb{R}$, $g:\mathbb{R}\to\mathbb{R}$, and $h:\mathbb{R}\to\mathbb{R}$ by
+  $$f(x)=a_1+10x+a_2x^2+a_3x^3+x^4,$$
+  $$g(x)=b_1+3x+b_2x^2+b_3x^3+x^4,$$
+  $$h(x)=f(x+1)-g(x+2).$$
+  If $f(x)\ne g(x)$ for every $x\in\mathbb{R}$, then the coefficient of $x^3$ in $h(x)$ is
+media: []
+options:
+- key: A
+  text: $8$
+- key: B
+  text: $2$
+- key: C
+  text: $-4$
+- key: D
+  text: $-6$
+answer:
+  key_text: C
+  status: ok
+  accepted:
+  - - C
+  range: null
+  integer: false
+checked_by:
+  answer: C
+  method: 'f - g is a polynomial with x-coefficient 7, so it can have no real root only if its degree is even: a_3 = b_3. Then (4 + a_3) - (8 + b_3) = -4.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  $f(x)-g(x)=(a_1-b_1)+7x+(a_2-b_2)x^2+(a_3-b_3)x^3$. If $a_3\ne b_3$ this is a cubic, and every real cubic has a real root, so $f=g$ somewhere. Hence $a_3=b_3$.
+  The $x^3$ coefficient of $f(x+1)$ is $\binom43\cdot1+a_3=4+a_3$; that of $g(x+2)$ is $\binom43\cdot2+b_3=8+b_3$.
+  So the coefficient in $h$ is $(4+a_3)-(8+b_3)=-4$. The answer is (C).
+original: null
+variant_of: null

@@ -1,0 +1,67 @@
+id: adv-2025-p1-che-16
+subject: Chemistry
+chapter: practical-organic-chemistry
+topic: functional-group-tests
+type: single
+difficulty: medium
+difficulty_reason: Each structure must be read for its free groups (phenol, free α-amino group, protected amide, anilinium salt, aryl hydrazine) and linked to the matching test, with one distractor (Lassaigne blood-red colour) fitting none.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 16
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 31
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Match the compounds in **List-I** with the appropriate observations in **List-II** and choose the correct option.
+
+  **List-I**
+  - (P) $\mathrm{HO{-}C_6H_4{-}CH(NH_2){-}CO{-}NH{-}CH_2{-}COOMe}$ (the hydroxyl group is *para* on the benzene ring)
+  - (Q) $\mathrm{CH_3CO{-}NH{-}CH(C_6H_5){-}CO{-}NH{-}CH(CH(CH_3)_2){-}COOMe}$
+  - (R) $\mathrm{C_6H_5NH_3^+Cl^-}$
+  - (S) 2,4,6-trimethylphenylhydrazine, $\mathrm{(CH_3)_3C_6H_2{-}NHNH_2}$
+
+  **List-II**
+  - (1) Reaction with phenyl diazonium salt gives yellow dye.
+  - (2) Reaction with ninhydrin gives purple color and it also reacts with $\mathrm{FeCl_3}$ to give violet color.
+  - (3) Reaction with glucose will give corresponding hydrazone.
+  - (4) Lassiagne extract of the compound treated with dilute HCl followed by addition of aqueous $\mathrm{FeCl_3}$ gives blood red color.
+  - (5) After complete hydrolysis, it will give ninhydrin test and it **DOES NOT** give positive phthalein dye test.
+media: []
+options:
+- key: A
+  text: P $\to$ 1; Q $\to$ 5; R $\to$ 4; S $\to$ 2
+- key: B
+  text: P $\to$ 2; Q $\to$ 5; R $\to$ 1; S $\to$ 3
+- key: C
+  text: P $\to$ 5; Q $\to$ 2; R $\to$ 1; S $\to$ 4
+- key: D
+  text: P $\to$ 2; Q $\to$ 1; R $\to$ 5; S $\to$ 3
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: B
+  method: 'P free amine and phenol (2); Q N-acetyl peptide without phenol (5); R aniline couples to a yellow azo dye (1); S hydrazine forms the glucose hydrazone (3).'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  (P) Has a free $\alpha$-amino group (ninhydrin, purple) and a phenolic OH ($\mathrm{FeCl_3}$, violet) (2).
+  (Q) The amino group is acetylated and there is no phenol. Complete hydrolysis frees the amino acids (phenylglycine and valine), which give the ninhydrin test; with no phenol the products do not give the phthalein dye test (5).
+  (R) Anilinium chloride releases aniline, which couples with benzenediazonium salt to give a yellow azo dye (1).
+  (S) An aryl hydrazine condenses with the aldehyde group of glucose to give the hydrazone (3).
+  Observation (4) needs both N and S (thiocyanate), which none of these has. The answer is (B).
+original: null
+variant_of: null

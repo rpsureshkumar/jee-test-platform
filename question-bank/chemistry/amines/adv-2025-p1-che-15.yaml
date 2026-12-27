@@ -1,0 +1,68 @@
+id: adv-2025-p1-che-15
+subject: Chemistry
+chapter: amines
+topic: named-reactions
+type: single
+difficulty: medium
+difficulty_reason: Five multi-step sequences must be worked out to their products (benzaldehyde, benzonitrile, benzenediazonium chloride, benzamide, p-nitroaniline) and each matched to the substrate of a named reaction.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 4
+  question_number: 15
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 30
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  The major products obtained from the reactions in **List-II** are the reactants for the named reactions mentioned in **List-I**. Match each entry in **List-I** with the appropriate entry in **List-II** and choose the correct option.
+
+  **List-I**
+  - (P) Stephen reaction
+  - (Q) Sandmeyer reaction
+  - (R) Hoffmann bromamide degradation reaction
+  - (S) Cannizzaro reaction
+
+  **List-II**
+  - (1) Toluene $\xrightarrow[\text{(ii) }\mathrm{H_3O^+}]{\text{(i) }\mathrm{CrO_2Cl_2/CS_2}}$
+  - (2) Benzoic acid $\xrightarrow{\text{(i) }\mathrm{PCl_5};\ \text{(ii) }\mathrm{NH_3};\ \text{(iii) }\mathrm{P_4O_{10}},\ \Delta}$
+  - (3) Nitrobenzene $\xrightarrow{\text{(i) Fe, HCl};\ \text{(ii) HCl, }\mathrm{NaNO_2}\text{ (273–278 K), }\mathrm{H_2O}}$
+  - (4) Toluene $\xrightarrow{\text{(i) }\mathrm{Cl_2}/h\nu,\ \mathrm{H_2O};\ \text{(ii) Tollen's reagent};\ \text{(iii) }\mathrm{SO_2Cl_2};\ \text{(iv) }\mathrm{NH_3}}$
+  - (5) Aniline $\xrightarrow{\text{(i) }\mathrm{(CH_3CO)_2O}\text{, Pyridine};\ \text{(ii) }\mathrm{HNO_3,\ H_2SO_4}\text{, 288 K};\ \text{(iii) aq. NaOH}}$
+media: []
+options:
+- key: A
+  text: P $\to$ 2; Q $\to$ 4; R $\to$ 1; S $\to$ 3
+- key: B
+  text: P $\to$ 2; Q $\to$ 3; R $\to$ 4; S $\to$ 1
+- key: C
+  text: P $\to$ 5; Q $\to$ 3; R $\to$ 4; S $\to$ 2
+- key: D
+  text: P $\to$ 5; Q $\to$ 4; R $\to$ 2; S $\to$ 1
+answer:
+  key_text: B
+  status: ok
+  accepted:
+  - - B
+  range: null
+  integer: false
+checked_by:
+  answer: B
+  method: 'Benzonitrile (2) for Stephen, benzenediazonium chloride (3) for Sandmeyer, benzamide (4) for Hoffmann, benzaldehyde (1) for Cannizzaro.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  (1) Étard reaction: toluene gives benzaldehyde, which has no $\alpha$-H and undergoes the Cannizzaro reaction (S).
+  (2) $\mathrm{PhCOOH\to PhCOCl\to PhCONH_2\xrightarrow{P_4O_{10}}PhCN}$; a nitrile is the substrate of the Stephen reaction (P).
+  (3) Nitrobenzene is reduced to aniline, which is diazotised at 273–278 K to benzenediazonium chloride, the substrate of the Sandmeyer reaction (Q).
+  (4) $\mathrm{PhCH_3\to PhCHCl_2\xrightarrow{H_2O}PhCHO\xrightarrow{Tollens}PhCOOH\xrightarrow{SO_2Cl_2}PhCOCl\xrightarrow{NH_3}PhCONH_2}$; benzamide is the substrate of the Hoffmann bromamide degradation (R).
+  (5) gives p-nitroaniline, not needed.
+  The answer is (B).
+original: null
+variant_of: null

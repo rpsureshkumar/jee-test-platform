@@ -1,0 +1,44 @@
+id: adv-2025-p1-phy-13
+subject: Physics
+chapter: modern-physics
+topic: de-broglie-wavelength
+type: numerical
+difficulty: medium
+difficulty_reason: Uses $2\pi r_n=n\lambda$ with $r_n=n^2a_0/Z$ for the electron and $\lambda=h/\sqrt{2m_Nk_BT}$ for the neutron.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 13
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 18
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Consider an electron in the $n=3$ orbit of a hydrogen-like atom with atomic number $Z$. At absolute temperature $T$, a neutron having thermal energy $k_BT$ has the same de Broglie wavelength as that of this electron. If this temperature is given by $T=\frac{Z^2h^2}{\alpha\pi^2a_0^2m_Nk_B}$, (where $h$ is the Planck's constant, $k_B$ is the Boltzmann constant, $m_N$ is the mass of the neutron and $a_0$ is the first Bohr radius of hydrogen atom) then the value of $\alpha$ is ______
+media: []
+options: []
+answer:
+  key_text: '72'
+  status: ok
+  accepted:
+  - 72
+  range: null
+  integer: true
+checked_by:
+  answer: '72'
+  method: 'Electron momentum n hbar / r_3 = Z h/(6 pi a_0); neutron p^2 = 2 m_N k_B T; equate.'
+  minutes: 3
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Electron: $2\pi r_3=3\lambda$ with $r_3=\frac{9a_0}Z$, so $\lambda=\frac{6\pi a_0}Z$.
+  Neutron with kinetic energy $k_BT$: $\lambda=\frac h{\sqrt{2m_Nk_BT}}$.
+  Equating: $2m_Nk_BT=\frac{h^2Z^2}{36\pi^2a_0^2}$, so $T=\frac{Z^2h^2}{72\pi^2a_0^2m_Nk_B}$ and $\alpha=72$.
+original: null
+variant_of: null

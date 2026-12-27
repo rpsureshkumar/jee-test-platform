@@ -1,0 +1,52 @@
+id: adv-2025-p1-phy-06
+subject: Physics
+chapter: units-and-measurements
+topic: significant-figures
+type: multiple
+difficulty: easy
+difficulty_reason: One product and the rule that the result keeps the fewest significant figures of the factors ($0.05$ mm has one).
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 6
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 14
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Length, breadth and thickness of a strip having a uniform cross section are measured to be $10.5$ cm, $0.05$ mm, and $6.0$ $\mu$m, respectively. Which of the following option(s) give(s) the volume of the strip in cm$^3$ with correct significant figures:
+media: []
+options:
+- key: A
+  text: $3.2\times10^{-5}$
+- key: B
+  text: $32.0\times10^{-6}$
+- key: C
+  text: $3.0\times10^{-5}$
+- key: D
+  text: $3\times10^{-5}$
+answer:
+  key_text: D
+  status: ok
+  accepted:
+  - - D
+  range: null
+  integer: false
+checked_by:
+  answer: D
+  method: '10.5 x 0.005 x 0.00060 = 3.15e-5 cm^3; 0.05 mm has one significant figure, so 3e-5.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  In cm: $10.5\times0.005\times0.00060=3.15\times10^{-5}$ cm$^3$.
+  The factors have 3, 1 and 2 significant figures, so the product keeps 1: $3\times10^{-5}$ cm$^3$.
+  (A) and (C) have two significant figures and (B) has three. The answer is (D).
+original: null
+variant_of: null

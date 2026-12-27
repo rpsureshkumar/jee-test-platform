@@ -1,0 +1,46 @@
+id: adv-2025-p1-che-10
+subject: Chemistry
+chapter: states-of-matter
+topic: real-gases
+type: numerical
+difficulty: medium
+difficulty_reason: The van der Waals equation must be expanded into a cubic in $V_m$ with the signs kept, then two coefficients evaluated with consistent units.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 27
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Molar volume ($V_\mathrm m$) of a van der Waals gas can be calculated by expressing the van der Waals equation as a cubic equation with $V_\mathrm m$ as the variable. The ratio (in mol dm$^{-3}$) of the coefficient of $V_\mathrm m^2$ to the coefficient of $V_\mathrm m$ for a gas having van der Waals constants $a=6.0$ dm$^6$ atm mol$^{-2}$ and $b=0.060$ dm$^3$ mol$^{-1}$ at $300$ K and $300$ atm is ______.
+
+  **Use:** Universal gas constant (R) $=0.082$ dm$^3$ atm mol$^{-1}$ K$^{-1}$
+media: []
+options: []
+answer:
+  key_text: '[-7.2 to -7]'
+  status: ok
+  accepted:
+  - -7.1
+  range: {min: -7.2, max: -7}
+  integer: false
+checked_by:
+  answer: '-7.1'
+  method: 'P V^3 - (Pb + RT) V^2 + a V - ab = 0; ratio -(18 + 24.6)/6.0.'
+  minutes: 3
+  result: 'Within the official range [-7.2 to -7].'
+  date: 2026-12-27
+solution: |
+  $\left(P+\frac a{V_\mathrm m^2}\right)(V_\mathrm m-b)=RT$. Multiply by $V_\mathrm m^2$:
+  $$PV_\mathrm m^3-(Pb+RT)V_\mathrm m^2+aV_\mathrm m-ab=0.$$
+  Ratio $=\frac{-(Pb+RT)}a=-\frac{300\times0.060+0.082\times300}{6.0}=-\frac{18+24.6}{6.0}=-7.1$ mol dm$^{-3}$.
+original: null
+variant_of: null

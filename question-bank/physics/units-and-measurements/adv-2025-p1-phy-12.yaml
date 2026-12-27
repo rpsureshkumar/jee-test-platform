@@ -1,0 +1,44 @@
+id: adv-2025-p1-phy-12
+subject: Physics
+chapter: units-and-measurements
+topic: errors
+type: numerical
+difficulty: medium
+difficulty_reason: The relative errors of $D$ and $d$ add, and the small value of $d$ (5 mm with a 1 mm least count) dominates; units must be kept straight to get the error in micrometres.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 12
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 18
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  A single slit diffraction experiment is performed to determine the slit width using the equation, $\frac{bd}{D}=m\lambda$, where $b$ is the slit width, $D$ the shortest distance between the slit and the screen, $d$ the distance between the $m^{\text{th}}$ diffraction maximum and the central maximum, and $\lambda$ is the wavelength. $D$ and $d$ are measured with scales of least count of $1$ cm and $1$ mm, respectively. The values of $\lambda$ and $m$ are known precisely to be $600$ nm and $3$, respectively. The absolute error (in $\mu$m) in the value of $b$ estimated using the diffraction maximum that occurs for $m=3$ with $d=5$ mm and $D=1$ m is ______
+media: []
+options: []
+answer:
+  key_text: '[75 to 79] OR [94 to 95]'
+  status: more_than_one_accepted
+  accepted:
+  - 75.6
+  range: {min: 75, max: 79}
+  integer: false
+checked_by:
+  answer: '75.6'
+  method: 'b = m lambda D/d = 360 um; relative error 0.01/1 + 1/5 = 0.21 with full least counts.'
+  minutes: 4
+  result: 'Within the first official range [75 to 79]; the key also accepts [94 to 95].'
+  date: 2026-12-27
+solution: |
+  $b=\frac{m\lambda D}d=\frac{3\times600\times10^{-9}\times1}{5\times10^{-3}}=3.6\times10^{-4}$ m $=360$ $\mu$m.
+  $\frac{\Delta b}b=\frac{\Delta D}D+\frac{\Delta d}d=\frac{0.01}{1}+\frac15=0.21$, so $\Delta b=0.21\times360\approx75.6$ $\mu$m.
+  The key also accepts 94 to 95, which is the largest deviation found by putting the extreme values in directly: $b_{max}=\frac{3\times600\times10^{-9}\times1.01}{4\times10^{-3}}=454.5$ $\mu$m, and $454.5-360\approx94.5$ $\mu$m.
+original: null
+variant_of: null

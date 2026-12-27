@@ -1,0 +1,58 @@
+id: adv-2025-p1-phy-07
+subject: Physics
+chapter: waves
+topic: reflection-and-transmission
+type: multiple
+difficulty: medium
+difficulty_reason: Needs the phase change on reflection from a denser string and the change of wave number $k\propto\sqrt\mu$ in each string, applied at two junctions.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 2
+  question_number: 7
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 15
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Consider a system of three connected strings, $S_1$, $S_2$ and $S_3$ with uniform linear mass densities $\mu$ kg/m, $4\mu$ kg/m and $16\mu$ kg/m, respectively, as shown in the figure. $S_1$ and $S_2$ are connected at the point $P$, whereas $S_2$ and $S_3$ are connected at the point $Q$, and the other end of $S_3$ is connected to a wall. A wave generator O is connected to the free end of $S_1$. The wave from the generator is represented by $y=y_0\cos(\omega t-kx)$ cm, where $y_0$, $\omega$ and $k$ are constants of appropriate dimensions. Which of the following statements is/are correct:
+media:
+- file: media/adv-2025-p1-phy-07/setup.svg
+  alt: Axes X to the right and Y up. From the generator O a light string S1 of density mu runs to point P, then string S2 of density 4 mu to point Q, then the heaviest string S3 of density 16 mu to a wall.
+options:
+- key: A
+  text: When the wave reflects from $P$ for the first time, the reflected wave is represented by $y=\alpha_1y_0\cos(\omega t+kx+\pi)$ cm, where $\alpha_1$ is a positive constant.
+- key: B
+  text: When the wave transmits through $P$ for the first time, the transmitted wave is represented by $y=\alpha_2y_0\cos(\omega t-kx)$ cm, where $\alpha_2$ is a positive constant.
+- key: C
+  text: When the wave reflects from $Q$ for the first time, the reflected wave is represented by $y=\alpha_3y_0\cos(\omega t-kx+\pi)$ cm, where $\alpha_3$ is a positive constant.
+- key: D
+  text: When the wave transmits through $Q$ for the first time, the transmitted wave is represented by $y=\alpha_4y_0\cos(\omega t-4kx)$ cm, where $\alpha_4$ is a positive constant.
+answer:
+  key_text: A, D
+  status: ok
+  accepted:
+  - - A
+    - D
+  range: null
+  integer: false
+checked_by:
+  answer: A, D
+  method: 'Same tension, so k is proportional to sqrt(mu): k, 2k, 4k. Phase pi on reflection into a denser string; transmitted waves keep their phase.'
+  minutes: 4
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  The tension $T$ is the same in all strings, so the wave speed is $v=\sqrt{T/\mu}$ and, with $\omega$ fixed, $k=\omega/v\propto\sqrt\mu$: the wave numbers are $k$, $2k$ and $4k$ in $S_1$, $S_2$, $S_3$.
+  (A) At $P$ the wave goes into a denser string, so the reflected wave is inverted (phase $\pi$) and travels in $-x$ in $S_1$: $\alpha_1y_0\cos(\omega t+kx+\pi)$. True.
+  (B) The transmitted wave in $S_2$ has wave number $2k$, not $k$. False.
+  (C) The wave reflected at $Q$ travels in $-x$ in $S_2$, so it has $+2kx$, not $-kx$. False.
+  (D) The wave transmitted into $S_3$ travels in $+x$ with wave number $4k$ and no phase change: $\alpha_4y_0\cos(\omega t-4kx)$. True.
+  The answer is (A), (D).
+original: null
+variant_of: null

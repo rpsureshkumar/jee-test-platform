@@ -1,0 +1,47 @@
+id: adv-2025-p1-phy-10
+subject: Physics
+chapter: thermal-properties-of-matter
+topic: radiation
+type: numerical
+difficulty: medium
+difficulty_reason: In steady state the same flux crosses every gap, so the $T^4$ differences add up across the gaps; two shields split the total into three equal parts.
+status: checked
+source:
+  kind: past_paper
+  exam: JEE Advanced
+  year: 2025
+  date: '2025-05-18'
+  shift: null
+  paper: 1
+  section: 3
+  question_number: 10
+  file: sources/jee-advanced/2025/2025_1_English.pdf
+  page: 17
+  answer_key_file: sources/jee-advanced/2025/2025_1_English.pdf
+paragraph: null
+stem: |
+  Two identical plates P and Q, radiating as perfect black bodies, are kept in vacuum at constant absolute temperatures $T_P$ and $T_Q$, respectively, with $T_Q<T_P$, as shown in Fig. 1. The radiated power transferred per unit area from P to Q is $W_0$. Subsequently, two more plates, identical to P and Q, are introduced between P and Q, as shown in Fig. 2. Assume that heat transfer takes place only between adjacent plates. If the power transferred per unit area in the direction from P to Q (Fig. 2) in the steady state is $W_S$, then the ratio $\frac{W_0}{W_S}$ is ______
+media:
+- file: media/adv-2025-p1-phy-10/setup.svg
+  alt: Fig. 1 shows two parallel plates P at temperature TP and Q at TQ, with an arrow W0 from P to Q. Fig. 2 shows the same plates with two more identical plates between them, and an arrow Ws from P to the next plate.
+options: []
+answer:
+  key_text: '3'
+  status: ok
+  accepted:
+  - 3
+  range: null
+  integer: true
+checked_by:
+  answer: '3'
+  method: 'Same flux across each of the three gaps; the T^4 differences add to T_P^4 - T_Q^4.'
+  minutes: 2
+  result: 'Matches the official final key.'
+  date: 2026-12-27
+solution: |
+  Without shields: $W_0=\sigma(T_P^4-T_Q^4)$.
+  With plates at $T_1$ and $T_2$ in between, the steady flux is the same across each gap:
+  $W_S=\sigma(T_P^4-T_1^4)=\sigma(T_1^4-T_2^4)=\sigma(T_2^4-T_Q^4)$.
+  Adding the three: $3W_S=\sigma(T_P^4-T_Q^4)=W_0$, so $\frac{W_0}{W_S}=3$.
+original: null
+variant_of: null
