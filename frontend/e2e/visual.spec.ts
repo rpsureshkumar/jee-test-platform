@@ -99,6 +99,26 @@ for (const size of sizes) {
       await expect(page.getByText("Waiting for your parent's consent")).toBeVisible();
       await page.screenshot({ path: `../.screenshots/student-home-${size.suffix}.png`, fullPage: true });
     });
+
+    test(`tests page ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      const papers = [2024, 2023, 2022].flatMap((year, i) =>
+        ["MAIN", "ADVANCED"].map((exam, j) => ({
+          id: i * 2 + j + 1, kind: "FULL_PAPER", examPattern: exam,
+          title: `JEE ${exam === "MAIN" ? "Main" : "Advanced"} ${year} Paper 1`,
+          durationMinutes: 180, questionCount: exam === "MAIN" ? 75 : 54, totalMarks: exam === "MAIN" ? 300 : 180,
+        })));
+      await page.route("**/api/tests?kind=FULL_PAPER", (route) => route.fulfill({ json: papers }));
+      await page.route("**/api/tests/chapter", (route) =>
+        route.fulfill({ status: 422, json: { code: "NOT_ENOUGH_QUESTIONS", message: "Only 6 questions are available for these chapters" } }));
+      await page.goto("/#/student/tests");
+      await expect(page.getByText("JEE Main 2024 Paper 1")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/tests-${size.suffix}.png`, fullPage: true });
+      await page.getByRole("checkbox", { name: "Kinematics" }).check();
+      await page.getByRole("button", { name: "Create test" }).click();
+      await expect(page.getByText("Only 6 questions are available for these chapters")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/tests-error-${size.suffix}.png`, fullPage: true });
+    });
   });
 }
 

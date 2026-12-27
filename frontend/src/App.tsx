@@ -16,6 +16,7 @@ import { ConsentPage } from "./pages/ConsentPage";
 import { SignIn } from "./pages/SignIn";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
+import { TestsPage } from "./tests/TestsPage";
 
 const LANDING: Record<Role, string> = { admin: "students", student: "home" };
 
@@ -87,6 +88,14 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     return (
       <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
         <StudentsPage />
+      </AppShell>
+    );
+  }
+
+  if (role === "student" && page === "tests") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <TestsPage />
       </AppShell>
     );
   }
