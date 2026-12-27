@@ -20,15 +20,89 @@ import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.consent.ConsentService;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
+import tools.jackson.databind.ObjectMapper;
 
 class AttemptServiceTest {
 
     private static final Instant NOW = Instant.parse("2031-01-10T04:00:00Z");
 
+    private static final ObjectMapper JSON = new ObjectMapper();
+
     private final AttemptRepository repository = mock(AttemptRepository.class);
     private final ConsentService consentService = mock(ConsentService.class);
-    private final AttemptService service = new AttemptService(repository, consentService,
+    private final AttemptService service = new AttemptService(repository, consentService, new AnswerValidator(),
             Clock.fixed(NOW, ZoneOffset.UTC));
+
+    @Test
+    void savingAnAnswerStoresItWithTheServerTime() {
+        givenAttemptEndingAt(NOW.plusSeconds(600), "IN_PROGRESS");
+        var response = JSON.createObjectNode().set("selected", JSON.createArrayNode().add("A"));
+        var request = new AnswerRequest(response, "ANSWERED", 12);
+
+        service.saveAnswer(7, 50, 9, request);
+
+        verify(repository).saveResponse(50, 9, response, "ANSWERED", 12, NOW);
+    }
+
+    @Test
+    void savingWithinThirtySecondsAfterTheEndIsStillAccepted() {
+        givenAttemptEndingAt(NOW.minusSeconds(30), "IN_PROGRESS");
+
+        service.saveAnswer(7, 50, 9, new AnswerRequest(null, "NOT_ANSWERED", 3));
+
+        verify(repository).saveResponse(50, 9, null, "NOT_ANSWERED", 3, NOW);
+    }
+
+    @Test
+    void savingMoreThanThirtySecondsAfterTheEndIsRefused() {
+        givenAttemptEndingAt(NOW.minusSeconds(31), "IN_PROGRESS");
+
+        AttemptClosedException exception = assertThrows(AttemptClosedException.class,
+                () -> service.saveAnswer(7, 50, 9, new AnswerRequest(null, "NOT_ANSWERED", 3)));
+
+        assertEquals("Time is up. Your test has been submitted.", exception.getMessage());
+        verify(repository, never()).saveResponse(anyLong(), anyLong(), any(), any(), org.mockito.ArgumentMatchers.anyInt(),
+                any());
+    }
+
+    @Test
+    void savingAfterSubmitIsRefused() {
+        givenAttemptEndingAt(NOW.plusSeconds(600), "SUBMITTED");
+
+        assertThrows(AttemptClosedException.class,
+                () -> service.saveAnswer(7, 50, 9, new AnswerRequest(null, "NOT_ANSWERED", 3)));
+    }
+
+    @Test
+    void savingAnInvalidAnswerIsRejectedAndNothingIsStored() {
+        givenAttemptEndingAt(NOW.plusSeconds(600), "IN_PROGRESS");
+        var response = JSON.createObjectNode().set("selected", JSON.createArrayNode().add("E"));
+
+        assertThrows(InvalidAnswerException.class,
+                () -> service.saveAnswer(7, 50, 9, new AnswerRequest(response, "ANSWERED", 3)));
+        verify(repository, never()).saveResponse(anyLong(), anyLong(), any(), any(), org.mockito.ArgumentMatchers.anyInt(),
+                any());
+    }
+
+    @Test
+    void savingForAQuestionOutsideTheTestIsNotFound() {
+        givenAttemptEndingAt(NOW.plusSeconds(600), "IN_PROGRESS");
+        when(repository.findQuestionInTest(1, 99)).thenReturn(Optional.empty());
+
+        assertThrows(AttemptNotFoundException.class,
+                () -> service.saveAnswer(7, 50, 99, new AnswerRequest(null, "NOT_ANSWERED", 3)));
+    }
+
+    private void givenAttemptEndingAt(Instant endsAt, String status) {
+        when(repository.findOwnedForUpdate(50, 7)).thenReturn(Optional.of(new AttemptRepository.AttemptRow(50, 7, 1,
+                "Paper", status, endsAt.minusSeconds(3600), endsAt)));
+        var options = JSON.createArrayNode();
+        for (String key : List.of("A", "B", "C", "D")) {
+            options.add(JSON.createObjectNode().put("key", key).put("text", "x"));
+        }
+        when(repository.findQuestionInTest(1, 9))
+                .thenReturn(Optional.of(new AttemptRepository.QuestionShape("single", options)));
+    }
 
     @Test
     void startingWithoutConsentIsForbiddenAndCreatesNothing() {

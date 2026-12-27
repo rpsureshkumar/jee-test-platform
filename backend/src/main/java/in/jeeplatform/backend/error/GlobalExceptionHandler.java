@@ -2,7 +2,9 @@ package in.jeeplatform.backend.error;
 
 import java.util.stream.Collectors;
 
+import in.jeeplatform.backend.attempt.AttemptClosedException;
 import in.jeeplatform.backend.attempt.AttemptNotFoundException;
+import in.jeeplatform.backend.attempt.InvalidAnswerException;
 import in.jeeplatform.backend.auth.InvalidCredentialsException;
 import in.jeeplatform.backend.auth.NotSignedInException;
 import in.jeeplatform.backend.auth.PasswordChangeException;
@@ -83,6 +85,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AttemptNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleAttemptNotFound(AttemptNotFoundException exception) {
         return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
+    }
+
+    @ExceptionHandler(AttemptClosedException.class)
+    public ResponseEntity<ErrorResponse> handleAttemptClosed(AttemptClosedException exception) {
+        return build(HttpStatus.CONFLICT, "ATTEMPT_CLOSED", exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidAnswerException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidAnswer(InvalidAnswerException exception) {
+        return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", exception.getMessage());
     }
 
     @ExceptionHandler(InsufficientQuestionsException.class)

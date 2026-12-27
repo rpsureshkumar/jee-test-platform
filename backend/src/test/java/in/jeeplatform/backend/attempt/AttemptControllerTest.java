@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -171,6 +172,118 @@ class AttemptControllerTest {
     void withoutASessionTheRequestsAreRefused() throws Exception {
         mockMvc.perform(post("/api/tests/{id}/attempts", testId)).andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/attempts/{id}", 1)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void aSavedAnswerComesBackOnTheAttemptWithStateAnswered() throws Exception {
+        useFourOptions();
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+
+        putAnswer(session, attemptId, "{\"response\":{\"selected\":[\"B\"]},\"state\":\"ANSWERED\",\"timeSpentSeconds\":20}")
+                .andExpect(status().isOk());
+        // Saving the same request again is harmless.
+        putAnswer(session, attemptId, "{\"response\":{\"selected\":[\"B\"]},\"state\":\"ANSWERED\",\"timeSpentSeconds\":20}")
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/attempts/{id}", attemptId).session(session))
+                .andExpect(jsonPath("$.responses", hasSize(1)))
+                .andExpect(jsonPath("$.responses[0].questionId").value(questionRowId))
+                .andExpect(jsonPath("$.responses[0].response.selected[0]").value("B"))
+                .andExpect(jsonPath("$.responses[0].state").value("ANSWERED"))
+                .andExpect(jsonPath("$.responses[0].timeSpentSeconds").value(20));
+    }
+
+    @Test
+    void markingForReviewWithoutAnAnswerIsSaved() throws Exception {
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+
+        putAnswer(session, attemptId, "{\"response\":null,\"state\":\"MARKED\",\"timeSpentSeconds\":5}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state").value("MARKED"));
+    }
+
+    @Test
+    void savingAfterTheEndPlusGraceReturns409WithTheTimeIsUpMessage() throws Exception {
+        useFourOptions();
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+        jdbc.update("update attempts set started_at = now() - interval '3 hours', "
+                + "ends_at = now() - interval '31 seconds' where id = ?", attemptId);
+
+        putAnswer(session, attemptId, "{\"response\":{\"selected\":[\"A\"]},\"state\":\"ANSWERED\",\"timeSpentSeconds\":1}")
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("Time is up. Your test has been submitted."));
+        assertEquals(0, jdbc.queryForObject("select count(*) from attempt_answers", Integer.class));
+    }
+
+    @Test
+    void savingAfterSubmitReturns409() throws Exception {
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+        jdbc.update("update attempts set status = 'SUBMITTED', submitted_at = now() where id = ?", attemptId);
+
+        putAnswer(session, attemptId, "{\"response\":null,\"state\":\"NOT_ANSWERED\",\"timeSpentSeconds\":1}")
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void anOptionThatDoesNotExistReturns400WithTheInvalidAnswerMessage() throws Exception {
+        useFourOptions();
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+
+        putAnswer(session, attemptId, "{\"response\":{\"selected\":[\"E\"]},\"state\":\"ANSWERED\",\"timeSpentSeconds\":1}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Invalid answer for this question"));
+        assertEquals(0, jdbc.queryForObject("select count(*) from attempt_answers", Integer.class));
+    }
+
+    @Test
+    void anUnknownStateOrNegativeTimeReturns400() throws Exception {
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+
+        putAnswer(session, attemptId, "{\"response\":null,\"state\":\"DONE\",\"timeSpentSeconds\":1}")
+                .andExpect(status().isBadRequest());
+        putAnswer(session, attemptId, "{\"response\":null,\"state\":\"MARKED\",\"timeSpentSeconds\":-1}")
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void anotherStudentCannotSaveIntoTheAttempt() throws Exception {
+        long attemptId = startAttempt(signIn(EMAIL));
+        createStudent(OTHER_EMAIL);
+
+        putAnswer(signIn(OTHER_EMAIL), attemptId, "{\"response\":null,\"state\":\"MARKED\",\"timeSpentSeconds\":1}")
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void aQuestionFromAnotherTestReturns404AndSavingWithoutASessionReturns401() throws Exception {
+        MockHttpSession session = signIn(EMAIL);
+        long attemptId = startAttempt(session);
+        String body = "{\"response\":null,\"state\":\"MARKED\",\"timeSpentSeconds\":1}";
+
+        mockMvc.perform(put("/api/attempts/{id}/answers/{questionId}", attemptId, questionRowId + 1000)
+                        .session(session).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(put("/api/attempts/{id}/answers/{questionId}", attemptId, questionRowId)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isUnauthorized());
+    }
+
+    private org.springframework.test.web.servlet.ResultActions putAnswer(MockHttpSession session, long attemptId,
+            String body) throws Exception {
+        return mockMvc.perform(put("/api/attempts/{id}/answers/{questionId}", attemptId, questionRowId)
+                .session(session).contentType(MediaType.APPLICATION_JSON).content(body));
+    }
+
+    private void useFourOptions() {
+        jdbc.update("update questions set options = ?::jsonb where id = ?",
+                "[{\"key\":\"A\",\"text\":\"a\"},{\"key\":\"B\",\"text\":\"b\"},{\"key\":\"C\",\"text\":\"c\"},"
+                        + "{\"key\":\"D\",\"text\":\"d\"}]", questionRowId);
     }
 
     private long startAttempt(MockHttpSession session) throws Exception {
