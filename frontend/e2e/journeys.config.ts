@@ -12,7 +12,12 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["list"], ["html", { open: "never", outputFolder: "../playwright-report" }]] : "list",
+  // Ends a stuck run inside the CI job's time limit, so the report still names the journey that was running.
+  globalTimeout: process.env.CI ? 20 * 60_000 : 0,
+  // In CI, "github" adds an annotation naming each failing journey to the check, next to the list in the log.
+  reporter: process.env.CI
+    ? [["list"], ["github"], ["html", { open: "never", outputFolder: "../playwright-report" }]]
+    : "list",
   outputDir: "../test-results",
   use: {
     baseURL: "http://localhost:4174",
