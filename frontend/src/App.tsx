@@ -17,6 +17,7 @@ import { SignIn } from "./pages/SignIn";
 import { LiveTestsPage } from "./livetests/LiveTestsPage";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
+import { ProgressPage } from "./progress/ProgressPage";
 import { ResultPage } from "./results/ResultPage";
 import { InstructionsPage } from "./tests/InstructionsPage";
 import { TestScreen } from "./tests/TestScreen";
@@ -89,6 +90,15 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
   const label = NAVIGATION[role].find((i) => i.key === page)!.label;
 
   if (role === "admin" && page === "students") {
+    const [, , , studentPart, view] = window.location.hash.split("/");
+    const studentId = Number(studentPart);
+    if (view === "progress" && Number.isInteger(studentId) && studentId > 0) {
+      return (
+        <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+          <ProgressPage studentId={studentId} />
+        </AppShell>
+      );
+    }
     return (
       <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
         <StudentsPage />
@@ -119,6 +129,14 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
         </AppShell>
       );
     }
+  }
+
+  if (role === "student" && page === "progress") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <ProgressPage />
+      </AppShell>
+    );
   }
 
   if (role === "admin" && page === "live-tests") {
