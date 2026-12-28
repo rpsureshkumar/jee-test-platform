@@ -133,7 +133,7 @@ class ResultsJourneysIT {
         saveAnswer(attemptId, rowId("rj-phy-1"), "{\"selected\":[\"A\"]}");
 
         mockMvc.perform(get("/api/attempts/{id}/result", attemptId).session(session))
-                .andExpect(status().is4xxClientError());
+                .andExpect(status().isConflict());
 
         mockMvc.perform(post("/api/attempts/{id}/submit", attemptId).session(session)).andExpect(status().isOk());
 
