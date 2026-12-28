@@ -134,6 +134,17 @@ it("tells a student who goes from Home to an admin page that they have no access
   expect(await screen.findByText("You do not have access to this page")).toBeInTheDocument();
 });
 
+it("opens the test screen when a started attempt is added to the tests address", async () => {
+  window.location.hash = "#/student/tests";
+  mockApi(reply(200, student));
+  render(<App />);
+  await screen.findByRole("heading", { name: "Tests" });
+  window.location.hash = "#/student/tests/7/attempt/9";
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  expect(await screen.findByText("Could not open your test")).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Tests" })).not.toBeInTheDocument();
+});
+
 it("tells an admin who opens a student page that they have no access", async () => {
   window.location.hash = "#/student/home";
   mockApi(reply(200, admin));
