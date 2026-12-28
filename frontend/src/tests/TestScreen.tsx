@@ -57,10 +57,10 @@ function SectionSummary({ questions, session }: { questions: AttemptQuestion[]; 
           return (
             <tr key={sec.key}>
               <th scope="row">{sec.subject}: {sec.section}</th>
-              <td>{c.answered + c["answered-marked"]}</td>
-              <td>{c["not-answered"]}</td>
-              <td>{c.marked + c["answered-marked"]}</td>
-              <td>{c["not-visited"]}</td>
+              <td data-label="Answered">{c.answered + c["answered-marked"]}</td>
+              <td data-label="Not answered">{c["not-answered"]}</td>
+              <td data-label="Marked for review">{c.marked + c["answered-marked"]}</td>
+              <td data-label="Not visited">{c["not-visited"]}</td>
             </tr>
           );
         })}
@@ -287,7 +287,7 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
         }
       >
         <SectionSummary questions={questions} session={session} />
-        {submitError && <p role="alert" className="field-error">{submitError}</p>}
+        {submitError && <p role="alert" className="submit-error">{submitError}</p>}
       </Dialog>
     </div>
   );
