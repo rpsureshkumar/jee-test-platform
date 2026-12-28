@@ -74,7 +74,15 @@ export function ResultPage({ attemptId }: { attemptId: number }) {
   const t = result.total;
   return (
     <>
-      <PageHeader title={result.testTitle} description="Your result" />
+      <PageHeader
+        title={result.testTitle}
+        description="Your result"
+        actions={
+          result.liveTestId != null ? (
+            <a className="btn btn-secondary" href={`#/student/leaderboard/${result.liveTestId}`}>View leaderboard</a>
+          ) : undefined
+        }
+      />
       <Card title="Total score">
         <p className="stat-value">
           <span className="visually-hidden">Total score </span>

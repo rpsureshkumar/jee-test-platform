@@ -45,6 +45,7 @@ export interface Result {
   testTitle: string;
   status: string;
   submittedAt: string | null;
+  liveTestId: number | null;
   marks: number;
   total: Breakdown;
   subjects: SubjectResult[];
