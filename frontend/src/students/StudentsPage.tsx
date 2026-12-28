@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { KeyRound, Mail, Pencil, Plus, ShieldOff, UserX, Users } from "lucide-react";
+import { KeyRound, Mail, Pencil, Plus, ShieldOff, TrendingUp, UserX, Users } from "lucide-react";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -115,6 +115,9 @@ export function StudentsPage() {
             actions: true,
             cell: (s) => (
               <div className="row-actions">
+                <a className="btn btn-ghost icon-btn" href={`#/admin/students/${s.id}/progress`} aria-label={`View progress of ${s.displayName}`} title="Progress">
+                  <TrendingUp size={16} aria-hidden="true" />
+                </a>
                 {s.consentStatus !== "GIVEN" && (
                   <Button variant="ghost" aria-label={`Resend consent link for ${s.displayName}`} title="Resend link" disabled={resending === s.id} icon={<Mail size={16} aria-hidden="true" />} onClick={() => void resendLink(s)} />
                 )}

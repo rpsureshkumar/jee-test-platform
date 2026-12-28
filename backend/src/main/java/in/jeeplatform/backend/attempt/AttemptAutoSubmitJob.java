@@ -19,7 +19,9 @@ class AttemptAutoSubmitJob {
         this.attemptService = attemptService;
     }
 
-    @Scheduled(fixedDelayString = "${app.attempts.auto-submit-interval:PT30S}")
+    @Scheduled(
+            initialDelayString = "${app.attempts.auto-submit-initial-delay:PT0S}",
+            fixedDelayString = "${app.attempts.auto-submit-interval:PT30S}")
     void run() {
         runOnce();
     }

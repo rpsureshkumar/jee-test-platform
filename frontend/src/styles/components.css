@@ -356,3 +356,10 @@
   .question-scroll { max-height: none; }
   .action-group .btn { flex: 1 1 auto; }
 }
+.chart-filter { max-width: 240px; margin-bottom: var(--space-4); }
+.score-chart-wrap { width: 100%; }
+.score-chart { display: block; max-width: 100%; }
+.score-chart .chart-grid { stroke: var(--border); stroke-width: 1; }
+.score-chart .chart-axis { fill: var(--text-muted); font-size: var(--text-xs); }
+.score-chart .chart-line { stroke: var(--chart-1); stroke-width: 2; }
+.score-chart .chart-point { fill: var(--surface); stroke: var(--chart-1); stroke-width: 2; }

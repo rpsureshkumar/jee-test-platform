@@ -19,6 +19,7 @@ import { LeaderboardPage } from "./livetests/LeaderboardPage";
 import { LiveTestsPage } from "./livetests/LiveTestsPage";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
+import { ProgressPage } from "./progress/ProgressPage";
 import { ResultPage } from "./results/ResultPage";
 import { InstructionsPage } from "./tests/InstructionsPage";
 import { TestScreen } from "./tests/TestScreen";
@@ -60,13 +61,16 @@ function useWaitingForConsent(enabled: boolean): boolean {
 
 function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
   const role = roleOf(user);
-  const [page, setPage] = useState(() => pageFromHash(window.location.hash, role));
+  // The whole hash is kept, not only the page, so a move within a page renders: a test's instructions to its
+  // attempt, or Students to a student's progress.
+  const [hash, setHash] = useState(() => window.location.hash);
+  const page = pageFromHash(hash, role);
 
   useEffect(() => {
-    const onChange = () => setPage(pageFromHash(window.location.hash, role));
+    const onChange = () => setHash(window.location.hash);
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
-  }, [role]);
+  }, []);
 
   const isHome = role === "student" && page === "home";
   // Called before the access-denied return so the hook order stays the same on every render.
@@ -110,6 +114,15 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
   const label = NAVIGATION[role].find((i) => i.key === page)?.label ?? "Home";
 
   if (role === "admin" && page === "students") {
+    const [, , , studentPart, view] = hash.split("/");
+    const studentId = Number(studentPart);
+    if (view === "progress" && Number.isInteger(studentId) && studentId > 0) {
+      return (
+        <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+          <ProgressPage studentId={studentId} />
+        </AppShell>
+      );
+    }
     return (
       <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
         <StudentsPage />
@@ -118,7 +131,7 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
   }
 
   if (role === "student" && page === "tests") {
-    const [, , , testPart, kind, attemptPart] = window.location.hash.split("/");
+    const [, , , testPart, kind, attemptPart] = hash.split("/");
     const attemptId = Number(attemptPart);
     if (kind === "attempt" && Number.isInteger(attemptId) && attemptId > 0) {
       return <TestScreen attemptId={attemptId} candidateName={user.displayName} />;
@@ -132,7 +145,7 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
   }
 
   if (role === "student" && page === "results") {
-    const resultId = Number(window.location.hash.split("/")[3]);
+    const resultId = Number(hash.split("/")[3]);
     if (Number.isInteger(resultId) && resultId > 0) {
       return (
         <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
@@ -140,6 +153,14 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
         </AppShell>
       );
     }
+  }
+
+  if (role === "student" && page === "progress") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <ProgressPage />
+      </AppShell>
+    );
   }
 
   if (role === "admin" && page === "live-tests") {
