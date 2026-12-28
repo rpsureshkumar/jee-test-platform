@@ -14,6 +14,7 @@ import in.jeeplatform.backend.student.StudentNotFoundException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -34,14 +35,26 @@ public class ConsentService {
     private final ConsentLinkSender sender;
     private final AuditLogService auditLog;
     private final String linkBaseUrl;
+    private final boolean required;
     private final SecureRandom random = new SecureRandom();
 
+    ConsentService(ConsentRepository consents, ConsentLinkSender sender, AuditLogService auditLog, String linkBaseUrl) {
+        this(consents, sender, auditLog, linkBaseUrl, true);
+    }
+
+    /** @param required false only for local trials: students may start tests before a parent has consented */
+    @Autowired
     ConsentService(ConsentRepository consents, ConsentLinkSender sender, AuditLogService auditLog,
-            @Value("${app.consent.link-base-url:http://localhost:5173/consent}") String linkBaseUrl) {
+            @Value("${app.consent.link-base-url:http://localhost:5173/consent}") String linkBaseUrl,
+            @Value("${app.consent.required:true}") boolean required) {
         this.consents = consents;
         this.sender = sender;
         this.auditLog = auditLog;
         this.linkBaseUrl = linkBaseUrl.endsWith("/") ? linkBaseUrl : linkBaseUrl + "/";
+        this.required = required;
+        if (!required) {
+            LOGGER.warn("Parent consent is switched off (CONSENT_REQUIRED=false): students can start tests without it");
+        }
     }
 
     /**
@@ -70,8 +83,9 @@ public class ConsentService {
         auditLog.recordStudentAction(adminId, AuditAction.CONSENT_LINK_RESENT, studentId);
     }
 
+    /** True when the student may take tests: a parent consented, or consent is switched off. */
     public boolean hasActiveConsent(long studentId) {
-        return consents.hasActiveConsent(studentId);
+        return !required || consents.hasActiveConsent(studentId);
     }
 
     public ConsentNoticeResponse getNotice(String token) {
