@@ -2,7 +2,9 @@ package in.jeeplatform.backend.livetest;
 
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -61,10 +63,20 @@ class LiveTestRepository {
         return jdbc.query(SELECT + " where l.id = ?", MAPPER, id).stream().findFirst();
     }
 
-    /** Live tests whose window has not closed, soonest first. */
+    /** Live tests whose window closes after the given moment, soonest first. */
     List<LiveTestRecord> findEndingAfter(Instant moment) {
         return jdbc.query(SELECT + " where l.ends_at > ? order by l.starts_at, l.id", MAPPER,
                 Timestamp.from(moment));
+    }
+
+    /** The student's attempt id for each live test they joined, keyed by live test id. */
+    Map<Long, Long> findAttemptIdsByLiveTest(long studentId) {
+        Map<Long, Long> attemptIds = new HashMap<>();
+        jdbc.query("select live_test_id, id from attempts where student_id = ? and live_test_id is not null",
+                rs -> {
+                    attemptIds.put(rs.getLong("live_test_id"), rs.getLong("id"));
+                }, studentId);
+        return attemptIds;
     }
 
     List<LiveTestRecord> findAll() {
