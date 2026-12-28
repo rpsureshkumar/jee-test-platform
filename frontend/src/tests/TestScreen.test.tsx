@@ -280,7 +280,7 @@ it("shows the answered and marked counts in the summary", async () => {
   const row = within(await screen.findByRole("table", { name: "Your answers by section" }))
     .getByRole("rowheader", { name: "Physics: A" }).closest("tr") as HTMLElement;
   const cells = within(row).getAllByRole("cell").map((c) => c.textContent);
-  expect(cells).toEqual(["2", "0", "1", "2"]);
+  expect(cells).toEqual(["1", "0", "0", "1", "2"]);
 });
 
 it("keeps the test open and shows an error when the submit request fails", async () => {

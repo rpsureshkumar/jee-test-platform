@@ -48,6 +48,7 @@ function SectionSummary({ questions, session }: { questions: AttemptQuestion[]; 
           <th scope="col">Answered</th>
           <th scope="col">Not answered</th>
           <th scope="col">Marked for review</th>
+          <th scope="col">Answered and marked</th>
           <th scope="col">Not visited</th>
         </tr>
       </thead>
@@ -57,9 +58,10 @@ function SectionSummary({ questions, session }: { questions: AttemptQuestion[]; 
           return (
             <tr key={sec.key}>
               <th scope="row">{sec.subject}: {sec.section}</th>
-              <td data-label="Answered">{c.answered + c["answered-marked"]}</td>
+              <td data-label="Answered">{c.answered}</td>
               <td data-label="Not answered">{c["not-answered"]}</td>
-              <td data-label="Marked for review">{c.marked + c["answered-marked"]}</td>
+              <td data-label="Marked for review">{c.marked}</td>
+              <td data-label="Answered and marked">{c["answered-marked"]}</td>
               <td data-label="Not visited">{c["not-visited"]}</td>
             </tr>
           );
