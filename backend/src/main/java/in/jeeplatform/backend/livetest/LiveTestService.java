@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class LiveTestService {
 
     static final ZoneId ADMIN_ZONE = ZoneId.of("Asia/Kolkata");
+
+    private static final Duration RECENTLY_ENDED_WINDOW = Duration.ofDays(7);
 
     private final LiveTestRepository repository;
     private final Clock clock;
@@ -37,13 +40,16 @@ public class LiveTestService {
         return repository.findAll().stream().map(this::toResponse).toList();
     }
 
+    // Recently ended tests stay in the list so the home page can tell a student which one they missed.
     @Transactional(readOnly = true)
-    public UpcomingLiveTestsResponse findUpcoming() {
+    public UpcomingLiveTestsResponse findUpcoming(long studentId) {
         Instant now = clock.instant();
-        List<UpcomingLiveTestsResponse.Entry> entries = repository.findEndingAfter(now).stream()
+        Map<Long, Long> attemptIds = repository.findAttemptIdsByLiveTest(studentId);
+        List<UpcomingLiveTestsResponse.Entry> entries = repository.findEndingAfter(now.minus(RECENTLY_ENDED_WINDOW))
+                .stream()
                 .map(record -> new UpcomingLiveTestsResponse.Entry(record.id(), record.title(),
                         record.durationMinutes(), inAdminZone(record.startsAt()), inAdminZone(record.endsAt()),
-                        statusAt(record, now)))
+                        statusAt(record, now), attemptIds.containsKey(record.id()), attemptIds.get(record.id())))
                 .toList();
         return new UpcomingLiveTestsResponse(inAdminZone(now), entries);
     }
