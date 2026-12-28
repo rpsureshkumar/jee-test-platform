@@ -38,16 +38,20 @@ class ResultRepository {
                 toInstant(rs.getTimestamp("live_ends_at"))), attemptId, studentId).stream().findFirst();
     }
 
-    /** Every question of the test in paper order, with the stored score and the student's saved response. */
+    /**
+     * Every question of the test in paper order, with the stored score and the student's saved response. The type
+     * and answer come from the current version of the question, the same key the attempt was scored against.
+     */
     List<ResultResponse.QuestionResult> findQuestionResults(long attemptId) {
         return jdbc.query("""
-                select q.id, q.question_id, s.id as section_id, s.name as section, tq.position, s.subject, q.type,
-                    q.stem, q.options, q.answer, q.solution, sc.outcome, sc.marks, aa.response,
+                select q.id, q.question_id, s.id as section_id, s.name as section, tq.position, s.subject, cq.type,
+                    q.stem, q.options, cq.answer, q.solution, sc.outcome, sc.marks, aa.response,
                     coalesce(aa.time_spent_seconds, 0) as time_spent_seconds
                 from attempts a
                 join test_sections s on s.test_id = a.test_id
                 join test_questions tq on tq.test_section_id = s.id
                 join questions q on q.id = tq.question_row_id
+                join current_questions cq on cq.question_id = q.question_id
                 join attempt_question_scores sc on sc.attempt_id = a.id and sc.question_id = q.id
                 left join attempt_answers aa on aa.attempt_id = a.id and aa.question_id = q.id
                 where a.id = ?
