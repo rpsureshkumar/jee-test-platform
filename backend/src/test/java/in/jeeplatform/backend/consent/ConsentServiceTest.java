@@ -171,4 +171,12 @@ class ConsentServiceTest {
     private static ConsentRepository.LinkRow link(Instant usedAt, boolean expired) {
         return new ConsentRepository.LinkRow(7, "Asha", NOW, usedAt, expired);
     }
+
+    @Test
+    void consentIsNeededUnlessItIsSwitchedOff() {
+        when(repository.hasActiveConsent(7)).thenReturn(false);
+        assertFalse(service.hasActiveConsent(7));
+        ConsentService off = new ConsentService(repository, sender, auditLog, "https://app.example/consent", false);
+        assertTrue(off.hasActiveConsent(7));
+    }
 }
