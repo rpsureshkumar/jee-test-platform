@@ -116,7 +116,10 @@ for (const size of SIZES) {
 
       await page.getByRole("button", { name: "Submit", exact: true }).click();
       const summary = page.getByRole("dialog", { name: "Submit your test?" });
-      await expect(summary.getByRole("row", { name: /Physics: A\s+2\s+0\s+1\s+1\s+0/ })).toBeVisible();
+      // On a phone each cell shows its column label through CSS, which joins the row's name, so check the cells.
+      const physicsA = summary.getByRole("row", { name: /^Physics: A\b/ });
+      await expect(physicsA).toBeVisible();
+      await expect(physicsA.getByRole("cell")).toHaveText(["2", "0", "1", "1", "0"]);
       await expectNoAccessibilityViolations(page);
       await summary.getByRole("button", { name: "Submit test" }).click();
 
