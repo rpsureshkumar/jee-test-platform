@@ -283,6 +283,22 @@ it("shows the answered and marked counts in the summary", async () => {
   expect(cells).toEqual(["1", "0", "0", "1", "2"]);
 });
 
+it("counts 50 answered and 4 marked in the summary", async () => {
+  const many = Array.from({ length: 54 }, (_, i) => question(i + 1));
+  const responses = many.map((_, i) => ({
+    questionId: i + 1, response: i < 50 ? { selected: ["A"] } : null, state: i < 50 ? "ANSWERED" : "MARKED",
+    timeSpentSeconds: 5, savedAt: "2026-01-01T10:00:00Z",
+  }));
+  vi.stubGlobal("fetch", vi.fn(async () =>
+    new Response(JSON.stringify({ ...attempt, questions: many, responses }), { status: 200 })));
+  render(<ToastProvider><TestScreen attemptId={9} candidateName="Asha Rao" /></ToastProvider>);
+  await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
+  await userEvent.click(screen.getByRole("button", { name: "Submit" }));
+  const row = within(await screen.findByRole("table", { name: "Your answers by section" }))
+    .getByRole("rowheader", { name: "Physics: A" }).closest("tr") as HTMLElement;
+  expect(within(row).getAllByRole("cell").map((c) => c.textContent)).toEqual(["50", "0", "4", "0", "0"]);
+});
+
 it("keeps the test open and shows an error when the submit request fails", async () => {
   renderWithSubmit(() => new Response("{}", { status: 500 }));
   await screen.findByRole("heading", { name: "JEE Main 2024 Paper 1" });
