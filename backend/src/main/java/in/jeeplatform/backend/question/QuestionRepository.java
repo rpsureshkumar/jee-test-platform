@@ -1,6 +1,8 @@
 package in.jeeplatform.backend.question;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -9,6 +11,9 @@ import tools.jackson.databind.ObjectMapper;
 
 @Repository
 class QuestionRepository {
+
+    // Both "bonus" and "bonus_if_attempted" keys start with this.
+    private static final String BONUS_STATUS_PREFIX = "bonus";
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
@@ -24,6 +29,24 @@ class QuestionRepository {
                 select version from current_questions where question_id = ?
                 """, String.class, questionId);
         return versions.isEmpty() ? null : versions.get(0);
+    }
+
+    /**
+     * Why attempts of this question must be re-scored if the file is stored now: empty for a new question or
+     * an unchanged key. Called before save, while the current version is still the old one.
+     */
+    Optional<String> findKeyChangeReason(ParsedQuestion question) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                select answer = ?::jsonb as same_key, answer ->> 'status' as old_status
+                from current_questions where question_id = ?
+                """, toJson(question.answer()), question.questionId());
+        if (rows.isEmpty() || Boolean.TRUE.equals(rows.get(0).get("same_key"))) {
+            return Optional.empty();
+        }
+        Object newStatus = question.answer().get("status");
+        boolean becomesBonus = newStatus != null && newStatus.toString().startsWith(BONUS_STATUS_PREFIX)
+                && !newStatus.toString().equals(rows.get(0).get("old_status"));
+        return Optional.of(becomesBonus ? "Question made a bonus" : "Answer key corrected");
     }
 
     /**

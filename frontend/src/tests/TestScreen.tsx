@@ -166,7 +166,12 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
           icon={<ListChecks size={24} />}
           title={submitted === "expired" ? "Time is up. Your test has been submitted." : "Your test is submitted"}
           description="You have finished this test."
-          action={<a href="#/student/tests">Back to tests</a>}
+          action={
+            <>
+              <a href={`#/student/results/${attempt.id}`}>View result</a>
+              <a href="#/student/tests">Back to tests</a>
+            </>
+          }
         />
       </main>
     );
