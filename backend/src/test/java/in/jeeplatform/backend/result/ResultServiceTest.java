@@ -101,7 +101,8 @@ class ResultServiceTest {
     }
 
     private static ResultRepository.AttemptHeader header(String status, Instant liveTestEndsAt) {
-        return new ResultRepository.AttemptHeader(5, "Mock", status, NOW.minusSeconds(600), liveTestEndsAt);
+        return new ResultRepository.AttemptHeader(5, "Mock", status, NOW.minusSeconds(600), liveTestEndsAt,
+                liveTestEndsAt == null ? null : 9L);
     }
 
     private static ResultResponse.QuestionResult question(long id, long sectionId, String subject, String outcome,

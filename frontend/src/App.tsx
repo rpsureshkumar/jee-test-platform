@@ -15,6 +15,7 @@ import { ChangePassword } from "./pages/ChangePassword";
 import { ConsentPage } from "./pages/ConsentPage";
 import { SignIn } from "./pages/SignIn";
 import { LiveTestsCard } from "./livetests/LiveTestsCard";
+import { LeaderboardPage } from "./livetests/LeaderboardPage";
 import { LiveTestsPage } from "./livetests/LiveTestsPage";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
@@ -34,6 +35,7 @@ function roleOf(user: SessionUser): Role {
 function pageFromHash(hash: string, role: Role): string {
   const [, hashRole, page] = hash.split("/");
   if (hashRole && hashRole !== role && hashRole in LANDING) return DENIED;
+  if (hashRole === role && role === "student" && page === "leaderboard") return page;
   if (hashRole === role && NAVIGATION[role].some((i) => i.key === page)) return page;
   return LANDING[role];
 }
@@ -87,7 +89,25 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     );
   }
 
-  const label = NAVIGATION[role].find((i) => i.key === page)!.label;
+  const parts = window.location.hash.split("/");
+  const boardId = Number(parts[3]);
+  const hasBoardId = Number.isInteger(boardId) && boardId > 0;
+  if (role === "student" && page === "leaderboard" && hasBoardId) {
+    return (
+      <AppShell role={role} current="results" userName={user.displayName} onSignOut={onSignOut}>
+        <LeaderboardPage liveTestId={boardId} backHref="#/student/home" />
+      </AppShell>
+    );
+  }
+  if (role === "admin" && page === "live-tests" && parts[4] === "leaderboard" && hasBoardId) {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <LeaderboardPage liveTestId={boardId} backHref="#/admin/live-tests" />
+      </AppShell>
+    );
+  }
+
+  const label = NAVIGATION[role].find((i) => i.key === page)?.label ?? "Home";
 
   if (role === "admin" && page === "students") {
     return (

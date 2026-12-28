@@ -8,7 +8,7 @@ import tools.jackson.databind.JsonNode;
 
 /** A student's result for one submitted attempt: totals, subject and section breakdown, and every question. */
 public record ResultResponse(long attemptId, String testTitle, String status, Instant submittedAt,
-        BigDecimal marks, Breakdown total, List<SubjectResult> subjects, List<QuestionResult> questions) {
+        Long liveTestId, BigDecimal marks, Breakdown total, List<SubjectResult> subjects, List<QuestionResult> questions) {
 
     /** Counts for a group of questions. Accuracy is a percentage of attempted questions answered fully right. */
     public record Breakdown(int questionCount, int correct, int wrong, int partial, int unattempted,

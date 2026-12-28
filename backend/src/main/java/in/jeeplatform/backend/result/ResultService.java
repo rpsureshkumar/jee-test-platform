@@ -42,7 +42,7 @@ public class ResultService {
         }
         List<ResultResponse.QuestionResult> questions = repository.findQuestionResults(attemptId);
         return new ResultResponse(attempt.id(), attempt.testTitle(), attempt.status(), attempt.submittedAt(),
-                repository.sumMarks(attemptId), breakdown(questions), subjects(questions), questions);
+                attempt.liveTestId(), repository.sumMarks(attemptId), breakdown(questions), subjects(questions), questions);
     }
 
     private List<ResultResponse.SubjectResult> subjects(List<ResultResponse.QuestionResult> questions) {
