@@ -14,8 +14,10 @@ import { ToastProvider, useToast } from "./components/Toast";
 import { ChangePassword } from "./pages/ChangePassword";
 import { ConsentPage } from "./pages/ConsentPage";
 import { SignIn } from "./pages/SignIn";
+import { LiveTestsPage } from "./livetests/LiveTestsPage";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
+import { ResultPage } from "./results/ResultPage";
 import { InstructionsPage } from "./tests/InstructionsPage";
 import { TestScreen } from "./tests/TestScreen";
 import { TestsPage } from "./tests/TestsPage";
@@ -104,6 +106,25 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     return (
       <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
         {Number.isInteger(testId) && testId > 0 ? <InstructionsPage testId={testId} /> : <TestsPage />}
+      </AppShell>
+    );
+  }
+
+  if (role === "student" && page === "results") {
+    const resultId = Number(window.location.hash.split("/")[3]);
+    if (Number.isInteger(resultId) && resultId > 0) {
+      return (
+        <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+          <ResultPage attemptId={resultId} />
+        </AppShell>
+      );
+    }
+  }
+
+  if (role === "admin" && page === "live-tests") {
+    return (
+      <AppShell role={role} current={page} userName={user.displayName} onSignOut={onSignOut}>
+        <LiveTestsPage />
       </AppShell>
     );
   }

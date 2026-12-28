@@ -12,6 +12,8 @@ import in.jeeplatform.backend.auth.PasswordChangeException;
 import in.jeeplatform.backend.auth.SignInLockedException;
 import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.livetest.LiveTestException;
+import in.jeeplatform.backend.result.ResultNotFoundException;
+import in.jeeplatform.backend.result.ResultNotReadyException;
 import in.jeeplatform.backend.paper.InsufficientQuestionsException;
 import in.jeeplatform.backend.question.QuestionNotFoundException;
 import in.jeeplatform.backend.student.StudentConfirmationException;
@@ -93,6 +95,16 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AttemptNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleAttemptNotFound(AttemptNotFoundException exception) {
         return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
+    }
+
+    @ExceptionHandler(ResultNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResultNotFound(ResultNotFoundException exception) {
+        return build(HttpStatus.NOT_FOUND, "NOT_FOUND", exception.getMessage());
+    }
+
+    @ExceptionHandler(ResultNotReadyException.class)
+    public ResponseEntity<ErrorResponse> handleResultNotReady(ResultNotReadyException exception) {
+        return build(HttpStatus.CONFLICT, "RESULT_NOT_READY", exception.getMessage());
     }
 
     @ExceptionHandler(AttemptClosedException.class)
