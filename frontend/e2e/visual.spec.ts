@@ -100,6 +100,30 @@ for (const size of sizes) {
       await page.screenshot({ path: `../.screenshots/student-home-${size.suffix}.png`, fullPage: true });
     });
 
+    test(`student home live tests ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      await page.route("**/api/me/consent", (route) => route.fulfill({ json: { given: true } }));
+      const now = Date.now();
+      const iso = (ms: number) => new Date(now + ms).toISOString();
+      const base = { durationMinutes: 180, joined: false, attemptId: null };
+      await page.route("**/api/live-tests/upcoming", (route) =>
+        route.fulfill({
+          json: {
+            serverNow: iso(0),
+            liveTests: [
+              { ...base, id: 1, title: "Sunday mock", startTime: iso(3_725_000), endTime: iso(14_525_000), status: "SCHEDULED" },
+              { ...base, id: 2, title: "Chemistry sprint", startTime: iso(-86_400_000), endTime: iso(-75_600_000), status: "ENDED" },
+              { ...base, id: 3, title: "Physics sprint", startTime: iso(-172_800_000), endTime: iso(-162_000_000), status: "ENDED", joined: true, attemptId: 4 },
+            ],
+          },
+        }),
+      );
+      await page.goto("/#/student/home");
+      await expect(page.getByText("You missed this test")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Start test" })).toBeDisabled();
+      await page.screenshot({ path: `../.screenshots/student-home-live-tests-${size.suffix}.png`, fullPage: true });
+    });
+
     test(`tests page ${size.suffix}`, async ({ page }) => {
       await answerAuth(page, "STUDENT");
       const papers = [2024, 2023, 2022].flatMap((year, i) =>

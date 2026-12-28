@@ -71,6 +71,24 @@ it("shows a plain ended state when the student took part", async () => {
   expect(screen.queryByText("You missed this test")).not.toBeInTheDocument();
 });
 
+it("starts the attempt when Start is pressed after the start time", async () => {
+  vi.setSystemTime(new Date("2026-12-28T09:00:05Z"));
+  const calls: string[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    calls.push(`${init?.method ?? "GET"} ${url}`);
+    if (url === "/api/live-tests/upcoming") {
+      return new Response(JSON.stringify({ serverNow: "2026-12-28T09:00:05Z", liveTests: [liveTest] }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ id: 3, testId: 7 }), { status: 200 });
+  }));
+  await renderCard();
+  await act(async () => {
+    screen.getByRole("button", { name: "Start test" }).click();
+    await vi.advanceTimersByTimeAsync(0);
+  });
+  expect(calls).toContain("POST /api/live-tests/7/attempts");
+});
+
 it("shows an empty state when no live tests are scheduled", async () => {
   vi.setSystemTime(new Date("2026-12-28T08:00:00Z"));
   mockUpcoming("2026-12-28T08:00:00Z", []);
