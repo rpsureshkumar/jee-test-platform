@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ListChecks, TriangleAlert } from "lucide-react";
 import { attemptsApi } from "../api/attempts";
 import type { AttemptDetail, AttemptQuestion } from "../api/attempts";
@@ -13,6 +13,9 @@ import { AnswerInput } from "./AnswerInput";
 import { QuestionPalette } from "./QuestionPalette";
 import * as s from "./testSession";
 import type { Session } from "./testSession";
+import { useSaveQueue } from "./useSaveQueue";
+
+const TIME_SAVE_MS = 30_000;
 
 function useAttempt(attemptId: number) {
   const [attempt, setAttempt] = useState<AttemptDetail | null>(null);
@@ -71,41 +74,88 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
   const questions = [...attempt.questions].sort((a, b) => a.position - b.position);
   const sections = s.sectionsOf(questions);
   const [session, setSession] = useState<Session>(() => s.sessionFromResponses(attempt.responses));
-  const [currentId, setCurrentId] = useState(() => questions[0]?.id ?? 0);
+  const [currentId, setCurrentId] = useState(() => {
+    const last = s.lastSavedQuestion(attempt.responses);
+    return questions.find((q) => q.id === last)?.id ?? questions[0]?.id ?? 0;
+  });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<"manual" | "expired" | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  // The deadline is measured against the server clock, so a wrong clock on the device does not change the time left.
+  // The deadline is the server's end time shifted by how far the device clock is from the server clock when the test
+  // was loaded, so a wrong clock on the device does not change the time left.
   const endsAtLocal = useMemo(() => Date.now() + (Date.parse(attempt.endsAt) - Date.parse(attempt.serverNow)), [attempt.endsAt, attempt.serverNow]);
+  const { offline, enqueue, flush } = useSaveQueue(attempt.id);
 
   const current = questions.find((q) => q.id === currentId);
   const subjects = [...new Set(sections.map((x) => x.subject))];
 
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const currentRef = useRef(currentId);
+  currentRef.current = currentId;
+  const spent = useRef<Record<number, number>>(Object.fromEntries(attempt.responses.map((r) => [r.questionId, r.timeSpentSeconds])));
+
+  const persist = useCallback((questionId: number, from: Session) => {
+    const question = attempt.questions.find((q) => q.id === questionId);
+    if (question) enqueue(questionId, s.toAnswerBody(question, s.stateOf(from, questionId), spent.current[questionId] ?? 0));
+  }, [attempt.questions, enqueue]);
+
   useEffect(() => {
     if (current) setSession((prev) => s.visit(prev, current.id));
   }, [current]);
+
+  // Time spent on the open question is counted here and sent every 30 seconds.
+  useEffect(() => {
+    if (submitted) return;
+    const tick = setInterval(() => {
+      spent.current[currentRef.current] = (spent.current[currentRef.current] ?? 0) + 1;
+    }, 1000);
+    const send = setInterval(() => persist(currentRef.current, sessionRef.current), TIME_SAVE_MS);
+    return () => {
+      clearInterval(tick);
+      clearInterval(send);
+    };
+  }, [persist, submitted]);
+
+  const finishOnExpiry = useCallback(async () => {
+    persist(currentRef.current, sessionRef.current);
+    await flush();
+    try {
+      await attemptsApi.submit(attempt.id);
+    } catch {
+      // The server also submits an attempt at its end time, so the student is not blocked here.
+    }
+    setConfirming(false);
+    setSubmitted("expired");
+  }, [attempt.id, flush, persist]);
+
+  const onExpire = useCallback(() => void finishOnExpiry(), [finishOnExpiry]);
 
   function closeSummary() {
     setConfirming(false);
     setSubmitError(null);
   }
 
-  function confirmSubmit() {
+  // A manual submit waits until every queued answer has reached the server, and keeps the test open if anything fails.
+  async function confirmSubmit() {
     setSubmitting(true);
     setSubmitError(null);
-    attemptsApi.submit(attempt.id).then(
-      () => {
-        setConfirming(false);
-        setSubmitted(true);
-        window.location.hash = `#/student/results/${attempt.id}`;
-      },
-      () => setSubmitError("Could not submit. Check your connection and try again."),
-    ).finally(() => setSubmitting(false));
+    persist(currentRef.current, sessionRef.current);
+    try {
+      if (!(await flush())) throw new Error("answers not saved");
+      await attemptsApi.submit(attempt.id);
+    } catch {
+      setSubmitError("Could not submit. Check your connection and try again.");
+      setSubmitting(false);
+      return;
+    }
+    setSubmitting(false);
+    setConfirming(false);
+    setSubmitted("manual");
+    window.location.hash = `#/student/results/${attempt.id}`;
   }
-
-  const onExpire = useCallback(() => setSubmitted(true), []);
 
   if (!current) {
     return <EmptyState icon={<ListChecks size={24} />} title="This test has no questions" description="Ask your teacher to check the paper." />;
@@ -124,11 +174,22 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
   }
   const next = (warn = true) => go(questions[index + 1], warn);
   const update = (fn: (prev: Session) => Session) => setSession(fn);
+  // Applies a change and queues it for saving in the same step.
+  const apply = (fn: (prev: Session) => Session) => {
+    const nextSession = fn(session);
+    setSession(nextSession);
+    persist(current.id, nextSession);
+  };
 
   if (submitted) {
     return (
       <main className="test-done">
-        <EmptyState icon={<ListChecks size={24} />} title="Your test is submitted" description="You have finished this test." action={<a href="#/student/tests">Back to tests</a>} />
+        <EmptyState
+          icon={<ListChecks size={24} />}
+          title={submitted === "expired" ? "Time is up. Your test has been submitted." : "Your test is submitted"}
+          description="You have finished this test."
+          action={<a href="#/student/tests">Back to tests</a>}
+        />
       </main>
     );
   }
@@ -142,6 +203,12 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
         </div>
         <Countdown endsAt={endsAtLocal} onExpire={onExpire} />
       </header>
+      {offline && (
+        <p className="offline-banner" role="status">
+          <TriangleAlert size={16} aria-hidden="true" />
+          Offline. Your answers will be saved when you are back online.
+        </p>
+      )}
 
       <nav className="test-tabs" aria-label="Subjects">
         {subjects.map((subject) => (
@@ -196,10 +263,10 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
 
       <footer className="test-actions">
         <div className="action-group">
-          <Button variant="primary" onClick={() => { update((p) => s.save(p, current.id)); next(false); }}>Save &amp; Next</Button>
-          <Button onClick={() => update((p) => s.save(p, current.id, true))}>Save &amp; Mark for Review</Button>
-          <Button onClick={() => update((p) => s.clear(p, current.id))}>Clear Response</Button>
-          <Button onClick={() => { update((p) => s.markOnly(p, current.id)); next(); }}>Mark for Review &amp; Next</Button>
+          <Button variant="primary" onClick={() => { apply((p) => s.save(p, current.id)); next(false); }}>Save &amp; Next</Button>
+          <Button onClick={() => apply((p) => s.save(p, current.id, true))}>Save &amp; Mark for Review</Button>
+          <Button onClick={() => apply((p) => s.clear(p, current.id))}>Clear Response</Button>
+          <Button onClick={() => { apply((p) => s.markOnly(p, current.id)); next(); }}>Mark for Review &amp; Next</Button>
         </div>
         <div className="action-group">
           <Button disabled={index === 0} onClick={() => go(questions[index - 1])}>Back</Button>
@@ -215,7 +282,7 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
         actions={
           <>
             <Button disabled={submitting} onClick={closeSummary}>Go back to the test</Button>
-            <Button variant="danger" disabled={submitting} onClick={confirmSubmit}>{submitting ? "Submitting…" : "Submit test"}</Button>
+            <Button variant="danger" disabled={submitting} onClick={() => void confirmSubmit()}>{submitting ? "Submitting…" : "Submit test"}</Button>
           </>
         }
       >

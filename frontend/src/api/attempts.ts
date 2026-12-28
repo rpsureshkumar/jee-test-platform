@@ -28,7 +28,7 @@ export interface AttemptQuestion {
 
 export interface SavedResponse {
   questionId: number;
-  response: string | string[] | number | null;
+  response: { selected?: string[]; value?: string | number } | null;
   state: string;
   timeSpentSeconds: number;
   savedAt: string;
@@ -37,6 +37,12 @@ export interface SavedResponse {
 export interface AttemptDetail extends Attempt {
   questions: AttemptQuestion[];
   responses: SavedResponse[];
+}
+
+export interface AnswerBody {
+  response: { selected: string[] } | { value: string } | null;
+  state: string;
+  timeSpentSeconds: number;
 }
 
 export interface SubmitResult {
@@ -48,7 +54,9 @@ export interface SubmitResult {
 }
 
 export const attemptsApi = {
-  submit: (attemptId: number) => api.post<SubmitResult>(`/attempts/${attemptId}/submit`),
   get: (attemptId: number) => api.get<AttemptDetail>(`/attempts/${attemptId}`),
+  saveAnswer: (attemptId: number, questionId: number, body: AnswerBody) =>
+    api.put<SavedResponse>(`/attempts/${attemptId}/answers/${questionId}`, body),
+  submit: (attemptId: number) => api.post<SubmitResult>(`/attempts/${attemptId}/submit`),
   start: (testId: number) => api.post<Attempt>(`/tests/${testId}/attempts`),
 };
