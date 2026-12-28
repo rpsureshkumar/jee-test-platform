@@ -15,7 +15,8 @@ import tools.jackson.databind.ObjectMapper;
 class ResultRepository {
 
     /** liveTestEndsAt is null for a practice test. */
-    record AttemptHeader(long id, String testTitle, String status, Instant submittedAt, Instant liveTestEndsAt) {
+    record AttemptHeader(long id, String testTitle, String status, Instant submittedAt, Instant liveTestEndsAt,
+            Long liveTestId) {
     }
 
     private final JdbcTemplate jdbc;
@@ -28,14 +29,14 @@ class ResultRepository {
 
     Optional<AttemptHeader> findOwnedHeader(long attemptId, long studentId) {
         return jdbc.query("""
-                select a.id, t.title, a.status, a.submitted_at, lt.ends_at as live_ends_at
+                select a.id, t.title, a.status, a.submitted_at, lt.ends_at as live_ends_at, a.live_test_id
                 from attempts a
                 join tests t on t.id = a.test_id
                 left join live_tests lt on lt.id = a.live_test_id
                 where a.id = ? and a.student_id = ?
                 """, (rs, row) -> new AttemptHeader(rs.getLong("id"), rs.getString("title"),
                 rs.getString("status"), toInstant(rs.getTimestamp("submitted_at")),
-                toInstant(rs.getTimestamp("live_ends_at"))), attemptId, studentId).stream().findFirst();
+                toInstant(rs.getTimestamp("live_ends_at")), (Long) rs.getObject("live_test_id")), attemptId, studentId).stream().findFirst();
     }
 
     /**

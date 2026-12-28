@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pencil, Plus, Radio, Trash2, Users } from "lucide-react";
+import { Pencil, Plus, Radio, Trophy, Trash2, Users } from "lucide-react";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
@@ -102,6 +102,9 @@ export function LiveTestsPage() {
                     <div className="row-actions">
                       {t.status !== "SCHEDULED" && (
                         <Button variant="ghost" aria-label={`View students for ${t.title}`} title="View students" icon={<Users size={16} aria-hidden="true" />} onClick={() => setViewing(t)} />
+                      )}
+                      {t.status === "ENDED" && (
+                        <a className="btn btn-ghost" href={`#/admin/live-tests/${t.id}/leaderboard`} aria-label={`View leaderboard for ${t.title}`} title="View leaderboard"><Trophy size={16} aria-hidden="true" /></a>
                       )}
                       {t.status === "SCHEDULED" && (
                         <>

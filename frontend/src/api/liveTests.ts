@@ -45,7 +45,24 @@ export interface Participant {
   status: ParticipantStatus;
 }
 
+export interface LeaderboardEntry {
+  rank: number;
+  displayName: string;
+  totalMarks: number;
+  wrongAnswers: number;
+  subjectMarks: Record<string, number>;
+  self: boolean;
+}
+
+export interface Leaderboard {
+  liveTestId: number;
+  title: string;
+  participantCount: number;
+  entries: LeaderboardEntry[];
+}
+
 export const liveTestsApi = {
+  leaderboard: (id: number) => api.get<Leaderboard>(`/live-tests/${id}/leaderboard`),
   upcoming: () => api.get<UpcomingLiveTests>("/live-tests/upcoming"),
   start: (id: number) => api.post<Attempt>(`/live-tests/${id}/attempts`),
   list: () => api.get<LiveTest[]>("/admin/live-tests"),

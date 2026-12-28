@@ -48,7 +48,14 @@ function LiveTestRow({ test, offsetMs }: { test: UpcomingLiveTest; offsetMs: num
         </p>
       </div>
       {ended ? (
-        test.joined ? <Badge>Test ended</Badge> : <p role="status">You missed this test</p>
+        test.joined ? (
+          <div className="live-test-actions">
+            <Badge>Test ended</Badge>
+            <a href={`#/student/leaderboard/${test.id}`}>View leaderboard</a>
+          </div>
+        ) : (
+          <p role="status">You missed this test</p>
+        )
       ) : (
         <div className="live-test-actions">
           {!reached && <Countdown endsAt={startMs - offsetMs} onExpire={onExpire} padHours />}
