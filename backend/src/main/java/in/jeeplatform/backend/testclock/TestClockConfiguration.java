@@ -13,9 +13,4 @@ class TestClockConfiguration {
     MovableClock clock() {
         return new MovableClock();
     }
-
-    @Bean
-    TestClockController testClockController(MovableClock clock) {
-        return new TestClockController(clock);
-    }
 }
