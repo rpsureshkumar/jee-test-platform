@@ -28,7 +28,7 @@ stem: |
   **Use:** Atomic mass (in amu): H $=1$, C $=12$, O $=16$, Br $=80$
 media:
 - file: media/adv-2025-p1-che-13/compound-x.svg
-  alt: Compound X, 2-(2-bromophenyl)-1,3-dioxolane: a benzene ring with Br on one carbon and, on the neighbouring carbon, a five-membered ring containing two oxygen atoms (an ethylene acetal of an aldehyde).
+  alt: 'Compound X, 2-(2-bromophenyl)-1,3-dioxolane: a benzene ring with Br on one carbon and, on the neighbouring carbon, a five-membered ring containing two oxygen atoms (an ethylene acetal of an aldehyde).'
 options: []
 answer:
   key_text: '175'
