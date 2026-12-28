@@ -45,10 +45,18 @@ export interface AnswerBody {
   timeSpentSeconds: number;
 }
 
+export interface SubmitResult {
+  attemptId: number;
+  status: string;
+  submittedAt: string;
+  totalQuestions: number;
+  counts: Record<string, number>;
+}
+
 export const attemptsApi = {
   get: (attemptId: number) => api.get<AttemptDetail>(`/attempts/${attemptId}`),
   saveAnswer: (attemptId: number, questionId: number, body: AnswerBody) =>
     api.put<SavedResponse>(`/attempts/${attemptId}/answers/${questionId}`, body),
-  submit: (attemptId: number) => api.post<unknown>(`/attempts/${attemptId}/submit`),
+  submit: (attemptId: number) => api.post<SubmitResult>(`/attempts/${attemptId}/submit`),
   start: (testId: number) => api.post<Attempt>(`/tests/${testId}/attempts`),
 };
