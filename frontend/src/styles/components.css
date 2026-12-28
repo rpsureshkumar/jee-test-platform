@@ -147,6 +147,12 @@
 .table caption { text-align: left; padding: var(--space-4) var(--space-5); font-weight: 650; font-size: var(--text-lg); }
 .table .visually-hidden-caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .table-empty { padding: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.result-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.result-question { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: var(--space-3); background: var(--surface); }
+.result-question summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); cursor: pointer; min-height: 44px; }
+.result-question-body { padding: var(--space-4); border-top: 1px solid var(--border); display: grid; gap: var(--space-3); overflow-wrap: anywhere; }
+.result-answer { display: grid; gap: var(--space-1); }
 
 .skeleton-stack { display: flex; flex-direction: column; gap: var(--space-3); }
 .skeleton-line { height: 16px; }
