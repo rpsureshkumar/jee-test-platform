@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Locator, type Page } from "@playwright/test";
@@ -89,6 +90,67 @@ export async function submitAddStudentForm(page: Page, name: string, email: stri
   await form.getByLabel("Parent email").fill("meera.rao@journeys.test");
   await form.getByRole("button", { name: "Add student" }).click();
   return form;
+}
+
+/** Runs one statement in the journeys' database and returns the first line it prints. */
+function sql(statement: string): string {
+  const id = process.env.JOURNEYS_POSTGRES_ID;
+  if (!id) throw new Error("JOURNEYS_POSTGRES_ID is not set; the journeys global setup did not run");
+  const output = execFileSync(
+    "docker",
+    [
+      "exec", id, "psql",
+      "-U", process.env.JOURNEYS_POSTGRES_USER ?? "test",
+      "-d", process.env.JOURNEYS_POSTGRES_DB ?? "test",
+      "-v", "ON_ERROR_STOP=1", "-At", "-c", statement,
+    ],
+    { encoding: "utf8" },
+  );
+  return output.split("\n")[0].trim();
+}
+
+export const QUESTION_STEMS = {
+  single: "Which of these is the SI unit of force?",
+  multiple: "Which of these are vector quantities?",
+  numerical: "A 2 kg mass is lifted 21 m with g taken as 10 metres per second squared. Give the work done in joules.",
+  second: "Which of these is the SI unit of energy?",
+};
+
+/** A paper with one section of four questions: single choice, multiple choice, numerical and single choice. */
+export async function seedPaper(tag: string, durationMinutes: number): Promise<number> {
+  const questions = [
+    ["single", QUESTION_STEMS.single, `'[{"key":"A","text":"Newton"},{"key":"B","text":"Joule"}]'::jsonb`, `'{"accepted":[["A"]]}'`],
+    ["multiple", QUESTION_STEMS.multiple, `'[{"key":"A","text":"Velocity"},{"key":"B","text":"Speed"},{"key":"C","text":"Force"}]'::jsonb`, `'{"accepted":[["A","C"]]}'`],
+    ["numerical", QUESTION_STEMS.numerical, "null", `'{"accepted":[420]}'`],
+    ["single", QUESTION_STEMS.second, `'[{"key":"A","text":"Watt"},{"key":"B","text":"Joule"}]'::jsonb`, `'{"accepted":[["B"]]}'`],
+  ];
+  const testId = sql(
+    `insert into tests (kind, exam_pattern, title, duration_minutes, created_by)
+     values ('FULL_PAPER', 'MAIN', 'Journey paper ${tag}', ${durationMinutes},
+             (select id from accounts where email = '${ADMIN_EMAIL}')) returning id`,
+  );
+  const sectionId = sql(
+    `insert into test_sections (test_id, subject, name, position, marking_scheme)
+     values (${testId}, 'Physics', 'A', 1, '{"correct": 4, "wrong": -1, "unattempted": 0}') returning id`,
+  );
+  questions.forEach(([type, stem, options, answer], index) => {
+    const rowId = sql(
+      `insert into questions (question_id, version, exam, subject, chapter, topic, difficulty, type, stem, options,
+                              answer, solution, status)
+       values ('journey-${tag}-${index + 1}', 'v1', 'JEE Main', 'Physics', 'Units', 'Units', 'easy', '${type}',
+               '${stem}', ${options}, ${answer}::jsonb, 'Solution', 'approved') returning id`,
+    );
+    sql(`insert into test_questions (test_section_id, position, question_row_id) values (${sectionId}, ${index + 1}, ${rowId})`);
+  });
+  return Number(testId);
+}
+
+/** Records the parent's consent, which a student needs before starting a test. */
+export function giveConsent(student: CreatedStudent): void {
+  sql(
+    `insert into consents (student_id, parent_name, notice_version, method)
+     select ${student.id}, 'Meera Rao', version, 'EMAIL_LINK' from consent_notices order by published_at desc limit 1`,
+  );
 }
 
 /** A short tag that keeps names and emails apart from those of earlier tests; disabled students stay listed. */

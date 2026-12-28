@@ -43,6 +43,10 @@ async function waitUntilUp(backend: ChildProcess, output: () => string): Promise
 export default async function globalSetup(): Promise<() => Promise<void>> {
   const jar = findJar();
   const database = await startDatabase();
+  // The take-a-test journeys seed papers directly in the database, through psql in the container.
+  process.env.JOURNEYS_POSTGRES_ID = database.getId();
+  process.env.JOURNEYS_POSTGRES_USER = database.getUsername();
+  process.env.JOURNEYS_POSTGRES_DB = database.getDatabase();
   const backend = spawn("java", ["-jar", jar], {
     env: {
       ...process.env,
