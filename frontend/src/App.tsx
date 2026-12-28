@@ -14,6 +14,7 @@ import { ToastProvider, useToast } from "./components/Toast";
 import { ChangePassword } from "./pages/ChangePassword";
 import { ConsentPage } from "./pages/ConsentPage";
 import { SignIn } from "./pages/SignIn";
+import { LiveTestsCard } from "./livetests/LiveTestsCard";
 import { LiveTestsPage } from "./livetests/LiveTestsPage";
 import { QuestionsPage } from "./questions/QuestionsPage";
 import { StudentsPage } from "./students/StudentsPage";
@@ -148,6 +149,7 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
           <p role="status">Waiting for your parent's consent</p>
         </Card>
       )}
+      {isHome && <LiveTestsCard />}
       <Card>
         {isHome && (
           <p>
