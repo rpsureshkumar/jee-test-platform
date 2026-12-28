@@ -93,7 +93,7 @@ function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => vo
     );
   }
 
-  const parts = window.location.hash.split("/");
+  const parts = hash.split("/");
   const boardId = Number(parts[3]);
   const hasBoardId = Number.isInteger(boardId) && boardId > 0;
   if (role === "student" && page === "leaderboard" && hasBoardId) {
