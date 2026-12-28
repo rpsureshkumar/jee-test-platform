@@ -59,7 +59,8 @@ function useWaitingForConsent(enabled: boolean): boolean {
 
 function Workspace({ user, onSignOut }: { user: SessionUser; onSignOut: () => void }) {
   const role = roleOf(user);
-  // The whole hash is kept, not only the page, so a move within a page (Students to a student's progress) renders.
+  // The whole hash is kept, not only the page, so a move within a page renders: a test's instructions to its
+  // attempt, or Students to a student's progress.
   const [hash, setHash] = useState(() => window.location.hash);
   const page = pageFromHash(hash, role);
 
