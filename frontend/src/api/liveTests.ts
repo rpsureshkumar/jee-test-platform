@@ -1,3 +1,4 @@
+import type { Attempt } from "./attempts";
 import { api } from "./client";
 
 export type LiveTestStatus = "SCHEDULED" | "LIVE" | "ENDED";
@@ -15,6 +16,22 @@ export interface LiveTest {
   invitedStudentCount: number;
 }
 
+export interface UpcomingLiveTest {
+  id: number;
+  title: string;
+  durationMinutes: number;
+  startTime: string;
+  endTime: string;
+  status: LiveTestStatus;
+  joined: boolean;
+  attemptId: number | null;
+}
+
+export interface UpcomingLiveTests {
+  serverNow: string;
+  liveTests: UpcomingLiveTest[];
+}
+
 export interface LiveTestInput {
   testId: number;
   title: string;
@@ -29,6 +46,8 @@ export interface Participant {
 }
 
 export const liveTestsApi = {
+  upcoming: () => api.get<UpcomingLiveTests>("/live-tests/upcoming"),
+  start: (id: number) => api.post<Attempt>(`/live-tests/${id}/attempts`),
   list: () => api.get<LiveTest[]>("/admin/live-tests"),
   schedule: (input: LiveTestInput) => api.post<LiveTest>("/admin/live-tests", input),
   update: (id: number, input: LiveTestInput) => api.put<LiveTest>(`/admin/live-tests/${id}`, input),
