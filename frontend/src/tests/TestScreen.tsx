@@ -280,6 +280,7 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
       <Dialog
         open={confirming}
         title="Submit your test?"
+        wide
         onClose={closeSummary}
         actions={
           <>
