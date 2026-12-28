@@ -82,6 +82,11 @@ it("formats remaining time", () => {
   expect(formatRemaining(3725)).toBe("1:02:05");
 });
 
+it("pads hours to two digits when asked", () => {
+  expect(formatRemaining(10, true)).toBe("00:00:10");
+  expect(formatRemaining(3725, true)).toBe("01:02:05");
+});
+
 it("counts down and calls onExpire at zero", () => {
   vi.useFakeTimers();
   const onExpire = vi.fn();
