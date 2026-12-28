@@ -385,6 +385,22 @@ for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "
     await page.screenshot({ path: `../.screenshots/test-screen-offline-${size.suffix}.png` });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
+
+  test(`test screen submit dialog ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/attempts/7", (route) => route.fulfill({ json: attemptDetail }));
+    await page.route("**/api/attempts/7/submit", (route) => route.abort("internetdisconnected"));
+    await page.goto("/#/student/tests/1/attempt/7");
+    await page.getByRole("button", { name: "Submit", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/test-screen-submit-${size.suffix}.png` });
+    await dialog.getByRole("button", { name: "Submit test" }).click();
+    await expect(dialog.getByText("Could not submit. Check your connection and try again.")).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/test-screen-submit-error-${size.suffix}.png` });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
 }
 
 for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "mobile", width: 375, height: 812 }]) {
