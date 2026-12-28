@@ -100,6 +100,43 @@ for (const size of sizes) {
       await page.screenshot({ path: `../.screenshots/student-home-${size.suffix}.png`, fullPage: true });
     });
 
+    test(`progress ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      const subj = (subject: string, percentage: number) => ({ subject, marks: percentage, maxMarks: 100, percentage });
+      const rows: [string, string, number, number, number, number][] = [
+        ["JEE Main 2024 Paper 1", "2026-10-04", 38, 45, 30, 40],
+        ["Chapter test: Kinematics", "2026-10-18", 46, 50, 41, 47],
+        ["JEE Main 2023 Paper 1", "2026-11-02", 52, 60, 44, 52],
+        ["JEE Main 2022 Paper 1", "2026-11-20", 49, 55, 40, 51],
+        ["JEE Main 2024 Paper 2", "2026-12-10", 61, 66, 55, 62],
+      ];
+      const scorePoints = rows.map(([testTitle, d, ph, ch, ma, pct], i) => ({
+        attemptId: i + 1, testId: i + 1, testTitle, submittedAt: `${d}T10:00:00Z`,
+        marks: pct * 3, maxMarks: 300, percentage: pct,
+        subjects: [subj("Physics", ph), subj("Chemistry", ch), subj("Mathematics", ma)],
+      }));
+      const weakChapters = [
+        { subject: "Mathematics", chapter: "kinematics", questionsSeen: 12, correctCount: 3, accuracyPercentage: 25 },
+        { subject: "Physics", chapter: "kinematics", questionsSeen: 12, correctCount: 4, accuracyPercentage: 33 },
+        { subject: "Chemistry", chapter: "chemical-bonding", questionsSeen: 9, correctCount: 4, accuracyPercentage: 44 },
+        { subject: "Physics", chapter: "thermodynamics", questionsSeen: 10, correctCount: 5, accuracyPercentage: 50 },
+      ];
+      await page.route("**/api/students/me/progress", (route) =>
+        route.fulfill({ json: { studentId: 1, scorePoints, weakChapters, attemptsConsidered: 5 } }));
+      await page.goto("/#/student/progress");
+      await expect(page.getByText("Weak chapters").first()).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/progress-${size.suffix}.png`, fullPage: true });
+    });
+
+    test(`progress empty ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      await page.route("**/api/students/me/progress", (route) =>
+        route.fulfill({ json: { studentId: 1, scorePoints: [], weakChapters: [], attemptsConsidered: 0 } }));
+      await page.goto("/#/student/progress");
+      await expect(page.getByText("Take a test to see your progress")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/progress-empty-${size.suffix}.png`, fullPage: true });
+    });
+
     test(`tests page ${size.suffix}`, async ({ page }) => {
       await answerAuth(page, "STUDENT");
       const papers = [2024, 2023, 2022].flatMap((year, i) =>
