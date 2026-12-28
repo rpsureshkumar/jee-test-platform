@@ -5,7 +5,7 @@ topic: work-in-expansion
 type: numerical
 difficulty: easy
 difficulty_reason: Count the moles of gas formed ($\mathrm{H_2}$ and $\mathrm{O_2}$ from 8 mol of liquid water) and use $w=-\Delta n_gRT$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

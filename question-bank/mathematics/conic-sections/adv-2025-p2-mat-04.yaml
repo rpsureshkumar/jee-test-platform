@@ -5,7 +5,7 @@ topic: hyperbola
 type: single
 difficulty: medium
 difficulty_reason: Eliminating the parameter gives a hyperbola; then the standard tangent condition c^2 = a^2 m^2 - b^2.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

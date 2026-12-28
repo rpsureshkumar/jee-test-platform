@@ -5,7 +5,7 @@ topic: simple-harmonic-motion
 type: single
 difficulty: easy
 difficulty_reason: A linear restoring force about $x=0.5$ m; $t=\pi/4$ s is a quarter period.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

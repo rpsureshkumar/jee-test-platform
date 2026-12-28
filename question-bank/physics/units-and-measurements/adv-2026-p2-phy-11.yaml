@@ -5,7 +5,7 @@ topic: errors
 type: numerical
 difficulty: medium
 difficulty_reason: 'Error propagation through $\lambda=a\sin\theta$ with the angle error converted to radians.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

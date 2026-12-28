@@ -5,7 +5,7 @@ topic: molecular-orbital-theory
 type: multiple
 difficulty: medium
 difficulty_reason: Four separate MO configurations, with the trap that the question asks for the incorrect statements and that the HOMO of $\mathrm{F_2}$ is $\pi^*$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

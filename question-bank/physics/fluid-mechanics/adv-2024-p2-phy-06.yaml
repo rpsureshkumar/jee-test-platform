@@ -5,7 +5,7 @@ topic: buoyancy-and-viscosity
 type: multiple
 difficulty: medium
 difficulty_reason: Several short calculations (net force, energy, Stokes' law) on the same data.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

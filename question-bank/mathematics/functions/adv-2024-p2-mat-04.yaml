@@ -5,7 +5,7 @@ topic: equations-and-roots
 type: single
 difficulty: medium
 difficulty_reason: Needs the zeros $x=1/\sqrt{n}$ and a careful count over each interval.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

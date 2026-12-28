@@ -5,7 +5,7 @@ topic: polarisation
 type: numerical
 difficulty: hard
 difficulty_reason: The ray has to be traced back from O through the cavity, using Brewster's angle at O, refraction at the cavity wall and then the reflection point on the sphere.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

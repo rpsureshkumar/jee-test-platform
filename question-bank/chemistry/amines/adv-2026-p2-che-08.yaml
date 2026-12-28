@@ -5,7 +5,7 @@ topic: diazonium-salts
 type: multiple
 difficulty: medium
 difficulty_reason: 'Two sequences (protected nitration and diazotisation; cumene process and Kolbe) meet in an azo coupling.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

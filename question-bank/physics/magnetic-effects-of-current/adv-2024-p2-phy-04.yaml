@@ -5,7 +5,7 @@ topic: torque-on-current-loop
 type: single
 difficulty: medium
 difficulty_reason: The magnetic torque depends on the tilt through $\cos\theta$ and must be balanced against gravity about PQ.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

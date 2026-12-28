@@ -5,7 +5,7 @@ topic: ellipse
 type: multiple
 difficulty: medium
 difficulty_reason: Recognising R and S as the auxiliary-circle points of P and Q turns the given angles into eccentric angles.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

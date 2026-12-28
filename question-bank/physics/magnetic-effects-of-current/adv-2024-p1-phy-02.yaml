@@ -5,7 +5,7 @@ topic: amperes-law
 type: single
 difficulty: medium
 difficulty_reason: The line integral of the field of a long wire depends only on the angle swept about the wire, which must be read from the two end points.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

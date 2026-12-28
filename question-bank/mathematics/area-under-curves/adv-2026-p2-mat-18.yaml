@@ -5,7 +5,7 @@ topic: area-between-curves
 type: numerical
 difficulty: medium
 difficulty_reason: 'Eightfold symmetry and a polar-form integral give $\alpha=2\tan^{-1}\frac12$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: probability-distributions
 type: numerical
 difficulty: easy
 difficulty_reason: 'Hypergeometric counts for six cases and a weighted mean.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

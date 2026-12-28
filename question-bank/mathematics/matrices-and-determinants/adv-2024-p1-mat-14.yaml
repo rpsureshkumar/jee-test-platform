@@ -5,7 +5,7 @@ topic: special-matrices
 type: single
 difficulty: hard
 difficulty_reason: Needs the irrationality argument that a zero sum of three entries of $T$ uses each of $1,\alpha,\beta$ once, then Latin-square counting and a skew-symmetric consistency check.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: nucleic-acids
 type: numerical
 difficulty: easy
 difficulty_reason: Counting base pairs and hydrogen bonds per pair.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

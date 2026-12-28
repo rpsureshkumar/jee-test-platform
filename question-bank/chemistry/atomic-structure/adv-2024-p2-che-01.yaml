@@ -5,7 +5,7 @@ topic: bohr-model
 type: single
 difficulty: easy
 difficulty_reason: Direct comparison of $Z^2/n^2$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

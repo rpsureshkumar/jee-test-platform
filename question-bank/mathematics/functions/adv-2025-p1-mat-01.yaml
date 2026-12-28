@@ -5,7 +5,7 @@ topic: equations-and-roots
 type: single
 difficulty: medium
 difficulty_reason: The key step is seeing that $f-g$ has no real root only if its degree is even, which forces $a_3=b_3$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

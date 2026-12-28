@@ -5,7 +5,7 @@ topic: magnetic-moment
 type: numerical
 difficulty: medium
 difficulty_reason: The charge sits on the surface while the mass fills the sphere, so the ratio is not the usual Q/2M.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

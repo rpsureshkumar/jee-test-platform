@@ -5,7 +5,7 @@ topic: vector-product
 type: single
 difficulty: hard
 difficulty_reason: The cross-product conditions give $|\vec v|=1$ and $|\vec u|^2=6$; the linear system then splits into the cases $t=-1$ and $\alpha=\beta=\gamma$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: doppler-effect
 type: numerical
 difficulty: medium
 difficulty_reason: Source and observer both move, symmetrically; the speed at the lowest point comes from energy conservation.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

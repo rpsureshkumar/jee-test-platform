@@ -5,7 +5,7 @@ topic: counting-relations
 type: numerical
 difficulty: easy
 difficulty_reason: Count the allowed ordered pairs, then choose six of them.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

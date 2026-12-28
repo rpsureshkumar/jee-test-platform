@@ -5,7 +5,7 @@ topic: systems-of-linear-equations
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the condition $a>0$, $ac>b^2$ for a positive definite quadratic form, then determinant checks for both systems.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

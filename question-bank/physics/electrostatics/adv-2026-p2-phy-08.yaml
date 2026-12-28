@@ -5,7 +5,7 @@ topic: dipole-in-field
 type: multiple
 difficulty: hard
 difficulty_reason: 'Energy conservation for a rotating dipole, plus noticing that the same angular speed recurs at a second angle.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

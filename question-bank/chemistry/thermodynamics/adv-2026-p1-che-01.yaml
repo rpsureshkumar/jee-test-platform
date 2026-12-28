@@ -5,7 +5,7 @@ topic: work-in-expansion
 type: single
 difficulty: medium
 difficulty_reason: The two-step irreversible work must be written as a function of the intermediate pressure and then minimised.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: grouping-with-restrictions
 type: numerical
 difficulty: medium
 difficulty_reason: Inclusion and exclusion over two restrictions on labelled teams of different sizes.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

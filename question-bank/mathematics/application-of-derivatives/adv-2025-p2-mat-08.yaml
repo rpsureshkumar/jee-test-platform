@@ -5,7 +5,7 @@ topic: maxima-and-minima
 type: multiple
 difficulty: hard
 difficulty_reason: Needs the reduction to sin x / x and locating the roots of tan x = x interval by interval.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

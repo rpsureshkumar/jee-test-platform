@@ -5,7 +5,7 @@ topic: small-oscillations
 type: single
 difficulty: hard
 difficulty_reason: The energy method must combine rolling kinetic energy ($\tfrac34mv^2$), the gravity term on a circular track of radius $R-r$ and the spring term.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

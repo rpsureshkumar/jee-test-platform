@@ -5,7 +5,7 @@ topic: limits
 type: multiple
 difficulty: hard
 difficulty_reason: Needs the growth of logarithms against powers and the boundary case where the power of $x$ cancels.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

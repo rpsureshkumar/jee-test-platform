@@ -5,7 +5,7 @@ topic: faradays-laws
 type: numerical
 difficulty: easy
 difficulty_reason: One application of $Q=nF$ with $n=3$ electrons per $\mathrm{Cr^{3+}}$ and a minutes-to-seconds conversion.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

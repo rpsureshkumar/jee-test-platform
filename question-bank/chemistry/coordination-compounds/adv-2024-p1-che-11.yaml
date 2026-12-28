@@ -5,7 +5,7 @@ topic: metal-carbonyls
 type: numerical
 difficulty: medium
 difficulty_reason: Isoelectronic here means the same metal electron count as $\ce{Ni(CO)4}$ (18 valence electrons, 36 by EAN), and the anion charges must be counted.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

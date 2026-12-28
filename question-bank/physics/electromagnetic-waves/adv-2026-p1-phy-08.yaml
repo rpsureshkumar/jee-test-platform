@@ -5,7 +5,7 @@ topic: plane-waves
 type: multiple
 difficulty: easy
 difficulty_reason: Reads the wave vector from the phase and uses the cross product for the magnetic field.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

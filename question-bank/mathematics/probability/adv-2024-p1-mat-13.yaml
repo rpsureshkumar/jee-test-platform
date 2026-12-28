@@ -5,7 +5,7 @@ topic: probability-distributions
 type: numerical
 difficulty: easy
 difficulty_reason: Two linear conditions (total probability and mean) fix the line; the variance follows directly.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

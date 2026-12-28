@@ -5,7 +5,7 @@ topic: bohr-model
 type: numerical
 difficulty: medium
 difficulty_reason: 'The ratio fixes $Z_X/Z_Y=3/2$; the step is turning nuclear charge into ion charge $Z-1$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

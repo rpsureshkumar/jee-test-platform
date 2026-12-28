@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: single
 difficulty: easy
 difficulty_reason: Two coordinate equations fix the intersection; $\gamma$ and the normal follow by substitution and a cross product.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

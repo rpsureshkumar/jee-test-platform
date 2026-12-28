@@ -5,7 +5,7 @@ topic: condensation-polymers
 type: numerical
 difficulty: easy
 difficulty_reason: Pick the amine monomer of Nylon 6,6 from the carbylamine clue, then note it has two nitrogen atoms per molecule.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

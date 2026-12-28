@@ -5,7 +5,7 @@ topic: integrated-rate-laws
 type: multiple
 difficulty: easy
 difficulty_reason: 'Sketch $[\mathrm P]$, $d[\mathrm R]/dt$, $d[\mathrm P]/dt$ and $k$ from the first-order law and check signs and curvature.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

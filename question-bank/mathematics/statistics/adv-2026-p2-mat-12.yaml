@@ -5,7 +5,7 @@ topic: mean-and-variance
 type: numerical
 difficulty: easy
 difficulty_reason: 'Sum and sum of squares of the last two observations give a quadratic.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

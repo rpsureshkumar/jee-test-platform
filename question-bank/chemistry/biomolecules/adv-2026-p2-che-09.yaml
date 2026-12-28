@@ -5,7 +5,7 @@ topic: carbohydrates
 type: multiple
 difficulty: medium
 difficulty_reason: 'Needs the rotations of the D-sugars from the given L values and the Lobry de Bruyn–van Ekenstein rearrangement.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

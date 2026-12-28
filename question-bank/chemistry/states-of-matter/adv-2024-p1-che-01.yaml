@@ -5,7 +5,7 @@ topic: kinetic-theory-of-gases
 type: single
 difficulty: easy
 difficulty_reason: Partial pressures give the mole ratio, the masses then give the molar-mass ratio, and $u_{rms}\propto1/\sqrt M$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: laws-of-logarithms
 type: numerical
 difficulty: easy
 difficulty_reason: Both logarithms are rational once $a=18^{1/2}$ and $b=1080^{-1/6}$ are seen; then a 2 by 2 linear system.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

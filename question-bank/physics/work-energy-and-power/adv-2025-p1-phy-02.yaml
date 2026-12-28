@@ -5,7 +5,7 @@ topic: collisions
 type: single
 difficulty: medium
 difficulty_reason: Needs the known result $\sin\theta_{max}=m_2/m_1$ for an elastic collision of a heavier particle with a lighter one at rest, or a short derivation in the centre-of-mass frame.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

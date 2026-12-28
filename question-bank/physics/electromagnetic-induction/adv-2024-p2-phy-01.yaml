@@ -5,7 +5,7 @@ topic: motional-emf
 type: single
 difficulty: hard
 difficulty_reason: The overlap area must be built piecewise and differentiated; the sign change and the factor 2 at $x=2L$ decide the graph.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

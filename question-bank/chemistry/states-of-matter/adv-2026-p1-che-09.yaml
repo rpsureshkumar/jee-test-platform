@@ -5,7 +5,7 @@ topic: ideal-gas-mixtures
 type: numerical
 difficulty: easy
 difficulty_reason: At equal volume and temperature the pressure ratio equals the ratio of total moles, which gives one linear equation.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

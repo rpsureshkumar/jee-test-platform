@@ -5,7 +5,7 @@ topic: series-lcr-circuit
 type: single
 difficulty: medium
 difficulty_reason: Four impedance and phase calculations at $\omega=400$ rad/s, one of them at resonance, then matching amplitude and phase to the graphs.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

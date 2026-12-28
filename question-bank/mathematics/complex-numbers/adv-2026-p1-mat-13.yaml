@@ -5,7 +5,7 @@ topic: cube-roots-of-unity
 type: single
 difficulty: medium
 difficulty_reason: Three entries use cube roots of unity and the fourth a transformed quadratic.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: functional-group-tests
 type: single
 difficulty: medium
 difficulty_reason: Each structure must be read for its free groups (phenol, free α-amino group, protected amide, anilinium salt, aryl hydrazine) and linked to the matching test, with one distractor (Lassaigne blood-red colour) fitting none.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: counting-functions
 type: numerical
 difficulty: medium
 difficulty_reason: Needs per-element counts for both sets and the observation that $Y$ is empty.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

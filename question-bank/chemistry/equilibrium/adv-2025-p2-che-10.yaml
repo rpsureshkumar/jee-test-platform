@@ -5,7 +5,7 @@ topic: solubility-product
 type: numerical
 difficulty: medium
 difficulty_reason: The precipitation must be completed first; the common ion is the iodate left over.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

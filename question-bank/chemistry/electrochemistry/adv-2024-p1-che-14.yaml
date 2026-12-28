@@ -5,7 +5,7 @@ topic: conductometric-titrations
 type: single
 difficulty: medium
 difficulty_reason: The slope before the end point comes from which ion replaces which (using the given $\Lambda_0$ values); after it, from whether the excess titrant is a strong or weak electrolyte.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

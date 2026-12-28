@@ -5,7 +5,7 @@ topic: limits
 type: single
 difficulty: medium
 difficulty_reason: The limit is a derivative in disguise; one must notice that g(x0) = x0 = -e^{x0}.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

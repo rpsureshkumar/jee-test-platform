@@ -5,7 +5,7 @@ topic: fundamental-theorem
 type: numerical
 difficulty: medium
 difficulty_reason: The piecewise-linear $f$ must be recognised before the zeros of $g$ can be counted.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: reversible-reactions
 type: single
 difficulty: easy
 difficulty_reason: The equilibrium composition follows directly from the ratio of the two rate constants and only one graph matches it.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

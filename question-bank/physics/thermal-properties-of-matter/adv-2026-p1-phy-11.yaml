@@ -5,7 +5,7 @@ topic: conduction
 type: numerical
 difficulty: medium
 difficulty_reason: One gas is at constant volume and the other at constant pressure, so their heat capacities differ in the cooling equation.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

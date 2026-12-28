@@ -5,7 +5,7 @@ topic: equation-of-a-circle
 type: single
 difficulty: easy
 difficulty_reason: Three slope conditions give the points directly and they form a right triangle.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

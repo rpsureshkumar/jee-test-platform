@@ -5,7 +5,7 @@ topic: faraday-law
 type: single
 difficulty: hard
 difficulty_reason: The flux has two time-varying factors, $\cos\omega t$ from the field and $\sin\omega t$ from the projected area, and is zero for half of each turn when the loop is in $y<0$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

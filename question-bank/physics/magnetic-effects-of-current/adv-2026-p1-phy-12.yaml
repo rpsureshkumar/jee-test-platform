@@ -5,7 +5,7 @@ topic: magnetic-moment
 type: numerical
 difficulty: medium
 difficulty_reason: The magnetic moment of a rotating charged cone is found by integration and then used in the far axial field of a dipole.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

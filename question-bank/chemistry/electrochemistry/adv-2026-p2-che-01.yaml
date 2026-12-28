@@ -5,7 +5,7 @@ topic: kohlrausch-law
 type: single
 difficulty: medium
 difficulty_reason: 'Extrapolate each salt to infinite dilution with $\Lambda=\Lambda^\circ-A\sqrt c$ before combining by Kohlrausch''s law.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

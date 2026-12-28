@@ -5,7 +5,7 @@ topic: bohr-model
 type: multiple
 difficulty: medium
 difficulty_reason: The Bohr rule must be applied to a linear (spring-like) central force; for this force the potential energy equals the kinetic energy, which catches the factor in (D).
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

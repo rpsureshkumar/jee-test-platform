@@ -5,7 +5,7 @@ topic: vector-product
 type: single
 difficulty: easy
 difficulty_reason: 'Two norm equations and one dot product give $|\vec a|^2$, $|\vec b|^2$ and $\vec a\cdot\vec b$; the area is half a cross product.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

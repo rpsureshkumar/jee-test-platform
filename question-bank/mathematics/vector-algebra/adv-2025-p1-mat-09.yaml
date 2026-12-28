@@ -5,7 +5,7 @@ topic: section-formula
 type: numerical
 difficulty: medium
 difficulty_reason: Writing $S$ as a weighted mean of the vertices shows $\vec{ES}$ is parallel to $\vec{PQ}$, after which the ratio is immediate.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

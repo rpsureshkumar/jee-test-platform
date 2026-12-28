@@ -5,7 +5,7 @@ topic: cyclic-processes
 type: multiple
 difficulty: medium
 difficulty_reason: Heat in each process and the adiabatic relation are combined to test four statements about the cycle.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

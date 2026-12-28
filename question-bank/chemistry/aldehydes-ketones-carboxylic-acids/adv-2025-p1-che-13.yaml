@@ -5,7 +5,7 @@ topic: aldol-and-cannizzaro
 type: numerical
 difficulty: hard
 difficulty_reason: A five-step sequence (Wurtz–Fittig coupling with acetal removal, intramolecular Cannizzaro, decarboxylation, bromination, Williamson ether) where the 2:1 coupling stoichiometry and the yields must be tracked to the end.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

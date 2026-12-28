@@ -5,7 +5,7 @@ topic: trigonometric-equations
 type: numerical
 difficulty: easy
 difficulty_reason: 'Cancel $e^{-x}$ and count solutions of $\sin x+\cos x=1$ over five periods, endpoints included.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

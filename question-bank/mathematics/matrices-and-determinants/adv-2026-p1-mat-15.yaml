@@ -5,7 +5,7 @@ topic: special-matrices
 type: single
 difficulty: medium
 difficulty_reason: Needs the rows and columns of an orthogonal matrix read as orthonormal vectors.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

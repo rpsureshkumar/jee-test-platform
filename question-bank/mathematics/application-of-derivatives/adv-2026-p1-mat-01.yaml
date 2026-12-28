@@ -5,7 +5,7 @@ topic: monotonicity-and-extrema
 type: single
 difficulty: medium
 difficulty_reason: The sign of $f'$ must be settled with a second auxiliary function.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

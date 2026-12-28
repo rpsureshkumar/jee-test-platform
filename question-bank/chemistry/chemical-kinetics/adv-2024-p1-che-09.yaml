@@ -5,7 +5,7 @@ topic: reaction-mechanism
 type: numerical
 difficulty: easy
 difficulty_reason: Rate from the slow step, with the intermediate removed using the fast pre-equilibrium.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

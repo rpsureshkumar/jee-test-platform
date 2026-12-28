@@ -5,7 +5,7 @@ topic: real-gases
 type: numerical
 difficulty: medium
 difficulty_reason: The van der Waals equation must be expanded into a cubic in $V_m$ with the signs kept, then two coefficients evaluated with consistent units.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

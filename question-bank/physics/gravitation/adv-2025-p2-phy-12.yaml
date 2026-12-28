@@ -5,7 +5,7 @@ topic: orbital-motion
 type: numerical
 difficulty: medium
 difficulty_reason: Kepler's third law plus the relative angular velocity of counter-rotating orbits.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

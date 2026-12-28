@@ -5,7 +5,7 @@ topic: prism
 type: numerical
 difficulty: medium
 difficulty_reason: Minimum deviation in the second prism must be traced back through the parallel faces into the first.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

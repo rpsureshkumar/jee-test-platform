@@ -5,7 +5,7 @@ topic: bernoulli-and-efflux
 type: numerical
 difficulty: medium
 difficulty_reason: The pipe adds the building height to the effective head, so the draining integral for tank 2 runs over $\sqrt{y+H}$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

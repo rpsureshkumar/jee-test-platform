@@ -5,7 +5,7 @@ topic: integer-roots
 type: multiple
 difficulty: medium
 difficulty_reason: 'Vieta plus the AP condition reduce to $(p-2)(q-2)=3$, which has one admissible solution.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

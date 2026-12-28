@@ -5,7 +5,7 @@ topic: properties-of-definite-integrals
 type: numerical
 difficulty: easy
 difficulty_reason: One use of $\int_0^a h(x)\,dx=\int_0^a h(a-x)\,dx$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

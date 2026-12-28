@@ -5,7 +5,7 @@ topic: parabola
 type: single
 difficulty: easy
 difficulty_reason: 'Parametric form: perpendicular tangents need $t_1t_2=-1$, then the focal distance is $x+a$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: reagents-and-sequences
 type: multiple
 difficulty: hard
 difficulty_reason: Each reagent must touch only its intended group, and the order decides whether the aldehyde survives.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

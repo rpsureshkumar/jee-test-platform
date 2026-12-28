@@ -5,7 +5,7 @@ topic: mobius-transformations
 type: multiple
 difficulty: hard
 difficulty_reason: 'Needs the order of $ST$ as a matrix and the fact that a real Möbius map with positive determinant preserves the upper half-plane.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

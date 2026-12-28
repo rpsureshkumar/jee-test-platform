@@ -5,7 +5,7 @@ topic: parabola
 type: numerical
 difficulty: medium
 difficulty_reason: Parametric normal of a downward parabola, then a chord length ratio.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

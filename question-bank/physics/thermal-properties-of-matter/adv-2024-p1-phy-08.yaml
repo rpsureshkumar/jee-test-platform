@@ -5,7 +5,7 @@ topic: calorimetry
 type: numerical
 difficulty: easy
 difficulty_reason: One integral of $kT$ in kelvin; the only trap is not converting from Celsius.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

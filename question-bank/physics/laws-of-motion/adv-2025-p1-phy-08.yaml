@@ -5,7 +5,7 @@ topic: apparent-weight
 type: numerical
 difficulty: easy
 difficulty_reason: Differentiate the position twice for the acceleration amplitude, then apparent weight $m(g+a)$ varies by $2ma_{max}$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

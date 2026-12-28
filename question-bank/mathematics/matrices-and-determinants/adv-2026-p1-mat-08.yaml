@@ -5,7 +5,7 @@ topic: matrix-powers
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the nilpotent split of $M$ and then four separate checks.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

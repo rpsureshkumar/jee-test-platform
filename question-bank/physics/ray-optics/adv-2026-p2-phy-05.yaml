@@ -5,7 +5,7 @@ topic: prism
 type: multiple
 difficulty: hard
 difficulty_reason: 'Requires seeing that the mirror reflection makes $i_2=e_1$, then combining the two minimum-deviation conditions and the figure''s angle $\theta$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

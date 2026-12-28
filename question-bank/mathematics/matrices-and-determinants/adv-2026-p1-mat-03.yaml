@@ -5,7 +5,7 @@ topic: elementary-operations
 type: single
 difficulty: easy
 difficulty_reason: Only requires knowing that row operations keep a matrix invertible, then four determinants.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

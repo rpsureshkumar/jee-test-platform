@@ -5,7 +5,7 @@ topic: young-double-slit
 type: numerical
 difficulty: medium
 difficulty_reason: Differentiating the fringe position in time and finding where the speed is largest.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

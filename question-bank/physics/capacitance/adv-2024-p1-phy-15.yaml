@@ -5,7 +5,7 @@ topic: combination-of-capacitors
 type: single
 difficulty: medium
 difficulty_reason: Each connection must be reduced to adjacent-gap capacitors between labelled nodes before combining.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

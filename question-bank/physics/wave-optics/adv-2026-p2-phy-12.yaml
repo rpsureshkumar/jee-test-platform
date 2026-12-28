@@ -5,7 +5,7 @@ topic: polarisation
 type: numerical
 difficulty: medium
 difficulty_reason: 'Brewster''s law at the water–medium interface, then Snell''s law through parallel layers back to water.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

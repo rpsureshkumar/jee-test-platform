@@ -5,7 +5,7 @@ topic: one-one-and-onto
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the images of odd and even $n$ under $f$ listed and checked against the range of $g$ for both compositions.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

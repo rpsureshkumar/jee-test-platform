@@ -5,7 +5,7 @@ topic: angular-impulse
 type: numerical
 difficulty: hard
 difficulty_reason: The string can only give a radial impulse, so linear and angular impulse must both match rigid rotation about O; the point found is the centre of percussion about O.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

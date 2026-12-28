@@ -5,7 +5,7 @@ topic: measuring-instruments
 type: numerical
 difficulty: easy
 difficulty_reason: 'Find the zero error from the known wire, then correct the second reading.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

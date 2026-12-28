@@ -5,7 +5,7 @@ topic: electric-potential
 type: numerical
 difficulty: medium
 difficulty_reason: Superposition of a line-charge potential difference and a shell potential inside and outside.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: small-oscillations
 type: single
 difficulty: medium
 difficulty_reason: The equilibrium is diametrically opposite the fixed bead; the potential must be expanded to second order in the angular displacement.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

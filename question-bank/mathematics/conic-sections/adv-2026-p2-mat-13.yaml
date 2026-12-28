@@ -5,7 +5,7 @@ topic: hyperbola
 type: numerical
 difficulty: medium
 difficulty_reason: 'Build the hyperbola from the ellipse''s foci and eccentricity, then solve a quadratic in $y$ with surds.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

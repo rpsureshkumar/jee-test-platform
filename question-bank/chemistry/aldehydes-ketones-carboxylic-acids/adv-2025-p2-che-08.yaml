@@ -5,7 +5,7 @@ topic: reagents-and-sequences
 type: multiple
 difficulty: medium
 difficulty_reason: The diol from the lactone is symmetric, which settles optical activity; the remaining steps are standard reagents.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

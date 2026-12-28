@@ -5,7 +5,7 @@ topic: phenols
 type: numerical
 difficulty: hard
 difficulty_reason: Identifying phloroglucinol from its tautomerism, then exhaustive C-methylation and a hindered Grignard reaction.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

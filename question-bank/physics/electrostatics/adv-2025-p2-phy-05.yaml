@@ -5,7 +5,7 @@ topic: conductors-and-induced-charges
 type: multiple
 difficulty: medium
 difficulty_reason: Needs the potential at the centre of a conducting sphere at each stage, and care with the direction of charge flow.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

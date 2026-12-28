@@ -5,7 +5,7 @@ topic: lines-and-planes
 type: multiple
 difficulty: medium
 difficulty_reason: Both sets turn out to be parallel planes 10 apart; the rectangle and square statements then reduce to side lengths of at least 10.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

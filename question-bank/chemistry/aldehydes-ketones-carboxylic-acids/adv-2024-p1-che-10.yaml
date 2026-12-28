@@ -5,7 +5,7 @@ topic: aldol-and-cannizzaro
 type: numerical
 difficulty: medium
 difficulty_reason: Three aldol additions then a crossed Cannizzaro give pentaerythritol, which forms a bis-ketal with two cyclohexanones; the count must cover both rings.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

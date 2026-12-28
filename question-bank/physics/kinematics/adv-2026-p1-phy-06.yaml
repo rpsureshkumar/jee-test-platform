@@ -5,7 +5,7 @@ topic: projectile-motion
 type: multiple
 difficulty: easy
 difficulty_reason: Direct use of the trajectory equation and the position of the highest point.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

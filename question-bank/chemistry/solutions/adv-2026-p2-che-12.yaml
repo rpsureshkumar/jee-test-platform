@@ -5,7 +5,7 @@ topic: colligative-properties
 type: numerical
 difficulty: hard
 difficulty_reason: '$K_b$ must be built from $T_b$, $\Delta H_{\text{vap}}$ and an unknown solvent molar mass that cancels; then the van ''t Hoff factor for a 1-to-4 dissociation.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: rolling-motion
 type: single
 difficulty: medium
 difficulty_reason: Combines rotation about the corner, energy conservation and the condition for losing contact.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

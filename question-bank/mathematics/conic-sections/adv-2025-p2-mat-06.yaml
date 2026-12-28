@@ -5,7 +5,7 @@ topic: parabola
 type: multiple
 difficulty: hard
 difficulty_reason: Combines the parabolic-segment area |t1 - t2|^3/6 with a locus and then an area between two curves.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

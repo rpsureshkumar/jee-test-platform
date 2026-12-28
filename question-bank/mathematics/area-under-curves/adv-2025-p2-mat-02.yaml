@@ -5,7 +5,7 @@ topic: area-between-curves
 type: single
 difficulty: medium
 difficulty_reason: Four boundaries; the corner points must be found before splitting the integral.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

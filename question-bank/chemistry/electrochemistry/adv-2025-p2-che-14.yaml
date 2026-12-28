@@ -5,7 +5,7 @@ topic: fuel-cells
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the 26-electron count for butane oxidation as well as the Gibbs energy of combustion.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

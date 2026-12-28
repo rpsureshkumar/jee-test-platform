@@ -5,7 +5,7 @@ topic: vector-product
 type: numerical
 difficulty: easy
 difficulty_reason: Dotting with $\vec p\times\vec q$ removes the other two terms at once.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

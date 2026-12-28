@@ -5,7 +5,7 @@ topic: differentiability
 type: single
 difficulty: medium
 difficulty_reason: Each case is a separate piecewise function; the reader must check range, onto-ness and differentiability at the joins.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

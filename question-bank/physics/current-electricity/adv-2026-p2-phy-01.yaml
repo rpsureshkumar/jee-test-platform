@@ -5,7 +5,7 @@ topic: drift-velocity
 type: single
 difficulty: easy
 difficulty_reason: 'Wire resistance from conductivity, current from the circuit, electron density from density and atomic mass.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

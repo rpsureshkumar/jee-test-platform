@@ -5,7 +5,7 @@ topic: arrangements-with-repetition
 type: numerical
 difficulty: medium
 difficulty_reason: Inclusion-exclusion with the leading-digit restriction handled separately in each of the three counts.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

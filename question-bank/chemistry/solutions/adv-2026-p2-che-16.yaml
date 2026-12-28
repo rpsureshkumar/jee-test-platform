@@ -5,7 +5,7 @@ topic: raoults-law
 type: numerical
 difficulty: easy
 difficulty_reason: 'Dalton''s law once $p^\circ_B$ is known.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

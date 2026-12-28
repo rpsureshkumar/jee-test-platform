@@ -5,7 +5,7 @@ topic: interference
 type: single
 difficulty: medium
 difficulty_reason: Four path differences must be found from the geometry before matching.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

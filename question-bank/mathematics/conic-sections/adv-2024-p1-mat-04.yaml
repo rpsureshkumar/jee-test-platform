@@ -5,7 +5,7 @@ topic: ellipse
 type: single
 difficulty: medium
 difficulty_reason: The area condition fixes the point of contact T, and the tangent at T then meets the horizontal tangent $y=2$ at S.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

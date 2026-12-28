@@ -5,7 +5,7 @@ topic: thermodynamic-processes
 type: multiple
 difficulty: medium
 difficulty_reason: 'Three processes in sequence; treating the sudden compression as adiabatic and using the given $9^{1/3}$ is the key step.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

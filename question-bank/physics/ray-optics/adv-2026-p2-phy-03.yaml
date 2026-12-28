@@ -5,7 +5,7 @@ topic: prism
 type: single
 difficulty: medium
 difficulty_reason: 'The smallest minimum deviation occurs at the smallest refractive index, found by minimising $n(\lambda)$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

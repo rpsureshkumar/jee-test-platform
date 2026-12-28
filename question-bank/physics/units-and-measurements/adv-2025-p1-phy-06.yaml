@@ -5,7 +5,7 @@ topic: significant-figures
 type: multiple
 difficulty: easy
 difficulty_reason: One product and the rule that the result keeps the fewest significant figures of the factors ($0.05$ mm has one).
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: surface-tension
 type: numerical
 difficulty: medium
 difficulty_reason: Boyle's law with the small excess pressure neglected, then $\Delta P\propto1/r$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: orbital-energies
 type: multiple
 difficulty: medium
 difficulty_reason: Needs degeneracy in one-electron atoms, penetration in multi-electron atoms and the effect of nuclear charge across two elements.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

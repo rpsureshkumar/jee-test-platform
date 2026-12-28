@@ -5,7 +5,7 @@ topic: doppler-effect
 type: numerical
 difficulty: easy
 difficulty_reason: The approach case gives the ratio $(c+v)/(c-v)$, and the recession case is its reciprocal.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

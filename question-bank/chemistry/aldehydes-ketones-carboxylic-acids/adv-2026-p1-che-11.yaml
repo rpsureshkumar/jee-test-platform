@@ -5,7 +5,7 @@ topic: decarboxylation-and-anhydrides
 type: numerical
 difficulty: medium
 difficulty_reason: One diacid loses carbon dioxide twice as a beta-keto acid while the other, a cis 1,2-diacid, forms a cyclic anhydride.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

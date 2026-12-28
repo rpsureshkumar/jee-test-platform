@@ -5,7 +5,7 @@ topic: standing-waves
 type: multiple
 difficulty: medium
 difficulty_reason: Each part must hold its own whole number of loops at a common frequency; the antinode case fails on parity.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

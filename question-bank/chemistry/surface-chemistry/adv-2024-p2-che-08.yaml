@@ -5,7 +5,7 @@ topic: adsorption
 type: numerical
 difficulty: easy
 difficulty_reason: Mole balance by back-titration, then area per molecule.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

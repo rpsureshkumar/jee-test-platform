@@ -5,7 +5,7 @@ topic: general-term
 type: multiple
 difficulty: medium
 difficulty_reason: 'Needs the binomial expansion differentiated term by term, and $f(\pm1)$ from Leibniz''s rule on $(x-1)^{10}(x+1)^{10}$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

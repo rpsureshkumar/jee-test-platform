@@ -5,7 +5,7 @@ topic: dipole-in-field
 type: multiple
 difficulty: medium
 difficulty_reason: Combines the field of a charged shell inside and outside with small-angle oscillation of a dipole.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

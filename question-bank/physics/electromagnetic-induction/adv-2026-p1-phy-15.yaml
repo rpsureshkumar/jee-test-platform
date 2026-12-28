@@ -5,7 +5,7 @@ topic: faraday-law
 type: single
 difficulty: medium
 difficulty_reason: The rate of change of flux must be tracked over a full rotation for four loop shapes.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

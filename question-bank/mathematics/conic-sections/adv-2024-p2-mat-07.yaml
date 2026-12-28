@@ -5,7 +5,7 @@ topic: parabola
 type: multiple
 difficulty: medium
 difficulty_reason: Tangents from an external point, then an altitude in a symmetric triangle.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

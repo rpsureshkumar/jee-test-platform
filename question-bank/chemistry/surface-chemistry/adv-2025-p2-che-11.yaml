@@ -5,7 +5,7 @@ topic: adsorption
 type: numerical
 difficulty: easy
 difficulty_reason: Two data points fix the Freundlich exponent, and the given log value makes the arithmetic exact.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

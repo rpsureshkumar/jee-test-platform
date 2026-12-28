@@ -5,7 +5,7 @@ topic: x-rays
 type: single
 difficulty: easy
 difficulty_reason: Recall of four standard dependences on $Z$ (Bohr levels, Moseley's law, Coulomb term of the binding energy, near-constant binding energy per nucleon).
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

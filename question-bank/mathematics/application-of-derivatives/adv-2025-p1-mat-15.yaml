@@ -5,7 +5,7 @@ topic: monotonicity-and-extrema
 type: single
 difficulty: medium
 difficulty_reason: Four short parts mixing greatest-integer continuity, sign of a quadratic in $n$, parity of a repeated root and corners of $\sin|x-k|$.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

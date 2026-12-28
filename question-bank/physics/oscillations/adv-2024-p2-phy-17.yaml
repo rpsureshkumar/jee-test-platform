@@ -5,7 +5,7 @@ topic: spring-mass-system
 type: numerical
 difficulty: hard
 difficulty_reason: Needs the relative coordinate and its amplitude from both displacement and velocity after the collision.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

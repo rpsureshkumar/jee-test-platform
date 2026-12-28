@@ -5,7 +5,7 @@ topic: adsorption
 type: numerical
 difficulty: medium
 difficulty_reason: 'Equilibrium concentration comes from the pH through $K_a$; then a mass balance gives $x$.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

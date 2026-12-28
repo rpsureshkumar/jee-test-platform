@@ -5,7 +5,7 @@ topic: electric-potential
 type: multiple
 difficulty: medium
 difficulty_reason: 'Equal-magnitude potentials give an Apollonius circle (or a bisector for $|m|=1$); each option is a short algebra check.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

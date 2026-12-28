@@ -5,7 +5,7 @@ topic: equations-and-roots
 type: numerical
 difficulty: medium
 difficulty_reason: The expression factors; then a monotonicity argument gives exactly one root.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

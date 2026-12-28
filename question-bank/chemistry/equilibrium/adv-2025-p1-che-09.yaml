@@ -5,7 +5,7 @@ topic: ionic-equilibrium
 type: numerical
 difficulty: medium
 difficulty_reason: The acid is so weak that $K_aC$ is comparable to $K_w$, so the usual $\sqrt{K_aC}$ shortcut gives a wrong answer and water's ionisation must be included.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: dimensional-analysis
 type: numerical
 difficulty: easy
 difficulty_reason: 'Recognise $\sqrt{\mu_0/\epsilon_0}$ as a resistance and scale the ohm.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

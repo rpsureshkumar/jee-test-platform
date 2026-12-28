@@ -5,7 +5,7 @@ topic: refraction-at-spherical-surfaces
 type: multiple
 difficulty: medium
 difficulty_reason: The image returns onto the object only when the rays fall normally on the plane mirror, i.e. are parallel after the curved liquid-glass surface; the flat liquid surface must be included.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

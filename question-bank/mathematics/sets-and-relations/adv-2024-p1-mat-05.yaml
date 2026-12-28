@@ -5,7 +5,7 @@ topic: number-sets
 type: multiple
 difficulty: medium
 difficulty_reason: Each statement needs a different idea (closure of $\mathbb Z[\sqrt2]$, $(\sqrt2-1)^n\to0$, growth, irrationality of $\sqrt2$).
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

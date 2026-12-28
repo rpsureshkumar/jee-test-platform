@@ -5,7 +5,7 @@ topic: trigonometric-series
 type: numerical
 difficulty: medium
 difficulty_reason: The terms alternate rather than telescope; pairing cot(180° - k) = -cot k is the key step.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

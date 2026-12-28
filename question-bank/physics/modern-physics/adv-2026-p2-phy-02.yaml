@@ -5,7 +5,7 @@ topic: radioactive-decay
 type: single
 difficulty: easy
 difficulty_reason: 'Production at constant rate with decay: solve $dN/dt=\alpha-\lambda N$ and turn activity into heating power.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

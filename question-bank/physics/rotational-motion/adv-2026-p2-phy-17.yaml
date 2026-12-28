@@ -5,7 +5,7 @@ topic: conservation-of-angular-momentum
 type: numerical
 difficulty: hard
 difficulty_reason: 'Angular momentum about the pivot with the particle''s position worked out from the 45° geometry, then energy for the rise.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

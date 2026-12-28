@@ -5,7 +5,7 @@ topic: locus-in-complex-plane
 type: multiple
 difficulty: easy
 difficulty_reason: A standard Apollonius circle; the centre and radius follow from the internal and external division points.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

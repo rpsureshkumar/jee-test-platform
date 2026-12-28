@@ -5,7 +5,7 @@ topic: radiation
 type: numerical
 difficulty: medium
 difficulty_reason: In steady state the same flux crosses every gap, so the $T^4$ differences add up across the gaps; two shields split the total into three equal parts.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

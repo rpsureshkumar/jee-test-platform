@@ -5,7 +5,7 @@ topic: bohr-model
 type: multiple
 difficulty: medium
 difficulty_reason: Each expression has to be rebuilt from the Bohr relations in terms of the quantities named.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

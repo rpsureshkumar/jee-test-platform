@@ -5,7 +5,7 @@ topic: peptides
 type: single
 difficulty: medium
 difficulty_reason: The name fixes which carboxyl of aspartic acid forms the amide (the alpha one), which residue is N-terminal, and which carboxyl is the methyl ester.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

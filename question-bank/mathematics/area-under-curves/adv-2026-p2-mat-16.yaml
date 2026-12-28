@@ -5,7 +5,7 @@ topic: area-between-curves
 type: numerical
 difficulty: medium
 difficulty_reason: 'The antiderivative $e^{-x}(1-\cos x)$ handles all pieces, but the sign changes between the intersection points must be tracked.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

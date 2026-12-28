@@ -5,7 +5,7 @@ topic: linear-differential-equations
 type: single
 difficulty: medium
 difficulty_reason: The limit has to be recognised as a derivative ratio (L'Hospital in $t$) before it becomes a linear first-order equation.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: field-of-dipole
 type: single
 difficulty: medium
 difficulty_reason: Each case needs the right axial ($\frac{2kp}{r^3}$ along $\vec p$) or equatorial ($\frac{kp}{r^3}$ against $\vec p$) field and a vector sum.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

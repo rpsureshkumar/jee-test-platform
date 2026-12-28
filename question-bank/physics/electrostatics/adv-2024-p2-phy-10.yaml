@@ -5,7 +5,7 @@ topic: gauss-law
 type: numerical
 difficulty: medium
 difficulty_reason: Needs the flux through a spherical cap expressed by its solid angle.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

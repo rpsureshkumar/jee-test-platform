@@ -5,7 +5,7 @@ topic: trigonometric-identities
 type: single
 difficulty: medium
 difficulty_reason: The four products collapse to $\cos\frac x2+\sin\frac x2$ only after grouping them as compound-angle formulas; the sign of the half-angle sum must be fixed from the quadrant.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

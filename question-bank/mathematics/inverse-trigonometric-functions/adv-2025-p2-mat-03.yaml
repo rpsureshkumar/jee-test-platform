@@ -5,7 +5,7 @@ topic: inverse-trigonometric-equations
 type: single
 difficulty: hard
 difficulty_reason: The identity for sin^{-1}(2u/(1+u^2)) changes form at |u| = 1, so |tan θ| ≤ 3 and |tan θ| > 3 must be handled separately.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

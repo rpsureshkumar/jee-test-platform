@@ -5,7 +5,7 @@ topic: bayes-theorem
 type: single
 difficulty: easy
 difficulty_reason: One unknown; the given conditional probability is a direct Bayes ratio.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

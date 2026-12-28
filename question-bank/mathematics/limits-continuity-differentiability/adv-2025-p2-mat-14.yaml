@@ -5,7 +5,7 @@ topic: derivative-of-inverse-function
 type: numerical
 difficulty: easy
 difficulty_reason: Chain rule with the derivative of an inverse function at one point.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

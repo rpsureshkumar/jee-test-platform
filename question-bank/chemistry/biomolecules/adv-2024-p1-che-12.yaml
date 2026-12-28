@@ -5,7 +5,7 @@ topic: lipids-and-soaps
 type: numerical
 difficulty: medium
 difficulty_reason: The alkyne chain length must be tracked through hydration and Clemmensen reduction to stearic acid, then the 3 to 1.5 mole ratio from triglyceride to calcium soap.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

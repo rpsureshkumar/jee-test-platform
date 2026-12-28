@@ -5,7 +5,7 @@ topic: cyclic-processes
 type: single
 difficulty: medium
 difficulty_reason: The cycle is drawn on a P-T diagram, so the vertical sides are isothermal and the horizontal sides isobaric; signs of work on each leg must be kept.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

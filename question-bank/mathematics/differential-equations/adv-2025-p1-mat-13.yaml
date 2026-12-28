@@ -5,7 +5,7 @@ topic: variable-separable
 type: numerical
 difficulty: medium
 difficulty_reason: The $\sin^2$ and $\cos^2$ integrals cannot be done separately but combine to $x-1$ in the product.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

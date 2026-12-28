@@ -5,7 +5,7 @@ topic: cube-roots-of-unity
 type: numerical
 difficulty: easy
 difficulty_reason: -ω is a primitive sixth root of unity, so the sum reduces to three terms.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

@@ -5,7 +5,7 @@ topic: moment-of-inertia
 type: single
 difficulty: easy
 difficulty_reason: Repeated use of the moment of inertia of a rod about an inclined or parallel axis.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

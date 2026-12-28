@@ -5,7 +5,7 @@ topic: galvanometer-and-meters
 type: numerical
 difficulty: hard
 difficulty_reason: 'The usual approximation $G=R_2$ does not hold; the exact half-deflection condition must be solved for $R_1$ first.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

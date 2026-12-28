@@ -5,7 +5,7 @@ topic: polarisation
 type: numerical
 difficulty: easy
 difficulty_reason: Halving at the first polaroid and Malus's law at the second.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

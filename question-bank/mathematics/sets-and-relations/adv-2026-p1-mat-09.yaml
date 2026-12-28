@@ -5,7 +5,7 @@ topic: counting-relations
 type: numerical
 difficulty: medium
 difficulty_reason: Turns into finding class sizes with a fixed sum of squares and counting the partitions.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

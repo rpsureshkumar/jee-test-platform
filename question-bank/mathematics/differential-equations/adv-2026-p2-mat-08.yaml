@@ -5,7 +5,7 @@ topic: linear-differential-equations
 type: multiple
 difficulty: medium
 difficulty_reason: 'A one-line linear equation, then sign of $f''$ and a cubic with two positive roots.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

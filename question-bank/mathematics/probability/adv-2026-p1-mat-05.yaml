@@ -5,7 +5,7 @@ topic: independent-events
 type: multiple
 difficulty: easy
 difficulty_reason: Both boxes have the same colour ratio, so every check is a single fraction.
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced

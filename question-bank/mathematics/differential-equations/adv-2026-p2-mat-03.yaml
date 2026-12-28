@@ -5,7 +5,7 @@ topic: variable-separable
 type: single
 difficulty: medium
 difficulty_reason: 'The right side factorises into a function of $x$ times a function of $y$; after separating, a quadratic in $y^2$ remains.'
-status: checked
+status: approved
 source:
   kind: past_paper
   exam: JEE Advanced
