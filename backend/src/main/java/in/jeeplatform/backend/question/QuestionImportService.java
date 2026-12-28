@@ -12,6 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,6 +20,8 @@ import java.util.stream.Stream;
 
 import in.jeeplatform.backend.paper.PaperBuildService;
 import in.jeeplatform.backend.paper.PaperBuildSummary;
+import in.jeeplatform.backend.scoring.RescoreService;
+import in.jeeplatform.backend.scoring.RescoreSummary;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,9 +43,12 @@ public class QuestionImportService {
     private final QuestionFileParser parser;
     private final QuestionRepository questionRepository;
     private final PaperBuildService paperBuildService;
+    private final RescoreService rescoreService;
 
     QuestionImportService(QuestionBankProperties properties, QuestionFileParser parser,
-            QuestionRepository questionRepository, PaperBuildService paperBuildService) {
+            QuestionRepository questionRepository, PaperBuildService paperBuildService,
+            RescoreService rescoreService) {
+        this.rescoreService = rescoreService;
         this.properties = properties;
         this.parser = parser;
         this.questionRepository = questionRepository;
@@ -61,7 +67,7 @@ public class QuestionImportService {
         } catch (IOException | RuntimeException unreadable) {
             LOG.warn("Question bank at {} cannot be read: {}", root, unreadable.toString());
             result.failures.add(new ImportIssue(root.toString(), "question bank cannot be read"));
-            return result.toSummary(PaperBuildSummary.none());
+            return result.toSummary(PaperBuildSummary.none(), RescoreSummary.none());
         }
         Set<String> seenIds = new HashSet<>();
         for (Path file : files) {
@@ -76,7 +82,9 @@ public class QuestionImportService {
             }
         }
         // Built after the files are stored, so a paper completed by this very import is built in the same run.
-        QuestionImportSummary summary = result.toSummary(paperBuildService.buildAll(root));
+        // Re-scored last, once every changed key is stored, so each attempt is scored once against the final keys.
+        QuestionImportSummary summary = result.toSummary(paperBuildService.buildAll(root),
+                rescoreService.rescore(result.keyChanges));
         LOG.info("Question import: {} imported, {} unchanged, {} skipped, {} failed", summary.imported(),
                 summary.unchanged(), summary.skipped(), summary.failed());
         return summary;
@@ -105,6 +113,8 @@ public class QuestionImportService {
             result.unchanged++;
             return;
         }
+        questionRepository.findKeyChangeReason(question)
+                .ifPresent(reason -> result.keyChanges.put(question.questionId(), reason));
         questionRepository.save(question, version);
         result.imported++;
     }
@@ -158,10 +168,11 @@ public class QuestionImportService {
         int unchanged;
         final List<ImportIssue> skipped = new ArrayList<>();
         final List<ImportIssue> failures = new ArrayList<>();
+        final Map<String, String> keyChanges = new LinkedHashMap<>();
 
-        QuestionImportSummary toSummary(PaperBuildSummary papers) {
+        QuestionImportSummary toSummary(PaperBuildSummary papers, RescoreSummary rescore) {
             return new QuestionImportSummary(imported, unchanged, skipped.size(), failures.size(), skipped, failures,
-                    papers);
+                    papers, rescore);
         }
     }
 }

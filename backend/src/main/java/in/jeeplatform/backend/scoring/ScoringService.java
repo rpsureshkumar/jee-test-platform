@@ -20,6 +20,21 @@ public class ScoringService {
         this.scorer = scorer;
     }
 
+    /**
+     * Scores the attempt again against the current answer key and keeps the old and new total with the reason.
+     * One transaction per attempt, so a failure here leaves that attempt's earlier score untouched.
+     */
+    @Transactional
+    public void rescoreAttempt(long attemptId, String questionId, String reason) {
+        BigDecimal oldTotal = repository.findTotal(attemptId);
+        scoreAttempt(attemptId);
+        repository.insertRescore(attemptId, questionId, reason, oldTotal, repository.findTotal(attemptId));
+    }
+
+    public List<Long> findSubmittedAttemptIds(String questionId) {
+        return repository.findSubmittedAttemptIds(questionId);
+    }
+
     /** Scores every question of the attempt and stores marks per question, section and subject. */
     @Transactional
     public void scoreAttempt(long attemptId) {

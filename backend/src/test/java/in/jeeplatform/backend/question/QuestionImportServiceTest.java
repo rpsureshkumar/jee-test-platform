@@ -14,6 +14,7 @@ import java.nio.file.Path;
 
 import in.jeeplatform.backend.paper.PaperBuildService;
 import in.jeeplatform.backend.paper.PaperBuildSummary;
+import in.jeeplatform.backend.scoring.RescoreService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -33,7 +34,7 @@ class QuestionImportServiceTest {
         paperBuildService = mock(PaperBuildService.class);
         when(paperBuildService.buildAll(any())).thenReturn(PaperBuildSummary.none());
         service = new QuestionImportService(new QuestionBankProperties(bank.toString(), false),
-                new QuestionFileParser(), repository, paperBuildService);
+                new QuestionFileParser(), repository, paperBuildService, mock(RescoreService.class));
         Files.createDirectories(bank.resolve("templates"));
         Files.writeString(bank.resolve("templates/syllabus-chapters.yaml"), """
                 Physics:
@@ -117,7 +118,7 @@ class QuestionImportServiceTest {
     void aMissingQuestionBankIsReportedAsFailedWithoutThrowing() {
         QuestionImportService missing = new QuestionImportService(
                 new QuestionBankProperties(bank.resolve("nowhere").toString(), false), new QuestionFileParser(),
-                repository, paperBuildService);
+                repository, paperBuildService, mock(RescoreService.class));
 
         assertThat(missing.importAll().failed()).isEqualTo(1);
     }
