@@ -161,16 +161,40 @@ class LiveAttemptControllerTest {
     }
 
     @Test
-    void upcomingListsOpenWindowsWithServerTimeAndSkipsEndedOnes() throws Exception {
-        scheduleLiveTest(now().minus(5, ChronoUnit.HOURS), now().minus(1, ChronoUnit.HOURS));
-        scheduleLiveTest(now().plus(1, ChronoUnit.HOURS), now().plus(4, ChronoUnit.HOURS));
+    void upcomingMarksTheTestsTheStudentJoined() throws Exception {
+        long joinedId = scheduleLiveTest(now().minus(1, ChronoUnit.MINUTES), now().plus(3, ChronoUnit.HOURS));
+        scheduleLiveTest(now().plus(5, ChronoUnit.HOURS), now().plus(8, ChronoUnit.HOURS));
+        MockHttpSession session = signIn();
+        mockMvc.perform(post("/api/live-tests/{id}/attempts", joinedId).session(session))
+                .andExpect(status().isCreated());
+        long attemptId = jdbc.queryForObject("select id from attempts", Long.class);
+
+        mockMvc.perform(get("/api/live-tests/upcoming").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.serverNow").exists())
+                .andExpect(jsonPath("$.liveTests", hasSize(2)))
+                .andExpect(jsonPath("$.liveTests[0].status").value("LIVE"))
+                .andExpect(jsonPath("$.liveTests[0].joined").value(true))
+                .andExpect(jsonPath("$.liveTests[0].attemptId").value(attemptId))
+                .andExpect(jsonPath("$.liveTests[1].status").value("SCHEDULED"))
+                .andExpect(jsonPath("$.liveTests[1].joined").value(false))
+                .andExpect(jsonPath("$.liveTests[1].attemptId").doesNotExist())
+                .andExpect(jsonPath("$.liveTests[1].durationMinutes").value(180));
+    }
+
+    @Test
+    void upcomingKeepsTestsEndedWithinSevenDaysAndDropsOlderOnes() throws Exception {
+        scheduleLiveTest(now().minus(2, ChronoUnit.DAYS).minus(3, ChronoUnit.HOURS),
+                now().minus(2, ChronoUnit.DAYS));
+        scheduleLiveTest(now().minus(8, ChronoUnit.DAYS).minus(3, ChronoUnit.HOURS),
+                now().minus(8, ChronoUnit.DAYS));
 
         mockMvc.perform(get("/api/live-tests/upcoming").session(signIn()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.serverNow").exists())
                 .andExpect(jsonPath("$.liveTests", hasSize(1)))
-                .andExpect(jsonPath("$.liveTests[0].status").value("SCHEDULED"))
-                .andExpect(jsonPath("$.liveTests[0].durationMinutes").value(180));
+                .andExpect(jsonPath("$.liveTests[0].status").value("ENDED"))
+                .andExpect(jsonPath("$.liveTests[0].joined").value(false))
+                .andExpect(jsonPath("$.liveTests[0].attemptId").doesNotExist());
     }
 
     @Test
