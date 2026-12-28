@@ -35,7 +35,9 @@ async function consentingStudent(admin: ApiSession, name: string) {
 async function liveTestIn(admin: ApiSession, base: Date, start: number, end: number) {
   const tag = uniqueTag();
   const testId = await seedPaper(tag, 30);
-  return scheduleLiveTest(admin, testId, `Live mock ${tag}`, base, start, end);
+  const title = `Live mock ${tag}`;
+  // Other journeys leave their own live tests behind, so a journey finds its test by this unique title.
+  return { ...(await scheduleLiveTest(admin, testId, title, base, start, end)), title };
 }
 
 function baseTime(): Date {
@@ -60,7 +62,7 @@ test.describe("live tests", () => {
     const liveTest = await liveTestIn(admin, base, 10, 70);
 
     await openHome(page, student.email);
-    const row = page.getByRole("listitem").filter({ hasText: "Live mock" });
+    const row = page.getByRole("listitem").filter({ hasText: liveTest.title });
     await expect(row).toBeVisible();
     await expect(row.getByRole("button", { name: "Start test" })).toBeDisabled();
     await expect(row.getByRole("timer")).toBeVisible();
@@ -75,11 +77,10 @@ test.describe("live tests", () => {
     const base = baseTime();
     await moveClock(admin, base);
     const { student } = await consentingStudent(admin, "Asha Rao");
-    await liveTestIn(admin, base, 10, 70);
-
+    const liveTest = await liveTestIn(admin, base, 10, 70);
     await moveClock(admin, new Date(base.getTime() + 11 * MINUTE));
     await openHome(page, student.email);
-    const row = page.getByRole("listitem").filter({ hasText: "Live mock" });
+    const row = page.getByRole("listitem").filter({ hasText: liveTest.title });
     await expect(row.getByRole("button", { name: "Start test" })).toBeEnabled();
     await row.getByRole("button", { name: "Start test" }).click();
     await expect(page.getByRole("heading", { name: "Question 1" })).toBeVisible();
