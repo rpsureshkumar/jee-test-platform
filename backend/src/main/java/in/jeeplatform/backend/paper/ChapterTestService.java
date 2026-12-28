@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.SplittableRandom;
 import java.util.TreeMap;
 import java.util.random.RandomGenerator;
 import java.util.stream.Collectors;
@@ -25,7 +26,7 @@ public class ChapterTestService {
 
     @Autowired
     ChapterTestService(ChapterTestRepository repository, RecentAttemptQuestions recentAttemptQuestions) {
-        this(repository, recentAttemptQuestions, RandomGenerator.getDefault());
+        this(repository, recentAttemptQuestions, new SplittableRandom());
     }
 
     ChapterTestService(ChapterTestRepository repository, RecentAttemptQuestions recentAttemptQuestions,
