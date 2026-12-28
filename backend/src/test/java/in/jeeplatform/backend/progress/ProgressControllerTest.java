@@ -60,9 +60,10 @@ class ProgressControllerTest {
                 """, Long.class, testId);
         List<Long> kinematics = insertQuestions(sectionId, "Kinematics", 5, 1);
         List<Long> optics = insertQuestions(sectionId, "Optics", 3, 6);
-        // Kinematics: 1 of 5 correct each time; Optics: all wrong, but only 3 questions.
+        // Kinematics: 1 of 5 correct in each of 3 attempts, 15 seen. Optics: all wrong, but opened in the latest
+        // attempt only, so 3 seen; the other attempts leave Optics unvisited.
         for (int day = 3; day >= 1; day--) {
-            submitAttempt(testId, day, kinematics, optics);
+            submitAttempt(testId, day, kinematics, optics, day == 1);
         }
     }
 
@@ -176,8 +177,9 @@ class ProgressControllerTest {
         return ids;
     }
 
-    /** The first Kinematics question is right, every other question is wrong. */
-    private void submitAttempt(long testId, int daysAgo, List<Long> kinematics, List<Long> optics) {
+    /** The first Kinematics question is right and every other opened question is wrong. */
+    private void submitAttempt(long testId, int daysAgo, List<Long> kinematics, List<Long> optics,
+            boolean opticsVisited) {
         long attemptId = jdbc.queryForObject("""
                 insert into attempts (student_id, test_id, started_at, ends_at, status, submitted_at)
                 values (?, ?, now() - make_interval(days => ?) - interval '3 hours',
@@ -187,16 +189,18 @@ class ProgressControllerTest {
         List<Long> all = new ArrayList<>(kinematics);
         all.addAll(optics);
         for (long questionId : all) {
+            boolean visited = opticsVisited || !optics.contains(questionId);
             boolean correct = questionId == kinematics.get(0);
-            jdbc.update("insert into attempt_answers (attempt_id, question_id, state) values (?, ?, 'ANSWERED')",
-                    attemptId, questionId);
+            String outcome = !visited ? "UNATTEMPTED" : correct ? "CORRECT" : "WRONG";
+            jdbc.update("insert into attempt_answers (attempt_id, question_id, state) values (?, ?, ?)",
+                    attemptId, questionId, visited ? "ANSWERED" : "NOT_VISITED");
             jdbc.update("""
                     insert into attempt_question_scores (attempt_id, question_id, section_id, subject, outcome, marks)
                     select ?, ?, tq.test_section_id, 'Physics', ?, ? from test_questions tq where tq.question_row_id = ?
-                    """, attemptId, questionId, correct ? "CORRECT" : "WRONG", correct ? 4 : -1, questionId);
+                    """, attemptId, questionId, outcome, !visited ? 0 : correct ? 4 : -1, questionId);
         }
-        // 4 for the one right answer and -1 for each of the seven wrong ones would be -3; the stored total is
-        // set directly so the percentage in the test stays easy to read.
+        // The stored total is set directly rather than summed from the answers, so the percentage in the test
+        // stays easy to read.
         jdbc.update("insert into attempt_subject_scores (attempt_id, subject, marks) values (?, 'Physics', 1)",
                 attemptId);
     }
