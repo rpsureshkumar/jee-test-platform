@@ -184,6 +184,19 @@ class AttemptServiceTest {
     }
 
     @Test
+    void submittingAtOrAfterTheEndTimeClosesTheAttemptAsAutoSubmitted() {
+        givenAttemptEndingAt(NOW, "IN_PROGRESS");
+        when(repository.countQuestions(1)).thenReturn(1);
+        when(repository.countSavedByState(50)).thenReturn(Map.of("ANSWERED", 1));
+
+        SubmitResponse result = service.submit(7, 50);
+
+        verify(repository).markSubmitted(50, "AUTO_SUBMITTED", NOW);
+        verify(scoringService).scoreAttempt(50);
+        assertEquals("AUTO_SUBMITTED", result.status());
+    }
+
+    @Test
     void submittingAnAlreadySubmittedAttemptChangesNothingAndReturnsTheFirstResult() {
         givenAttemptEndingAt(NOW.plusSeconds(600), "SUBMITTED");
         Instant firstSubmittedAt = NOW.minusSeconds(100);
