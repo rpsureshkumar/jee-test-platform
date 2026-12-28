@@ -19,6 +19,7 @@ import java.util.Optional;
 
 import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.consent.ConsentService;
+import in.jeeplatform.backend.scoring.ScoringService;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
@@ -30,6 +31,7 @@ class LiveAttemptServiceTest {
 
     private final AttemptRepository repository = mock(AttemptRepository.class);
     private final ConsentService consentService = mock(ConsentService.class);
+    private final ScoringService scoringService = mock(ScoringService.class);
 
     @Test
     void startingAtTwentyPastNineEndsTheAttemptAtTheWindowEnd() {
@@ -140,7 +142,7 @@ class LiveAttemptServiceTest {
     }
 
     private AttemptService serviceAt(String instant) {
-        return new AttemptService(repository, consentService, new AnswerValidator(),
+        return new AttemptService(repository, consentService, new AnswerValidator(), scoringService,
                 Clock.fixed(Instant.parse(instant), ZoneOffset.UTC));
     }
 

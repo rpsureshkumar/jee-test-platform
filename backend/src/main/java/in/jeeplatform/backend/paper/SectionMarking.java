@@ -35,11 +35,20 @@ final class SectionMarking {
         return switch (type) {
             case "single" -> scheme(4, -1, null);
             case "multiple" -> scheme(4, -2, List.of(
-                    Map.of("when", "only correct options chosen, 3 of 4 correct options", "marks", 3),
-                    Map.of("when", "only correct options chosen, 2 of 3 or more correct options", "marks", 2),
-                    Map.of("when", "only correct options chosen, 1 of 2 or more correct options", "marks", 1)));
+                    partialRule(List.of(4), 3, 3),
+                    partialRule(List.of(3, 4), 2, 2),
+                    partialRule(List.of(2, 3, 4), 1, 1)));
             default -> pattern == ExamPattern.MAIN ? scheme(4, -1, null) : scheme(4, 0, null);
         };
+    }
+
+    /** Same shape the paper reader stores: correct options in the key, how many were chosen, and the marks. */
+    private static Map<String, Object> partialRule(List<Integer> correctOptions, int chosenCorrect, int marks) {
+        Map<String, Object> rule = new LinkedHashMap<>();
+        rule.put("correct_options", correctOptions);
+        rule.put("chosen_correct", chosenCorrect);
+        rule.put("marks", marks);
+        return rule;
     }
 
     private static Map<String, Object> scheme(int correct, int wrong, List<Map<String, Object>> partial) {
