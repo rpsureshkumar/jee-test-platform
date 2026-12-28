@@ -56,6 +56,10 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
       ADMIN_EMAIL,
       ADMIN_PASSWORD,
       ADMIN_DISPLAY_NAME: "Journey Admin",
+      // A clock the live test journeys can move, and an auto-submit job that runs every second so that
+      // reaching a test's end shows its effect at once.
+      SPRING_PROFILES_ACTIVE: "test-clock",
+      APP_ATTEMPTS_AUTO_SUBMIT_INTERVAL: "PT1S",
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
