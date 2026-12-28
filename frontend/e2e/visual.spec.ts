@@ -120,6 +120,41 @@ for (const size of sizes) {
       await page.screenshot({ path: `../.screenshots/tests-error-${size.suffix}.png`, fullPage: true });
     });
 
+    test(`result ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      const b = { questionCount: 25, correct: 15, wrong: 6, partial: 0, unattempted: 4, accuracy: 71, timeSpentSeconds: 3000, secondsPerQuestion: 120 };
+      const subjects = [["Physics", 52], ["Chemistry", 61], ["Mathematics", 47]].map(([subject, marks]) => ({ subject, marks, breakdown: b }));
+      const q = (i: number, outcome: string, subject: string) => ({
+        questionId: i, questionKey: `q${i}`, section: "Single correct", position: i, subject, type: "SINGLE",
+        stem: "A body of mass $m$ moves with speed $v$. Find its kinetic energy.",
+        myResponse: outcome === "UNATTEMPTED" ? null : { selected: ["B"] }, correctAnswer: { selected: [outcome === "WRONG" ? "C" : "B"] },
+        outcome, marks: outcome === "CORRECT" ? 4 : outcome === "WRONG" ? -1 : 0, timeSpentSeconds: 95,
+        solution: "Kinetic energy is $\\frac{1}{2}mv^2$.",
+      });
+      await page.route("**/api/attempts/7/result", (route) => route.fulfill({ json: {
+        attemptId: 7, testTitle: "JEE Main 2024 Paper 1", status: "SUBMITTED", submittedAt: "2026-12-28T06:00:00Z",
+        marks: 160, total: b, subjects,
+        questions: [q(1, "CORRECT", "Physics"), q(2, "WRONG", "Chemistry"), q(3, "UNATTEMPTED", "Mathematics")],
+      } }));
+      await page.goto("/#/student/results/7");
+      await expect(page.getByText("JEE Main 2024 Paper 1")).toBeVisible();
+      await page.getByText("Q2 · Chemistry").click();
+      await expect(page.locator("details[open]").getByText("Solution")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/result-${size.suffix}.png`, fullPage: true });
+      await page.getByRole("button", { name: "Wrong" }).click();
+      await page.screenshot({ path: `../.screenshots/result-wrong-${size.suffix}.png`, fullPage: true });
+    });
+
+    test(`result held ${size.suffix}`, async ({ page }) => {
+      await answerAuth(page, "STUDENT");
+      await page.route("**/api/attempts/7/result", (route) => route.fulfill({ status: 409,
+        json: { status: 409, code: "RESULT_NOT_READY", message: "The result will be shown when the live test ends" } }));
+      await page.route("**/api/attempts/7", (route) => route.fulfill({ json: { id: 7, endsAt: "2026-12-28T06:30:00Z" } }));
+      await page.goto("/#/student/results/7");
+      await expect(page.getByText("Results open when the live test ends at 12:00")).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/result-held-${size.suffix}.png`, fullPage: true });
+    });
+
     test(`instructions ${size.suffix}`, async ({ page }) => {
       await answerAuth(page, "STUDENT");
       const sections = ["Physics", "Chemistry", "Mathematics"].flatMap((subject, i) => [
