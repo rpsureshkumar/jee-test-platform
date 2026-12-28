@@ -30,6 +30,13 @@ public class AttemptController {
                 : ResponseEntity.ok(result.attempt());
     }
 
+    @PostMapping("/api/live-tests/{liveTestId}/attempts")
+    public ResponseEntity<AttemptResponse> startLive(@PathVariable long liveTestId, HttpServletRequest http) {
+        AttemptService.StartResult result = attemptService.startLive(studentId(http), liveTestId);
+        return result.created() ? ResponseEntity.status(201).body(result.attempt())
+                : ResponseEntity.ok(result.attempt());
+    }
+
     @GetMapping("/api/attempts/{attemptId}")
     public AttemptResponse get(@PathVariable long attemptId, HttpServletRequest http) {
         return attemptService.getAttempt(studentId(http), attemptId);

@@ -19,6 +19,7 @@ import java.util.Optional;
 
 import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.consent.ConsentService;
+import in.jeeplatform.backend.scoring.ScoringService;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import tools.jackson.databind.ObjectMapper;
@@ -31,8 +32,9 @@ class AttemptServiceTest {
 
     private final AttemptRepository repository = mock(AttemptRepository.class);
     private final ConsentService consentService = mock(ConsentService.class);
+    private final ScoringService scoringService = mock(ScoringService.class);
     private final AttemptService service = new AttemptService(repository, consentService, new AnswerValidator(),
-            Clock.fixed(NOW, ZoneOffset.UTC));
+            scoringService, Clock.fixed(NOW, ZoneOffset.UTC));
 
     @Test
     void savingAnAnswerStoresItWithTheServerTime() {
@@ -173,6 +175,7 @@ class AttemptServiceTest {
         SubmitResponse result = service.submit(7, 50);
 
         verify(repository).markSubmitted(50, "SUBMITTED", NOW);
+        verify(scoringService).scoreAttempt(50);
         assertEquals("SUBMITTED", result.status());
         assertEquals(5, result.totalQuestions());
         assertEquals(2, result.counts().get("ANSWERED"));
@@ -193,13 +196,14 @@ class AttemptServiceTest {
         assertEquals("SUBMITTED", result.status());
         assertEquals(firstSubmittedAt, result.submittedAt());
         verify(repository, never()).markSubmitted(anyLong(), any(), any());
+        verify(scoringService, never()).scoreAttempt(anyLong());
     }
 
     @Test
     void submitStoresTheTimeAtTheDatabasePrecisionSoARepeatSubmitReturnsTheSameTime() {
         Instant withNanos = NOW.plusNanos(123_456_789);
         AttemptService nanoService = new AttemptService(repository, consentService, new AnswerValidator(),
-                Clock.fixed(withNanos, ZoneOffset.UTC));
+                scoringService, Clock.fixed(withNanos, ZoneOffset.UTC));
         givenAttemptEndingAt(NOW.plusSeconds(600), "IN_PROGRESS");
         when(repository.countSavedByState(50)).thenReturn(Map.of());
 
@@ -226,6 +230,7 @@ class AttemptServiceTest {
         assertTrue(service.autoSubmit(50));
 
         verify(repository).markSubmitted(50, "AUTO_SUBMITTED", NOW);
+        verify(scoringService).scoreAttempt(50);
     }
 
     @Test

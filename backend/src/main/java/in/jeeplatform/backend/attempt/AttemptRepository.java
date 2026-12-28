@@ -27,6 +27,9 @@ class AttemptRepository {
     record TestRow(long id, int durationMinutes) {
     }
 
+    record LiveTestRow(long id, long testId, Instant startsAt, Instant endsAt) {
+    }
+
     private static final String ATTEMPT_SELECT = """
             select a.id, a.student_id, a.test_id, t.title, a.status, a.started_at, a.ends_at
             from attempts a join tests t on t.id = a.test_id
@@ -44,6 +47,26 @@ class AttemptRepository {
         return jdbc.query("select id, duration_minutes from tests where id = ?",
                 (rs, row) -> new TestRow(rs.getLong("id"), rs.getInt("duration_minutes")), testId).stream()
                 .findFirst();
+    }
+
+    Optional<LiveTestRow> findLiveTest(long liveTestId) {
+        return jdbc.query("select id, test_id, starts_at, ends_at from live_tests where id = ?",
+                (rs, row) -> new LiveTestRow(rs.getLong("id"), rs.getLong("test_id"),
+                        rs.getTimestamp("starts_at").toInstant(), rs.getTimestamp("ends_at").toInstant()),
+                liveTestId).stream().findFirst();
+    }
+
+    /** The student's attempt at a live test in any state; a live test can be written only once. */
+    Optional<AttemptRow> findByLiveTest(long studentId, long liveTestId) {
+        return jdbc.query(ATTEMPT_SELECT + " where a.student_id = ? and a.live_test_id = ?", this::mapAttempt,
+                studentId, liveTestId).stream().findFirst();
+    }
+
+    long insertLive(long studentId, long testId, long liveTestId, Instant startedAt, Instant endsAt) {
+        return jdbc.queryForObject("""
+                insert into attempts (student_id, test_id, live_test_id, started_at, ends_at)
+                values (?, ?, ?, ?, ?) returning id
+                """, Long.class, studentId, testId, liveTestId, Timestamp.from(startedAt), Timestamp.from(endsAt));
     }
 
     /** Serialises starts for one student so two devices cannot both create an attempt. */

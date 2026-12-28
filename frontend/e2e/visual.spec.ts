@@ -392,3 +392,71 @@ test("live tests empty", async ({ page }) => {
   await page.waitForTimeout(500);
   await page.screenshot({ path: "../.screenshots/live-tests-empty-desktop.png", fullPage: true });
 });
+
+const longFormula = "$$" + Array.from({ length: 14 }, (_, i) => `\\frac{x_{${i}}^{2}+y_{${i}}}{z_{${i}}}`).join("+") + "$$";
+const attemptQuestions = Array.from({ length: 6 }, (_, i) => ({
+  id: i + 1,
+  questionId: `main-2024-q-${i + 1}`,
+  section: i < 4 ? "Single correct" : "Numerical value",
+  position: i + 1,
+  subject: "Physics",
+  type: i < 4 ? "single" : "numerical",
+  stem: i === 0 ? `Evaluate ${longFormula} for the values given.` : `Question ${i + 1}: find $\\frac{a}{b}$.`,
+  options: i < 4 ? [{ key: "A", text: "$1$" }, { key: "B", text: "$2$" }, { key: "C", text: "$3$" }, { key: "D", text: "$4$" }] : null,
+}));
+const attemptDetail = {
+  id: 7, testId: 1, testTitle: "JEE Main 2024 Paper 1", status: "IN_PROGRESS",
+  endsAt: new Date(Date.now() + 10_800_000).toISOString(), serverNow: new Date().toISOString(), secondsRemaining: 10800,
+  questions: attemptQuestions,
+  responses: [{ questionId: 3, response: { selected: ["B"] }, state: "ANSWERED_MARKED", timeSpentSeconds: 20, savedAt: "2026-12-27T00:00:00Z" }],
+};
+
+for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "phone", width: 360, height: 740 }]) {
+  test(`test screen ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/attempts/7", (route) => route.fulfill({ json: attemptDetail }));
+    await page.goto("/#/student/tests/1/attempt/7");
+    await expect(page.locator(".question-scroll .katex").first()).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/test-screen-${size.suffix}.png` });
+
+    const box = await page.getByRole("button", { name: /Save & Next/ }).boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(size.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    if (size.width < 900) {
+      await page.getByRole("button", { name: "Question palette" }).click();
+      await expect(page.getByRole("complementary", { name: "Question palette" })).toBeVisible();
+      await page.screenshot({ path: `../.screenshots/test-screen-palette-${size.suffix}.png` });
+    }
+  });
+
+  test(`test screen offline ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/attempts/7", (route) => route.fulfill({ json: attemptDetail }));
+    await page.route("**/api/attempts/7/answers/*", (route) => route.abort("internetdisconnected"));
+    await page.goto("/#/student/tests/1/attempt/7");
+    await page.getByRole("radio", { name: /A/ }).first().click();
+    await page.getByRole("button", { name: /Save & Next/ }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Offline. Your answers will be saved when you are back online." })).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/test-screen-offline-${size.suffix}.png` });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}
+
+for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "mobile", width: 375, height: 812 }]) {
+  test(`numerical keypad ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/attempts/7", (route) => route.fulfill({ json: attemptDetail }));
+    await page.goto("/#/student/tests/1/attempt/7");
+    await expect(page.locator(".question-scroll .katex").first()).toBeVisible();
+    await page.getByRole("button", { name: "Section Numerical value" }).click();
+    await expect(page.getByLabel("Your answer")).toBeVisible();
+    const keypad = page.getByRole("group", { name: "Number keypad" });
+    for (const key of ["2", ".", ".", "5"]) await keypad.getByRole("button", { name: key, exact: true }).click();
+    await expect(page.getByLabel("Your answer")).toHaveValue("2.5");
+    await page.screenshot({ path: `../.screenshots/numerical-keypad-${size.suffix}.png` });
+  });
+}

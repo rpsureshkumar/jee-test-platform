@@ -57,7 +57,9 @@ export function InstructionsPage({ testId }: { testId: number }) {
     setStarting(true);
     setConsentError(false);
     try {
-      setAttempt(await attemptsApi.start(testId));
+      const started = await attemptsApi.start(testId);
+      setAttempt(started);
+      window.location.hash = `#/student/tests/${testId}/attempt/${started.id}`;
       toast("Your test has started");
     } catch (error) {
       if (isConsentError(error)) setConsentError(true);
