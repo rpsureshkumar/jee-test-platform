@@ -13,7 +13,9 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}`, colorScheme: "light" },
   webServer: {
     // The built app is served because the dev server's inline refresh script is blocked by the page's CSP.
-    command: `npm run build && npm run preview -- --port ${port} --strictPort`,
+    // Vite locks the project to one preview at a time, and a preview left over from an earlier run would block this
+    // one. The lock is bypassed because --strictPort already stops two servers sharing a port.
+    command: `npm run build && npm run preview -- --port ${port} --strictPort --bypass-lock`,
     url: `http://localhost:${port}`,
     // A server already on the port may be another checkout's build, so screenshots always use a fresh one.
     reuseExistingServer: false,

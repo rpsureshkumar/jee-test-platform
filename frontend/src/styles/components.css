@@ -318,11 +318,14 @@
 .summary-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .summary-table caption { text-align: left; font-weight: 600; margin-bottom: var(--space-2); }
 .summary-table th, .summary-table td { padding: var(--space-2); border-bottom: 1px solid var(--border); text-align: left; }
+/* The dialog footer draws its own rule, so the last row has none. */
+.summary-table tbody tr:last-child > * { border-bottom: 0; }
 .submit-error { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--red-600); }
 @media (max-width: 640px) {
-  .summary-table, .summary-table tbody, .summary-table tr, .summary-table th, .summary-table td { display: block; }
+  .summary-table, .summary-table caption, .summary-table tbody, .summary-table tr, .summary-table th, .summary-table td { display: block; }
   .summary-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .summary-table tbody tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+  .summary-table tbody tr:last-child { border-bottom: 0; }
   .summary-table tbody th, .summary-table tbody td { border-bottom: 0; padding: var(--space-1) var(--space-2); }
   .summary-table td { display: flex; justify-content: space-between; gap: var(--space-3); }
   .summary-table td::before { content: attr(data-label); }
