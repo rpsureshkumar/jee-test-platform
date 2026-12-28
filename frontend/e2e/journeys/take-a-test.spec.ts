@@ -131,7 +131,8 @@ for (const size of SIZES) {
       await context.setOffline(true);
       await page.getByRole("radio", { name: /Newton/ }).check();
       await page.getByRole("button", { name: "Save & Next", exact: true }).click();
-      await expect(page.getByRole("status")).toContainText("Offline. Your answers will be saved when you are back online.");
+      // The toast region is a status region too, so pick the offline banner by its text.
+      await expect(page.getByRole("status").filter({ hasText: "Offline" })).toContainText("Offline. Your answers will be saved when you are back online.");
       await expectNoSideScroll(page);
 
       await context.setOffline(false);
@@ -166,7 +167,7 @@ for (const size of SIZES) {
       expect(after).toBeLessThan(30 * 60 - 2);
 
       await expect(await chip(page, 1, "Answered")).toBeVisible();
-      await expect(await chip(page, 2, "Marked for review, not answered")).toBeVisible();
+      await expect(await chip(page, 2, "Marked for review")).toBeVisible();
       await expect(await chip(page, 3, "Answered")).toBeVisible();
       await openQuestion(page, 1, "Answered");
       await expect(page.getByRole("radio", { name: /Newton/ })).toBeChecked();

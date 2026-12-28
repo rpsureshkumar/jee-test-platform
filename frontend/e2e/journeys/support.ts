@@ -121,7 +121,7 @@ export async function seedPaper(tag: string, durationMinutes: number): Promise<n
   const questions = [
     ["single", QUESTION_STEMS.single, `'[{"key":"A","text":"Newton"},{"key":"B","text":"Joule"}]'::jsonb`, `'{"accepted":[["A"]]}'`],
     ["multiple", QUESTION_STEMS.multiple, `'[{"key":"A","text":"Velocity"},{"key":"B","text":"Speed"},{"key":"C","text":"Force"}]'::jsonb`, `'{"accepted":[["A","C"]]}'`],
-    ["numerical", QUESTION_STEMS.numerical, "null", `'{"accepted":["420"]}'`],
+    ["numerical", QUESTION_STEMS.numerical, "null", `'{"accepted":[420]}'`],
     ["single", QUESTION_STEMS.second, `'[{"key":"A","text":"Watt"},{"key":"B","text":"Joule"}]'::jsonb`, `'{"accepted":[["B"]]}'`],
   ];
   const testId = sql(
