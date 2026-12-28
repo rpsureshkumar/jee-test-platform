@@ -67,4 +67,15 @@ class QuestionsSchemaTest {
         assertThat(jdbc.queryForObject("select count(*) from question_media where question_id = ?", Integer.class, id))
                 .isEqualTo(1);
     }
+
+    @Test
+    void aLongFigureDescriptionIsKept() {
+        insert("q1", "h1", "atomic-structure", "2026-01-01T00:00:00Z");
+        Long id = jdbc.queryForObject("select id from questions where question_id = 'q1'", Long.class);
+        String description = "A benzene ring with a bromine atom. ".repeat(40);
+        jdbc.update("insert into question_media (question_id, path, alt_text) values (?, 'media/q1/a.svg', ?)", id,
+                description);
+        assertThat(jdbc.queryForObject("select alt_text from question_media where question_id = ?", String.class, id))
+                .isEqualTo(description);
+    }
 }
