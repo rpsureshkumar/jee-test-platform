@@ -48,6 +48,7 @@ function SectionSummary({ questions, session }: { questions: AttemptQuestion[]; 
           <th scope="col">Answered</th>
           <th scope="col">Not answered</th>
           <th scope="col">Marked for review</th>
+          <th scope="col">Answered and marked</th>
           <th scope="col">Not visited</th>
         </tr>
       </thead>
@@ -57,10 +58,11 @@ function SectionSummary({ questions, session }: { questions: AttemptQuestion[]; 
           return (
             <tr key={sec.key}>
               <th scope="row">{sec.subject}: {sec.section}</th>
-              <td>{c.answered + c["answered-marked"]}</td>
-              <td>{c["not-answered"]}</td>
-              <td>{c.marked + c["answered-marked"]}</td>
-              <td>{c["not-visited"]}</td>
+              <td data-label="Answered">{c.answered}</td>
+              <td data-label="Not answered">{c["not-answered"]}</td>
+              <td data-label="Marked for review">{c.marked}</td>
+              <td data-label="Answered and marked">{c["answered-marked"]}</td>
+              <td data-label="Not visited">{c["not-visited"]}</td>
             </tr>
           );
         })}
@@ -81,6 +83,8 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [submitted, setSubmitted] = useState<"manual" | "expired" | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   // The deadline is the server's end time shifted by how far the device clock is from the server clock when the test
   // was loaded, so a wrong clock on the device does not change the time left.
   const endsAtLocal = useMemo(() => Date.now() + (Date.parse(attempt.endsAt) - Date.parse(attempt.serverNow)), [attempt.endsAt, attempt.serverNow]);
@@ -117,23 +121,43 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
     };
   }, [persist, submitted]);
 
-  const finish = useCallback(async (kind: "manual" | "expired") => {
+  const finishOnExpiry = useCallback(async () => {
     persist(currentRef.current, sessionRef.current);
-    const sent = await flush();
-    // After the end time the server has already closed the attempt, so only a manual submit waits for the network.
-    if (!sent && kind === "manual") {
-      toast("Your test was not submitted. Check your connection and try again.", "error");
-      return;
-    }
+    await flush();
     try {
       await attemptsApi.submit(attempt.id);
     } catch {
       // The server also submits an attempt at its end time, so the student is not blocked here.
     }
-    setSubmitted(kind);
-  }, [attempt.id, flush, persist, toast]);
+    setConfirming(false);
+    setSubmitted("expired");
+  }, [attempt.id, flush, persist]);
 
-  const onExpire = useCallback(() => void finish("expired"), [finish]);
+  const onExpire = useCallback(() => void finishOnExpiry(), [finishOnExpiry]);
+
+  function closeSummary() {
+    setConfirming(false);
+    setSubmitError(null);
+  }
+
+  // A manual submit waits until every queued answer has reached the server, and keeps the test open if anything fails.
+  async function confirmSubmit() {
+    setSubmitting(true);
+    setSubmitError(null);
+    persist(currentRef.current, sessionRef.current);
+    try {
+      if (!(await flush())) throw new Error("answers not saved");
+      await attemptsApi.submit(attempt.id);
+    } catch {
+      setSubmitError("Could not submit. Check your connection and try again.");
+      setSubmitting(false);
+      return;
+    }
+    setSubmitting(false);
+    setConfirming(false);
+    setSubmitted("manual");
+    window.location.hash = `#/student/results/${attempt.id}`;
+  }
 
   if (!current) {
     return <EmptyState icon={<ListChecks size={24} />} title="This test has no questions" description="Ask your teacher to check the paper." />;
@@ -261,15 +285,17 @@ function Test({ attempt, candidateName }: { attempt: AttemptDetail; candidateNam
       <Dialog
         open={confirming}
         title="Submit your test?"
-        onClose={() => setConfirming(false)}
+        wide
+        onClose={closeSummary}
         actions={
           <>
-            <Button onClick={() => setConfirming(false)}>Go back to the test</Button>
-            <Button variant="danger" onClick={() => { setConfirming(false); void finish("manual"); }}>Submit test</Button>
+            <Button disabled={submitting} onClick={closeSummary}>Go back to the test</Button>
+            <Button variant="danger" disabled={submitting} onClick={() => void confirmSubmit()}>{submitting ? "Submitting…" : "Submit test"}</Button>
           </>
         }
       >
         <SectionSummary questions={questions} session={session} />
+        {submitError && <p role="alert" className="submit-error">{submitError}</p>}
       </Dialog>
     </div>
   );
