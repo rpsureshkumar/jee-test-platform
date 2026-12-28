@@ -140,7 +140,8 @@ class ResultsJourneysIT {
         JsonNode result = result(attemptId);
         assertThat(result.get("status").asString()).isEqualTo("SUBMITTED");
         assertThat(result.get("testTitle").asString()).isEqualTo(TITLE_PREFIX + "fixture");
-        assertThat(result.get("marks").decimalValue()).isEqualByComparingTo("4");
+        // 4 for rj-phy-1 and 4 for the bonus rj-mat-4, which scores for everyone; the rest are blank.
+        assertThat(result.get("marks").decimalValue()).isEqualByComparingTo("8");
     }
 
     @Test
