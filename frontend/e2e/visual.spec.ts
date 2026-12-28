@@ -173,7 +173,7 @@ for (const size of sizes) {
       await page.route("**/api/tests/chapter", (route) =>
         route.fulfill({ status: 422, json: { code: "NOT_ENOUGH_QUESTIONS", message: "Only 6 questions are available for these chapters" } }));
       await page.goto("/#/student/tests");
-      await expect(page.getByText("JEE Main 2024 Paper 1")).toBeVisible();
+      await expect(page.getByText("JEE Main 2024 Paper 1", { exact: true })).toBeVisible();
       await page.screenshot({ path: `../.screenshots/tests-${size.suffix}.png`, fullPage: true });
       await page.getByRole("checkbox", { name: "Kinematics" }).check();
       await page.getByRole("button", { name: "Create test" }).click();
