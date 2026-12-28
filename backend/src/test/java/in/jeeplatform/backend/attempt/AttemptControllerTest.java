@@ -135,7 +135,7 @@ class AttemptControllerTest {
 
     @Test
     void withdrawnConsentAlsoReturns403() throws Exception {
-        jdbc.update("update consents set withdrawn_at = now()");
+        jdbc.update("update consents set withdrawn_at = now() where withdrawn_at is null");
 
         mockMvc.perform(post("/api/tests/{id}/attempts", testId).session(signIn(EMAIL)))
                 .andExpect(status().isForbidden());
