@@ -158,6 +158,32 @@ export function uniqueTag(): string {
   return randomUUID().slice(0, 8);
 }
 
+/** Moves the backend's test clock; it keeps running from the given instant. */
+export async function moveClock(admin: ApiSession, instant: Date): Promise<void> {
+  const response = await admin.request("POST", "/admin/test-clock", { instant: instant.toISOString() });
+  if (!response.ok) throw new Error(`Moving the test clock failed with ${response.status}`);
+}
+
+/** Schedules a live test for every consenting student; the times are minutes from the given base. */
+export async function scheduleLiveTest(
+  admin: ApiSession,
+  testId: number,
+  title: string,
+  base: Date,
+  startAfterMinutes: number,
+  endAfterMinutes: number,
+): Promise<{ id: number; startTime: string; endTime: string }> {
+  const at = (minutes: number) => new Date(base.getTime() + minutes * 60_000).toISOString();
+  const response = await admin.request("POST", "/admin/live-tests", {
+    testId,
+    title,
+    startTime: at(startAfterMinutes),
+    endTime: at(endAfterMinutes),
+  });
+  if (!response.ok) throw new Error(`Scheduling the live test failed with ${response.status}: ${await response.text()}`);
+  return (await response.json()) as { id: number; startTime: string; endTime: string };
+}
+
 export async function expectNoAccessibilityViolations(page: Page): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(results.violations).toEqual([]);
@@ -170,9 +196,12 @@ export async function expectNoAccessibilityViolations(page: Page): Promise<void>
 export const test = base.extend<{ admin: ApiSession }>({
   admin: async ({}, use) => {
     const admin = await ApiSession.signIn(ADMIN_EMAIL, ADMIN_PASSWORD);
+    await moveClock(admin, new Date());
     await disableAllActiveStudents(admin);
     await use(admin);
     await disableAllActiveStudents(admin);
+    // Later journeys expect the clock to match the real time, whatever a journey did with it.
+    await moveClock(admin, new Date());
   },
 });
 

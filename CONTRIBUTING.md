@@ -50,7 +50,9 @@ Consent emails go over SMTP when `MAIL_HOST` is set (`MAIL_PORT`, `MAIL_USERNAME
   (`mvn -f backend/pom.xml package -DskipTests`); it starts PostgreSQL (`postgres:16-alpine`), the jar and the
   built frontend itself, and fails if Docker is missing. The journeys run one at a time on `localhost`
   (the session cookie is Secure, which Chromium accepts over http only on `localhost`). They run in CI from
-  `.github/workflows/journeys.yml`. `npm --prefix frontend run typecheck:e2e` type-checks the e2e files.
+  `.github/workflows/journeys.yml`. The journeys start the backend with the `test-clock` profile, which swaps the
+  clock for one a journey can move (`POST /api/admin/test-clock`, admin only) and runs the auto-submit job every
+  second; never set that profile anywhere else. `npm --prefix frontend run typecheck:e2e` type-checks the e2e files.
 - `npm --prefix frontend run test:e2e:consent` consent journeys in the browser against the real backend; needs Docker
   (starts PostgreSQL and a GreenMail test mail server, then the backend) and port 8080 free.
 
