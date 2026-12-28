@@ -12,6 +12,7 @@ import java.util.Map;
 
 import in.jeeplatform.backend.consent.ConsentException;
 import in.jeeplatform.backend.consent.ConsentService;
+import in.jeeplatform.backend.scoring.ScoringService;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -39,13 +40,15 @@ public class AttemptService {
     private final AttemptRepository repository;
     private final ConsentService consentService;
     private final AnswerValidator answerValidator;
+    private final ScoringService scoringService;
     private final Clock clock;
 
     AttemptService(AttemptRepository repository, ConsentService consentService, AnswerValidator answerValidator,
-            Clock clock) {
+            ScoringService scoringService, Clock clock) {
         this.repository = repository;
         this.consentService = consentService;
         this.answerValidator = answerValidator;
+        this.scoringService = scoringService;
         this.clock = clock;
     }
 
@@ -170,6 +173,8 @@ public class AttemptService {
             // PostgreSQL keeps microseconds; a repeat submit reads the stored value and must return the same time.
             submittedAt = clock.instant().truncatedTo(ChronoUnit.MICROS);
             repository.markSubmitted(attempt.id(), finalStatus, submittedAt);
+            // Same transaction as the close, so an attempt is never submitted without its score.
+            scoringService.scoreAttempt(attempt.id());
             status = finalStatus;
         } else {
             submittedAt = repository.findSubmittedAt(attempt.id());
