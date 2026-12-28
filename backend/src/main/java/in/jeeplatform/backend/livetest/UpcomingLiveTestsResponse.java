@@ -7,6 +7,6 @@ import java.util.List;
 public record UpcomingLiveTestsResponse(OffsetDateTime serverNow, List<Entry> liveTests) {
 
     public record Entry(long id, String title, int durationMinutes, OffsetDateTime startTime,
-            OffsetDateTime endTime, String status) {
+            OffsetDateTime endTime, String status, boolean joined, Long attemptId) {
     }
 }

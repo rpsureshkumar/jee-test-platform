@@ -145,7 +145,9 @@ public class AttemptService {
     public SubmitResponse submit(long studentId, long attemptId) {
         AttemptRepository.AttemptRow attempt = repository.findOwnedForUpdate(attemptId, studentId)
                 .orElseThrow(() -> new AttemptNotFoundException("Attempt not found"));
-        return closeAttempt(attempt, "SUBMITTED");
+        // The browser submits when its timer hits zero; that is a timed-out close, not a manual one.
+        boolean timeIsUp = !attempt.endsAt().isAfter(clock.instant());
+        return closeAttempt(attempt, timeIsUp ? "AUTO_SUBMITTED" : "SUBMITTED");
     }
 
     @Transactional(readOnly = true)

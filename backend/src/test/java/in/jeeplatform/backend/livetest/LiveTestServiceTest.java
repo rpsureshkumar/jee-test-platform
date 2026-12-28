@@ -56,17 +56,41 @@ class LiveTestServiceTest {
     void upcomingListsOpenWindowsWithTheServerTimeAndStatus() {
         Instant started = NOW.minusSeconds(600);
         Instant later = NOW.plusSeconds(3600);
-        when(repository.findEndingAfter(NOW)).thenReturn(java.util.List.of(
+        when(repository.findAttemptIdsByLiveTest(5)).thenReturn(java.util.Map.of(1L, 99L));
+        when(repository.findEndingAfter(NOW.minus(java.time.Duration.ofDays(7)))).thenReturn(java.util.List.of(
                 new LiveTestRecord(1, 7, "FULL_PAPER", 180, "Running", started, NOW.plusSeconds(9000), 2),
                 new LiveTestRecord(2, 7, "FULL_PAPER", 180, "Coming", later, later.plusSeconds(10800), 2)));
 
-        UpcomingLiveTestsResponse response = service.findUpcoming();
+        UpcomingLiveTestsResponse response = service.findUpcoming(5);
 
         assertThat(response.serverNow().toInstant()).isEqualTo(NOW);
+        assertThat(response.liveTests().get(0).joined()).isTrue();
+        assertThat(response.liveTests().get(0).attemptId()).isEqualTo(99L);
+        assertThat(response.liveTests().get(1).joined()).isFalse();
+        assertThat(response.liveTests().get(1).attemptId()).isNull();
         assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::status)
                 .containsExactly("LIVE", "SCHEDULED");
         assertThat(response.liveTests().get(1).startTime().getOffset())
                 .isEqualTo(ZoneOffset.ofHoursMinutes(5, 30));
+    }
+
+    @Test
+    void upcomingTellsAttendedFromMissedForEndedTests() {
+        Instant started = NOW.minus(java.time.Duration.ofDays(2)).minusSeconds(10800);
+        Instant ended = NOW.minus(java.time.Duration.ofDays(2));
+        when(repository.findAttemptIdsByLiveTest(5)).thenReturn(java.util.Map.of(1L, 41L));
+        when(repository.findEndingAfter(NOW.minus(java.time.Duration.ofDays(7)))).thenReturn(java.util.List.of(
+                new LiveTestRecord(1, 7, "FULL_PAPER", 180, "Attended", started, ended, 2),
+                new LiveTestRecord(2, 7, "FULL_PAPER", 180, "Missed", started, ended, 2)));
+
+        UpcomingLiveTestsResponse response = service.findUpcoming(5);
+
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::status)
+                .containsExactly("ENDED", "ENDED");
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::joined)
+                .containsExactly(true, false);
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::attemptId)
+                .containsExactly(41L, null);
     }
 
     @Test
