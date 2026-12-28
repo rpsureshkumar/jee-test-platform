@@ -535,3 +535,35 @@ for (const size of [{ suffix: "desktop", width: 1440, height: 900 }, { suffix: "
     await page.screenshot({ path: `../.screenshots/numerical-keypad-${size.suffix}.png` });
   });
 }
+
+const boardNames = ["Isha Menon", "Asha Rao", "Aarav Sharma", "Vikram Nair", "Rohan Das", "Kavya Iyer", "Arjun Mehta", "Neha Kulkarni"];
+const board = {
+  liveTestId: 3, title: "Last week mock", participantCount: 8,
+  entries: boardNames.map((displayName, i) => ({
+    rank: i + 1, displayName, totalMarks: 210 - i * 17, wrongAnswers: i,
+    subjectMarks: { Physics: 70 - i * 5, Chemistry: 72 - i * 6, Mathematics: 68 - i * 6 }, self: displayName === "Aarav Sharma",
+  })),
+};
+
+for (const size of sizes) {
+  test(`leaderboard ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/live-tests/3/leaderboard", (route) => route.fulfill({ json: board }));
+    await page.goto("/#/student/leaderboard/3");
+    await expect(page.getByText("You are ranked 3 of 8")).toBeVisible();
+    await expect(page.locator("tr[aria-current]")).toContainText("Aarav Sharma");
+    await page.screenshot({ path: `../.screenshots/leaderboard-${size.suffix}.png`, fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+
+  test(`leaderboard empty ${size.suffix}`, async ({ page }) => {
+    await page.setViewportSize({ width: size.width, height: size.height });
+    await answerAuth(page, "STUDENT");
+    await page.route("**/api/live-tests/3/leaderboard", (route) =>
+      route.fulfill({ json: { ...board, participantCount: 0, entries: [] } }));
+    await page.goto("/#/student/leaderboard/3");
+    await expect(page.getByText("No one took this test")).toBeVisible();
+    await page.screenshot({ path: `../.screenshots/leaderboard-empty-${size.suffix}.png`, fullPage: true });
+  });
+}
