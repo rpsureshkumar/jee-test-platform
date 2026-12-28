@@ -75,6 +75,25 @@ class LiveTestServiceTest {
     }
 
     @Test
+    void upcomingTellsAttendedFromMissedForEndedTests() {
+        Instant started = NOW.minus(java.time.Duration.ofDays(2)).minusSeconds(10800);
+        Instant ended = NOW.minus(java.time.Duration.ofDays(2));
+        when(repository.findAttemptIdsByLiveTest(5)).thenReturn(java.util.Map.of(1L, 41L));
+        when(repository.findEndingAfter(NOW.minus(java.time.Duration.ofDays(7)))).thenReturn(java.util.List.of(
+                new LiveTestRecord(1, 7, "FULL_PAPER", 180, "Attended", started, ended, 2),
+                new LiveTestRecord(2, 7, "FULL_PAPER", 180, "Missed", started, ended, 2)));
+
+        UpcomingLiveTestsResponse response = service.findUpcoming(5);
+
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::status)
+                .containsExactly("ENDED", "ENDED");
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::joined)
+                .containsExactly(true, false);
+        assertThat(response.liveTests()).extracting(UpcomingLiveTestsResponse.Entry::attemptId)
+                .containsExactly(41L, null);
+    }
+
+    @Test
     void startInThePastIsRefused() {
         when(repository.findTestDuration(7)).thenReturn(Optional.of(180));
         OffsetDateTime start = at("2026-12-26T03:30:00Z");
